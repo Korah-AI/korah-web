@@ -9,7 +9,8 @@ The feature follows the SAT question bank and reuses its styles (`sat/css/sat.cs
   Progress and Accuracy column per unit, and the bottom selection pill with
   Randomize and Start. Filters are Calculator (Calculus and Precalculus), Question type
   (Physics only), Completed, and Result. `ap/mcqs.html` and `ap/js/mcq.js` are the
-  earlier standalone version of this page; nothing links to them anymore.
+  standalone version of this page, opened from "MCQ Practice" in the AP sidebar
+  (`sidebar-react/src/KorahSidebar.tsx`).
 - **Player** (`ap/mcq-player.html`, `ap/js/mcq-player.js`): the SAT player layout.
   History stimuli (excerpts, charts, tables) open in the left pane, as SAT Reading
   passages do; Calculus figures sit above the stem, as in SAT Math. Answer rows have
