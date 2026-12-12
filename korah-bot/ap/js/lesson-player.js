@@ -2,10 +2,10 @@
 // The whole lesson lives on one board that grows downward: each beat draws
 // below the last, and check answers, Korah's feedback, explanations and
 // "Ask Korah" replies appear inline on the board where they happen.
-// Narration (pre-rendered Gemini TTS, or a silent clock with captions if a
-// lesson is not voiced yet) drives the drawing. Choice checks are graded here;
+// Recordings, device speech or a caption clock drive the drawing. Choice checks are graded here;
 // open checks and questions go to /api/ap/lesson.
 import { createBoard, createPad, renderRich } from './lesson-board.js';
+import { canSpeak, createNarrator, spokenReply } from './lesson-voice.js';
 import { parseSay } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
 import { getCourse, unitLabel } from './mcq-bank.js';
@@ -52,6 +52,29 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   createInk(boardEl, $('lpTools'), page);
   const audio = new Audio();
   audio.preload = 'auto';
+
+  const narrator = createNarrator();
+  let sound = localStorage.getItem('korah_lesson_voice') !== 'off';
+  let pendingReveal = false, speaking = false, revision = 0;
+  function syncVoice() {
+    audio.muted = !sound;
+    $('lpVoice').innerHTML = icon(sound ? 'volume_up' : 'volume_off');
+    $('lpVoice').setAttribute('aria-pressed', sound);
+    $('lpVoice').title = sound ? 'Mute narration' : 'Enable narration';
+  }
+  syncVoice();
+  function fallback() {
+    speaking = false;
+    clockStart = performance.now() - t / rate;
+    applyCc(true);
+  }
+  function readReply(text, after = () => {}) {
+    stop();
+    const reply = spokenReply(text);
+    if (!sound || !canSpeak || !reply) return after();
+    pendingReveal = after === play;
+    narrator.speak(reply.split(/\s+/), rate, after, after);
+  }
 
   const saved = (await progress?.get(courseSlug, lessonSlug).catch(() => null)) || null;
   const checks = Object.fromEntries(Object.entries(saved?.checks || {}).map(([id, c]) => [id, { ...c, resolved: true }]));
@@ -170,7 +193,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     if (cur && cur.handle !== handle) cur.handle.finish();
     handle.reset();
     const beatChanged = cur?.i !== i;
-    cur = { i, part, handle, tokens: parseSay(seg.say).tokens, starts: seg.audio.wordStartsMs, dur: seg.audio.durationMs };
+    cur = { i, part, handle, ...parseSay(seg.say), starts: seg.audio.wordStartsMs, dur: seg.audio.durationMs };
     t = 0;
     renderCaption();
     updateCaption();
@@ -191,25 +214,47 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const voiced = () => Boolean(audio.getAttribute('src'));
   const onDraw = g => bringIntoView(g);
   function tick() {
-    t = voiced() ? audio.currentTime * 1000 : (performance.now() - clockStart) * rate;
+    if (speaking) t = Math.min(cur.dur - 1, (performance.now() - clockStart) * rate);
+    else t = voiced() ? audio.currentTime * 1000 : (performance.now() - clockStart) * rate;
     cur.handle.update(t, cur.starts, cur.dur, onDraw);
     updateCaption();
     if (t >= cur.dur || (voiced() && audio.ended)) return ended();
     raf = requestAnimationFrame(tick);
   }
+  function narrate() {
+    clockStart = performance.now() - t / rate;
+    if (!sound || !canSpeak) return applyCc(true);
+    speaking = true;
+    const start = Math.max(0, cur.starts.findLastIndex(ms => ms <= t));
+    narrator.speak(cur.words, rate, ended, fallback, index => {
+      t = cur.starts[index] ?? t;
+      clockStart = performance.now() - t / rate;
+    }, start);
+  }
   function play() {
     if (!cur || playing) return;
     if (t >= cur.dur) { load(cur.i, cur.part, true); return; }
+    stop();
     playing = true;
     $('lpStart').hidden = true;
     if (voiced()) {
       audio.playbackRate = rate;
-      audio.play().catch(() => { audio.removeAttribute('src'); clockStart = performance.now() - t / rate; });
-    } else clockStart = performance.now() - t / rate;
+      const id = revision;
+      audio.play().catch(() => {
+        if (id !== revision) return;
+        audio.removeAttribute('src');
+        narrate();
+      });
+    } else narrate();
     raf = requestAnimationFrame(tick);
     syncButtons();
   }
   function stop() {
+    pendingReveal = false;
+    revision++;
+    clearTimeout(advanceTimer);
+    narrator.cancel();
+    speaking = false;
     playing = false;
     cancelAnimationFrame(raf);
     audio.pause();
@@ -247,6 +292,16 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const toggle = () => (playing ? stop() : play());
   const next = () => { if (!$('lpNext').disabled) { setFollow(true); load(cur.i + 1, 'main', true); } };
   const prev = () => { if (cur.i > 0) { setFollow(true); load(cur.i - 1, 'main', true); } };
+  window.addEventListener('pagehide', stop);
+  $('lpVoice').addEventListener('click', () => {
+    sound = !sound;
+    localStorage.setItem('korah_lesson_voice', sound ? 'on' : 'off');
+    syncVoice();
+    narrator.cancel();
+    speaking = false;
+    if (pendingReveal) play();
+    else if (playing && !voiced()) narrate();
+  });
   $('lpPlay').addEventListener('click', toggle);
   $('lpNext').addEventListener('click', next);
   $('lpPrev').addEventListener('click', prev);
@@ -254,7 +309,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   $('lpRate').addEventListener('click', () => {
     rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
     $('lpRate').textContent = `${rate}×`;
-    if (playing && !voiced()) clockStart = performance.now() - t / rate;
+    if (speaking) narrate();
+    else if (playing && !voiced()) clockStart = performance.now() - t / rate;
     audio.playbackRate = rate;
   });
   const ccKey = 'korah_lesson_captions';
@@ -267,6 +323,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   });
   document.addEventListener('keydown', e => {
     if (e.target.closest?.('textarea, input, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === ' ' && e.target.closest?.('button')) return;
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if ($('lpStart').hidden) toggle(); else begin(); }
     else if (e.key === 'ArrowRight') next();
     else if (e.key === 'ArrowLeft') prev();
@@ -294,7 +351,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     box.querySelector('.lp-act-next').onclick = () => { setFollow(true); i === beats.length - 1 ? finish() : load(i + 1, 'main', true); };
   }
 
-  function resolve(i, outcome, attempts, note) {
+  function resolve(i, outcome, attempts, note, feedback = '') {
     const beat = beats[i];
     record(beat, outcome, attempts);
     const a = nodes[i].answer;
@@ -305,7 +362,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     if (note) { const fb = a.querySelector('.lp-feedback'); fb.innerHTML = note; fb.hidden = false; }
     doneActions(i);
     setFollow(true);
-    load(i, 'reveal', true);
+    load(i, 'reveal');
+    readReply(feedback, play);
   }
 
   function renderCheck(i) {
@@ -346,6 +404,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         btn.disabled = true;
         fb.innerHTML = `${icon('lightbulb', 'is-warn')}<span>${renderRich(a.options[k].misconception)} Try another option.</span>`;
         fb.hidden = false;
+        readReply(a.options[k].misconception + ' Try another option.');
         addShow(() => {
           markRight();
           resolve(i, 'missed', attempts, `${icon('info', 'is-info')}<span>The answer is ${'ABCDE'[a.answerIndex]}. Here is why.</span>`);
@@ -385,6 +444,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       const ink = pad?.hasInk();
       if (!answer && !ink) { (textarea || padEl)?.focus?.(); return; }
       stop();
+      const request = revision;
       attempts++;
       submit.disabled = true;
       submit.innerHTML = `${icon('hourglass_top')}Checking`;
@@ -406,18 +466,26 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         addShow(() => resolve(i, 'missed', attempts, modelAnswer(a)));
         return;
       }
+      if (checks[beat.id]?.resolved) return;
+      if (request !== revision) {
+        submit.disabled = false;
+        submit.innerHTML = icon('send') + 'Check my answer';
+        return;
+      }
       const list = body.querySelector('.lp-criteria');
       list.innerHTML = v.criteria.map(c => `<li class="${c.met ? 'is-met' : ''}">${icon(c.met ? 'check_circle' : 'cancel')}<div><strong>${renderRich(c.criterion)}</strong><span>${renderRich(c.evidence)}</span></div></li>`).join('');
       list.hidden = false;
       const msg = `${renderRich(v.feedback)}${v.hint ? `<br><span class="lp-hint">${icon('lightbulb')}${renderRich(v.hint)}</span>` : ''}`;
+      const explanation = [v.feedback, v.hint].filter(Boolean).join(' ');
       if (v.outcome === 'understood') {
-        resolve(i, 'understood', attempts, `${icon('check_circle', 'is-good')}<span>${msg}</span>`);
+        resolve(i, 'understood', attempts, `${icon('check_circle', 'is-good')}<span>${msg}</span>`, explanation);
         return;
       }
       fb.innerHTML = `${icon(v.outcome === 'partial' ? 'adjust' : 'lightbulb', 'is-warn')}<span>${msg}</span>`;
       fb.hidden = false;
       submit.disabled = false;
       submit.innerHTML = `${icon('send')}Try again`;
+      readReply(explanation);
       addShow(() => resolve(i, v.outcome, attempts, modelAnswer(a)));
       bringIntoView(actions);
     };
@@ -458,6 +526,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     const question = input.value.trim();
     if (!question || input.disabled) return;
     stop();
+    const request = revision;
     input.value = '';
     input.disabled = true;
     const note = div('lb-note', `
@@ -494,6 +563,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         }
       }
       if (!text) throw new Error();
+      if (request === revision) readReply(text);
       history.push({ role: 'me', text: question }, { role: 'korah', text });
     } catch {
       out.className = text ? '' : 'is-error';
@@ -519,7 +589,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   load(resumeAt);
   $('lpStartLabel').textContent = resumeAt > 0 ? `Resume at "${beats[resumeAt].title}"` : 'Start lesson';
   $('lpStartOver').hidden = resumeAt === 0;
-  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min${beats.every(b => b.audio.url) ? '' : ' · captions only'}`;
+  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min${canSpeak || beats.every(b => b.audio.url) ? '' : ' · captions only'}`;
   function begin() { $('lpStart').hidden = true; play(); }
   $('lpStartBtn').addEventListener('click', begin);
   $('lpStartOver').addEventListener('click', () => { $('lpStart').hidden = true; setFollow(true); load(0, 'main', true); });
