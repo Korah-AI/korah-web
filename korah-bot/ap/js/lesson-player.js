@@ -69,12 +69,17 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     applyCc(true);
     $('lpVoice').title = 'Narration unavailable. Showing captions.';
   }
-  function readReply(text, after = () => {}) {
+  function readReply(text, after = () => {}, audioData) {
     stop();
     const reply = text.trim();
-    if (!sound || !reply) return after();
+    if (!sound || !reply || audioData === null) return after();
     pendingReveal = after === play;
-    narrator.speak(reply, rate, after, after);
+    if (audioData) {
+      narrator.speak('', rate, after, after, 0, {}, 'data:audio/wav;base64,' + audioData);
+    } else {
+      // Offline development can still use the existing local voice worker.
+      narrator.speak(reply, rate, after, after);
+    }
   }
 
   const saved = (await progress?.get(courseSlug, lessonSlug).catch(() => null)) || null;
@@ -350,7 +355,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     box.querySelector('.lp-act-next').onclick = () => { setFollow(true); i === beats.length - 1 ? finish() : load(i + 1, 'main', true); };
   }
 
-  function resolve(i, outcome, attempts, note, feedback = '') {
+  function resolve(i, outcome, attempts, note, feedback = '', audioData) {
     const beat = beats[i];
     record(beat, outcome, attempts);
     const a = nodes[i].answer;
@@ -362,7 +367,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     doneActions(i);
     setFollow(true);
     load(i, 'reveal');
-    readReply(feedback, play);
+    readReply(feedback, play, audioData);
   }
 
   function renderCheck(i) {
@@ -457,7 +462,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         const r = await fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'grade_check', course: courseSlug, slug: lessonSlug, beatId: beat.id, answer, boardPng: ink ? pad.toPng() : undefined }),
+          body: JSON.stringify({ action: 'grade_check', audio: sound, course: courseSlug, slug: lessonSlug, beatId: beat.id, answer, boardPng: ink ? pad.toPng() : undefined }),
         });
         v = await r.json();
         if (!r.ok) throw new Error(v.error || 'Grader error');
@@ -481,14 +486,14 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       const msg = `${renderRich(v.feedback)}${v.hint ? `<br><span class="lp-hint">${icon('lightbulb')}${renderRich(v.hint)}</span>` : ''}`;
       const explanation = [v.feedback, v.hint].filter(Boolean).join(' ');
       if (v.outcome === 'understood') {
-        resolve(i, 'understood', attempts, `${icon('check_circle', 'is-good')}<span>${msg}</span>`, explanation);
+        resolve(i, 'understood', attempts, `${icon('check_circle', 'is-good')}<span>${msg}</span>`, explanation, v.audio);
         return;
       }
       fb.innerHTML = `${icon(v.outcome === 'partial' ? 'adjust' : 'lightbulb', 'is-warn')}<span>${msg}</span>`;
       fb.hidden = false;
       submit.disabled = false;
       submit.innerHTML = `${icon('send')}Try again`;
-      readReply(explanation);
+      readReply(explanation, undefined, v.audio);
       addShow(() => resolve(i, v.outcome, attempts, modelAnswer(a)));
       bringIntoView(actions);
     };
@@ -541,12 +546,12 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     setFollow(true);
     bringIntoView(note);
     const out = note.querySelector('.lb-note-a span:last-child');
-    let text = '';
+    let text = '', audioData;
     try {
       const r = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'ask', course: courseSlug, slug: lessonSlug, beatIndex: i, question, history }),
+        body: JSON.stringify({ action: 'ask', audio: sound, course: courseSlug, slug: lessonSlug, beatIndex: i, question, history }),
       });
       if (!r.ok || !r.body) throw new Error();
       const reader = r.body.getReader();
@@ -562,11 +567,12 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
           if (!ev.startsWith('data: ')) continue;
           const m = JSON.parse(ev.slice(6));
           if (m.mode === 'message') { text += m.text; out.className = ''; out.innerHTML = renderRich(text); bringIntoView(note); }
+          else if (m.mode === 'done') audioData = m.audio;
           else if (m.mode === 'error') throw new Error(m.message);
         }
       }
       if (!text) throw new Error();
-      if (request === revision) readReply(text);
+      if (request === revision) readReply(text, undefined, audioData);
       history.push({ role: 'me', text: question }, { role: 'korah', text });
     } catch {
       out.className = text ? '' : 'is-error';

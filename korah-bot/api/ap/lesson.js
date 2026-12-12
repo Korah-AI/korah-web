@@ -7,6 +7,7 @@
 //       Answers a student question about the lesson so far. SSE stream of
 //       data: { mode: 'message', text } ... then { mode: 'done' } (or 'error').
 import { readFile } from 'node:fs/promises';
+import { replyAudio } from '../_lib/korah-gemini.js';
 import { choiceSpeech } from '../../ap/js/lesson-speech.js';
 import { requestSpeech } from '../_lib/tutor-voice.js';
 import path from 'node:path';
@@ -112,11 +113,14 @@ async function gradeCheck(lesson, body, key, res) {
     const v = verdict.criteria?.find(x => x.criterion === c) || verdict.criteria?.[i] || {};
     return { criterion: c, met: v.met === true, evidence: String(v.evidence || '') };
   });
+  const feedback = String(verdict.feedback || '');
+  const hint = rows.every(x => x.met) ? '' : String(verdict.hint || '');
+  res.setHeader('Cache-Control', 'private, no-store');
   return res.status(200).json({
+    ...await replyAudio(body, [feedback, hint].filter(Boolean).join(' '), key),
     outcome: outcomeFrom(rows),
     criteria: rows,
-    feedback: String(verdict.feedback || ''),
-    hint: rows.every(x => x.met) ? '' : String(verdict.hint || ''),
+    feedback, hint,
   });
 }
 
@@ -173,7 +177,7 @@ async function ask(lesson, body, key, res) {
   }
 
   const decoder = new TextDecoder();
-  let buf = '';
+  let buf = '', answer = '';
   try {
     for await (const chunk of r.body) {
       buf += decoder.decode(chunk, { stream: true });
@@ -185,11 +189,12 @@ async function ask(lesson, body, key, res) {
         try {
           const j = JSON.parse(line.slice(6));
           const text = j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('');
-          if (text) send({ mode: 'message', text });
+          if (text) { answer += text; send({ mode: 'message', text }); }
         } catch { /* incomplete line */ }
       }
     }
-    send({ mode: 'done' });
+    const speech = answer && !res.destroyed ? await replyAudio(body, answer, key) : {};
+    send({ mode: 'done', ...speech });
   } catch {
     send({ mode: 'error', message: 'The answer was cut off.' });
   }

@@ -17,10 +17,17 @@ Each lesson should answer a question the previous lesson made worth asking. Writ
 | --- | --- | --- | --- |
 | AP Calculus AB 1.1 to 1.2 | A cart has position s(t) = t² meters for time in seconds. At 2 s, position is 4 m. The average velocity between 2 and x is (x² − 4)/(x − 2) m/s for x ≠ 2. At 1.99 and 2.01 s the averages are 3.99 and 4.01 m/s. | How can a graph with a missing point give the velocity at that instant? | Draw the average velocity graph with a hole at (2, 4), read both sides, write the limit and explain why 4 m/s is an instantaneous velocity even though the zero-duration average is undefined. The moved-point and jump examples test transfer. |
 
+| AP Biology 1.1 to 1.2 | A pond: water strider on the surface, slow warming, ice on top. 1.1 ends on water dissolving nitrate and phosphate ions. | Which atoms does a pond plant need, and where does it get them? | Duckweed takes H₂O, CO₂, NO₃⁻, PO₄³⁻ and SO₄²⁻ from the pond. Students trace each element to a macromolecule family, interpret a phosphate-free growth experiment (illustrative data), and transfer to fertilizer runoff and an algal bloom. |
+| AP Biology 1.2 to 1.3 | Duckweed built from those atoms; a snail eats it. | How are big molecules built and broken? | Dehydration synthesis (duckweed builds starch) and hydrolysis (snail digests it). Count waters for n monomers. Transfer: a generic A–B hydrolysis. |
+| AP Biology 1.3 to 1.4 | Glucose chains built by dehydration synthesis. | Why do starch, glycogen and cellulose differ when all are glucose? | Linear vs branched chains; the runner's glycogen releases glucose quickly from many ends; cellulose's straight chains hydrogen-bond into fibres. Check predicts the effect of fewer branches. |
+| AP Biology 1.4 to 1.5 | The runner's stored energy; waxy duckweed leaves bead rain. | Which molecules store energy long term and repel water? | Fats, saturation and packing, steroids, cholesterol, phospholipid bilayers. Beaver insulation; cold-water fish transfer check (more unsaturated). 1.5 ends: the phosphate-free duckweed also lacks phosphate for DNA. |
+| AP Biology 1.5 to 1.6 | The phosphate-free duckweed from 1.2 stops making new fronds. | What does DNA look like, and why does it need phosphorus? | Nucleotides, 5′/3′ ends, growth at 3′, antiparallel pairing (hydrogen bonds from 1.1), DNA vs RNA. Pond-virus base composition (A 24%, U 18%, G 30%, C 28%) tests RNA and single-strandedness. |
+| AP Biology 1.6 to 1.7 | DNA spells out amino acid order; the radioactive sulfur from 1.2 ended up in proteins; the runner's oxygen transport. | How does one amino acid change alter a protein? | Amino acid parts, peptide bonds, R group classes, four levels of structure. Sulfur returns as disulfide bridges; hemoglobin shows quaternary structure; sickle cell (ionic R group → nonpolar) shows sequence → shape → function. |
+
 ## Planned connections
 
 - Calculus AB 1.2 to 1.3. Reuse the moved-point graph from 1.2. Hide the formula and ask students to estimate the limit using the graph alone. Add a second graph where the two sides disagree.
-- Biology 1.1 to 1.2. Revisit water's partial charges. Introduce the elements in water and compare them with a labeled biological molecule. Ask what evidence the molecule gives about the elements an organism must obtain. Check the current course description before assigning objectives.
+- Biology 1.7 to Unit 2. 1.7 ends: "All four families, organised into cells." Unit 2 should open on a duckweed cell and place each macromolecule family in its structures (membranes from 1.5, ribosomes making 1.7's proteins). The existing 2-1 lesson predates the 2025 CED and needs re-verification before it is linked.
 
 ## Narration
 
