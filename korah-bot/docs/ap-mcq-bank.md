@@ -1,13 +1,11 @@
 # AP MCQ practice
 
-Entry: the AP hub, `/ap/home.html` (sidebar AP tab and Home). Pick a course tile and choose MCQ or FRQ, or open `home.html#<course-slug>`.
+Entry: the AP hub, `/ap/home.html` (sidebar AP tab and Home). Pick a course tile, or open `home.html#<course-slug>`.
 
 The feature follows the SAT question bank and reuses its styles (`sat/css/sat.css`):
 
 - **Hub** (`ap/home.html`, `ap/js/ap-home.js`): one tile per course in "My AP
-  subjects". A tile asks MCQ or FRQ (`#modeModal`) and opens `mcqs.html?course=<course-slug>`
-  (that course's unit picker opens on load) or `frqs.html?course=<course-slug>`. The jump pills
-  open `home.html#<course-slug>`, the unit picker with a question limit, filters, "Practice all units", a
+  subjects". A tile opens `home.html#<course-slug>`, the unit picker with a question limit, filters, "Practice all units", a
   Progress and Accuracy column per unit, and the bottom selection pill with
   Randomize and Start. Filters are Calculator (Calculus and Precalculus), Question type
   (Physics only), Completed, and Result. `ap/mcqs.html` and `ap/js/mcq.js` are the

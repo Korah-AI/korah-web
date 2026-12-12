@@ -2,7 +2,6 @@
 // "#<course-slug>". Courses, banks, and progress come from mcq-bank.js (see
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
-import { LESSON_COURSES } from './lesson-format.js';
 
 const EXAM_START = new Date(2027, 4, 3);
 const COURSE_ICONS = { 'ap-calculus-ab': 'calculate', 'ap-us-history': 'history_edu', 'ap-physics-1': 'speed', 'ap-biology': 'biotech', 'ap-physics-c-mechanics': 'bolt', 'ap-physics-2': 'waves', 'ap-psychology': 'psychology', 'ap-precalculus': 'functions', 'ap-chemistry': 'science', 'ap-environmental-science': 'eco', 'ap-us-government': 'account_balance' };
@@ -45,7 +44,7 @@ function renderHub() {
   $('hubExamDate').textContent = EXAM_START.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   renderJump();
   $('hubCourses').innerHTML = COURSES.map(c => `
-    <a class="ap-hub-course tone-${c.tone}" href="#${c.slug}" data-choose="${c.slug}">
+    <a class="ap-hub-course tone-${c.tone}" href="#${c.slug}">
       <div class="ap-hub-course-top">
         <span class="material-icons-round ap-hub-course-icon">${COURSE_ICONS[c.slug]}</span>
         <div class="ap-hub-course-name">${c.name}</div>
@@ -301,31 +300,6 @@ $('practiceAllBtn').addEventListener('click', () => start([]));
 hubPillRandomize.addEventListener('click', () => { state.random = !state.random; renderPill(); });
 $('hubPillStart').addEventListener('click', () => start(state.units));
 
-// Subject tiles ask Lessons (where a course has them), MCQ or FRQ, then open that practice page on the tile's course.
-// The chooser borrows the tile's tone so its buttons match the card.
-const modeModal = $('modeModal');
-function openChooser(tile) {
-  const course = getCourse(tile.dataset.choose), tone = getComputedStyle(tile);
-  $('modeTitle').textContent = course.name;
-  $('modeMcq').href = `./mcqs.html?course=${encodeURIComponent(course.slug)}`;
-  $('modeFrq').href = `./frqs.html?course=${encodeURIComponent(course.slug)}`;
-  $('modeLessons').href = `./lessons.html?course=${encodeURIComponent(course.slug)}`;
-  $('modeLessons').hidden = !LESSON_COURSES.includes(course.slug);
-  modeModal.style.setProperty('--acc', tone.getPropertyValue('--acc'));
-  modeModal.style.setProperty('--acc-fill', tone.getPropertyValue('--acc-fill'));
-  modeModal.hidden = false;
-}
-const closeChooser = () => { modeModal.hidden = true; };
-$('hubCourses').addEventListener('click', e => {
-  const tile = e.target.closest('[data-choose]');
-  if (!tile) return;
-  e.preventDefault();
-  openChooser(tile);
-});
-$('modeClose').addEventListener('click', closeChooser);
-modeModal.addEventListener('click', e => { if (e.target === modeModal) closeChooser(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modeModal.hidden) closeChooser(); });
-
 // A bare "#" link would be treated as a new page by page-transitions.js, so
 // the breadcrumb clears the hash in place instead.
 document.querySelector('.ap-hub-crumb a').addEventListener('click', e => {
@@ -338,7 +312,6 @@ document.querySelector('.ap-hub-crumb a').addEventListener('click', e => {
 // back/forward cache, so re-read progress to refresh the unit rows.
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
-  closeChooser();
   COURSES.forEach(c => { progress[c.slug] = loadProgress(c.slug); });
   if (state.course && banks[state.course]) renderAll();
   renderStats();

@@ -310,15 +310,12 @@ function renderSources() {
   $('mcqSources').hidden = !html;
 }
 renderEntries();
-// "?course=<slug>" (from the AP hub's practice chooser) opens that course's unit picker once its bank loads.
-const requestedCourse = new URLSearchParams(location.search).get('course');
 COURSES.forEach(async course => {
   progress[course.slug] = loadProgress(course.slug);
   try { banks[course.slug] = await loadBank(course.slug); }
   catch (error) { console.error('[AP MCQ]', course.slug, error); banks[course.slug] = null; }
   renderEntries();
   renderSources();
-  if (course.slug === requestedCourse && !state.course) openCourse(course.slug);
 });
 // Returning from the player via the back button restores this page from the
 // back/forward cache, so re-read progress to refresh the tiles.
