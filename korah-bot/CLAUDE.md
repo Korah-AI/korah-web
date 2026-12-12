@@ -77,7 +77,7 @@ Do this before writing code, not after:
    implemented"** in its header). Do not treat a proposal as a description of the
    current code.
 4. Filenames are not reliable signposts. Several are named after their author
-   (`daniels-docs.md`, `Om-docs.md`, `bushis-docs.md`) rather than their subject —
+   (`daniels-docs.md`, `umer-web-structure.md`) rather than their subject —
    `daniels-docs.md` is the full architecture map, and it is the best entry point
    for locating a feature or tracing a request.
 

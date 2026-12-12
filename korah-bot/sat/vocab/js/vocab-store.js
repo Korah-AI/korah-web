@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════
    VOCAB STORE — localStorage CRUD + mastery math (window.VocabStore)
-   Keys mirror SETUP.md §3:
+   Keys mirror MySATPrep:
      korah_vocab_data        → { learntVocabs: string[], userSentences: {} }
      korah_vocab_performance → PracticePerformanceData
    localStorage is the synchronous source the Alpine components read from.
@@ -231,7 +231,7 @@
     return readData().userSentences[normalize(word)] || '';
   }
 
-  /* ── mastery math (verbatim from SETUP.md §4) ─────── */
+  /* ── mastery math (verbatim from MySATPrep) ─────── */
 
   function deriveMastery(p) {
     const acc = p.totalAttempts ? p.correctAttempts / p.totalAttempts : 0;

@@ -1,6 +1,6 @@
 # AP FRQ Tutor Spec
 
-> **Status:** Proposed. This specification must be reviewed before implementation.
+> **Status:** Implemented (`ap/frqs.html`, `ap/attempt.html`, `ap/js/ap-grader.js`). Sections below may drift from the code.
 >
 > **Scope:** AP Calculus AB and AP US History SAQ, plus AP Physics 1, AP Physics 2,
 > AP Physics C: Mechanics, AP Biology, AP Precalculus, AP Chemistry, AP Environmental

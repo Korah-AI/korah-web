@@ -31,7 +31,7 @@ Spec for the College Match section: safety / match / reach buckets for schools b
 1. **Read `sat/dashboard.html`** — it is the closest layout/styling reference in the repo. Match its visual language (glass cards, stat tiles, spotlights, grey-block coloring) without copying its markup wholesale.
 2. **Read `api/sat/s.js` before writing `api/college/c.js`** — it is the pattern to copy: CORS headers, in-memory cache for cold starts, CDN/`s-maxage` cache headers on the response.
 3. **Read `sat/js/sat-analytics.js`** before building the page. `getProfile()` returns `{ currentScore, goalScore, mathScore, englishScore, mathGoal, englishGoal, createdAt, updatedAt }`. All score plumbing already exists — do not add a new place to store scores.
-4. **Read `UI-UX.md`.** Reuse existing classes (`glass`, `stat-card`, `sat-*`, modal `delete-modal*`, `create-input`, `t-btn`); grep before creating new ones. Colors only via CSS vars; `rem` units; existing keyframes only; no new CDN libraries.
+4. **Read `docs/UI-DESIGN-SYSTEM.md`.** Reuse existing classes (`glass`, `stat-card`, `sat-*`, modal `delete-modal*`, `create-input`, `t-btn`); grep before creating new ones. Colors only via CSS vars; `rem` units; existing keyframes only; no new CDN libraries.
 5. **No saved score is fine.** `getProfile()` can return `null`. The page must come up complete regardless (see §11 — same bar as `sat/index.html`, which renders fully on localhost while "the question data simply doesn't fill in").
 
 ### Design decision 1 — scoring the combined band

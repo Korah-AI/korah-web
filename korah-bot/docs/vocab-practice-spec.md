@@ -1,6 +1,6 @@
 # Vocab Practice Feature — Build Spec (v1)
 
-Spec for Korah's vocabulary wordbank + practice feature, adapted from the MySATPrep reference outline in `vocab/SETUP.md` to korah-web's vanilla HTML/JS stack.
+Spec for Korah's vocabulary wordbank + practice feature, adapted from the MySATPrep open-source project to korah-web's vanilla HTML/JS stack.
 
 ## 1 · Scope
 
@@ -17,14 +17,14 @@ Both quiz modes are pure client-side logic. No AI, no new API routes, no backend
 
 ### Out of scope (deferred, not designed here)
 
-Vocabs Match, Fill in the Blank, Define (AI), Form a Sentence (AI) — the other four modes from SETUP.md. Sound effects (no audio assets exist in korah-web; adding them needs asset sourcing first). Firestore sync of wordbank/progress (see §3).
+Vocabs Match, Fill in the Blank, Define (AI), Form a Sentence (AI) — the other four modes from MySATPrep. Sound effects (no audio assets exist in korah-web; adding them needs asset sourcing first). Firestore sync of wordbank/progress (see §3).
 
 ---
 
 ## 2 · Prerequisites
 
 1. ✅ **Word source file confirmed.** `cleaned_sat_vocabulary.json` (455 KB, ~988 words) is present at `korah-bot/vocab/cleaned_sat_vocabulary.json`. Shape is `{ "words": [{ word, part_of_speech, definition, example, page, categories, difficulty, syllable_count, word_length }] }`. The build must still fail soft (error state) if fetch returns non-200/bad JSON at runtime — see §6.
-2. Read `UI-UX.md` before implementation. Reuse existing classes; grep before creating new ones.
+2. Read `docs/UI-DESIGN-SYSTEM.md` before implementation. Reuse existing classes; grep before creating new ones.
 
 ---
 
@@ -44,7 +44,7 @@ Firestore layout, all under `users/{uid}/` so the existing security rules apply,
 
 Sign-in reconciliation is non-destructive: wordbanks are unioned and per word the side with more `totalAttempts` wins. Every write after that replaces the array, so a later removal still propagates. Local sentences win over remote.
 
-Two keys, mirroring SETUP.md §3:
+Two keys, mirroring MySATPrep:
 
 | Key | Shape | Written by |
 |---|---|---|
@@ -79,7 +79,7 @@ Rules:
 - All reads/writes go through `vocab-store.js` helpers with try/catch on `JSON.parse`/`setItem` (quota/private-mode safe). Corrupt JSON → reset that key to its default shape.
 - `improvingWords` from the reference is dropped for v1 (unused by these two modes).
 
-Mastery derivation (copied verbatim from SETUP.md §4):
+Mastery derivation (copied verbatim from MySATPrep):
 
 ```
 accuracy >= 0.9 && consecutiveCorrect >= 3 → mastered
@@ -94,7 +94,7 @@ Recompute `strongWords` (mastery ∈ proficient/mastered) and `weakWords` (strug
 
 ## 4 · File layout
 
-New folder `korah-bot/vocab/` (SETUP.md already lives there):
+New folder `korah-bot/vocab/`:
 
 ```
 vocab/
@@ -183,7 +183,7 @@ Selected card gets `.is-active` treatment (existing selected-tint pattern, `var(
 
 ## 9 · Shared quiz engine (`vocab-quiz.js`)
 
-One Alpine component powering both modes; mode is a config flag. Mirrors SETUP.md §4 anatomy.
+One Alpine component powering both modes; mode is a config flag. Mirrors the MySATPrep anatomy.
 
 ### Session build (on Start)
 - Pool = learned words resolved through `VocabData.byWord` (skip learnt words missing from current DB file).
@@ -203,7 +203,7 @@ One Alpine component powering both modes; mode is a config flag. Mirrors SETUP.m
 1. Click option → lock options, mark selected.
 2. Compute `timeSpent`; dispatch answer into local session state.
 3. Immediate feedback: correct row `.is-correct`, (if wrong) picked row `.is-incorrect` AND correct row revealed `.is-correct`. Feedback panel slides in below with the full definition + example sentence either way (learning moment, matches reference intent).
-4. `VocabStore.recordAttempt(word, questionType, isCorrect, timeSpent)` — guarded by an `attemptedWords` Set per session so revisits never double-count (SETUP.md §4 rule).
+4. `VocabStore.recordAttempt(word, questionType, isCorrect, timeSpent)` — guarded by an `attemptedWords` Set per session so revisits never double-count (MySATPrep rule).
 5. "Next" button advances; last question's button reads "Finish".
 
 ### Navigation & restart
@@ -217,7 +217,7 @@ One Alpine component powering both modes; mode is a config flag. Mirrors SETUP.m
 
 ---
 
-## 10 · UI conventions checklist (from UI-UX.md)
+## 10 · UI conventions checklist (from UI-DESIGN-SYSTEM.md)
 
 - Colors only via CSS vars; themes tested dark + light.
 - rem units everywhere (1px borders exempt); typography per named scale (options `base-lg`, prompt `xl/2xl`).

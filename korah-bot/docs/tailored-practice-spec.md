@@ -1,10 +1,8 @@
 # Tailored Practice specification
 
-> **Status:** Proposed. This specification must be reviewed before implementation.
+> **Status:** Implemented (`sat/tailored.html`, `sat/js/sat-tailored.js`). Sections below may drift from the code.
 >
 > **Issue:** #28, Tailored practice: spec it out, then build it
->
-> **Research:** `korah-bot/docs/tailored-practice-research.md`
 
 ## 1. Diagnosis
 

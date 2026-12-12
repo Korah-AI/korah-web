@@ -263,5 +263,3 @@ practicing"). No exclamation marks on routine UI text. No em dashes.
   stars.
 - `ap/css/ask-korah.css` (the Ask Korah panel on `mcq-player.html`) still has a purple
   gradient and 3D shadows.
-- `korah-bot/UI-UX.md` still describes the old glass and purple look in its component
-  catalogue.
