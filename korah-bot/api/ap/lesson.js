@@ -7,7 +7,6 @@
 //       Answers a student question about the lesson so far. SSE stream of
 //       data: { mode: 'message', text } ... then { mode: 'done' } (or 'error').
 import { readFile } from 'node:fs/promises';
-import { MODEL, VOICE, STYLE } from '../_lib/tutor-voice.js';
 import path from 'node:path';
 import { applyRateLimit } from '../_lib/rate-limit.js';
 import { parseSay, outcomeFrom } from '../../ap/js/lesson-format.js';
@@ -195,56 +194,15 @@ async function ask(lesson, body, key, res) {
   res.end();
 }
 
-// Wrap Gemini's mono PCM in a WAV header for native browser playback.
-async function narrate(text, key, res) {
-  if (typeof text !== 'string' || !text.trim() || text.length > 1400)
-    return res.status(400).json({ error: 'Invalid transcript' });
-  try {
-    const response = await gemini(MODEL, {
-      contents: [{ parts: [{ text: STYLE + '\n' + text }] }],
-      generationConfig: {
-        responseModalities: ['AUDIO'],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
-      },
-    }, key);
-    if (!response.ok) throw new Error('TTS status ' + response.status);
-    const data = await response.json();
-    const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData;
-    const pcm = Buffer.from(part?.data || '', 'base64');
-    if (!pcm.length || pcm.length > 4000000) throw new Error('Invalid audio length');
-    const rate = Number(/rate=(\d+)/.exec(part.mimeType)?.[1]) || 24000;
-    const header = Buffer.alloc(44);
-    header.write('RIFF');
-    header.writeUInt32LE(36 + pcm.length, 4);
-    header.write('WAVEfmt ', 8);
-    header.writeUInt32LE(16, 16);
-    header.writeUInt16LE(1, 20);
-    header.writeUInt16LE(1, 22);
-    header.writeUInt32LE(rate, 24);
-    header.writeUInt32LE(rate * 2, 28);
-    header.writeUInt16LE(2, 32);
-    header.writeUInt16LE(16, 34);
-    header.write('data', 36);
-    header.writeUInt32LE(pcm.length, 40);
-    res.setHeader('Content-Type', 'audio/wav');
-    res.setHeader('Cache-Control', 'private, no-store');
-    return res.end(Buffer.concat([header, pcm]));
-  } catch (err) {
-    console.warn('Lesson narration failed', err.message);
-    return res.status(502).json({ error: 'Narration unavailable' });
-  }
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const body = req.body || {};
   const grading = body.action === 'grade_check';
-  const speech = body.action === 'speak';
-  if (!speech && !grading && body.action !== 'ask') return res.status(400).json({ error: 'Unknown action' });
+  if (!grading && body.action !== 'ask') return res.status(400).json({ error: 'Unknown action' });
 
   const rl = applyRateLimit(req, res, {
-    namespace: speech ? 'lesson-voice' : grading ? 'lesson-grade' : 'lesson-ask',
+    namespace: grading ? 'lesson-grade' : 'lesson-ask',
     limit: grading ? 20 : 30,
     windowMs: 60_000,
     message: 'Too many lesson requests. Wait a minute and try again.',
@@ -257,6 +215,5 @@ export default async function handler(req, res) {
   const lesson = await loadLesson(body.course, body.slug);
   if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
 
-  if (speech) return narrate(body.text, key, res);
   return grading ? gradeCheck(lesson, body, key, res) : ask(lesson, body, key, res);
 }

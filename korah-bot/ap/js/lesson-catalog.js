@@ -50,7 +50,7 @@ export async function renderCatalog({ progress = null, guest = false } = {}) {
             <div class="lc-meta">
               <span><span class="material-icons-round">schedule</span>${l.minutes} min</span>
               <span><span class="material-icons-round">quiz</span>${l.checks} checks</span>
-              <span><span class="material-icons-round">volume_up</span>Tutor narration</span>
+              ${l.voiced || window.speechSynthesis ? '' : '<span><span class="material-icons-round">closed_caption</span>Captions only</span>'}
             </div>
             <div class="lc-foot"><div class="lc-bar"><i style="width:${pct}%"></i></div>${state}</div>
           </a>`;

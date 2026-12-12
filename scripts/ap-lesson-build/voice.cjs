@@ -11,15 +11,34 @@
 // Parts whose text has not changed since they were voiced are skipped, so the
 // script can be re-run after editing a lesson. Run compile.cjs first.
 //
-// Env: GEMINI_API_KEY (required), GEMINI_TTS_MODEL (default gemini-3.1-flash-tts-preview),
-// GEMINI_TTS_VOICE (default Achernar), MP3_KBPS (default 64).
+// Env: GEMINI_API_KEY (required), GEMINI_TTS_MODEL (default gemini-2.5-flash-preview-tts),
+// GEMINI_TTS_VOICE (default Kore), MP3_KBPS (default 64).
 const fs = require('fs'), path = require('path');
 const { segmentsOf, parseSay, spreadTiming } = require('../../korah-bot/ap/js/lesson-format.js');
 const { compileCourse, textHash } = require('./compile.cjs');
 
 const DATA = path.join(__dirname, '../../korah-bot/ap/data');
-const { MODEL, VOICE, STYLE } = require('../../korah-bot/api/_lib/tutor-voice.js');
+const MODEL = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
+const VOICE = process.env.GEMINI_TTS_VOICE || 'Kore';
 const KBPS = Number(process.env.MP3_KBPS) || 64;
+// The Korah narrator, written as director's notes. Gemini TTS follows a
+// plain-language brief like this on top of the base voice (GEMINI_TTS_VOICE).
+// Change it here and re-run with --force to re-voice lessons already recorded.
+const STYLE = `You are the voice of Korah, an AP tutor. Perform the transcript below; never read these notes aloud.
+
+Who: a calm, sharp tutor in their late twenties who loves this subject and has explained it a hundred times without getting bored of it. Sitting beside one student at a whiteboard, not presenting to a room.
+
+Tone: warm and quietly confident. Encouraging without cheerleading. No radio-announcer polish, no sing-song, no exaggerated excitement.
+
+Pace: unhurried, a little slower than conversation. Leave a short beat after each sentence, as if drawing on the board while talking. Slow down slightly on definitions, numbers and the key word of a rule.
+
+Emphasis: stress the one word that carries the idea ("the template strand", "not the DNA"). When correcting a common mistake, sound understanding, never scolding.
+
+Maths and science: say symbols the way a teacher says them out loud ("f prime of three", "five prime cap", "delta G"). Read sequences of letters or bases evenly, one at a time.
+
+Questions: when the transcript asks the student something, let it sound like a real question and pause briefly at the end.
+
+TRANSCRIPT:`;
 
 async function tts(text, key) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
@@ -85,7 +104,7 @@ async function voiceLesson(course, slug, key, force) {
     const { words } = parseSay(seg.say), spoken = words.join(' '), hash = textHash(spoken);
     const name = seg.key.replace(':', '-') + '.mp3', rel = `audio/${slug}/${name}`;
     const target = seg.part === 'main' ? seg.beat : seg.beat.reveal;
-    if (!force && target.audio?.voice === VOICE && target.audio.url === rel && target.audio.textHash === hash && fs.existsSync(path.join(audioDir, name))) continue;
+    if (!force && target.audio?.url === rel && target.audio.textHash === hash && fs.existsSync(path.join(audioDir, name))) continue;
     process.stdout.write(`  ${slug} ${seg.key} (${words.length} words)... `);
     const { pcm, rate } = await tts(spoken, key);
     const durationMs = (pcm.length / rate) * 1000, { leadMs, tailMs } = silence(pcm, rate);
