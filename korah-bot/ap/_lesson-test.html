@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  theme: localStorage.getItem('korah_theme') || 'dark',
+  activeTab: 'ap',
+  sidebarCollapsed: window.innerWidth <= 768 ? false : localStorage.getItem('korah_sidebar_collapsed') === 'true',
+  mobileOpen: false,
+  getEffectiveTheme() {
+    if (this.theme === 'system') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return this.theme;
+  },
+  toggleSidebar() {
+    if (window.innerWidth <= 768) {
+      this.mobileOpen = !this.mobileOpen;
+      const overlay = document.querySelector('.sidebar-overlay');
+      if (overlay) overlay.classList.toggle('show', this.mobileOpen);
+    } else {
+      this.sidebarCollapsed = !this.sidebarCollapsed;
+      localStorage.setItem('korah_sidebar_collapsed', this.sidebarCollapsed);
+    }
+  }
+}" :data-theme="getEffectiveTheme()" x-cloak>
+<head>
+<link rel="stylesheet" href="../transitions/page-transitions.css"/>
+<script src="../transitions/page-transitions.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Korah AI — Lesson</title>
+<link rel="icon" type="image/png" href="../logo-images/newlogo0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="../sidebar-loader.js" defer></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../study/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<link rel="stylesheet" href="../app/korah-chat.css"/>
+<link rel="stylesheet" href="../sat/css/sat.css"/>
+<link rel="stylesheet" href="./css/ap.css"/>
+<link rel="stylesheet" href="./css/lessons.css"/>
+</head>
+<body class="sat-grey ap-flat">
+<style>
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
+  html:not(.korah-page-ready) body { opacity: 0 !important; }
+</style>
+<script>
+  (function() {
+    const t = localStorage.getItem('korah_theme') || 'dark';
+    if (t === 'light' || (t === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<script type="module">
+  import { startLessonPlayer } from "./js/lesson-player.js";
+  const p=new URLSearchParams(location.search);
+  const store={};
+  startLessonPlayer({ courseSlug: p.get("course"), lessonSlug: p.get("lesson"), progress: { get: async()=>null, save: async(c,s,x)=>{Object.assign(store,x);window.__saved=store;}, serverTimestamp:()=>Date.now() } });
+  document.documentElement.classList.add("korah-page-ready");
+</script>
+<canvas id="bg-canvas" class="fixed inset-0 -z-10 pointer-events-none"></canvas>
+<div id="sidebar-root"></div>
+<div id="main-area-wrapper" class="main-area-wrapper">
+<main id="main-content" class="main-content">
+  <header class="chat-topbar bg-sf glass-sm t-theme bd" style="opacity: 0.95;">
+    <button id="sidebar-toggle" @click="toggleSidebar()" class="sidebar-toggle-btn t-btn tx" aria-label="Toggle sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <div class="chat-title-area">
+      <div class="korah-status-dot"></div>
+      <span class="font-semibold tx text-sm" id="chat-title">Lessons</span>
+    </div>
+  </header>
+  <div class="ap-page lp-page" style="padding: 1.75rem clamp(1.25rem, 5vw, 5rem) 3.75rem;">
+    <div class="lp-inner">
+      <nav class="lp-crumb" aria-label="Breadcrumb">
+        <a href="./home.html">AP Hub</a>
+        <span class="material-icons-round">chevron_right</span>
+        <a id="crumbLessons" href="./lessons.html"><span id="crumbCourse">Course</span> lessons</a>
+      </nav>
+      <header class="lp-head">
+        <p class="lp-kicker" id="lpKicker"></p>
+        <h1 class="lp-title" id="lpTitle">Loading lesson</h1>
+        <ul class="lp-objectives" id="lpObjectives"></ul>
+      </header>
+
+      <div class="lp-stage" id="lpStage" hidden>
+        <div class="lp-board" id="lpBoard" aria-label="Lesson board"></div>
+
+        <div class="lp-dock" id="lpDock">
+          <div class="lp-start" id="lpStart">
+            <button type="button" class="lp-start-btn" id="lpStartBtn">
+              <span class="material-icons-round" aria-hidden="true">play_arrow</span>
+              <span id="lpStartLabel">Start lesson</span>
+            </button>
+            <span class="lp-start-meta" id="lpMeta"></span>
+            <button type="button" class="lp-link" id="lpStartOver" hidden>Start from the beginning</button>
+          </div>
+          <div class="lp-caption" id="lpCaption" aria-live="off"></div>
+          <div class="lp-controls">
+            <button type="button" class="lp-icon-btn" id="lpPrev" aria-label="Previous part" title="Previous part"><span class="material-icons-round">skip_previous</span></button>
+            <button type="button" class="lp-icon-btn is-main" id="lpPlay" aria-label="Play"><span class="material-icons-round">play_arrow</span></button>
+            <button type="button" class="lp-icon-btn" id="lpNext" aria-label="Next part"><span class="material-icons-round">skip_next</span></button>
+            <div class="lp-track" id="lpTrack" aria-label="Lesson parts"></div>
+            <button type="button" class="lp-follow" id="lpFollow" hidden><span class="material-icons-round" aria-hidden="true">south</span>Follow along</button>
+            <button type="button" class="lp-icon-btn" id="lpReplay" aria-label="Replay this part" title="Replay this part"><span class="material-icons-round">replay</span></button>
+            <button type="button" class="lp-rate" id="lpRate" aria-label="Playback speed" title="Playback speed">1×</button>
+            <button type="button" class="lp-icon-btn lp-cc" id="lpCc" aria-label="Captions" title="Captions" aria-pressed="true"><span class="material-icons-round">closed_caption</span></button>
+            <label class="lp-auto" title="Move to the next part automatically">
+              <input type="checkbox" id="lpAuto" checked/>
+              <span class="lp-toggle" aria-hidden="true"></span>
+              <span>Auto</span>
+            </label>
+          </div>
+          <form class="lp-ask-form" id="lpAskForm">
+            <span class="material-icons-round" aria-hidden="true">forum</span>
+            <textarea id="lpAskInput" rows="1" placeholder="Ask Korah about this lesson" aria-label="Ask Korah a question"></textarea>
+            <button type="submit" class="lp-send" aria-label="Send"><span class="material-icons-round">arrow_upward</span></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<script src="../app/timer-manager.js"></script>
+<script src="../study/js/sidebar.js"></script>
+<script src="../app/korah-chat.js"></script>
+<script>
+  window.addEventListener('korahReady', () => {
+    if (window.KorahSidebar) {
+      window.KorahSidebar.initSidebar({
+        chatBaseUrl: "../chat.html",
+        itemPageUrl: "../study/item.html"
+      });
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

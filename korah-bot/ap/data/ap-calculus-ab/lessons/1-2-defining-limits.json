@@ -1,0 +1,2010 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "1-2-defining-limits",
+ "unit": 1,
+ "topic": "1.2",
+ "title": "Defining limits and using limit notation",
+ "objectives": [
+  {
+   "code": "LIM-1.A",
+   "statement": "Represent limits analytically using correct notation."
+  },
+  {
+   "code": "LIM-1.B",
+   "statement": "Interpret limits expressed in analytic notation."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Close, but never there",
+   "say": "Here is a graph that looks like an ordinary straight line, except for one tiny hole punched out at {x equals two|$x=2$}. Its formula is {f of x equals x squared minus four, over x minus two|$f(x)=\\frac{x^2-4}{x-2}$}. Plug in two and the bottom becomes zero, so f of two simply does not exist. So here is the real question: as x creeps toward two, what height is the graph heading for?",
+   "draw": [
+    {
+     "id": "ax",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "axes",
+      "x": 70,
+      "y": 110,
+      "w": 520,
+      "h": 460,
+      "xlabel": "x",
+      "ylabel": "y",
+      "originX": 156.7,
+      "originY": 512.5,
+      "xticks": [
+       {
+        "at": 243.3,
+        "label": "1"
+       },
+       {
+        "at": 330,
+        "label": "2"
+       },
+       {
+        "at": 416.7,
+        "label": "3"
+       },
+       {
+        "at": 503.3,
+        "label": "4"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 397.5,
+        "label": "2"
+       },
+       {
+        "at": 282.5,
+        "label": "4"
+       },
+       {
+        "at": 167.5,
+        "label": "6"
+       }
+      ]
+     }
+    },
+    {
+     "id": "line1",
+     "atWord": 7,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M70 455 L75.4 451.4 L80.8 447.8 L86.3 444.2 L91.7 440.6 L97.1 437 L102.5 433.4 L107.9 429.8 L113.3 426.3 L118.8 422.7 L124.2 419.1 L129.6 415.5 L135 411.9 L140.4 408.3 L145.8 404.7 L151.3 401.1 L156.7 397.5 L162.1 393.9 L167.5 390.3 L172.9 386.7 L178.3 383.1 L183.8 379.5 L189.2 375.9 L194.6 372.3 L200 368.8 L205.4 365.2 L210.8 361.6 L216.3 358 L221.7 354.4 L227.1 350.8 L232.5 347.2 L237.9 343.6 L243.3 340 L248.8 336.4 L254.2 332.8 L259.6 329.2 L265 325.6 L270.4 322 L275.8 318.4 L281.3 314.8 L286.7 311.3 L292.1 307.7 L297.5 304.1 L302.9 300.5 L308.3 296.9 L313.8 293.3 L319.2 289.7 L324.6 286.1 L330 282.5 L335.4 278.9 L340.8 275.3 L346.3 271.7 L351.7 268.1 L357.1 264.5 L362.5 260.9 L367.9 257.3 L373.3 253.8 L378.8 250.2 L384.2 246.6 L389.6 243 L395 239.4 L400.4 235.8 L405.8 232.2 L411.3 228.6 L416.7 225 L422.1 221.4 L427.5 217.8 L432.9 214.2 L438.3 210.6 L443.8 207 L449.2 203.4 L454.6 199.8 L460 196.3 L465.4 192.7 L470.8 189.1 L476.3 185.5 L481.7 181.9 L487.1 178.3 L492.5 174.7 L497.9 171.1 L503.3 167.5 L508.8 163.9 L514.2 160.3 L519.6 156.7 L525 153.1 L530.4 149.5 L535.8 145.9 L541.3 142.3 L546.7 138.8 L552.1 135.2 L557.5 131.6 L562.9 128 L568.3 124.4 L573.8 120.8 L579.2 117.2 L584.6 113.6 L590 110"
+     }
+    },
+    {
+     "id": "hole",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 330,
+      "y": 282.5,
+      "open": true,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "def",
+     "atWord": 22,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 120,
+      "latex": "f(x)=\\dfrac{x^2-4}{x-2}",
+      "size": 40
+     }
+    },
+    {
+     "id": "undef",
+     "atWord": 37,
+     "untilWord": 49,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 230,
+      "latex": "f(2)=\\dfrac{0}{0}\\;\\text{ undefined}",
+      "size": 30,
+      "color": "red"
+     }
+    },
+    {
+     "id": "q",
+     "atWord": 53,
+     "untilWord": 63,
+     "el": {
+      "type": "text",
+      "x": 650,
+      "y": 330,
+      "text": "As x → 2, where is f(x) heading?",
+      "color": "muted"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 64,
+     "point": "hole"
+    }
+   ],
+   "audio": {
+    "durationMs": 21326,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     603,
+     933,
+     1214,
+     1544,
+     1826,
+     2011,
+     2486,
+     2961,
+     3384,
+     3762,
+     3995,
+     4228,
+     4510,
+     4792,
+     5218,
+     5452,
+     5636,
+     5773,
+     6151,
+     6648,
+     6882,
+     7308,
+     7493,
+     7630,
+     7814,
+     7951,
+     8329,
+     8466,
+     8892,
+     9222,
+     9645,
+     9926,
+     10063,
+     10393,
+     10890,
+     11172,
+     11356,
+     11590,
+     11823,
+     12056,
+     12434,
+     12861,
+     13284,
+     13468,
+     13605,
+     13790,
+     14023,
+     14401,
+     14683,
+     14916,
+     15510,
+     15695,
+     15976,
+     16161,
+     16394,
+     16676,
+     17292,
+     17477,
+     17613,
+     17992,
+     18370,
+     18744,
+     19026,
+     19404,
+     19589,
+     19822,
+     20152,
+     20579
+    ],
+    "textHash": "e2f56512edcf",
+    "estimated": true
+   }
+  },
+  {
+   "id": "closer",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Sneaking up from both sides",
+   "keep": true,
+   "say": "Come in from the left first: x equals one point nine, then one point nine nine, then one point nine nine nine. The outputs are three point nine, three point nine nine, three point nine nine nine. Now from the right: two point one, two point zero one, two point zero zero one. The outputs are four point one, four point zero one, four point zero zero one. From both sides, the heights close in on four, even though the graph never actually lands there.",
+   "draw": [
+    {
+     "id": "left",
+     "atWord": 0,
+     "untilWord": 20,
+     "el": {
+      "type": "arrow",
+      "x1": 191.3,
+      "y1": 374.5,
+      "x2": 312.7,
+      "y2": 294,
+      "color": "amber"
+     }
+    },
+    {
+     "id": "rowl",
+     "atWord": 22,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 410,
+      "latex": "\\begin{array}{c|ccc}x&1.9&1.99&1.999\\\\ \\hline f(x)&3.9&3.99&3.999\\end{array}",
+      "size": 26
+     }
+    },
+    {
+     "id": "right",
+     "atWord": 37,
+     "untilWord": 53,
+     "el": {
+      "type": "arrow",
+      "x1": 468.7,
+      "y1": 190.5,
+      "x2": 347.3,
+      "y2": 271,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "rowr",
+     "atWord": 53,
+     "untilWord": 65,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 530,
+      "latex": "\\begin{array}{c|ccc}x&2.1&2.01&2.001\\\\ \\hline f(x)&4.1&4.01&4.001\\end{array}",
+      "size": 26
+     }
+    },
+    {
+     "id": "both",
+     "atWord": 68,
+     "untilWord": 78,
+     "el": {
+      "type": "label",
+      "x": 650,
+      "y": 660,
+      "text": "Both sides head to 4",
+      "color": "green"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 27680,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     748,
+     981,
+     1263,
+     1734,
+     1870,
+     2248,
+     2482,
+     2812,
+     3234,
+     3516,
+     3749,
+     4079,
+     4360,
+     4783,
+     5064,
+     5298,
+     5628,
+     5909,
+     6191,
+     6736,
+     6970,
+     7396,
+     7630,
+     7960,
+     8290,
+     8712,
+     9042,
+     9372,
+     9654,
+     10076,
+     10406,
+     10736,
+     11018,
+     11299,
+     11845,
+     12078,
+     12360,
+     12593,
+     13064,
+     13297,
+     13627,
+     14001,
+     14234,
+     14564,
+     14846,
+     15220,
+     15453,
+     15783,
+     16064,
+     16346,
+     16843,
+     17076,
+     17503,
+     17736,
+     18018,
+     18348,
+     18722,
+     19004,
+     19334,
+     19615,
+     19989,
+     20271,
+     20601,
+     20882,
+     21164,
+     21661,
+     21943,
+     22224,
+     22695,
+     22928,
+     23355,
+     23685,
+     23870,
+     24055,
+     24477,
+     24759,
+     25137,
+     25370,
+     25700,
+     26030,
+     26506,
+     26836
+    ],
+    "textHash": "01c15d28162b",
+    "estimated": true
+   }
+  },
+  {
+   "id": "notation",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Writing it as a limit",
+   "say": "We write that idea as {the limit as x approaches two of f of x equals four|$\\lim_{x\\to 2} f(x)=4$}. The little x arrow two underneath says which input we are approaching. The f of x says whose outputs we are watching, and the four after the equals sign is the height they approach. When we only care about one side, we add a tiny sign: {x approaches two from the left|$x\\to 2^-$} with a minus, and {x approaches two from the right|$x\\to 2^+$} with a plus. The two-sided limit exists only when both one-sided limits exist and agree on the same number.",
+   "draw": [
+    {
+     "id": "big",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 90,
+      "latex": "\\lim_{x\\to 2} f(x)=4",
+      "size": 64,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "sub",
+     "atWord": 17,
+     "untilWord": 27,
+     "el": {
+      "type": "label",
+      "x": 330,
+      "y": 240,
+      "text": "input we approach",
+      "color": "amber"
+     }
+    },
+    {
+     "id": "out",
+     "atWord": 29,
+     "untilWord": 39,
+     "el": {
+      "type": "label",
+      "x": 560,
+      "y": 240,
+      "text": "outputs we watch",
+      "color": "teal"
+     }
+    },
+    {
+     "id": "val",
+     "atWord": 40,
+     "untilWord": 49,
+     "el": {
+      "type": "label",
+      "x": 800,
+      "y": 240,
+      "text": "height approached",
+      "color": "green"
+     }
+    },
+    {
+     "id": "left1",
+     "atWord": 51,
+     "untilWord": 65,
+     "el": {
+      "type": "formula",
+      "x": 120,
+      "y": 360,
+      "latex": "\\lim_{x\\to 2^-} f(x)\\;\\text{ from the left}",
+      "size": 34
+     }
+    },
+    {
+     "id": "right1",
+     "atWord": 72,
+     "untilWord": 84,
+     "el": {
+      "type": "formula",
+      "x": 120,
+      "y": 450,
+      "latex": "\\lim_{x\\to 2^+} f(x)\\;\\text{ from the right}",
+      "size": 34
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 82,
+     "untilWord": 98,
+     "el": {
+      "type": "text",
+      "x": 120,
+      "y": 560,
+      "text": "Two-sided limit exists ⇔ both one-sided limits exist and are equal.",
+      "color": "blue",
+      "weight": 700
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 29682,
+    "wordStartsMs": [
+     0,
+     185,
+     515,
+     796,
+     1078,
+     1263,
+     1496,
+     1826,
+     2011,
+     2147,
+     2719,
+     2952,
+     3137,
+     3274,
+     3458,
+     3595,
+     3973,
+     4519,
+     4752,
+     5130,
+     5267,
+     5597,
+     5830,
+     6402,
+     6684,
+     7014,
+     7344,
+     7528,
+     7762,
+     8646,
+     8879,
+     9016,
+     9200,
+     9337,
+     9618,
+     9948,
+     10375,
+     10560,
+     10793,
+     11409,
+     11642,
+     11876,
+     12157,
+     12487,
+     12720,
+     13099,
+     13380,
+     13565,
+     13798,
+     14177,
+     14458,
+     15198,
+     15479,
+     15664,
+     15946,
+     16227,
+     16557,
+     16790,
+     17213,
+     17398,
+     17631,
+     17767,
+     18049,
+     18471,
+     18608,
+     19180,
+     19413,
+     19694,
+     19928,
+     20209,
+     20491,
+     20627,
+     21098,
+     21331,
+     21468,
+     22040,
+     22273,
+     22554,
+     22788,
+     23118,
+     23399,
+     23536,
+     24081,
+     24314,
+     24790,
+     25120,
+     25498,
+     25780,
+     26061,
+     26343,
+     26818,
+     27196,
+     27526,
+     27760,
+     28090,
+     28274,
+     28508,
+     28789
+    ],
+    "textHash": "b606ebe76e5e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-read",
+   "kind": "check",
+   "role": "idea",
+   "title": "Read the notation",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(g(3)=7\\)",
+      "misconception": "This treats the limit as the function value. A limit describes outputs near x = 3; g(3) could be 7, something else, or undefined."
+     },
+     {
+      "text": "As \\(x\\) gets close to 3 from both sides, \\(g(x)\\) gets as close as we like to 7."
+     },
+     {
+      "text": "As \\(g(x)\\) gets close to 3, \\(x\\) gets close to 7.",
+      "misconception": "This swaps input and output. The subscript x → 3 is the input; 7 is the output height."
+     },
+     {
+      "text": "As \\(x\\) gets close to 3 from the left only, \\(g(x)\\) gets close to 7.",
+      "misconception": "Without a minus or plus sign the limit is two-sided, so both sides must approach 7."
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "Your turn. Which statement means exactly the same thing as {the limit as x approaches three of g of x equals seven|$\\lim_{x\\to 3} g(x)=7$}?",
+   "draw": [
+    {
+     "id": "g",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 120,
+      "latex": "\\lim_{x\\to 3} g(x)=7",
+      "size": 56,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7118,
+    "wordStartsMs": [
+     0,
+     282,
+     827,
+     1157,
+     1681,
+     2011,
+     2438,
+     2671,
+     2952,
+     3282,
+     3467,
+     3700,
+     4030,
+     4215,
+     4352,
+     4924,
+     5254,
+     5438,
+     5575,
+     5760,
+     5896,
+     6274
+    ],
+    "textHash": "1274ebf3f71b",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The statement is about outputs near the input three, coming in from both sides. It says nothing at all about g of three itself, which might be seven, something else, or undefined.",
+    "draw": [
+     {
+      "id": "r1",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 300,
+       "text": "outputs near x = 3, from both sides → 7",
+       "color": "green",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "r2",
+      "atWord": 14,
+      "untilWord": 28,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 390,
+       "text": "g(3) itself: not part of the statement",
+       "color": "muted",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 11030,
+     "wordStartsMs": [
+      0,
+      233,
+      757,
+      942,
+      1272,
+      1698,
+      1980,
+      2213,
+      2543,
+      3014,
+      3392,
+      3577,
+      3859,
+      4140,
+      4734,
+      4919,
+      5201,
+      5628,
+      5812,
+      6046,
+      6376,
+      6512,
+      6697,
+      7027,
+      7546,
+      7876,
+      8206,
+      8391,
+      8862,
+      9385,
+      9808,
+      9992
+     ],
+     "textHash": "6c86e8eb979e",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "jump",
+   "kind": "teach",
+   "role": "example",
+   "title": "Worked example: a jump",
+   "say": "Here is a new function, h, with a jump. On the left, the graph climbs toward an open circle at height one. On the right, it starts from an open circle at height three, and the actual point, the filled dot, sits at height two. Reading left: {the limit as x approaches two from the left of h of x is one|$\\lim_{x\\to2^-}h(x)=1$}. Reading right: {the limit as x approaches two from the right is three|$\\lim_{x\\to2^+}h(x)=3$}. One and three disagree, so the two-sided limit does not exist, even though h of two is a perfectly good number, two.",
+   "draw": [
+    {
+     "id": "ax2",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "axes",
+      "x": 70,
+      "y": 110,
+      "w": 520,
+      "h": 460,
+      "xlabel": "x",
+      "ylabel": "y",
+      "originX": 156.7,
+      "originY": 504.3,
+      "xticks": [
+       {
+        "at": 243.3,
+        "label": "1"
+       },
+       {
+        "at": 330,
+        "label": "2"
+       },
+       {
+        "at": 416.7,
+        "label": "3"
+       },
+       {
+        "at": 503.3,
+        "label": "4"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 438.6,
+        "label": "1"
+       },
+       {
+        "at": 372.9,
+        "label": "2"
+       },
+       {
+        "at": 307.1,
+        "label": "3"
+       },
+       {
+        "at": 241.4,
+        "label": "4"
+       },
+       {
+        "at": 175.7,
+        "label": "5"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lpiece",
+     "atWord": 9,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M70 635.7 L72.7 633.7 L75.4 631.6 L78.1 629.6 L80.8 627.5 L83.5 625.4 L86.3 623.4 L89 621.3 L91.7 619.3 L94.4 617.2 L97.1 615.2 L99.8 613.1 L102.5 611.1 L105.2 609 L107.9 607 L110.6 604.9 L113.3 602.9 L116 600.8 L118.8 598.8 L121.5 596.7 L124.2 594.6 L126.9 592.6 L129.6 590.5 L132.3 588.5 L135 586.4 L137.7 584.4 L140.4 582.3 L143.1 580.3 L145.8 578.2 L148.5 576.2 L151.3 574.1 L154 572.1 L156.7 570 L159.4 567.9 L162.1 565.9 L164.8 563.8 L167.5 561.8 L170.2 559.7 L172.9 557.7 L175.6 555.6 L178.3 553.6 L181 551.5 L183.8 549.5 L186.5 547.4 L189.2 545.4 L191.9 543.3 L194.6 541.3 L197.3 539.2 L200 537.1 L202.7 535.1 L205.4 533 L208.1 531 L210.8 528.9 L213.5 526.9 L216.3 524.8 L219 522.8 L221.7 520.7 L224.4 518.7 L227.1 516.6 L229.8 514.6 L232.5 512.5 L235.2 510.4 L237.9 508.4 L240.6 506.3 L243.3 504.3 L246 502.2 L248.8 500.2 L251.5 498.1 L254.2 496.1 L256.9 494 L259.6 492 L262.3 489.9 L265 487.9 L267.7 485.8 L270.4 483.8 L273.1 481.7 L275.8 479.6 L278.5 477.6 L281.3 475.5 L284 473.5 L286.7 471.4 L289.4 469.4 L292.1 467.3 L294.8 465.3 L297.5 463.2 L300.2 461.2 L302.9 459.1 L305.6 457.1 L308.3 455 L311 452.9 L313.8 450.9 L316.5 448.8 L319.2 446.8 L321.9 444.7 L324.6 442.7 L327.3 440.6 L330 438.6"
+     }
+    },
+    {
+     "id": "lhole",
+     "atWord": 16,
+     "untilWord": 22,
+     "el": {
+      "type": "dot",
+      "x": 330,
+      "y": 438.6,
+      "open": true,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "rpiece",
+     "atWord": 22,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M330 307.1 L332.7 306.1 L335.4 305.1 L338.1 304.1 L340.8 303 L343.5 302 L346.3 301 L349 300 L351.7 298.9 L354.4 297.9 L357.1 296.9 L359.8 295.8 L362.5 294.8 L365.2 293.8 L367.9 292.8 L370.6 291.7 L373.3 290.7 L376 289.7 L378.8 288.7 L381.5 287.6 L384.2 286.6 L386.9 285.6 L389.6 284.6 L392.3 283.5 L395 282.5 L397.7 281.5 L400.4 280.4 L403.1 279.4 L405.8 278.4 L408.5 277.4 L411.3 276.3 L414 275.3 L416.7 274.3 L419.4 273.3 L422.1 272.2 L424.8 271.2 L427.5 270.2 L430.2 269.2 L432.9 268.1 L435.6 267.1 L438.3 266.1 L441 265 L443.8 264 L446.5 263 L449.2 262 L451.9 260.9 L454.6 259.9 L457.3 258.9 L460 257.9 L462.7 256.8 L465.4 255.8 L468.1 254.8 L470.8 253.8 L473.5 252.7 L476.3 251.7 L479 250.7 L481.7 249.6 L484.4 248.6 L487.1 247.6 L489.8 246.6 L492.5 245.5 L495.2 244.5 L497.9 243.5 L500.6 242.5 L503.3 241.4 L506 240.4 L508.8 239.4 L511.5 238.3 L514.2 237.3 L516.9 236.3 L519.6 235.3 L522.3 234.2 L525 233.2 L527.7 232.2 L530.4 231.2 L533.1 230.1 L535.8 229.1 L538.5 228.1 L541.3 227.1 L544 226 L546.7 225 L549.4 224 L552.1 222.9 L554.8 221.9 L557.5 220.9 L560.2 219.9 L562.9 218.8 L565.6 217.8 L568.3 216.8 L571 215.8 L573.8 214.7 L576.5 213.7 L579.2 212.7 L581.9 211.7 L584.6 210.6 L587.3 209.6 L590 208.6"
+     }
+    },
+    {
+     "id": "rhole",
+     "atWord": 28,
+     "untilWord": 34,
+     "el": {
+      "type": "dot",
+      "x": 330,
+      "y": 307.1,
+      "open": true,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "filled",
+     "atWord": 34,
+     "untilWord": 46,
+     "el": {
+      "type": "dot",
+      "x": 330,
+      "y": 372.9,
+      "color": "pink"
+     }
+    },
+    {
+     "id": "l1",
+     "atWord": 45,
+     "untilWord": 59,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 130,
+      "latex": "\\lim_{x\\to2^-}h(x)=1",
+      "size": 34
+     }
+    },
+    {
+     "id": "r1",
+     "atWord": 62,
+     "untilWord": 76,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 230,
+      "latex": "\\lim_{x\\to2^+}h(x)=3",
+      "size": 34
+     }
+    },
+    {
+     "id": "dne",
+     "atWord": 75,
+     "untilWord": 89,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 340,
+      "latex": "1\\ne 3\\;\\Rightarrow\\;\\lim_{x\\to2}h(x)\\;\\text{DNE}",
+      "size": 32,
+      "color": "red"
+     }
+    },
+    {
+     "id": "val",
+     "atWord": 86,
+     "untilWord": 97,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 450,
+      "latex": "h(2)=2",
+      "size": 34,
+      "color": "pink"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 30113,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     603,
+     836,
+     1452,
+     1729,
+     2011,
+     2147,
+     2693,
+     2878,
+     3111,
+     3533,
+     3766,
+     4096,
+     4475,
+     4853,
+     5038,
+     5320,
+     5698,
+     5883,
+     6261,
+     6758,
+     6943,
+     7176,
+     7647,
+     7832,
+     8210,
+     8492,
+     8677,
+     8958,
+     9337,
+     9522,
+     9900,
+     10371,
+     10604,
+     10837,
+     11216,
+     11686,
+     11920,
+     12298,
+     12672,
+     12954,
+     13138,
+     13517,
+     14014,
+     14441,
+     14863,
+     15096,
+     15426,
+     15611,
+     15748,
+     16320,
+     16553,
+     16834,
+     17068,
+     17349,
+     17534,
+     17670,
+     17855,
+     17992,
+     18176,
+     18674,
+     19100,
+     19571,
+     19804,
+     20134,
+     20319,
+     20456,
+     21028,
+     21261,
+     21542,
+     21776,
+     22106,
+     22290,
+     22884,
+     23118,
+     23351,
+     23681,
+     24297,
+     24482,
+     24715,
+     25190,
+     25520,
+     25802,
+     26035,
+     26506,
+     26787,
+     27166,
+     27302,
+     27487,
+     27720,
+     27905,
+     28041,
+     28565,
+     28846,
+     29366
+    ],
+    "textHash": "11ce9d1d48ac",
+    "estimated": true
+   }
+  },
+  {
+   "id": "moved-point",
+   "kind": "teach",
+   "role": "example",
+   "title": "Worked example: a moved point",
+   "say": "Second example. Here is p, a smooth curve that would pass through the point negative one, five, except someone moved that single point down to height two. From both sides, the curve heads to five, so {the limit as x approaches negative one of p of x is five|$\\lim_{x\\to-1}p(x)=5$}. But {p of negative one is two|$p(-1)=2$}. The limit and the value are different numbers, and that is completely allowed.",
+   "draw": [
+    {
+     "id": "ax3",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "axes",
+      "x": 70,
+      "y": 110,
+      "w": 520,
+      "h": 460,
+      "xlabel": "x",
+      "ylabel": "y",
+      "originX": 382,
+      "originY": 570,
+      "xticks": [
+       {
+        "at": 174,
+        "label": "-2"
+       },
+       {
+        "at": 278,
+        "label": "-1"
+       },
+       {
+        "at": 486,
+        "label": "1"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 478,
+        "label": "2"
+       },
+       {
+        "at": 386,
+        "label": "4"
+       },
+       {
+        "at": 294,
+        "label": "6"
+       },
+       {
+        "at": 202,
+        "label": "8"
+       }
+      ]
+     }
+    },
+    {
+     "id": "para",
+     "atWord": 7,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M70 -28 L75.4 -13.7 L80.8 0.3 L86.3 14 L91.7 27.5 L97.1 40.8 L102.5 53.8 L107.9 66.5 L113.3 79 L118.8 91.3 L124.2 103.3 L129.6 115 L135 126.5 L140.4 137.8 L145.8 148.8 L151.3 159.5 L156.7 170.1 L162.1 180.3 L167.5 190.3 L172.9 200.1 L178.3 209.6 L183.8 218.8 L189.2 227.9 L194.6 236.6 L200 245.1 L205.4 253.4 L210.8 261.4 L216.3 269.2 L221.7 276.7 L227.1 283.9 L232.5 290.9 L237.9 297.7 L243.3 304.2 L248.8 310.5 L254.2 316.5 L259.6 322.3 L265 327.8 L270.4 333 L275.8 338.1 L281.3 342.8 L286.7 347.3 L292.1 351.6 L297.5 355.6 L302.9 359.4 L308.3 362.9 L313.8 366.2 L319.2 369.2 L324.6 372 L330 374.5 L335.4 376.8 L340.8 378.8 L346.3 380.6 L351.7 382.1 L357.1 383.4 L362.5 384.4 L367.9 385.2 L373.3 385.7 L378.8 386 L384.2 386 L389.6 385.8 L395 385.3 L400.4 384.6 L405.8 383.6 L411.3 382.4 L416.7 380.9 L422.1 379.2 L427.5 377.2 L432.9 375 L438.3 372.5 L443.8 369.8 L449.2 366.8 L454.6 363.6 L460 360.1 L465.4 356.4 L470.8 352.4 L476.3 348.2 L481.7 343.8 L487.1 339 L492.5 334.1 L497.9 328.9 L503.3 323.4 L508.8 317.7 L514.2 311.7 L519.6 305.5 L525 299 L530.4 292.3 L535.8 285.4 L541.3 278.1 L546.7 270.7 L552.1 263 L557.5 255 L562.9 246.8 L568.3 238.3 L573.8 229.6 L579.2 220.7 L584.6 211.5 L590 202"
+     }
+    },
+    {
+     "id": "hole3",
+     "atWord": 14,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 278,
+      "y": 340,
+      "open": true,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "pt",
+     "atWord": 17,
+     "untilWord": 29,
+     "el": {
+      "type": "dot",
+      "x": 278,
+      "y": 478,
+      "color": "pink"
+     }
+    },
+    {
+     "id": "lim3",
+     "atWord": 27,
+     "untilWord": 43,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 140,
+      "latex": "\\lim_{x\\to-1}p(x)=5",
+      "size": 36
+     }
+    },
+    {
+     "id": "val3",
+     "atWord": 49,
+     "untilWord": 59,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 250,
+      "latex": "p(-1)=2",
+      "size": 36,
+      "color": "pink"
+     }
+    },
+    {
+     "id": "moral",
+     "atWord": 56,
+     "untilWord": 69,
+     "el": {
+      "type": "label",
+      "x": 650,
+      "y": 370,
+      "text": "limit ≠ value is allowed",
+      "color": "amber"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 22378,
+    "wordStartsMs": [
+     0,
+     378,
+     1069,
+     1351,
+     1536,
+     1813,
+     1949,
+     2328,
+     2658,
+     2939,
+     3269,
+     3551,
+     3978,
+     4211,
+     4541,
+     5016,
+     5390,
+     5812,
+     6191,
+     6618,
+     6948,
+     7229,
+     7608,
+     7938,
+     8219,
+     8404,
+     8782,
+     9280,
+     9561,
+     9843,
+     10314,
+     10547,
+     10877,
+     11207,
+     11392,
+     11814,
+     11999,
+     12232,
+     12562,
+     12747,
+     12883,
+     13455,
+     13930,
+     14164,
+     14348,
+     14485,
+     14670,
+     14806,
+     14991,
+     15536,
+     15770,
+     15906,
+     16091,
+     16566,
+     16799,
+     16984,
+     17481,
+     17714,
+     18044,
+     18278,
+     18511,
+     18841,
+     19074,
+     19598,
+     20165,
+     20398,
+     20680,
+     20865,
+     21437
+    ],
+    "textHash": "3ce002368b57",
+    "estimated": true
+   }
+  },
+  {
+   "id": "mistake",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "Common mistake: limit means plug in",
+   "say": "The most common mistake is thinking a limit just means plug in the number. Sometimes the limit and the value match, like on a smooth unbroken curve. Sometimes they differ, like the moved point we just saw. And sometimes the value does not exist at all, like the hole in our first graph. So never decide a limit from f of c. Decide it from the outputs near c, on both sides.",
+   "draw": [
+    {
+     "id": "m0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 80,
+      "y": 90,
+      "text": "Mistake: \"the limit is just f(c)\"",
+      "color": "red",
+      "weight": 700,
+      "size": 36
+     }
+    },
+    {
+     "id": "m1",
+     "atWord": 14,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 100,
+      "y": 200,
+      "text": "• limit = value  (smooth curve)",
+      "color": "green"
+     }
+    },
+    {
+     "id": "m2",
+     "atWord": 27,
+     "untilWord": 39,
+     "el": {
+      "type": "text",
+      "x": 100,
+      "y": 290,
+      "text": "• limit ≠ value  (moved point: limit 5, p(−1) = 2)",
+      "color": "amber"
+     }
+    },
+    {
+     "id": "m3",
+     "atWord": 37,
+     "untilWord": 51,
+     "el": {
+      "type": "text",
+      "x": 100,
+      "y": 380,
+      "text": "• value undefined  (hole: limit 4, f(2) undefined)",
+      "color": "pink"
+     }
+    },
+    {
+     "id": "m4",
+     "atWord": 53,
+     "untilWord": 69,
+     "el": {
+      "type": "label",
+      "x": 100,
+      "y": 500,
+      "text": "Decide a limit from outputs NEAR c, on both sides",
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 22866,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     893,
+     1320,
+     1505,
+     1980,
+     2116,
+     2446,
+     2728,
+     3058,
+     3340,
+     3524,
+     3758,
+     4400,
+     4924,
+     5157,
+     5487,
+     5720,
+     5953,
+     6283,
+     6754,
+     7036,
+     7220,
+     7357,
+     7735,
+     8210,
+     8804,
+     9328,
+     9610,
+     10129,
+     10410,
+     10644,
+     10974,
+     11304,
+     11488,
+     11770,
+     12267,
+     12500,
+     13024,
+     13257,
+     13587,
+     13869,
+     14102,
+     14432,
+     14617,
+     14991,
+     15272,
+     15506,
+     15787,
+     15972,
+     16205,
+     16535,
+     17129,
+     17314,
+     17644,
+     18022,
+     18159,
+     18489,
+     18770,
+     18907,
+     19092,
+     19492,
+     19870,
+     20055,
+     20337,
+     20570,
+     20997,
+     21278,
+     21556,
+     21740,
+     22022
+    ],
+    "textHash": "121a8ea24b4e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-explain",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain it",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "A limit depends only on the values of f(x) for x near 2 (on both sides), not on the value at x = 2. As x approaches 2 from either side, f(x) gets arbitrarily close to 4, so the limit is 4 even though f(2) is undefined.",
+    "criteria": [
+     "Says the limit is determined by f(x) for x near 2 (approaching 2), not by the value at x = 2",
+     "Says f(x) gets close to 4 as x approaches 2 from both sides"
+    ]
+   },
+   "say": "In one or two sentences, explain why {the limit as x approaches two of f of x|$\\lim_{x\\to2}f(x)$} can equal four even though f of two does not exist.",
+   "draw": [
+    {
+     "id": "e",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 140,
+      "latex": "\\lim_{x\\to2}\\frac{x^2-4}{x-2}=4\\quad\\text{but}\\quad f(2)\\text{ undefined}",
+      "size": 36,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7910,
+    "wordStartsMs": [
+     0,
+     185,
+     418,
+     603,
+     836,
+     1500,
+     1927,
+     2160,
+     2394,
+     2724,
+     2908,
+     3045,
+     3617,
+     3850,
+     4035,
+     4171,
+     4356,
+     4492,
+     4726,
+     5056,
+     5337,
+     5619,
+     5997,
+     6134,
+     6318,
+     6552,
+     6833,
+     7066
+    ],
+    "textHash": "16fdcf5f38f0",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "A limit only looks at inputs near two, never at two itself. Near two, from both sides, the outputs close in on four, so the limit is four, hole or no hole.",
+    "draw": [
+     {
+      "id": "ev1",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 320,
+       "text": "limits look NEAR x = 2, never AT x = 2",
+       "color": "blue",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "ev2",
+      "atWord": 12,
+      "untilWord": 28,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 410,
+       "text": "both sides → 4, so the limit is 4",
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 9961,
+     "wordStartsMs": [
+      0,
+      136,
+      466,
+      748,
+      1078,
+      1263,
+      1641,
+      1923,
+      2297,
+      2627,
+      2812,
+      3045,
+      3687,
+      3969,
+      4343,
+      4624,
+      4906,
+      5377,
+      5610,
+      6037,
+      6367,
+      6552,
+      6736,
+      7159,
+      7344,
+      7577,
+      7907,
+      8092,
+      8514,
+      8796,
+      8980,
+      9165
+     ],
+     "textHash": "81bdf4beb2a1",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "exam-tip",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "AP exam tip",
+   "say": "On the AP exam, notation is part of the point. If a question asks whether a limit exists, write both one-sided limits with full notation, and compare them. A complete answer looks like this: the left limit is one, the right limit is three, they are not equal, so the limit does not exist. Never drop the word lim, and never write h of two when you mean the limit. Those are different objects. And always keep the x arrow c underneath, or the statement does not say anything.",
+   "draw": [
+    {
+     "id": "t0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 80,
+      "y": 80,
+      "text": "AP exam: notation earns points",
+      "color": "amber",
+      "weight": 700,
+      "size": 36
+     }
+    },
+    {
+     "id": "t1",
+     "atWord": 10,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 100,
+      "y": 180,
+      "text": "1. Write both one-sided limits, in full notation"
+     }
+    },
+    {
+     "id": "t2",
+     "atWord": 28,
+     "untilWord": 44,
+     "el": {
+      "type": "formula",
+      "x": 100,
+      "y": 270,
+      "latex": "\\lim_{x\\to2^-}h(x)=1\\ne3=\\lim_{x\\to2^+}h(x)\\;\\Rightarrow\\;\\lim_{x\\to2}h(x)\\text{ does not exist}",
+      "size": 28
+     }
+    },
+    {
+     "id": "t3",
+     "atWord": 54,
+     "untilWord": 70,
+     "el": {
+      "type": "text",
+      "x": 100,
+      "y": 400,
+      "text": "2. Never write h(2) when you mean lim h(x)",
+      "color": "red"
+     }
+    },
+    {
+     "id": "t4",
+     "atWord": 74,
+     "untilWord": 88,
+     "el": {
+      "type": "text",
+      "x": 100,
+      "y": 490,
+      "text": "3. Keep \"x → c\" under every lim"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 28841,
+    "wordStartsMs": [
+     0,
+     185,
+     418,
+     603,
+     1025,
+     1500,
+     1685,
+     1967,
+     2152,
+     2385,
+     2979,
+     3164,
+     3300,
+     3775,
+     4057,
+     4484,
+     4620,
+     4950,
+     5469,
+     5799,
+     6081,
+     6556,
+     6934,
+     7216,
+     7498,
+     8114,
+     8347,
+     8774,
+     9319,
+     9456,
+     9931,
+     10309,
+     10639,
+     10921,
+     11343,
+     11576,
+     11858,
+     12188,
+     12373,
+     12747,
+     12980,
+     13310,
+     13640,
+     13825,
+     14296,
+     14577,
+     14810,
+     15044,
+     15514,
+     15699,
+     15932,
+     16262,
+     16544,
+     16777,
+     17371,
+     17701,
+     17983,
+     18216,
+     18498,
+     18872,
+     19105,
+     19435,
+     19765,
+     19901,
+     20086,
+     20319,
+     20601,
+     20834,
+     21116,
+     21349,
+     21943,
+     22273,
+     22506,
+     23030,
+     23720,
+     23954,
+     24332,
+     24614,
+     24847,
+     24983,
+     25313,
+     25450,
+     26162,
+     26347,
+     26580,
+     27104,
+     27386,
+     27619,
+     27852
+    ],
+    "textHash": "e8877664b6f1",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-graph",
+   "kind": "check",
+   "role": "idea",
+   "title": "Read a graph",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(\\lim_{x\\to1} m(x)=3\\)"
+     },
+     {
+      "text": "\\(\\lim_{x\\to1} m(x)=1\\)",
+      "misconception": "That is the value m(1), not the height the graph approaches."
+     },
+     {
+      "text": "\\(\\lim_{x\\to1} m(x)\\) does not exist, because \\(m(1)\\ne 3\\)",
+      "misconception": "A limit can exist even when the value is different. Both sides approach 3, so the limit is 3."
+     },
+     {
+      "text": "\\(\\lim_{x\\to1^-} m(x)=1\\)",
+      "misconception": "From the left the graph heads to the open circle at 3, not to the filled dot at 1."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Look at this graph of m. Both pieces head toward the open circle at height three, and the filled dot at x equals one sits at height one. Which statement is true?",
+   "draw": [
+    {
+     "id": "ax4",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "axes",
+      "x": 300,
+      "y": 110,
+      "w": 600,
+      "h": 440,
+      "xlabel": "x",
+      "ylabel": "y",
+      "originX": 450,
+      "originY": 550,
+      "xticks": [
+       {
+        "at": 600,
+        "label": "1"
+       },
+       {
+        "at": 750,
+        "label": "2"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 462,
+        "label": "1"
+       },
+       {
+        "at": 374,
+        "label": "2"
+       },
+       {
+        "at": 286,
+        "label": "3"
+       },
+       {
+        "at": 198,
+        "label": "4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "curve4",
+     "atWord": 6,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M300 -66 L306.3 -51.5 L312.5 -37.3 L318.8 -23.4 L325 -9.8 L331.3 3.5 L337.5 16.5 L343.8 29.2 L350 41.6 L356.3 53.6 L362.5 65.4 L368.8 76.8 L375 88 L381.3 98.8 L387.5 109.4 L393.8 119.6 L400 129.6 L406.3 139.2 L412.5 148.5 L418.8 157.5 L425 166.2 L431.3 174.6 L437.5 182.7 L443.8 190.5 L450 198 L456.3 205.2 L462.5 212.1 L468.8 218.6 L475 224.9 L481.3 230.8 L487.5 236.5 L493.8 241.8 L500 246.9 L506.3 251.6 L512.5 256.1 L518.8 260.2 L525 264 L531.3 267.5 L537.5 270.7 L543.8 273.6 L550 276.2 L556.3 278.5 L562.5 280.5 L568.8 282.2 L575 283.6 L581.3 284.6 L587.5 285.4 L593.8 285.8 L600 286 L606.3 286.1 L612.5 286.4 L618.8 286.8 L625 287.5 L631.3 288.3 L637.5 289.3 L643.8 290.5 L650 291.9 L656.3 293.4 L662.5 295.2 L668.8 297.1 L675 299.2 L681.3 301.5 L687.5 304 L693.8 306.6 L700 309.5 L706.3 312.5 L712.5 315.7 L718.8 319.1 L725 322.7 L731.3 326.4 L737.5 330.4 L743.8 334.5 L750 338.8 L756.3 343.3 L762.5 348 L768.8 352.8 L775 357.9 L781.3 363.1 L787.5 368.5 L793.8 374.1 L800 379.9 L806.3 385.8 L812.5 392 L818.8 398.3 L825 404.8 L831.3 411.5 L837.5 418.4 L843.8 425.4 L850 432.7 L856.3 440.1 L862.5 447.7 L868.8 455.5 L875 463.5 L881.3 471.6 L887.5 480 L893.8 488.5 L900 497.2"
+     }
+    },
+    {
+     "id": "hole4",
+     "atWord": 10,
+     "untilWord": 14,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 286,
+      "open": true,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "pt4",
+     "atWord": 16,
+     "untilWord": 24,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 462,
+      "color": "pink"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10097,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     748,
+     1078,
+     1263,
+     1663,
+     1945,
+     2323,
+     2605,
+     2983,
+     3216,
+     3498,
+     3876,
+     4061,
+     4440,
+     4910,
+     5144,
+     5377,
+     5755,
+     5988,
+     6173,
+     6310,
+     6688,
+     6921,
+     7203,
+     7388,
+     7766,
+     8263,
+     8593,
+     9117,
+     9302
+    ],
+    "textHash": "5c69c0e4983e",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Both sides head to three, so the limit is three. The filled dot only tells us m of one equals one, which is a different question.",
+    "draw": [
+     {
+      "id": "ans4",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 60,
+       "latex": "\\lim_{x\\to1}m(x)=3",
+       "size": 36,
+       "color": "green",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "val4",
+      "atWord": 10,
+      "untilWord": 24,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 180,
+       "latex": "m(1)=1\\;\\text{ is a different question}",
+       "size": 32,
+       "color": "pink",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 8188,
+     "wordStartsMs": [
+      0,
+      282,
+      612,
+      893,
+      1078,
+      1549,
+      1734,
+      1967,
+      2297,
+      2482,
+      3076,
+      3309,
+      3687,
+      3920,
+      4202,
+      4532,
+      4717,
+      4853,
+      5038,
+      5271,
+      5650,
+      6024,
+      6354,
+      6538,
+      6675,
+      7198
+     ],
+     "textHash": "38d68d37f05a",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Recap",
+   "say": "A limit describes the height a function approaches as the input approaches c, not the height at c. One-sided limits use a minus for the left and a plus for the right. The two-sided limit exists only when both one-sided limits exist and are equal. And the value at c can match the limit, differ from it, or not exist at all.",
+   "draw": [
+    {
+     "id": "s1",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 80,
+      "y": 90,
+      "latex": "\\lim_{x\\to c}f(x)=L\\;:\\;\\text{outputs NEAR }c\\text{ approach }L",
+      "size": 32
+     }
+    },
+    {
+     "id": "s2",
+     "atWord": 18,
+     "untilWord": 32,
+     "el": {
+      "type": "formula",
+      "x": 80,
+      "y": 210,
+      "latex": "x\\to c^-\\;\\text{left},\\qquad x\\to c^+\\;\\text{right}",
+      "size": 32
+     }
+    },
+    {
+     "id": "s3",
+     "atWord": 32,
+     "untilWord": 46,
+     "el": {
+      "type": "text",
+      "x": 80,
+      "y": 320,
+      "text": "Two-sided limit exists ⇔ left = right",
+      "color": "blue",
+      "weight": 700
+     }
+    },
+    {
+     "id": "s4",
+     "atWord": 45,
+     "untilWord": 59,
+     "el": {
+      "type": "text",
+      "x": 80,
+      "y": 420,
+      "text": "f(c) may equal L, differ from L, or be undefined",
+      "color": "muted"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 19381,
+    "wordStartsMs": [
+     0,
+     136,
+     466,
+     990,
+     1223,
+     1602,
+     1738,
+     2213,
+     2785,
+     2970,
+     3203,
+     3533,
+     4105,
+     4382,
+     4616,
+     4849,
+     5227,
+     5412,
+     5812,
+     6288,
+     6666,
+     6899,
+     7036,
+     7366,
+     7599,
+     7832,
+     8114,
+     8347,
+     8483,
+     8765,
+     8998,
+     9231,
+     9825,
+     10058,
+     10534,
+     10864,
+     11242,
+     11524,
+     11805,
+     12087,
+     12562,
+     12940,
+     13270,
+     13504,
+     13737,
+     14331,
+     14564,
+     14797,
+     15127,
+     15312,
+     15448,
+     15682,
+     16012,
+     16245,
+     16716,
+     17094,
+     17376,
+     17701,
+     17886,
+     18119,
+     18449,
+     18634
+    ],
+    "textHash": "071a8deb52c8",
+    "estimated": true
+   }
+  }
+ ]
+}
