@@ -136,6 +136,30 @@ node scripts/sync-scorecard.js --key <key>     # https://api.data.gov/signup/
 That writes `korah-bot/api/college/data/colleges.js`, which `c.js` imports. Rerun
 it by hand when a new Scorecard year lands; it is not scheduled.
 
+# Repo map (Graphify)
+
+`graphify-out/` holds a knowledge graph of this repo (files, functions, imports, doc
+links), built with [Graphify](https://github.com/Graphify-Labs/graphify). The folder is
+gitignored, so each machine builds its own.
+
+```
+brew install uv                # once
+uv tool install graphifyy      # the CLI (note the double y)
+graphify install               # registers the /graphify skill for Claude Code
+graphify update .              # build or refresh the graph from code, no LLM needed
+```
+
+Use it instead of grepping:
+
+```
+graphify query "how does the SAT player load questions"
+graphify explain "sidebar-loader.js"
+```
+
+`graphify-out/graph.html` is the interactive view and `graphify-out/GRAPH_REPORT.md`
+lists the main hubs and communities. In Claude Code, `/graphify .` also pulls in the docs
+and images (that part uses the model). Rerun `graphify update .` after moving files.
+
 TIPS FOR DEVELOPMENT SOURCE CONTROL
 * You can't use LiveServer to preview your changes. As you go, you're gonna have to make a commit, wait a bit, then check Korah.app. 
 * If you make a mistake just use `git reset --hard HEAD~1  \n  git push --force-with-lease origin BRANCH-NAME` and it'll revert the branch to what it was before your last commit. The next time you commit, it'll update the website.
