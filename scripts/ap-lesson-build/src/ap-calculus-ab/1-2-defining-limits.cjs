@@ -43,22 +43,19 @@ module.exports = {
     {
       id: 'notation', kind: 'teach', role: 'idea', title: 'Writing it as a limit',
       say: `[[big:14]]We write that idea as {the limit as x approaches two of f of x equals four|$\\lim_{x\\to 2} f(x)=4$}.
-        [[sub:10]][[sub-a:6]]The little x arrow two underneath says which input we are approaching.
-        [[out:10]][[out-a:6]]The f of x says whose outputs we are watching, and [[val:9]][[val-a:6]]the four after the equals sign is the height they approach.
+        [[sub:10]]The little x arrow two underneath says which input we are approaching.
+        [[out:10]]The f of x says whose outputs we are watching, and [[val:9]]the four after the equals sign is the height they approach.
         [[left1:14]]When we only care about one side, we add a tiny sign: {x approaches two from the left|$x\\to 2^-$} with a minus,
         [[right1:12]]and {x approaches two from the right|$x\\to 2^+$} with a plus.
         [[rule:16]]The two-sided limit exists only when both one-sided limits exist and agree on the same number.`,
       draw: {
         big: math(600, 90, '\\lim_{x\\to 2} f(x)=4', { size: 64, anchor: 'middle' }),
-        sub: label(330, 270, 'input we approach', { color: 'amber', size: 24, anchor: 'middle' }),
-        out: label(600, 270, 'outputs we watch', { color: 'teal', size: 24, anchor: 'middle' }),
-        val: label(870, 270, 'height approached', { color: 'green', size: 24, anchor: 'middle' }),
-        'sub-a': arrow(380, 266, 468, 214, { color: 'amber', width: 3 }),
-        'out-a': arrow(600, 264, 596, 184, { color: 'teal', width: 3 }),
-        'val-a': arrow(820, 266, 762, 184, { color: 'green', width: 3 }),
-        left1: math(120, 380, '\\lim_{x\\to 2^-} f(x)\\;\\text{ from the left}', { size: 34 }),
-        right1: math(120, 470, '\\lim_{x\\to 2^+} f(x)\\;\\text{ from the right}', { size: 34 }),
-        rule: text(120, 580, 'Two-sided limit exists ⇔ both one-sided limits exist and are equal.', { color: 'blue', weight: 700 }),
+        sub: label(330, 240, 'input we approach', { color: 'amber' }),
+        out: label(560, 240, 'outputs we watch', { color: 'teal' }),
+        val: label(800, 240, 'height approached', { color: 'green' }),
+        left1: math(120, 360, '\\lim_{x\\to 2^-} f(x)\\;\\text{ from the left}', { size: 34 }),
+        right1: math(120, 450, '\\lim_{x\\to 2^+} f(x)\\;\\text{ from the right}', { size: 34 }),
+        rule: text(120, 560, 'Two-sided limit exists ⇔ both one-sided limits exist and are equal.', { color: 'blue', weight: 700 }),
       },
     },
     {
@@ -125,7 +122,7 @@ module.exports = {
       },
     },
     {
-      id: 'mistake', dx: 200, kind: 'teach', role: 'mistake', title: 'Common mistake: limit means plug in',
+      id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: limit means plug in',
       say: `[[m0:12]]The most common mistake is thinking a limit just means plug in the number.
         [[m1:14]]Sometimes the limit and the value match, like on a smooth unbroken curve.
         [[m2:12]]Sometimes they differ, like the moved point we just saw.
@@ -162,7 +159,7 @@ module.exports = {
       },
     },
     {
-      id: 'exam-tip', dx: 200, kind: 'teach', role: 'exam-tip', title: 'AP exam tip',
+      id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip',
       say: `[[t0:10]]On the AP exam, notation is part of the point.
         [[t1:16]]If a question asks whether a limit exists, write both one-sided limits with full notation, and compare them.
         [[t2:16]]A complete answer looks like this: the left limit is one, the right limit is three, they are not equal, so the limit does not exist.
@@ -205,7 +202,7 @@ module.exports = {
       },
     },
     {
-      id: 'recap', dx: 216, kind: 'teach', role: 'recap', title: 'Recap',
+      id: 'recap', kind: 'teach', role: 'recap', title: 'Recap',
       say: `[[s1:16]]A limit describes the height a function approaches as the input approaches c, not the height at c.
         [[s2:14]]One-sided limits use a minus for the left and a plus for the right.
         [[s3:14]]The two-sided limit exists only when both one-sided limits exist and are equal.

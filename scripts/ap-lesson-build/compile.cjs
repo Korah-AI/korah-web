@@ -6,7 +6,6 @@
 //   [[id]]     start drawing element `id` at the next word, for 4 words
 //   [[id:7]]   ... for 7 words
 //   [[>id]]    point at element `id` at the next word
-// A part may set dx to move all of its elements sideways (to centre a section).
 // Elements are given in the beat's `draw` object, keyed by id. An element with
 // `on: '<axes id>'` uses that axes' math coordinates; `curve` and `area` take a
 // function `f` (and `g` for an area's lower edge) sampled into SVG paths.
@@ -33,30 +32,6 @@ function mapper(ax) {
     X: v => round(ax.x + ((v - x0) / (x1 - x0)) * ax.w),
     Y: v => round(ax.y + ax.h - ((v - y0) / (y1 - y0)) * ax.h),
   };
-}
-
-// Moves an element dx to the right. Elements placed on axes move with their axes.
-const PATH_X = { M: [0], L: [0], T: [0], H: [0], C: [0, 2, 4], S: [0, 2], Q: [0, 2], A: [5], V: [] };
-const PATH_N = { M: 2, L: 2, T: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, A: 7, Z: 0 };
-function shiftPath(d, dx) {
-  const out = [];
-  let first = true;
-  for (const [, cmd, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
-    const nums = (args.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) || []).map(Number);
-    const abs = cmd === cmd.toUpperCase() || (first && cmd === 'm');
-    const C = cmd.toUpperCase(), n = PATH_N[C];
-    if (abs && n) nums.forEach((v, i) => { if (PATH_X[C].includes(i % n)) nums[i] = round(v + dx); });
-    out.push(cmd + nums.join(' '));
-    first = false;
-  }
-  return out.join(' ');
-}
-function shift(el, dx) {
-  if (!dx || el.on) return el;
-  const out = { ...el };
-  for (const k of ['x', 'x1', 'x2', 'cx']) if (k in out) out[k] += dx;
-  if (out.d) out.d = shiftPath(out.d, dx);
-  return out;
 }
 
 function sample(f, from, to, n, m) {
@@ -132,7 +107,7 @@ function compilePart(src, axes, where, oldAudio) {
     used.add(m.id);
     if (m.at >= words.length) throw new Error(`${where}: [[${m.id}]] comes after the last word`);
     const untilWord = Math.min(words.length, m.at + (m.span || DEFAULT_SPAN));
-    return { id: m.id, atWord: m.at, untilWord, el: compileElement(shift(defs[m.id], src.dx), axes, `${where} ${m.id}`) };
+    return { id: m.id, atWord: m.at, untilWord, el: compileElement(defs[m.id], axes, `${where} ${m.id}`) };
   });
   for (const id of Object.keys(defs)) if (!used.has(id)) throw new Error(`${where}: element "${id}" is never drawn`);
   const cues = markers.filter(m => m.point).map(m => ({ atWord: Math.min(m.at, words.length - 1), point: m.id }));
@@ -145,13 +120,13 @@ function compileLesson(src, old) {
   // Every axes in the lesson, so any beat can plot on axes drawn earlier.
   const axes = {};
   const allParts = src.beats.flatMap(b => [b, ...(b.reveal ? [b.reveal] : [])]);
-  for (const p of allParts) for (const [id, el] of Object.entries(p.draw || {})) if (el.type === 'axes') axes[id] = shift(el, p.dx);
+  for (const p of allParts) for (const [id, el] of Object.entries(p.draw || {})) if (el.type === 'axes') axes[id] = el;
   const oldAudio = {};
   if (old) for (const s of segmentsOf(old)) oldAudio[s.key] = s.audio;
 
   const beats = src.beats.map((b, i) => {
     const where = `${src.slug} beats[${i}] (${b.id})`;
-    const { say, draw, reveal, dx, ...meta } = b;
+    const { say, draw, reveal, ...meta } = b;
     const out = { ...meta, ...compilePart(b, axes, where, oldAudio[b.id]) };
     if (b.kind === 'check') out.reveal = compilePart(b.reveal, axes, where + '.reveal', oldAudio[b.id + ':reveal']);
     return out;
