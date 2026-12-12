@@ -1,7 +1,5 @@
 # Korah Web
 
-[![Study with Korah. SAT and AP practice, AI tutoring, and tools for college prep.]
-
 Korah is a web study platform for SAT and AP prep, AI tutoring, and college planning. This repository contains the public website, the student app, and the serverless APIs that power them.
 
 [Open Korah](https://korah.app/) · [Explore the tools](#explore-korah) · [Develop locally](#local-development) · [Report an issue](https://github.com/Korah-AI/korah-web/issues)
