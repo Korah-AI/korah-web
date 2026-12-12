@@ -1,3 +1,12 @@
+import { handwriting } from './sketch-pen.js';
+import { createGuide } from './sketch-guide.js';
+
+export async function prepareBoard(root,lesson) {
+  const sketch = lesson.course === 'ap-biology' && lesson.unit === 1;
+  root.classList.toggle('lb-sketch',sketch);
+  if (sketch) await document.fonts.load('28px KorahPen').catch(()=>{});
+}
+
 // The lesson board: one continuous surface that grows downward. Each beat
 // draws into a section (an SVG 1200 units wide, as tall as its content);
 // a beat with keep:true keeps drawing into the previous section. The player
@@ -8,6 +17,7 @@
 const NS = 'http://www.w3.org/2000/svg';
 const W = 1200;
 const PAD = 36;
+const paints = {coral:'#ef9087',blush:'#ffd5cb',pool:'#b6def2',shell:'#394054',honey:'#edb363',bronze:'#c58647',eye:'#162132'};
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,10 +55,23 @@ function arrowHead(x1, y1, x2, y2, color, g) {
 // Builds one element. Returns { g, set(p) } where set draws it to progress p in [0, 1].
 function build(e, layer) {
   const g = el('g', { class: 'lb-el' }, layer);
+  const sketch = !!layer.closest('.lb-sketch');
+  let writing, arrowTip;
   const strokes = [], heads = [], fills = [];
   let html = null, grow = null;
   switch (e.type) {
     case 'line': case 'arrow': {
+      if (sketch && e.type==='arrow') {
+        const {x1,y1,x2,y2}=e;
+        const dx=x2-x1, dy=y2-y1;
+        const k=Math.min(.19,30/Math.max(1,Math.hypot(dx,dy)));
+        const a=(x1+x2)/2+dy*k, b=(y1+y2)/2-dx*k;
+        strokes.push(el('path',{d:`M${x1} ${y1} Q${a} ${b} ${x2} ${y2}`,...strokeAttrs(e,3)},g));
+        const angle=Math.atan2(y2-b,x2-a);
+        const wing=t=>[x2-14*Math.cos(angle+t),y2-14*Math.sin(angle+t)].join(' ');
+        arrowTip=el('path',{d:'M'+wing(.5)+' L'+x2+' '+y2+' L'+wing(-.5),...strokeAttrs(e,3)},g);
+        break;
+      }
       strokes.push(el('line', { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, ...strokeAttrs(e) }, g));
       if (e.type === 'arrow') heads.push(arrowHead(e.x1, e.y1, e.x2, e.y2, e.color, g));
       break;
@@ -61,12 +84,14 @@ function build(e, layer) {
     }
     case 'ellipse': {
       const r = el('ellipse', { cx: e.cx, cy: e.cy, rx: e.rx, ry: e.ry, ...strokeAttrs(e, 3) }, g);
+      if(sketch && e.fill && e.rx===e.ry) r.setAttribute('stroke','var(--lb-ink)');
       strokes.push(r);
       if (e.fill) fills.push([r, e.fill]);
       break;
     }
     case 'path': {
       const p = el('path', { d: e.d, ...strokeAttrs(e, e.soft ? 2 : 4) }, g);
+      if(sketch && e.highlight) p.setAttribute('stroke','var(--lb-paper)');
       strokes.push(p);
       if (e.fill) fills.push([p, e.fill]);
       break;
@@ -109,30 +134,70 @@ function build(e, layer) {
       } else inner.innerHTML = renderRich(e.text);
       html.appendChild(inner);
       fo.appendChild(html);
+      if(sketch) {
+        if (/^[OH]$/.test(e.text)) html.style.setProperty('--c','var(--lb-ink)');
+        if(e.type!=='formula') writing=handwriting(html,g,e);
+        if(!writing) {
+          inner.style.display='inline-block';
+          html=inner;
+        }
+      }
       // Size the box to its content so the section is only as tall as it needs to be.
-      fo.setAttribute('height', Math.ceil(html.offsetHeight || (e.size || 30) * 1.6) + 8);
+      fo.setAttribute('height', Math.ceil(fo.firstChild.offsetHeight || (e.size || 30) * 1.6) + 8);
       break;
     }
   }
+  // The wash follows the outline as a moving swath of ink.
+  const washes=[];
+  if(sketch) for(const [shape,color] of fills) {
+    const box=shape.getBBox();
+    const clip=el('clipPath',{id:'wash-'+(++washId)},g);
+    const brush=el('rect',{x:box.x-1,y:box.y-1,height:box.height+2,width:0},clip);
+    const wash=shape.cloneNode(false);
+    wash.removeAttribute('stroke-dasharray');
+    wash.setAttribute('stroke','none');
+    wash.setAttribute('clip-path','url(#'+clip.id+')');
+    const pastel = e.type==='ellipse' && e.rx===e.ry && ({blue:'#c5e6fc',red:'#ffd5cb',green:'#caedda'})[color];
+    wash.setAttribute('fill',paints[e.paint] || pastel || colorVar(color));
+    wash.setAttribute('fill-opacity',paints[e.paint] || pastel ? 1 : .15);
+    g.insertBefore(wash,shape);
+    washes.push({brush,width:box.width+2});
+  }
+  let previous;
   const set = p => {
     if (reduceMotion()) p = p > 0 ? 1 : 0;
-    for (const s of strokes) s.setAttribute('stroke-dashoffset', 1 - p);
+    if(previous===p) return;
+    previous=p;
+    if(sketch) {
+      g.style.visibility=p?'visible':'hidden';
+      if(arrowTip) {
+        arrowTip.style.visibility=p>.8?'visible':'hidden';
+        arrowTip.setAttribute('stroke-dashoffset',Math.min(1,(1-p)*5));
+      }
+      for(const {brush,width} of washes) brush.setAttribute('width',width*Math.max(0,(p-.7)/.3));
+    }
+
+    for (const s of strokes) s.setAttribute('stroke-dashoffset', 1 - Math.min(1,p/(arrowTip ? .8 : washes.length ? .73 : 1)));
     for (const h of heads) h.setAttribute('opacity', p >= 0.95 ? 1 : 0);
-    for (const [n, c] of fills) {
+    if(!sketch) for (const [n, c] of fills) {
       n.setAttribute('fill', colorVar(c));
       n.setAttribute('fill-opacity', Math.max(0, (p - 0.6) / 0.4) * (e.soft ? 0.22 : 0.18));
     }
     if (grow) grow.setAttribute('r', 8 * Math.min(1, p * 1.3));
-    if (html) {
+    if(writing) writing.set(p);
+    else if (html) {
       html.style.opacity = p > 0 ? 1 : 0;
       html.style.clipPath = p >= 1 ? 'none' : `inset(-30% ${100 - p * 100}% -30% -5%)`;
     }
   };
   set(0);
-  return { g, set };
+  return { g, set, target:writing?.target, edge:writing?.edge };
 }
 
+let washId=0;
 export function createBoard(root) {
+  const sketch=root.classList.contains('lb-sketch');
+  const guide=sketch ? createGuide(root) : null;
   const all = new Map(); // element id -> { b, section }, latest wins
 
   // A new section inserted after `after` (or at the end of the board).
@@ -160,6 +225,30 @@ export function createBoard(root) {
       return { d, b, started: false };
     });
     fit(section);
+    if(sketch) {
+      // Diagrams can name an explicit focus. On a question or a hook without
+      // a vocabulary term, point at the question itself.
+      for (const {b,d} of items) if(d.el.focus) {
+        const box=b.g.getBBox();
+        b.target=b.edge || {x:box.x,y:box.y+box.height/2,w:box.width};
+      }
+      const question=items.find(({d,b})=>b.edge && d.el.text?.endsWith('?'));
+      if(question) question.b.target=question.b.edge;
+      if(!items.some(it=>it.b.target)) {
+        const summary=items.findLast(({b})=>b.edge?.w>145);
+        if(summary) summary.b.target=summary.b.edge;
+      }
+      const groups=new Map();
+      for(const item of items) {
+        const key=item.d.atWord;
+        if(!groups.has(key)) groups.set(key,[]);
+        groups.get(key).push(item);
+      }
+      for(const group of groups.values()) group.forEach((item,k)=>{
+        item.delay=k/(group.length+.6);
+        item.span=Math.min(1-item.delay,1.6/(group.length+.6));
+      });
+    }
     const fired = new Set();
 
     return {
@@ -170,8 +259,13 @@ export function createBoard(root) {
         for (const it of items) {
           const a = starts[it.d.atWord] ?? 0, z = it.d.untilWord < starts.length ? starts[it.d.untilWord] : end;
           const p = Math.max(0, Math.min(1, (t - a) / Math.max(1, z - a)));
-          it.b.set(p);
-          if (p > 0 && !it.started) { it.started = true; onDraw?.(it.b.g); }
+          const progress=sketch ? Math.min(1,Math.max(0,(p-it.delay)/it.span)) : p;
+          it.b.set(progress);
+          if(sketch && progress>=.8 && !it.pointed && it.b.target && !reduceMotion()) {
+            it.pointed=true;
+            guide.point(section,it.b.target);
+          }
+          if (progress > 0 && !it.started) { it.started = true; onDraw?.(it.b.g); }
         }
         (partCues || []).forEach((c, i) => {
           if (fired.has(i) || t < (starts[c.atWord] ?? 0)) return;
@@ -185,7 +279,7 @@ export function createBoard(root) {
         });
       },
       finish() { for (const it of items) { it.b.set(1); it.started = true; } },
-      reset() { for (const it of items) { it.b.set(0); it.started = false; } fired.clear(); },
+      reset() { guide?.hide(); for (const it of items) { it.pointed=false; it.b.set(0); it.started = false; } fired.clear(); },
     };
   }
 

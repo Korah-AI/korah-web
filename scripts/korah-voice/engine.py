@@ -86,7 +86,9 @@ class Korah:
             return ort.InferenceSession(str(HOME / (name + ".onnx")), opts, providers=providers)
 
         self.tokenizer = Tokenizer.from_file(str(HOME / "tokenizer.json"))
-        ref = Path(os.getenv("KORAH_REFERENCE", HOME / "ref.wav"))
+        profiles = (HOME / "calm-lesson.wav", HOME / "korah-designed.wav", HOME / "ref.wav")
+        default = next((profile for profile in profiles if profile.is_file()), profiles[-1])
+        ref = Path(os.getenv("KORAH_REFERENCE", default))
         x, rate = sf.read(ref, dtype="float32")
         if rate != RATE or x.ndim != 1 or not 5*RATE <= len(x) <= 20*RATE:
             raise ValueError("Provide a 5–20 second mono 24 kHz reference")

@@ -25,6 +25,14 @@ const pTicks = { ...tick('nucleic', 'P', 'pink'), ...tick('lipid', 'P', 'pink', 
 const complete = t => 10 * 2 ** (t / 2.5);
 const noP = t => 10 + 7 * (1 - Math.exp(-t / 3));
 
+// Same flasks shown again when DNA comes up in 1.6.
+function flask(x, id) {
+  return {
+    [id]: path(`M${x-26} 42 h52 q8 5 0 10 h-52 q-9 -5 0 -10 M${x-17} 52 v36 l-47 79 q-6 11 11 11 h106 q17 0 11 -11 l-47 -79 V52`,{color:'ink',width:3}),
+    [id+'water']: path(`M${x-32} 121 q32 -6 64 0 l27 48 h-118 Z`,{color:'blue',fill:'blue',width:2}),
+    [id+'plants']: path(Array.from({length:10},(_,i)=>`M${x-31+(i%5)*13} ${114+Math.floor(i/5)*8} a5 3 0 1 0 10 0 a5 3 0 1 0 -10 0`).join(' '),{color:'green',fill:'green',width:2}),
+  };
+}
 module.exports = {
   slug: '1-2-elements-of-life',
   unit: 1,
@@ -36,17 +44,18 @@ module.exports = {
   beats: [
     {
       id: 'hook', kind: 'teach', role: 'hook', title: 'Duckweed does not eat',
-      say: `[[water:6]][[fr1:6]][[fr2:6]][[fr3:6]][[fr4:6]][[roots:6]]Let's go back to the pond. Floating on top is a carpet of tiny plants called duckweed.
+      say: `[[water:6]][[fr1:6]][[fr2:6]][[fr3:6]][[fr4:6]][[roots:6]][[ripples:8]]Let's go back to the pond. Floating on top is a carpet of tiny plants called duckweed.
         [[d1:14]]Each one is only a few millimetres across, and in good conditions a patch of it can double in a few days.
         [[d2:14]]Every new frond is made of new molecules, millions of them, built from scratch.
         [[d3:12]]But duckweed doesn't eat anything. So where do all those atoms come from?`,
       draw: {
         water: path('M180 330 Q250 318 320 330 T460 330 T600 330 T740 330 T880 330 T1020 330', { color: 'blue', width: 4 }),
-        fr1: ellipse(470, 318, 60, 18, { color: 'green', fill: 'green' }),
+        fr1: ellipse(470, 318, 60, 18, { focus:true, color: 'green', fill: 'green' }),
         fr2: ellipse(565, 312, 48, 15, { color: 'green', fill: 'green' }),
         fr3: ellipse(720, 320, 64, 18, { color: 'green', fill: 'green' }),
         fr4: ellipse(810, 314, 44, 14, { color: 'green', fill: 'green' }),
-        roots: path('M470 336 L466 420 M565 327 L567 400 M720 338 L716 430 M810 328 L813 395', { color: 'green', width: 2 }),
+        ripples: path('M273 347 q45 -6 106 1 M361 375 q37 -4 59 0 M865 345 q64 -4 94 1 M748 386 q20 -4 42 0',{color:'blue',width:2}),
+        roots: path('M470 336 C462 363 482 383 466 420 M565 327 C578 353 556 382 567 400 M720 338 C710 370 730 391 716 430 M810 328 Q801 361 813 395 M418 319 Q462 310 510 316 M481 315 l-16 -9 M531 312 Q558 306 599 312 M668 321 Q718 311 766 318 M737 317 l-18 -9 M780 314 q29 -8 59 0', { color: 'green', width: 2 }),
         d1: text(600, 470, 'A patch of duckweed can double in a few days', { anchor: 'middle', color: 'green' }),
         d2: text(600, 540, 'Every new frond is made of new molecules', { anchor: 'middle' }),
         d3: label(600, 620, 'Where do the atoms come from?', { anchor: 'middle', color: 'amber' }),
@@ -55,7 +64,7 @@ module.exports = {
     {
       id: 'sources', kind: 'teach', role: 'idea', title: 'What the pond supplies',
       say: `[[sw:8]][[swl:8]]Start with what you already know. The water itself supplies hydrogen and oxygen.
-        [[sc:10]][[scl:10]]Carbon dioxide from the air dissolves in the pond, and that brings carbon.
+        [[sc:10]][[scl:10]]Duckweed takes in carbon dioxide from the air. Through photosynthesis, that carbon becomes part of a sugar.
         [[sn:10]][[snl:10]]Remember those nitrate ions washed in by the rain? They carry nitrogen.
         [[sp:6]][[spl:6]]Phosphate carries phosphorus, [[ss:6]][[ssl:6]]and sulfate carries sulfur.
         [[duck:12]][[dl:12]][[in:12]]Duckweed takes all of these in. Atoms from its environment become the plant.`,
@@ -114,9 +123,9 @@ module.exports = {
     {
       id: 'extras', kind: 'teach', role: 'idea', title: 'Nitrogen, phosphorus and sulfur', keep: true,
       say: `${mk(Object.keys(nTicks), 16)}Nitrogen goes into proteins, as part of every amino acid, and into nucleic acids, as part of their bases.
-        ${mk(Object.keys(sTicks), 14)}Sulfur is the odd one out. Of these four families, only proteins contain it.
+        ${mk(Object.keys(sTicks), 14)}Here's a useful clue. Two amino acids, cysteine and methionine, contain sulfur. So some proteins contain sulfur, too.
         ${mk(Object.keys(pTicks), 16)}Phosphorus goes into nucleic acids, and into phospholipids, the lipids that build cell membranes.
-        [[pnote:14]]And carbohydrates? Just carbon, hydrogen and oxygen. Nothing else.`,
+        [[pnote:14]]And the carbohydrates we're tracking here, glucose and starch? They contain carbon, hydrogen and oxygen.`,
       draw: {
         ...nTicks,
         ...sTicks,
@@ -139,35 +148,35 @@ module.exports = {
         answerIndex: 0,
       },
       reveal: {
-        say: `[[tr1:12]]Sulfur only goes into proteins, so that's where the label ends up.
-          [[tr2:20]]Scientists used exactly this trick, sulfur to tag protein and phosphorus to tag DNA, to work out which one carries genes. You'll meet that experiment later in the course.`,
+        say: `[[tr1:12]]Of these choices, proteins contain sulfur-bearing amino acids. That's where we'd look for the label.
+          [[tr2:26]]In an experiment with viruses, scientists used a similar trick, sulfur to tag protein and phosphorus to tag DNA, to work out which one carries genes. You'll meet that experiment later in the course.`,
         draw: {
-          tr1: label(600, 40, 'Sulfur: proteins only', { color: 'green', anchor: 'middle' }),
+          tr1: label(600, 40, 'Sulfur in cysteine and methionine', { color: 'green', anchor: 'middle' }),
           tr2: label(600, 110, 'S tags protein, P tags DNA', { color: 'muted', anchor: 'middle' }),
         },
       },
     },
     {
       id: 'experiment', kind: 'teach', role: 'example', title: 'Testing it: does duckweed need phosphate?',
-      say: `[[fa:12]][[fal:12]]How would you actually test whether duckweed needs phosphorus? Set up flasks of nutrient solution.
-        [[fb:10]][[fbl:10]]In half of them, leave out only the phosphate.
-        [[st:8]]Start every flask with ten fronds.
+      say: `[[fa:12]][[fawater:12]][[fal:14]]How would you actually test whether duckweed needs phosphorus? Set up flasks of nutrient solution.
+        [[fb:10]][[fbwater:10]][[fbl:10]]In half of them, leave out only the phosphate.
+        [[faplants:7]][[fbplants:7]][[st:8]]Start every flask with ten fronds.
         [[iv:14]]The thing you change on purpose, phosphate or no phosphate, is the independent variable.
         [[dv:12]]What you measure, the number of fronds, is the dependent variable.
         [[ct:14]]Light, temperature, volume and starting number all stay the same. Those are your constants.
         [[ctrl:12]]The complete solution is your control, the baseline you compare against.
         [[rep:14]]And you'd run five flasks of each, so one odd flask can't fool you.`,
       draw: {
-        fa: rect(220, 60, 300, 150, { color: 'blue', r: 10 }),
-        fal: label(370, 115, 'complete nutrients', { anchor: 'middle', size: 26, color: 'blue' }),
-        fb: rect(680, 60, 300, 150, { color: 'pink', r: 10 }),
-        fbl: label(830, 115, 'same, minus phosphate', { anchor: 'middle', size: 26, color: 'pink' }),
+        ...flask(370,'fa'),
+        fal: label(370, 187, 'complete nutrients', { anchor: 'middle', size: 26, color: 'blue' }),
+        ...flask(830,'fb'),
+        fbl: label(830, 187, 'same, minus phosphate', { anchor: 'middle', size: 26, color: 'pink' }),
         st: label(600, 240, 'Each flask starts with 10 fronds', { anchor: 'middle', size: 26, color: 'muted' }),
-        iv: text(100, 320, 'Independent variable: phosphate present or absent', { size: 26 }),
-        dv: text(100, 380, 'Dependent variable: number of fronds after 10 days', { size: 26 }),
-        ct: text(100, 440, 'Constants: light, temperature, volume, starting fronds', { size: 26 }),
-        ctrl: text(100, 500, 'Control: the complete solution', { size: 26, color: 'blue' }),
-        rep: text(100, 560, 'Replication: 5 flasks of each', { size: 26, color: 'teal' }),
+        iv: text(252, 320, 'Independent variable: phosphate present or absent', { size: 26 }),
+        dv: text(252, 380, 'Dependent variable: number of fronds after 10 days', { size: 26 }),
+        ct: text(252, 440, 'Constants: light, temperature, volume, starting fronds', { size: 26 }),
+        ctrl: text(252, 500, 'Control: the complete solution', { size: 26, color: 'blue' }),
+        rep: text(252, 560, 'Replication: 5 flasks of each', { size: 26, color: 'teal' }),
       },
     },
     {
@@ -215,23 +224,23 @@ module.exports = {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: phosphorus means DNA', dx: 231,
       say: `[[m0:16]]Here's a shortcut that goes wrong: if a molecule contains phosphorus, it must be DNA.
         [[m1:18]]You can see why people think it. Phosphorus is the classic DNA tag. But RNA has phosphorus too, and so do phospholipids.
-        [[m2:16]]Nitrogen has the same problem. Finding nitrogen tells you protein or nucleic acid, but not which one.
-        [[m3:12]]Only sulfur points to a single family here. Sulfur means protein.`,
+        [[m2:16]]Nitrogen has the same problem. Both proteins and nucleic acids contain nitrogen. That clue alone can't tell them apart.
+        [[m3:12]]In these examples, sulfur points to proteins. Remember cysteine and methionine?`,
       draw: {
         m0: text(80, 60, 'Mistake: "phosphorus means DNA"', { color: 'red', weight: 700, size: 34 }),
         m1: text(100, 160, 'Phosphorus: DNA, RNA and phospholipids', { size: 28, color: 'pink' }),
         m2: text(100, 250, 'Nitrogen: proteins and nucleic acids', { size: 28, color: 'teal' }),
-        m3: label(100, 350, 'Sulfur: proteins only', { color: 'green' }),
+        m3: label(100, 350, 'Sulfur in cysteine and methionine', { color: 'green' }),
       },
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 184,
       say: `[[x0:16]]Element questions on the exam usually come down to one move: match each element to the molecules that contain it.
         [[x1:10]]Carbon, hydrogen and oxygen are in all four families.
-        [[x2:8]]Nitrogen means proteins or nucleic acids.
+        [[x2:8]]Look for nitrogen in amino acids and nucleotide bases.
         [[x3:8]]Phosphorus means nucleic acids or phospholipids.
-        [[x4:6]]Sulfur means proteins.
-        [[x5:18]]And when a question says describe, name the element and the molecule it ends up in. Writing nutrients won't earn the point.`,
+        [[x4:6]]Look for sulfur in certain amino acids.
+        [[x5:18]]And when a question says describe, name the element and the molecule it ends up in. Which nutrient, and what can the cell build with it?`,
       draw: {
         x0: text(80, 60, 'AP exam: match element to molecule', { color: 'amber', weight: 700, size: 34 }),
         x1: text(100, 150, 'C, H, O: all four families', { size: 28 }),

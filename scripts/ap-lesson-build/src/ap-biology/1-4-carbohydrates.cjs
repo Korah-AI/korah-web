@@ -55,16 +55,17 @@ module.exports = {
     {
       id: 'hook', kind: 'teach', role: 'hook', title: 'Same glucose, different jobs',
       say: `[[st:10]][[stl:10]]Remember the puzzle from last time? The duckweed stores food as starch, a chain of glucose.
-        [[c1:6]][[c2:6]][[c3:6]][[cel:6]]Its cell walls are made of cellulose. Also a chain of glucose.
-        [[q1:12]]Both were built by exactly the same reaction, dehydration synthesis.
+        [[c1:6]][[c2:6]][[c3:6]][[cel:6]][[links:10]]Its cell walls are made of cellulose. Also a chain of glucose.
+        [[q1:12]]We can model both chains using dehydration synthesis. But look at how the glucose units connect.
         [[q2:14]]Yet you can digest starch, while cellulose passes straight through you.
         [[q3:10]]So what's actually different about them?`,
       draw: {
-        st: path(chainPath(starchHook, seq(5), 24), { color: 'green', width: 3 }),
+        st: path(chainPath(starchHook, seq(5), 24), { color: 'green', fill:'green',width: 3,focus:true }),
         stl: label(380, 180, 'starch: stored food', { anchor: 'middle', size: 26, color: 'green' }),
         c1: path(chainPath(cellRows[0], seq(5), 24), { color: 'teal', width: 3 }),
         c2: path(chainPath(cellRows[1], seq(5), 24), { color: 'teal', width: 3 }),
         c3: path(chainPath(cellRows[2], seq(5), 24), { color: 'teal', width: 3 }),
+        links: path(cellRows[0].map(([x]) => `M${x} 119 v3 m0 6 v3 M${x} 189 v3 m0 6 v3`).join(' '), {color:'blue',width:3}),
         cel: label(860, 280, 'cellulose: cell wall', { anchor: 'middle', size: 26, color: 'teal' }),
         q1: text(600, 360, 'Both built by dehydration synthesis', { anchor: 'middle' }),
         q2: text(600, 430, 'You digest starch. Cellulose passes through you.', { anchor: 'middle', color: 'blue' }),
@@ -74,7 +75,7 @@ module.exports = {
     {
       id: 'sugars', kind: 'teach', role: 'idea', title: 'Monosaccharides and polysaccharides',
       say: `[[g:8]][[gl:8]]Start with the monomer. Glucose is a simple sugar, a monosaccharide.
-        [[gf:16]]Its formula is {C six H twelve O six|$\\mathrm{C_6H_{12}O_6}$}. Just carbon, hydrogen and oxygen, like every carbohydrate.
+        [[gf:16]]Its formula is {C six H twelve O six|$\\mathrm{C_6H_{12}O_6}$}. See those three elements? Carbon, hydrogen and oxygen.
         [[others:12]]Fructose, the sugar in fruit, is another monosaccharide.
         [[poly:8]][[polyl:8]]Link many monosaccharides with covalent bonds, and you get a polysaccharide, a complex carbohydrate.
         [[what:18]]Starch, glycogen and cellulose are all polysaccharides made of glucose. What makes them different is how the chain is put together.`,
@@ -105,7 +106,7 @@ module.exports = {
     },
     {
       id: 'check-ends', kind: 'check', role: 'idea', title: 'Predict: which releases glucose faster?',
-      say: `[[eq:26]]Here's a prediction. The enzymes that release stored glucose can only snip units off the end of a chain. Which shape lets the cell release glucose faster?`,
+      say: `[[eq:26]]Try a prediction. Imagine an enzyme that removes one glucose unit at a time from a chain end. Which shape lets the cell release glucose faster?`,
       draw: { eq: label(600, 60, 'Enzymes snip glucose off chain ends. Which is faster?', { size: 32, anchor: 'middle' }) },
       answer: {
         mode: 'choice',
@@ -118,10 +119,10 @@ module.exports = {
         answerIndex: 0,
       },
       reveal: {
-        say: `[[er1:16]]More ends means more enzymes snipping off glucose at the same time, by hydrolysis.
+        say: `[[er1:16]]More branch ends give more enzymes a place to work at the same time.
           [[er2:12]]So branched storage polymers can release glucose quickly when it's needed.`,
         draw: {
-          er1: label(600, 40, 'More ends: more hydrolysis at once', { color: 'green', anchor: 'middle' }),
+          er1: label(600, 40, 'More ends let more enzymes work at once', { color: 'green', anchor: 'middle' }),
           er2: label(600, 110, 'Branched: fast glucose release', { color: 'blue', anchor: 'middle' }),
         },
       },
@@ -129,13 +130,13 @@ module.exports = {
     {
       id: 'storage', kind: 'teach', role: 'example', title: 'Starch and glycogen: stored glucose', dx: 127,
       say: `[[s0:16]]Now the real molecules. Plants store glucose as starch, inside their cells. Our duckweed is packed with it.
-        [[s1:16]]Starch is a mix of mostly linear, coiled chains, with some branched ones.
+        [[s1:16]]Starch usually contains two polymers. Amylose is mostly unbranched and coils up. Amylopectin has branches.
         [[g0:16]]Animals store glucose as glycogen, mainly in the liver and the muscles. And glycogen is very highly branched.
         [[g1:18]]Think about a runner at the start of a sprint. The muscles suddenly need glucose, fast.
-        [[g2:18]]All those branch ends let enzymes hydrolyze glucose off glycogen in a hurry. The shape fits the job.`,
+        [[g2:18]]Each branch gives enzymes another end to work on. They release most units as glucose one phosphate, which muscle can use for fuel.`,
       draw: {
         s0: text(100, 60, 'Starch: plants store glucose', { size: 32, weight: 700, color: 'green' }),
-        s1: text(120, 130, 'mostly linear, coiled chains, some branching', { size: 26 }),
+        s1: text(120, 130, 'amylose coils, amylopectin branches', { size: 26 }),
         g0: text(100, 230, 'Glycogen: animals store glucose (liver, muscles)', { size: 32, weight: 700, color: 'amber' }),
         g1: text(120, 300, 'very highly branched', { size: 26 }),
         g2: text(120, 370, 'Many ends: glucose released fast when muscles need it', { size: 26, color: 'blue', w: 860 }),
@@ -156,13 +157,13 @@ module.exports = {
         answerIndex: 0,
       },
       reveal: {
-        say: `[[rr1:18]]Glycogen. Its many branch ends let the muscle hydrolyze glucose off quickly, right when the sprint starts.`,
+        say: `[[rr1:18]]Glycogen. Its many branch ends let enzymes release fuel quickly, right when the sprint starts.`,
         draw: { rr1: label(600, 40, 'Glycogen: highly branched, fast glucose', { color: 'green', anchor: 'middle' }) },
       },
     },
     {
       id: 'cellulose', kind: 'teach', role: 'idea', title: 'Cellulose: glucose built for strength',
-      say: `${mk(['f1', 'f2', 'f3'], 14)}Now cellulose. Its glucose units are linked in a slightly different orientation, so each chain comes out perfectly straight and unbranched.
+      say: `${mk(['f1', 'f2', 'f3'], 14)}Now cellulose. Starch has alpha linkages. Cellulose has beta linkages. That change flips every other glucose unit and gives you a straight, unbranched chain.
         [[hb:14]]Straight chains can lie right alongside each other, and they hydrogen bond to their neighbours, chain to chain.
         [[fibre:14]]Thousands of those weak bonds add up to tough fibres. That's what makes a cell wall strong.
         [[digest:20]]And the enzymes that break starch don't fit cellulose's bonds. Your body doesn't make one that does, so cellulose passes through you as fibre.
@@ -184,10 +185,10 @@ module.exports = {
         [[m2:16]]In fact, cellulose is the most abundant organic molecule on Earth. Every plant cell wall is built from it.
         [[m3:12]]So when you describe a carbohydrate, say whether its job is storage or structure.`,
       draw: {
-        m0: text(80, 60, 'Mistake: "carbohydrates are just fuel"', { color: 'red', weight: 700, size: 34 }),
-        m1: text(100, 160, 'Starch, glycogen: storage', { size: 28, color: 'green' }),
-        m2: text(100, 240, 'Cellulose: structure, in every plant cell wall', { size: 28, color: 'teal' }),
-        m3: label(100, 340, 'Say storage or structure', { color: 'amber' }),
+        m0: text(170, 60, 'Mistake: "carbohydrates are just fuel"', { color: 'red', weight: 700, size: 34 }),
+        m1: text(190, 160, 'Starch, glycogen: storage', { size: 28, color: 'green' }),
+        m2: text(190, 240, 'Cellulose: structure, in every plant cell wall', { size: 28, color: 'teal' }),
+        m3: label(190, 340, 'Say storage or structure', { color: 'amber' }),
       },
     },
     {
@@ -218,7 +219,7 @@ module.exports = {
       say: `[[x0:12]]For carbohydrates, the exam wants structure tied to function.
         [[x1:12]]Know the monomer, a monosaccharide, and how the chain is built, linear or branched.
         [[x2:18]]Then explain why that shape fits the job. Branched for fast release, straight and bonded for strength.
-        [[x3:18]]You won't need to draw exact molecular structures. But you do need to explain what a change in shape would do.`,
+        [[x3:18]]Try covering the labels on the diagram. Could you still tell which polymer makes a good cell wall? Explain how you know.`,
       draw: {
         x0: text(80, 60, 'AP exam: structure → function', { color: 'amber', weight: 700, size: 34 }),
         x1: text(100, 150, 'Monomer: monosaccharide. Chain: linear or branched.', { size: 28 }),
@@ -233,8 +234,8 @@ module.exports = {
       answer: {
         mode: 'choice',
         options: [
-          { text: 'They would release glucose more slowly, because there are fewer chain ends to hydrolyze from' },
-          { text: 'They would release glucose faster, because the chains are longer', misconception: 'Longer chains with fewer branches mean fewer ends. Enzymes work only at the ends.' },
+          { text: 'They would release glucose more slowly, because there are fewer branch ends for enzymes to work on' },
+          { text: 'They would release glucose faster, because the chains are longer', misconception: 'Longer chains with fewer branches mean fewer ends. Think about the enzymes working at those ends.' },
           { text: 'No change, because the glycogen still contains the same glucose', misconception: 'The glucose is all still there, but how fast it can be released depends on shape. What does fewer branches do to the number of ends?' },
           { text: 'The glycogen would become cellulose and could not be broken down', misconception: 'Cellulose differs in how its glucose units are linked, not just in branching. Fewer branches makes slower glycogen, not cellulose.' },
         ],

@@ -1,4 +1,4 @@
-const { text, math, label, arrow, rect, ellipse, line } = require('../helpers.cjs');
+const { text, math, label, arrow, rect, ellipse, line, path } = require('../helpers.cjs');
 
 // The pond again (see ../../BIOLOGY-UNIT-1.md). 1.2 ended with two questions:
 // how does duckweed join small molecules into big ones, and how does a pond snail
@@ -29,17 +29,18 @@ module.exports = {
   ],
   beats: [
     {
-      id: 'hook', kind: 'teach', role: 'hook', title: 'A snail eats the duckweed',
-      say: `[[poly:12]]There's a snail in our pond, slowly grazing on the duckweed. Inside the duckweed are long chains like this one, made of sugar.
+      id: 'hook', kind: 'teach', role: 'hook', title: 'A snail eats the duckweed', dx: 70,
+      say: `[[snail:10]]There's a snail in our pond, slowly grazing on the duckweed. [[poly:12]]Inside the duckweed are long chains like this one, made of sugar.
         [[down:10]][[downl:10]]The snail's gut chops those chains into single sugar units it can absorb.
         [[mono:8]]Here are the pieces.
         [[up:12]][[upl:12]]Meanwhile the duckweed is doing the opposite, joining sugar units into new chains to store.
         [[q:16]]Same pieces, two directions. So what actually happens at the point where two units join or come apart?`,
       draw: {
-        poly: rect(300, 70, 600, 90, { color: 'green', r: 12 }),
+        snail: path('M183 132 C162 79 245 65 244 117 C244 145 197 141 198 114 C199 92 230 100 222 118 Q217 125 211 117 M178 130 Q155 150 131 150 Q275 162 273 140 Q270 119 256 129 L239 137 M255 129 l-7 -21 m20 20 l7 -19 M246 106 l2 1 M275 107 l2 1', {color:'ink',width:3}),
+        poly: path(Array.from({length:6},(_,i)=>`M${335+100*i} 115 l18 -31 h36 l18 31 -18 31 h-36 Z`+(i<5?' m72 0 h28':'')).join(' '), {color:'green',fill:'green',focus:true}),
         down: arrow(520, 180, 520, 320, { color: 'red' }),
         downl: label(300, 235, 'snail digests', { size: 26, color: 'red' }),
-        mono: ellipse(600, 390, 300, 50, { color: 'green' }),
+        mono: path(Array.from({length:6},(_,i)=>`M${284+112*i} ${390+(i%2?9:-9)} l18 -31 h36 l18 31 -18 31 h-36 Z`).join(' '), {color:'green',fill:'green'}),
         up: arrow(680, 320, 680, 180, { color: 'blue' }),
         upl: label(720, 235, 'duckweed builds', { size: 26, color: 'blue' }),
         q: text(600, 490, 'What happens where two units join, or split?', { anchor: 'middle', color: 'amber' }),
@@ -47,19 +48,19 @@ module.exports = {
     },
     {
       id: 'terms', kind: 'teach', role: 'idea', title: 'Monomers and polymers',
-      say: `[[t0:14]]Biologists have names for this. A single unit is a monomer. A long chain of them is a polymer.
+      say: `[[t0:14]]Let's give those pieces names. A single unit is a monomer. A long chain of them is a polymer.
         [[t1:14]]Glucose is a monomer. Link lots of glucose together and you get polymers like starch.
         [[t2:10]]Amino acids are the monomers that build proteins.
         [[t3:12]]And nucleotides are the monomers that build nucleic acids, DNA and RNA.
         [[t4:22]]Fats are built with the same kind of reaction you're about to see, from glycerol and fatty acids, but they aren't long repeating chains.
         [[t5:12]]Big molecules like these are called macromolecules. Macro just means large.`,
       draw: {
-        t0: text(100, 60, 'monomer: one unit     polymer: a chain of them', { size: 30, weight: 700, color: 'blue' }),
-        t1: text(120, 150, 'glucose → starch, cellulose, glycogen', { size: 28, color: 'green' }),
-        t2: text(120, 220, 'amino acids → proteins', { size: 28, color: 'pink' }),
-        t3: text(120, 290, 'nucleotides → nucleic acids (DNA, RNA)', { size: 28, color: 'teal' }),
-        t4: text(120, 370, 'fats: glycerol + fatty acids, joined the same way, but not a repeating chain', { size: 26, color: 'amber', w: 900 }),
-        t5: label(120, 480, 'macromolecule = large biological molecule', { color: 'muted' }),
+        t0: text(170, 60, 'monomer: one unit     polymer: a chain of them', { size: 30, weight: 700, color: 'blue' }),
+        t1: text(190, 150, 'glucose → starch, cellulose, glycogen', { size: 28, color: 'green' }),
+        t2: text(190, 220, 'amino acids → proteins', { size: 28, color: 'pink' }),
+        t3: text(190, 290, 'nucleotides → nucleic acids (DNA, RNA)', { size: 28, color: 'teal' }),
+        t4: text(190, 370, 'fats: glycerol + fatty acids, joined the same way, but not a repeating chain', { size: 26, color: 'amber', w: 900 }),
+        t5: label(190, 480, 'macromolecule = large biological molecule', { color: 'muted' }),
       },
     },
     {
@@ -86,7 +87,7 @@ module.exports = {
       },
       reveal: {
         say: `[[pr1:14]]One oxygen and two hydrogens. That's a water molecule.
-          [[pr2:12]]So every time two monomers join, a water molecule is released.`,
+          [[pr2:12]]In this model, joining the two monomers releases one water molecule.`,
         draw: {
           pr1: math(600, 40, '\\mathrm{OH + H \\to H_2O}', { size: 40, color: 'green', anchor: 'middle' }),
           pr2: label(600, 140, 'Each new bond releases one water', { color: 'blue', anchor: 'middle' }),
@@ -97,7 +98,7 @@ module.exports = {
       id: 'dehydration', kind: 'teach', role: 'idea', title: 'Dehydration synthesis',
       say: `${mk(['da', 'dal', 'doh', 'db', 'dbl', 'dh'], 12)}Let's watch it happen. A hydroxyl group, O H, comes off one monomer, and a hydrogen comes off the other.
         [[rm:12]][[out:12]][[wat:12]]Those leave together as a water molecule.
-        ${mk(['p1', 'p1l', 'p2', 'p2l', 'bondm'], 16)}The two monomers are left with free bonding spots, so they join by a new covalent bond.
+        ${mk(['p1', 'p1l', 'p2', 'p2l', 'bondm'], 16)}As those groups leave, a new covalent bond forms between the two monomers. Follow that line.
         [[name:16]]Because a water is lost, it's called dehydration synthesis. Dehydration, losing water. Synthesis, building something.`,
       draw: {
         da: block(160, 120, 'blue'),
@@ -183,7 +184,7 @@ module.exports = {
         [[l2:8]][[r2:8]]One forms a covalent bond. The other breaks one.
         [[l3:10]][[r3:10]]One builds polymers from monomers. The other breaks polymers back into monomers.
         [[l4:10]][[r4:10]]In our pond, the duckweed storing starch, and the snail digesting it.
-        [[mirror:12]]They're exact reverses of each other, and every family of macromolecule uses both.`,
+        [[mirror:12]]In this simplified model, the two reactions are exact opposites. Track the water and you'll see why.`,
       draw: {
         l0: label(150, 60, 'Dehydration synthesis', { size: 32, color: 'blue' }),
         r0: label(650, 60, 'Hydrolysis', { size: 32, color: 'teal' }),
@@ -265,11 +266,11 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 130,
-      say: `[[x0:14]]The exam loves to show you a reaction diagram and ask what's happening. Find the water first.
+      say: `[[x0:14]]When a diagram shows two subunits joining or splitting, where should you look? Find the water first.
         [[x1:10]]Water on the reactant side? Hydrolysis. A bond is being broken.
         [[x2:12]]Water on the product side? Dehydration synthesis. A bond is being formed.
         [[x3:16]]And if you're asked how many waters, count the bonds, not the monomers.
-        [[x4:16]]When you describe either reaction, say where the H and the OH go. That detail is what earns the point.`,
+        [[x4:16]]When you describe either reaction, say where the H and the OH go. That shows how you know which reaction occurred.`,
       draw: {
         x0: text(80, 60, 'AP exam: find the water first', { color: 'amber', weight: 700, size: 34 }),
         x1: text(100, 150, 'Water in (reactant): hydrolysis, bond broken', { size: 28, color: 'teal' }),
@@ -280,7 +281,7 @@ module.exports = {
     },
     {
       id: 'recap', kind: 'teach', role: 'recap', title: 'Recap, and a puzzle about glucose', dx: 120,
-      say: `[[s1:16]]Macromolecules are polymers built from monomers, joined by covalent bonds.
+      say: `[[s1:16]]Many macromolecules are polymers. Their monomers are joined by covalent bonds. Remember the exception? Fats aren't polymers.
         [[s2:18]]Dehydration synthesis removes an H from one monomer and an OH from the other, releasing water and forming a bond.
         [[s3:16]]Hydrolysis adds water across a bond, putting an H on one side and an OH on the other, and breaking it.
         [[s4:22]]Now here's a puzzle. The duckweed's starch is a chain of glucose. Its cell walls are made of cellulose, and that's a chain of glucose too.
