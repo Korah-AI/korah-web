@@ -23,18 +23,10 @@ Korah is a web study platform for SAT and AP prep, AI tutoring, and college plan
 
 ## Local development
 
-Use **Node.js 24** from the repository root. Run the existing preview server to see the SAT question player with recorded data.
+Korah is mostly vanilla HTML, CSS, and JavaScript. Clone the repository, edit the files, and push your changes. No runtime or build step is needed.
 
 ```sh
-node korah-bot/tests/serve-content-preview.js
-```
-
-Open the [SAT question preview](http://127.0.0.1:8766/korah-bot/sat/questions.html) or the [landing page](http://127.0.0.1:8766/korah-bot/index.html). The preview covers the SAT question list and detail APIs using fixtures. Use the project's Vercel environment to exercise features that depend on deployed APIs or Firebase sign-in.
-
-Run the app test suite from the repository root.
-
-```sh
-npm --prefix korah-bot test
+git clone https://github.com/Korah-AI/korah-web.git
 ```
 
 ## Project layout
@@ -65,15 +57,8 @@ Keep existing route names stable when editing their handlers. Set `GEMINI_API_KE
 
 ## Repo map
 
-`graphify-out/` holds a knowledge graph of the repo (files, functions, imports, doc links), built with [Graphify](https://github.com/Graphify-Labs/graphify). The folder is gitignored, so each machine builds its own.
+`graphify-out/` is a knowledge graph of the repo (files, functions, imports, doc links) built with [Graphify](https://github.com/Graphify-Labs/graphify). The maintainer builds it and commits it, so you don't need to install or run Graphify.
 
-```sh
-brew install uv                # once
-uv tool install graphifyy      # the CLI (note the double y)
-graphify install               # registers the /graphify skill for Claude Code
-graphify update .              # build or refresh the graph from code, no LLM needed
-```
-
-Query it instead of grepping, for example `graphify query "how does the SAT player load questions"` or `graphify explain "sidebar-loader.js"`. Open `graphify-out/graph.html` for the interactive view and read `graphify-out/GRAPH_REPORT.md` for the main hubs. In Claude Code, `/graphify .` also pulls in docs and images. Rerun `graphify update .` after moving files.
+Open `graphify-out/graph.html` for the interactive view, or read `graphify-out/GRAPH_REPORT.md` for the main hubs and how files connect.
 
 [Earlier development notes and roadmap](https://github.com/Korah-AI/korah-web/blob/ae5644efe6221a13d17b7496e4367d2f0ed3b833/README.md) · [Back to top](#korah-web)
