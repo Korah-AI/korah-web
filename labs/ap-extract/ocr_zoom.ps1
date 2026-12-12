@@ -9,7 +9,7 @@ function Await($WinRtTask, $ResultType) {
   $netTask.Wait(-1) | Out-Null
   $netTask.Result
 }
-$path = 'C:\devbushi\korah-internship\korah-bot\ap\dev\extract\dl\q2_formula_strip2.png'
+$path = 'C:\devbushi\korah-internship\labs\ap-extract\dl\q2_radical_zoom.png'
 $file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($path)) ([Windows.Storage.StorageFile])
 $stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
 $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])

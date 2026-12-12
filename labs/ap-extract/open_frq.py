@@ -1,8 +1,8 @@
 ﻿# -*- coding: utf-8 -*-
 import io
 import pymupdf
-out = io.open(r"C:\devbushi\korah-internship\korah-bot\ap\dev\extract\frq26-text.txt", "w", encoding="utf-8")
-path = r"C:\devbushi\korah-internship\korah-bot\ap\dev\extract\dl\ap26-frq-calculus-ab.pdf"
+out = io.open(r"C:\devbushi\korah-internship\labs\ap-extract\frq26-text.txt", "w", encoding="utf-8")
+path = r"C:\devbushi\korah-internship\labs\ap-extract\dl\ap26-frq-calculus-ab.pdf"
 doc = None
 for pw in ("", " ", "abc", "1234", "password"):
     try:

@@ -51,6 +51,6 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'verify':
         verify()
     else:
-        pdf = sys.argv[1] if len(sys.argv) > 1 else r'..\..\data\ap-calculus-ab\calc-data\ap26-scoreguide-calculus-ab.pdf'
+        pdf = sys.argv[1] if len(sys.argv) > 1 else r'..\..\korah-bot\ap\data\ap-calculus-ab\calc-data\ap26-scoreguide-calculus-ab.pdf'
         out = sys.argv[2] if len(sys.argv) > 2 else 'ap26-scoreguide-text.txt'
         extract(pdf, out)

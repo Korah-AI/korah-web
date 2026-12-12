@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FRQS_JSON = os.path.join(HERE, '..', '..', 'data', 'ap-calculus-ab', 'frqs.json')
+FRQS_JSON = os.path.join(HERE, '..', '..', 'korah-bot', 'ap', 'data', 'ap-calculus-ab', 'frqs.json')
 MODEL = 'gemini-2.5-flash'
 CATEGORIES = ["integral-setup", "evaluation", "interpretation", "justification", "units", "notation"]
 

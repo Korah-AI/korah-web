@@ -9,7 +9,7 @@ except Exception as e:
 doc = pymupdf.open(r"C:\devbushi\korah-internship\korah-bot\ap\data\ap-calculus-ab\calc-data\ap26-scoreguide-calculus-ab.pdf")
 page = doc[5]
 rd = page.get_text("rawdict")
-out = io.open(r"C:\devbushi\korah-internship\korah-bot\ap\dev\extract\rawdict6.txt", "w", encoding="utf-8")
+out = io.open(r"C:\devbushi\korah-internship\labs\ap-extract\rawdict6.txt", "w", encoding="utf-8")
 target = None
 for b in rd["blocks"]:
     for l in b.get("lines", []):

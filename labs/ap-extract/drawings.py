@@ -1,7 +1,7 @@
 ﻿# -*- coding: utf-8 -*-
 import io
 import pymupdf
-out = io.open(r"C:\devbushi\korah-internship\korah-bot\ap\dev\extract\drawings6.txt", "w", encoding="utf-8")
+out = io.open(r"C:\devbushi\korah-internship\labs\ap-extract\drawings6.txt", "w", encoding="utf-8")
 doc = pymupdf.open(r"C:\devbushi\korah-internship\korah-bot\ap\data\ap-calculus-ab\calc-data\ap26-scoreguide-calculus-ab.pdf")
 page = doc[5]
 draws = page.get_drawings()

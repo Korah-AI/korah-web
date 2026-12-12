@@ -1,7 +1,7 @@
 ﻿# -*- coding: utf-8 -*-
 import pymupdf
 for n in (23, 24):
-    p = r"C:\devbushi\korah-internship\korah-bot\ap\dev\extract\dl\q6_page%d.png" % n
+    p = r"C:\devbushi\korah-internship\labs\ap-extract\dl\q6_page%d.png" % n
     pix = pymupdf.Pixmap(p)
     px = pix.samples
     import statistics

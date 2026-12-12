@@ -95,7 +95,7 @@ test("reports duplicate ids and an answer outside the choice keys", () => {
 
 test("reports missing assets and incomplete curves", () => {
   const exam = validExam();
-  exam.parts[0].questions[0].assets = [{ path: "../../../assets/calc-ab/mock-1/missing.svg", alt: "Graph" }];
+  exam.parts[0].questions[0].assets = [{ path: "../../assets/calc-ab/mock-1/missing.svg", alt: "Graph" }];
   exam.curve = [{ rawMin: 1, apScore: 1 }];
   const messages = validateFixture(exam).errors.join("\n");
   assert.match(messages, /asset file not found/);
