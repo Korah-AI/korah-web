@@ -17,6 +17,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { parseSay, estimateTiming, validateLesson, segmentsOf, FORMAT_VERSION } = require('../../korah-bot/ap/js/lesson-format.js');
 
+const { choiceSpeech } = require('../../korah-bot/ap/js/lesson-speech.js');
 const SRC = path.join(__dirname, 'src');
 const DATA = path.join(__dirname, '../../korah-bot/ap/data');
 const MARKER = /\[\[(>)?([a-z0-9-]+)(?::(\d+))?\]\]/g;
@@ -154,6 +155,14 @@ function compileLesson(src, old) {
     const { say, draw, reveal, dx, ...meta } = b;
     const out = { ...meta, ...compilePart(b, axes, where, oldAudio[b.id]) };
     if (b.kind === 'check') out.reveal = compilePart(b.reveal, axes, where + '.reveal', oldAudio[b.id + ':reveal']);
+    if (b.answer?.mode === 'choice') {
+      const prior = old?.beats.find(item => item.id === b.id)?.answer?.options;
+      out.answer = { ...b.answer, options: b.answer.options.map((option, k) => {
+        const audio = prior?.[k]?.audio;
+        return audio?.url && option.misconception && audio.textHash === textHash(choiceSpeech(option))
+          ? { ...option, audio } : option;
+      }) };
+    }
     return out;
   });
   const { beats: _b, ...head } = src;

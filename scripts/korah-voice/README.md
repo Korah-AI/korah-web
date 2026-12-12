@@ -1,0 +1,51 @@
+# Korah voice
+
+Korah runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX) with a private 24 kHz voice reference. The reference and weights are local. The audition in `voice-auditions/Korah.wav` includes manual editing. New speech has automatic cleanup, loudness control, pause trimming and phrasing, so individual takes vary.
+
+## Run locally
+
+From the repository root on the configured Windows laptop, run the following command in PowerShell. Keep the process running during narration.
+
+```powershell
+./scripts/korah-voice/start.ps1
+```
+
+The worker listens on loopback port 43171. Check `http://127.0.0.1:43171/health` for the loaded profile ID. It warms up on startup. The first generation can take several minutes on a cold GPU. The next requests share the loaded model. Start only one worker per port. Ctrl+C stops a foreground worker.
+
+The AP lesson API connects to that address by default outside Vercel. For a local server setting VERCEL, explicitly set KORAH_VOICE_URL to the loopback URL. Use the existing application server for /api/ap/lesson. A static web server alone plays the saved clips but cannot generate replies. The Gemini API key is used by the lesson server for tutoring and grading only.
+
+## Generate or verify clips
+
+Use Node 24 with the root npm dependencies installed. Keep the worker running. Example commands follow.
+
+```sh
+node scripts/ap-lesson-build/voice.cjs ap-calculus-ab 1-1-change-at-an-instant
+node scripts/ap-lesson-build/voice.cjs ap-calculus-ab 1-2-defining-limits --part=hook
+node scripts/ap-lesson-build/voice.cjs ap-biology
+node scripts/ap-lesson-build/check-voice.mjs
+node scripts/ap-lesson-build/check-korah-live.mjs
+node scripts/ap-lesson-build/check-layout.cjs
+```
+
+The compiler reads authored sources and saves MP3s and metadata alongside each published lesson. It writes progress after each clip and skips unchanged recordings on restart. Avoid concurrent builds of the same course. Check the audio by ear before publishing, especially formulas, letter names and tables. Word timings are estimates fitted to actual audio duration.
+
+The player uses static MP3s first. For a missing segment or choice hint, the API resolves its ID from the lesson JSON and the worker saves a reusable WAV in the private scripted cache. Run the builder to package the cached speech as static MP3 files. The --force flag repackages clips from that cache. When changing the voice, bump VERSION in engine.py and api/_lib/tutor-voice.js together, then rebuild.
+
+Fresh text is split into phrases. The browser prepares the next reply chunk while the current one plays. Generated feedback is held in memory and excluded from the disk cache. The worker processes one synthesis at a time with up to four outstanding tasks. An unfinished job returns a random ticket after eight seconds. Subsequent requests retrieve the result from that worker. Canceled playback stops browser polling. A synthesis already running can still finish. Keep one worker instance or use sticky routing. Text and captions remain available on failure.
+
+## Recreate the worker
+
+Use Python 3.12. The tested OS is Windows. Preserve the private reference at `.korah-voice/ref.wav` when moving machines. It is a mono 24 kHz WAV excerpt of the supplied lesson recording, starting at 13.77 seconds and lasting 11.9 seconds, with high-pass filtering at 95 Hz and low-pass filtering at 10500 Hz. Keep it outside the web root. KORAH_REFERENCE can point to a different authorized reference. KORAH_MODEL_DIR overrides the runtime directory.
+
+```sh
+python scripts/korah-voice/setup.py --cuda
+python scripts/korah-voice/setup.py --cuda --verify
+python scripts/korah-voice/serve.py
+```
+
+Omit --cuda on CPU-only machines. Set KORAH_DEVICE=cpu to force CPU inference. The installer verifies SHA-256 checksums before using downloaded weights. The voice model requires several gigabytes of disk and memory. The installer does not acquire the private voice reference.
+
+## Hosting
+
+The Python model runs separately from the Vercel web functions. Serve the worker behind an authenticated HTTPS reverse proxy. Keep loopback binding for a proxy on the same host. For private network binding, set KORAH_BIND and KORAH_VOICE_TOKEN. Use a strong private token on both services. Configure KORAH_VOICE_URL with the worker's HTTPS origin and KORAH_VOICE_TOKEN in the web server environment. Do not put either in client JavaScript. Keep the model directory on persistent storage. Protect the student-facing synthesis route with your production access controls and usage limits before opening it to public traffic. The local worker and private weights are excluded from Git. Deploy published MP3s together with their compiled JSON.
+

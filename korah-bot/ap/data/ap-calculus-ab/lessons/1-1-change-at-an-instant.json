@@ -1,0 +1,1763 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "1-1-change-at-an-instant",
+ "unit": 1,
+ "topic": "1.1",
+ "title": "Can change occur at an instant?",
+ "objectives": [
+  {
+   "code": "CHA-1.A",
+   "statement": "Interpret an instantaneous rate using average rates over shrinking intervals containing that instant."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "freeze",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Freeze the video",
+   "say": "Imagine filming a cart rolling along a straight track. Its position in meters is {s of t equals t squared|$s(t)=t^2$}, with time in seconds. Pause at two seconds. The cart is four meters from the start. Can you tell how fast it was moving from that single frame?",
+   "draw": [
+    {
+     "id": "track",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "axes",
+      "x": 80,
+      "y": 80,
+      "w": 450,
+      "h": 490,
+      "xlabel": "t",
+      "ylabel": "s",
+      "originX": 130,
+      "originY": 529.2,
+      "xticks": [
+       {
+        "at": 230,
+        "label": "1"
+       },
+       {
+        "at": 330,
+        "label": "2"
+       },
+       {
+        "at": 430,
+        "label": "3"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 447.5,
+        "label": "2"
+       },
+       {
+        "at": 365.8,
+        "label": "4"
+       },
+       {
+        "at": 284.2,
+        "label": "6"
+       },
+       {
+        "at": 202.5,
+        "label": "8"
+       },
+       {
+        "at": 120.8,
+        "label": "10"
+       }
+      ]
+     }
+    },
+    {
+     "id": "position",
+     "atWord": 9,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 105,
+      "latex": "s(t)=t^2",
+      "size": 42
+     }
+    },
+    {
+     "id": "point",
+     "atWord": 24,
+     "untilWord": 30,
+     "el": {
+      "type": "dot",
+      "x": 330,
+      "y": 365.8,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "where",
+     "atWord": 24,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 650,
+      "y": 225,
+      "text": "At 2 seconds, position is 4 m."
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 36,
+     "untilWord": 48,
+     "el": {
+      "type": "label",
+      "x": 650,
+      "y": 345,
+      "text": "Velocity at 2 seconds?",
+      "color": "amber"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/freeze.mp3",
+    "durationMs": 14612,
+    "wordStartsMs": [
+     60,
+     465,
+     869,
+     998,
+     1265,
+     1670,
+     1983,
+     2112,
+     2563,
+     3126,
+     3347,
+     3797,
+     3972,
+     4331,
+     4506,
+     4636,
+     4811,
+     4940,
+     5299,
+     5428,
+     5966,
+     6233,
+     6500,
+     6675,
+     7330,
+     7643,
+     7818,
+     8039,
+     8694,
+     8915,
+     9182,
+     9357,
+     9624,
+     9983,
+     10250,
+     10471,
+     11034,
+     11255,
+     11476,
+     11743,
+     11964,
+     12231,
+     12406,
+     12627,
+     12986,
+     13253,
+     13520,
+     13878
+    ],
+    "textHash": "2dd0438116a2",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "secant",
+   "kind": "teach",
+   "role": "example",
+   "title": "Play one more second",
+   "keep": true,
+   "say": "Play the video again. Look at how the position changes. At three seconds the cart is nine meters along the track. Join the two points. This line is a secant. Its slope is five meters divided by one second. That gives us five meters per second, averaged over the whole interval.",
+   "draw": [
+    {
+     "id": "path",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M130 529.2 L133.4 529.1 L136.8 529 L140.2 528.7 L143.5 528.4 L146.9 528 L150.3 527.5 L153.7 526.9 L157.1 526.2 L160.5 525.4 L163.9 524.5 L167.2 523.5 L170.6 522.4 L174 521.3 L177.4 520 L180.8 518.6 L184.2 517.2 L187.6 515.6 L190.9 514 L194.3 512.3 L197.7 510.4 L201.1 508.5 L204.5 506.5 L207.9 504.4 L211.3 502.2 L214.6 499.9 L218 497.5 L221.4 495 L224.8 492.5 L228.2 489.8 L231.6 487 L234.9 484.2 L238.3 481.2 L241.7 478.2 L245.1 475.1 L248.5 471.8 L251.9 468.5 L255.3 465.1 L258.6 461.6 L262 458 L265.4 454.3 L268.8 450.5 L272.2 446.6 L275.6 442.6 L279 438.6 L282.3 434.4 L285.7 430.1 L289.1 425.8 L292.5 421.3 L295.9 416.8 L299.3 412.2 L302.7 407.4 L306 402.6 L309.4 397.7 L312.8 392.7 L316.2 387.6 L319.6 382.4 L323 377.1 L326.4 371.7 L329.7 366.3 L333.1 360.7 L336.5 355 L339.9 349.3 L343.3 343.4 L346.7 337.5 L350.1 331.4 L353.4 325.3 L356.8 319.1 L360.2 312.8 L363.6 306.4 L367 299.9 L370.4 293.3 L373.8 286.6 L377.1 279.8 L380.5 272.9 L383.9 265.9 L387.3 258.9 L390.7 251.7 L394.1 244.4 L397.4 237.1 L400.8 229.7 L404.2 222.1 L407.6 214.5 L411 206.8 L414.4 199 L417.8 191 L421.1 183 L424.5 174.9 L427.9 166.8 L431.3 158.5 L434.7 150.1 L438.1 141.6 L441.5 133.1 L444.8 124.4 L448.2 115.6 L451.6 106.8 L455 97.9"
+     }
+    },
+    {
+     "id": "end",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "dot",
+      "x": 430,
+      "y": 161.7,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "later",
+     "atWord": 10,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 440,
+      "latex": "s(3)=9",
+      "size": 32
+     }
+    },
+    {
+     "id": "sec",
+     "atWord": 21,
+     "untilWord": 31,
+     "el": {
+      "type": "line",
+      "x1": 330,
+      "y1": 365.8,
+      "x2": 430,
+      "y2": 161.7,
+      "color": "amber"
+     }
+    },
+    {
+     "id": "rate",
+     "atWord": 30,
+     "untilWord": 46,
+     "el": {
+      "type": "formula",
+      "x": 650,
+      "y": 515,
+      "latex": "\\dfrac{9-4}{3-2}=5\\ \\text{m/s}",
+      "size": 32
+     }
+    },
+    {
+     "id": "avg",
+     "atWord": 39,
+     "untilWord": 51,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 675,
+      "text": "Average velocity from 2 to 3 seconds",
+      "anchor": "middle",
+      "color": "amber",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/secant.mp3",
+    "durationMs": 16790,
+    "wordStartsMs": [
+     30,
+     304,
+     530,
+     851,
+     1429,
+     1702,
+     1882,
+     2109,
+     2335,
+     2797,
+     3469,
+     3649,
+     3969,
+     4384,
+     4611,
+     4885,
+     5064,
+     5338,
+     5706,
+     6027,
+     6253,
+     6831,
+     7104,
+     7331,
+     7558,
+     8182,
+     8456,
+     8730,
+     8909,
+     9042,
+     9667,
+     9893,
+     10214,
+     10394,
+     10667,
+     11035,
+     11450,
+     11630,
+     11856,
+     12481,
+     12755,
+     13075,
+     13255,
+     13529,
+     13897,
+     14123,
+     14628,
+     15090,
+     15364,
+     15590,
+     15911
+    ],
+    "textHash": "1b18344155db",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "units",
+   "kind": "check",
+   "role": "idea",
+   "title": "What did we measure?",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 2,
+    "options": [
+     {
+      "text": "The cart was at 5 meters when the clock read 2 seconds.",
+      "misconception": "Position is measured in meters. The first frame shows 4 meters.",
+      "audio": {
+       "url": "audio/1-1-change-at-an-instant/units-hint-0.mp3",
+       "durationMs": 4647,
+       "wordStartsMs": [
+        60,
+        459,
+        614,
+        1012,
+        1167,
+        1706,
+        1901,
+        2178,
+        2455,
+        2732,
+        2846,
+        3385,
+        3580,
+        3938
+       ],
+       "textHash": "eb98f1ecdb0c",
+       "voice": "Korah",
+       "version": "korah-1"
+      }
+     },
+     {
+      "text": "The cart moved at 5 m/s throughout that second.",
+      "misconception": "A curved position graph changes slope. The average alone cannot establish a constant velocity.",
+      "audio": {
+       "url": "audio/1-1-change-at-an-instant/units-hint-1.mp3",
+       "durationMs": 6328,
+       "wordStartsMs": [
+        40,
+        161,
+        497,
+        918,
+        1211,
+        1589,
+        2116,
+        2323,
+        2702,
+        2995,
+        3330,
+        3795,
+        3916,
+        4337,
+        4993,
+        5200,
+        5578
+       ],
+       "textHash": "72ba2d353209",
+       "voice": "Korah",
+       "version": "korah-1"
+      }
+     },
+     {
+      "text": "The cart averaged 5 m/s from 2 to 3 seconds."
+     }
+    ]
+   },
+   "say": "The display reads five meters per second. Which claim does our calculation support?",
+   "draw": [
+    {
+     "id": "q",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 80,
+      "latex": "\\dfrac{s(3)-s(2)}{3-2}=5\\ \\text{m/s}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/units.mp3",
+    "durationMs": 4270,
+    "wordStartsMs": [
+     60,
+     248,
+     593,
+     860,
+     1088,
+     1393,
+     1582,
+     2101,
+     2367,
+     2634,
+     2862,
+     3050,
+     3551
+    ],
+    "textHash": "b899fe549b43",
+    "voice": "Korah",
+    "version": "korah-1"
+   },
+   "reveal": {
+    "say": "We used two frames, a full second apart. Five describes that interval. To focus on two seconds, move the other frame closer.",
+    "draw": [
+     {
+      "id": "a",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 265,
+       "text": "Two frames give an interval",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 27
+      }
+     },
+     {
+      "id": "b",
+      "atWord": 8,
+      "untilWord": 22,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 370,
+       "text": "Can we shrink the interval?",
+       "anchor": "middle",
+       "color": "teal",
+       "size": 27
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-1-change-at-an-instant/units-reveal.mp3",
+     "durationMs": 7449,
+     "wordStartsMs": [
+      40,
+      213,
+      476,
+      694,
+      1180,
+      1307,
+      1570,
+      1924,
+      2480,
+      2743,
+      3233,
+      3496,
+      4187,
+      4360,
+      4668,
+      4841,
+      5059,
+      5590,
+      5853,
+      6071,
+      6380,
+      6688
+     ],
+     "textHash": "89cfba0d1e34",
+     "voice": "Korah",
+     "version": "korah-1"
+    }
+   }
+  },
+  {
+   "id": "closer",
+   "kind": "teach",
+   "role": "example",
+   "title": "Move the second frame closer",
+   "say": "This time, stop the video at two point one seconds. Squaring that time gives four point four one meters. The cart traveled point four one meters in a tenth of a second. Divide those changes and you get four point one meters per second. Try just one hundredth of a second instead. The average drops to four point zero one.",
+   "draw": [
+    {
+     "id": "time",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 60,
+      "text": "From 2 to 2.1 seconds",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 27
+     }
+    },
+    {
+     "id": "pos",
+     "atWord": 10,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 150,
+      "latex": "s(2.1)=2.1^2=4.41",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "dif",
+     "atWord": 19,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 260,
+      "latex": "\\dfrac{4.41-4}{2.1-2}=\\dfrac{0.41}{0.1}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "v",
+     "atWord": 32,
+     "untilWord": 45,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "4.1\\ \\text{m/s}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "small",
+     "atWord": 44,
+     "untilWord": 60,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 535,
+      "latex": "\\dfrac{2.01^2-4}{2.01-2}=4.01\\ \\text{m/s}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "green"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/closer.mp3",
+    "durationMs": 18730,
+    "wordStartsMs": [
+     30,
+     300,
+     704,
+     973,
+     1197,
+     1513,
+     1689,
+     1913,
+     2229,
+     2452,
+     3113,
+     3568,
+     3838,
+     4107,
+     4423,
+     4693,
+     5008,
+     5278,
+     5501,
+     6116,
+     6339,
+     6609,
+     7064,
+     7380,
+     7649,
+     7873,
+     8235,
+     8412,
+     8542,
+     8858,
+     9035,
+     9166,
+     9781,
+     10143,
+     10459,
+     10867,
+     11090,
+     11314,
+     11537,
+     11806,
+     12122,
+     12346,
+     12708,
+     12931,
+     13546,
+     13769,
+     14039,
+     14262,
+     14763,
+     14940,
+     15071,
+     15433,
+     16094,
+     16317,
+     16726,
+     17042,
+     17219,
+     17488,
+     17804,
+     18074
+    ],
+    "textHash": "be018d318af1",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "before",
+   "kind": "check",
+   "role": "idea",
+   "title": "Rewind the video",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 1,
+    "options": [
+     {
+      "text": "0.39 m/s",
+      "misconception": "The displacement is 0.39 meters. How many seconds did it take?",
+      "audio": {
+       "url": "audio/1-1-change-at-an-instant/before-hint-0.mp3",
+       "durationMs": 5388,
+       "wordStartsMs": [
+        30,
+        264,
+        935,
+        1121,
+        1355,
+        1999,
+        2233,
+        2516,
+        2944,
+        3178,
+        3363,
+        3911,
+        4145,
+        4573
+       ],
+       "textHash": "1fe6d6f9e57b",
+       "voice": "Korah",
+       "version": "korah-1"
+      }
+     },
+     {
+      "text": "3.9 m/s"
+     },
+     {
+      "text": "−3.9 m/s",
+      "misconception": "Subtract in the same order on top and bottom. Position increases as time increases.",
+      "audio": {
+       "url": "audio/1-1-change-at-an-instant/before-hint-2.mp3",
+       "durationMs": 6212,
+       "wordStartsMs": [
+        60,
+        507,
+        681,
+        901,
+        1166,
+        1477,
+        1651,
+        1870,
+        2090,
+        2695,
+        3142,
+        3635,
+        3809,
+        4074,
+        4816,
+        5035,
+        5437
+       ],
+       "textHash": "3af03b651852",
+       "voice": "Korah",
+       "version": "korah-1"
+      }
+     },
+     {
+      "text": "4.1 m/s",
+      "misconception": "That interval started at 2 seconds. This one ends there.",
+      "audio": {
+       "url": "audio/1-1-change-at-an-instant/before-hint-3.mp3",
+       "durationMs": 4614,
+       "wordStartsMs": [
+        80,
+        330,
+        752,
+        1132,
+        1296,
+        1417,
+        2031,
+        2281,
+        2488,
+        2739,
+        3267,
+        3474,
+        3853
+       ],
+       "textHash": "b5efaea974ad",
+       "voice": "Korah",
+       "version": "korah-1"
+      }
+     }
+    ]
+   },
+   "say": "What if we use the frame just before two seconds? At one point nine seconds, the cart was at three point six one meters. What was its average velocity from there to two seconds?",
+   "draw": [
+    {
+     "id": "before",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 60,
+      "text": "From 1.9 to 2 seconds",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 27
+     }
+    },
+    {
+     "id": "earlier",
+     "atWord": 10,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 160,
+      "latex": "s(1.9)=3.61,\\qquad s(2)=4",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "question",
+     "atWord": 24,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 265,
+      "latex": "v_{\\rm avg}=?",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/before.mp3",
+    "durationMs": 10109,
+    "wordStartsMs": [
+     30,
+     291,
+     462,
+     634,
+     850,
+     1066,
+     1372,
+     1633,
+     1984,
+     2200,
+     2840,
+     3012,
+     3228,
+     3534,
+     3795,
+     4321,
+     4537,
+     4798,
+     5014,
+     5186,
+     5491,
+     5797,
+     6013,
+     6230,
+     6825,
+     7086,
+     7302,
+     7519,
+     7914,
+     8355,
+     8616,
+     8922,
+     9093,
+     9309
+    ],
+    "textHash": "aba00ff06125",
+    "voice": "Korah",
+    "version": "korah-1"
+   },
+   "reveal": {
+    "say": "Four minus three point six one is point three nine. Divide by point one and you get three point nine. That puts us just below four. The next tenth of a second gave us just above four.",
+    "draw": [
+     {
+      "id": "calc",
+      "atWord": 0,
+      "untilWord": 18,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 390,
+       "latex": "\\dfrac{4-3.61}{2-1.9}=3.9\\ \\text{m/s}",
+       "anchor": "middle",
+       "size": 36,
+       "color": "teal"
+      }
+     },
+     {
+      "id": "compare",
+      "atWord": 20,
+      "untilWord": 35,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 540,
+       "latex": "3.9<4<4.1",
+       "anchor": "middle",
+       "size": 36,
+       "color": "green"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-1-change-at-an-instant/before-reveal.mp3",
+     "durationMs": 10271,
+     "wordStartsMs": [
+      80,
+      331,
+      626,
+      920,
+      1214,
+      1422,
+      1630,
+      1795,
+      2090,
+      2384,
+      2871,
+      3208,
+      3373,
+      3668,
+      3876,
+      4084,
+      4292,
+      4500,
+      4794,
+      5089,
+      5575,
+      5826,
+      6078,
+      6243,
+      6494,
+      6788,
+      7275,
+      7483,
+      7734,
+      8029,
+      8193,
+      8315,
+      8653,
+      8904,
+      9069,
+      9320,
+      9614
+     ],
+     "textHash": "8b6c3ea1a5ce",
+     "voice": "Korah",
+     "version": "korah-1"
+    }
+   }
+  },
+  {
+   "id": "pattern",
+   "kind": "teach",
+   "role": "idea",
+   "title": "One instant, two directions",
+   "say": "Call the other time x. The change in position divided by the change in time looks like this. Pick times just before two. The averages climb from three point nine to three point nine nine. Pick times just after two. Those averages fall from four point one to four point zero one. Both patterns suggest the same instantaneous velocity. Four meters per second. Can we explain why?",
+   "draw": [
+    {
+     "id": "formula",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 65,
+      "latex": "\\dfrac{s(x)-s(2)}{x-2}=\\dfrac{x^2-4}{x-2}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "left",
+     "atWord": 18,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 220,
+      "latex": "x=1.9,\\ 1.99\\qquad v_{\\rm avg}=3.9,\\ 3.99",
+      "anchor": "middle",
+      "size": 36,
+      "color": "amber"
+     }
+    },
+    {
+     "id": "right",
+     "atWord": 35,
+     "untilWord": 51,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 345,
+      "latex": "x=2.1,\\ 2.01\\qquad v_{\\rm avg}=4.1,\\ 4.01",
+      "anchor": "middle",
+      "size": 36,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "target",
+     "atWord": 52,
+     "untilWord": 67,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 490,
+      "text": "Both estimates approach 4 m/s",
+      "anchor": "middle",
+      "color": "green",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/pattern.mp3",
+    "durationMs": 22926,
+    "wordStartsMs": [
+     40,
+     320,
+     551,
+     879,
+     1158,
+     1556,
+     1788,
+     2163,
+     2347,
+     2819,
+     3242,
+     3426,
+     3657,
+     4033,
+     4217,
+     4496,
+     4824,
+     5103,
+     5645,
+     5925,
+     6252,
+     6532,
+     6908,
+     7401,
+     7633,
+     8105,
+     8432,
+     8712,
+     9040,
+     9367,
+     9647,
+     9830,
+     10158,
+     10486,
+     10765,
+     11307,
+     11587,
+     11914,
+     12194,
+     12522,
+     13015,
+     13343,
+     13815,
+     14094,
+     14374,
+     14654,
+     14981,
+     15213,
+     15396,
+     15676,
+     16004,
+     16283,
+     16777,
+     17056,
+     17528,
+     17952,
+     18184,
+     18463,
+     19175,
+     19909,
+     20189,
+     20565,
+     20796,
+     21434,
+     21666,
+     21849,
+     22273
+    ],
+    "textHash": "3d75667bab89",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "zero",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "Why freezing the video fails",
+   "say": "It’s tempting to take one last step and set x equal to two. Now the elapsed time is zero. That leaves zero divided by zero. Does that mean the cart stopped? No. We lost the interval we needed to measure motion. Keep the times distinct and see what happens as the gap shrinks.",
+   "draw": [
+    {
+     "id": "sub",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 65,
+      "latex": "x=2",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "zero",
+     "atWord": 13,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 175,
+      "latex": "\\dfrac{2^2-4}{2-2}=\\dfrac00",
+      "anchor": "middle",
+      "size": 36,
+      "color": "red"
+     }
+    },
+    {
+     "id": "trap",
+     "atWord": 25,
+     "untilWord": 38,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 350,
+      "text": "Undefined average ≠ stopped cart",
+      "anchor": "middle",
+      "color": "red",
+      "size": 27
+     }
+    },
+    {
+     "id": "near",
+     "atWord": 41,
+     "untilWord": 53,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 470,
+      "text": "Use a nonzero time interval",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/zero.mp3",
+    "durationMs": 16072,
+    "wordStartsMs": [
+     60,
+     279,
+     724,
+     897,
+     1161,
+     1379,
+     1643,
+     1907,
+     2125,
+     2344,
+     2472,
+     2781,
+     2954,
+     3420,
+     3638,
+     3857,
+     4257,
+     4521,
+     4694,
+     5205,
+     5469,
+     5823,
+     6087,
+     6487,
+     6660,
+     7172,
+     7435,
+     7699,
+     7963,
+     8182,
+     8445,
+     9093,
+     9513,
+     9686,
+     9950,
+     10169,
+     10614,
+     10787,
+     11142,
+     11315,
+     11715,
+     12317,
+     12580,
+     12799,
+     13108,
+     13553,
+     13772,
+     13990,
+     14254,
+     14654,
+     14827,
+     15046,
+     15264
+    ],
+    "textHash": "1d59407b67ae",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "reason",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Why four?",
+   "say": "Look at the numerator. It’s a difference of squares, so we can factor it. As long as the two times are different, the common factor is nonzero. We can cancel it. That leaves x plus two. Now picture x getting closer to two. The average gets as close to four as we like. That gives the velocity at that instant.",
+   "draw": [
+    {
+     "id": "factor",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 65,
+      "latex": "x^2-4=(x-2)(x+2)",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "cancel",
+     "atWord": 14,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 175,
+      "latex": "\\dfrac{(x-2)(x+2)}{x-2},\\quad x\\ne2",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 31,
+     "untilWord": 44,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 335,
+      "latex": "x+2\\ \\longrightarrow\\ 4",
+      "anchor": "middle",
+      "size": 36,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "instant",
+     "atWord": 43,
+     "untilWord": 58,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 475,
+      "text": "Instantaneous velocity at 2 s is 4 m/s",
+      "anchor": "middle",
+      "color": "green",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/reason.mp3",
+    "durationMs": 18120,
+    "wordStartsMs": [
+     30,
+     292,
+     464,
+     682,
+     1415,
+     1632,
+     1759,
+     2292,
+     2464,
+     2993,
+     3165,
+     3337,
+     3554,
+     3907,
+     4325,
+     4497,
+     4759,
+     4931,
+     5148,
+     5366,
+     5673,
+     5890,
+     6509,
+     6726,
+     7078,
+     7431,
+     7603,
+     8246,
+     8419,
+     8636,
+     8988,
+     9406,
+     9668,
+     10021,
+     10148,
+     10410,
+     10873,
+     11090,
+     11488,
+     11615,
+     12012,
+     12365,
+     12537,
+     13000,
+     13217,
+     13615,
+     13877,
+     14049,
+     14356,
+     14529,
+     14791,
+     14963,
+     15135,
+     15643,
+     15905,
+     16213,
+     16430,
+     16873,
+     17045,
+     17307
+    ],
+    "textHash": "5dca309e71e7",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "justify",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Give the number a meaning",
+   "say": "Suppose your answer just says four. Four what? Give the units and name the instant. Then explain where the number came from. As the time intervals shrink toward two seconds from either side, the average velocities approach four meters per second.",
+   "draw": [
+    {
+     "id": "first",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 70,
+      "latex": "4\\ \\text{m}\\quad\\text{or}\\quad 4\\ \\text{m/s}\\,?",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "units",
+     "atWord": 8,
+     "untilWord": 21,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 215,
+      "text": "Velocity at 2 seconds is 4 m/s",
+      "anchor": "middle",
+      "color": "green",
+      "size": 27
+     }
+    },
+    {
+     "id": "why",
+     "atWord": 22,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 350,
+      "text": "Justify it with averages on shrinking intervals",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/justify.mp3",
+    "durationMs": 15006,
+    "wordStartsMs": [
+     30,
+     458,
+     740,
+     1120,
+     1402,
+     1684,
+     2231,
+     2513,
+     3060,
+     3343,
+     3577,
+     3907,
+     4141,
+     4423,
+     4657,
+     5350,
+     5632,
+     6060,
+     6391,
+     6625,
+     7004,
+     7286,
+     7833,
+     8018,
+     8252,
+     8535,
+     9059,
+     9439,
+     9818,
+     10052,
+     10480,
+     10762,
+     11142,
+     11565,
+     11799,
+     12227,
+     12800,
+     13276,
+     13559,
+     13938,
+     14172
+    ],
+    "textHash": "0598333879f4",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Try a different instant",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "About 6 m/s at 3 seconds. As the intervals shrink, the averages approach 6 from below and above. One frame gives zero elapsed time, so the average would be undefined.",
+    "criteria": [
+     "Estimates 6 meters per second at 3 seconds.",
+     "Uses average velocities on shrinking intervals from both sides to justify the estimate.",
+     "Explains that a zero time interval makes division undefined."
+    ]
+   },
+   "say": "Same cart. This time freeze the video at three seconds. Here are average velocities over shorter intervals ending or starting at three. Estimate the instantaneous velocity. What evidence supports your estimate, and why use more than one frame?",
+   "draw": [
+    {
+     "id": "at",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 55,
+      "text": "Velocity at 3 seconds?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 27
+     }
+    },
+    {
+     "id": "data",
+     "atWord": 10,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 175,
+      "latex": "\\begin{array}{c|cccc}x&2.9&2.99&3.01&3.1\\\\\\hline v_{\\rm avg}&5.9&5.99&6.01&6.1\\end{array}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "prompt",
+     "atWord": 22,
+     "untilWord": 35,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 385,
+      "text": "Use both sides and include units.",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/transfer.mp3",
+    "durationMs": 13125,
+    "wordStartsMs": [
+     30,
+     282,
+     769,
+     1021,
+     1273,
+     1611,
+     1819,
+     2114,
+     2279,
+     2574,
+     3191,
+     3443,
+     3652,
+     4033,
+     4544,
+     4796,
+     5177,
+     5645,
+     5983,
+     6148,
+     6573,
+     6738,
+     7269,
+     7694,
+     7902,
+     8543,
+     9204,
+     9455,
+     9880,
+     10305,
+     10556,
+     11107,
+     11315,
+     11524,
+     11732,
+     11984,
+     12235,
+     12444
+    ],
+    "textHash": "f427e751b3ef",
+    "voice": "Korah",
+    "version": "korah-1"
+   },
+   "reveal": {
+    "say": "Five point nine nine and six point zero one bracket six. As the intervals shrink, both sides suggest six meters per second. A single frame gives position, with no elapsed time to divide by.",
+    "draw": [
+     {
+      "id": "evidence",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 485,
+       "latex": "5.99<6<6.01",
+       "anchor": "middle",
+       "size": 36,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "estimate",
+      "atWord": 11,
+      "untilWord": 26,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 590,
+       "text": "Estimate at 3 s: 6 m/s",
+       "anchor": "middle",
+       "color": "green",
+       "size": 27
+      }
+     },
+     {
+      "id": "frame",
+      "atWord": 22,
+      "untilWord": 34,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 680,
+       "text": "One frame gives position only",
+       "anchor": "middle",
+       "color": "muted",
+       "size": 27
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-1-change-at-an-instant/transfer-reveal.mp3",
+     "durationMs": 11830,
+     "wordStartsMs": [
+      70,
+      357,
+      694,
+      981,
+      1268,
+      1506,
+      1744,
+      2080,
+      2367,
+      2605,
+      3041,
+      3548,
+      3736,
+      3974,
+      4508,
+      5037,
+      5325,
+      5661,
+      6096,
+      6334,
+      6720,
+      6958,
+      7613,
+      7752,
+      8138,
+      8475,
+      8811,
+      9439,
+      9727,
+      9915,
+      10350,
+      10638,
+      10826,
+      11212
+     ],
+     "textHash": "4fab8e79bf95",
+     "voice": "Korah",
+     "version": "korah-1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "What should the graph show?",
+   "say": "Back at two seconds, our cart was four meters along the track. Its velocity was four meters per second. Same number, different measurements. Now imagine graphing the average velocity against the other time, x. At two, there’s a hole. How can a graph with a missing point still tell us the velocity? Bring that question to lesson one point two.",
+   "draw": [
+    {
+     "id": "back",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 75,
+      "latex": "s(2)=4\\ \\text{m}",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "velocity",
+     "atWord": 12,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 185,
+      "text": "Instantaneous velocity is 4 m/s",
+      "anchor": "middle",
+      "color": "green",
+      "size": 27
+     }
+    },
+    {
+     "id": "quotient",
+     "atWord": 23,
+     "untilWord": 40,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 315,
+      "latex": "f(x)=\\dfrac{x^2-4}{x-2},\\qquad x\\ne2",
+      "anchor": "middle",
+      "size": 36,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 39,
+     "untilWord": 54,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 495,
+      "text": "1.2   What does the hole tell us?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 27
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/1-1-change-at-an-instant/recap.mp3",
+    "durationMs": 20258,
+    "wordStartsMs": [
+     60,
+     331,
+     508,
+     732,
+     1277,
+     1502,
+     1772,
+     1996,
+     2267,
+     2630,
+     2947,
+     3171,
+     3742,
+     3966,
+     4423,
+     4647,
+     4917,
+     5281,
+     5505,
+     6122,
+     6393,
+     6891,
+     7395,
+     8291,
+     8515,
+     8925,
+     9381,
+     9605,
+     10016,
+     10472,
+     10882,
+     11106,
+     11423,
+     11829,
+     12214,
+     12391,
+     12751,
+     13114,
+     13245,
+     13769,
+     13994,
+     14218,
+     14349,
+     14666,
+     14936,
+     15067,
+     15477,
+     15794,
+     16111,
+     16382,
+     16560,
+     16784,
+     17494,
+     17811,
+     18081,
+     18538,
+     18716,
+     19079,
+     19303,
+     19620
+    ],
+    "textHash": "7e6d171e341d",
+    "voice": "Korah",
+    "version": "korah-1"
+   }
+  }
+ ]
+}

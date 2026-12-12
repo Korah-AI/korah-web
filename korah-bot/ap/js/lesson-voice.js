@@ -1,4 +1,7 @@
-// Keep a few recent clips in memory for pause, replay and speed changes.
+import { spokenText } from './lesson-speech.js';
+
+// Generated feedback stays in this tab. Scripted requests send only the
+// segment identifier so that the server can reuse the canonical recording.
 export function createNarrator(course, slug) {
   const cache = new Map();
   let current;
@@ -12,10 +15,37 @@ export function createNarrator(course, slug) {
     if (old.url) URL.revokeObjectURL(old.url);
   }
 
-  async function speak(text, rate, done, failed, offset = 0) {
+  async function fetchClip(payload, signal) {
+    const key = JSON.stringify(payload);
+    if (cache.has(key)) return cache.get(key);
+    let request = payload;
+    for (let retry = 0; retry < 225; retry++) {
+      const response = await fetch('/api/ap/lesson', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'speak', course, slug, ...request }),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+      });
+      if (!response.ok) throw new Error('Audio unavailable');
+      if (response.status === 202) {
+        request = { job: (await response.json()).job };
+        if (!request.job) throw new Error('Invalid speech ticket');
+        continue;
+      }
+      const blob = await response.blob();
+      if (cache.size >= 12) cache.delete(cache.keys().next().value);
+      cache.set(key, blob);
+      return blob;
+    }
+    throw new Error('Speech timed out');
+  }
+
+  async function speak(text, rate, done, failed, offset = 0, segment = null, savedUrl = null) {
     cancel();
-    // Split long follow-up answers at sentence boundaries.
-    const chunks = text.match(/[\s\S]{1,1150}(?:[.!?](?=\s|$)|$)|[\s\S]{1,1150}(?:\s|$)|[\s\S]{1,1150}/g);
+    const chunks = segment ? [segment] : (spokenText(text)
+      .match(/[\s\S]{1,195}(?:[.!?](?=\s|$)|$)|[\s\S]{1,195}(?:\s|$)|[\s\S]{1,195}/g) || [])
+      .map(chunk => ({ text: chunk.trim() })).filter(c => c.text);
+    if (!chunks.length) return done();
     const job = current = { controller: new AbortController(), audio: new Audio(), offset };
     const { audio, controller } = job;
     audio.playbackRate = rate;
@@ -24,36 +54,29 @@ export function createNarrator(course, slug) {
       cancel();
       failed();
     }
-    try {
-      const chunk = chunks.shift();
-      let blob = cache.get(chunk);
-      if (!blob) {
-        const response = await fetch('/api/ap/lesson', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'speak', course, slug, text: chunk }),
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]),
-        });
-        if (!response.ok) return fail();
-        blob = await response.blob();
-        if (current !== job) return;
-        if (cache.size >= 8) cache.delete(cache.keys().next().value);
-        cache.set(chunk, blob);
-      }
+    const prepare = chunk => fetchClip(chunk, controller.signal).catch(() => null);
+    let pending = savedUrl ? null : prepare(chunks[0]);
+    async function next(index) {
+      const blob = pending ? await pending : null;
+      if (current !== job) return;
+      if (!blob && !savedUrl) return fail();
+      if (job.url) URL.revokeObjectURL(job.url);
       audio.onerror = fail;
       audio.onloadedmetadata = () => {
         if (current !== job) return;
-        audio.currentTime = offset * audio.duration;
+        audio.currentTime = index ? 0 : offset * audio.duration;
         audio.play().catch(fail);
+        if (index + 1 < chunks.length) pending = prepare(chunks[index + 1]);
       };
       audio.onended = () => {
         if (current !== job) return;
+        if (index + 1 < chunks.length) return next(index + 1).catch(fail);
         cancel();
-        if (chunks.length) speak(chunks.join(''), audio.playbackRate, done, failed);
-        else done();
+        done();
       };
-      audio.src = job.url = URL.createObjectURL(blob);
-    } catch { fail(); }
+      audio.src = savedUrl || (job.url = URL.createObjectURL(blob));
+    }
+    await next(0).catch(fail);
   }
   return {
     cancel, speak,
