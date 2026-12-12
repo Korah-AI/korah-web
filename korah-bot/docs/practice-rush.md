@@ -2,7 +2,7 @@
 
 > **Status: implemented** as a self-contained section (not by extending the
 > existing player). Files added: `sat/rush.html`, `sat/js/sat-rush.js`,
-> `sat/sat-rush.css`, plus a **Practice Rush** link in `sidebar.html`. It reuses
+> `sat/css/sat-rush.css`, plus a **Practice Rush** link in `sidebar.html`. It reuses
 > the existing `/api/sat/q?limit=none` + `/api/sat/qi` routes and
 > `window.KorahSATAnalytics.recordAttempt` for XP/skill stats, and renders a
 > MySATPrep-style onboarding wizard → Duolingo answer loop (streak, success
@@ -271,7 +271,7 @@ set and `recordAttempt` is called):
 | `sat/js/sat-player.js` | Rush gate; streak; success popup; endless auto-advance; capture per-question time; exit/finish modals; celebration trigger |
 | `sat/js/sat-session.js` *(new)* | localStorage session model, save/load/resume |
 | `sat/questions.html` | Success overlay, exit/finish modals, `#rushCelebration` section |
-| `sat/sat-player-theme.css` | Styles for overlay/modals/celebration |
+| `sat/css/sat-player-theme.css` | Styles for overlay/modals/celebration |
 | `korah-bot/docs/practice-rush.md` | This doc |
 
 No API changes required — `/api/sat/q` (`limit=none`), `/api/sat/qi`, and

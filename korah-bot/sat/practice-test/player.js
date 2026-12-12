@@ -11,7 +11,7 @@ const RESULT_KEY = "korahLastPTResult";   // most recent only; the home page rea
 const HISTORY_KEY = "korahPTHistory";     // every completed attempt, newest first
 const HISTORY_MAX = 20;
 const testSlug = `test-${testId}`;
-const DATA_URL = `../../docs/practice-tests/${testSlug}/${testSlug}.json`;
+const DATA_URL = `../data/practice-tests/${testSlug}/${testSlug}.json`;
 
 // Inferred display name: resolved from account data (same heuristic the rest of
 // the app uses) and used to personalize the confirmation screen.
@@ -507,7 +507,7 @@ function renderQuestion() {
 function renderStem(q) {
   if (q.stemHtml) return `<div class="stem">${window.KorahQuestionContent.html(q.stemHtml)}</div>`;
   if (q.stemImg) {
-    return `<div class="stem">${window.KorahQuestionContent.html(`<img src="../../docs/practice-tests/${testSlug}/question-imgs/${encPath(q.stemImg)}" alt="question ${q.n} stem"/>`)}</div>`;
+    return `<div class="stem">${window.KorahQuestionContent.html(`<img src="../data/practice-tests/${testSlug}/question-imgs/${encPath(q.stemImg)}" alt="question ${q.n} stem"/>`)}</div>`;
   }
   return `<div class="stem">${esc(q.stem)}</div>`;
 }
@@ -526,7 +526,7 @@ function renderMcq(selected, key, q) {
       const optImg = q.optionHtml?.[i]
         ? window.KorahQuestionContent.html(q.optionHtml[i])
         : q.optionImgs && q.optionImgs[i]
-        ? `<div class="opt-img-wrap">${window.KorahQuestionContent.html(`<img src="../../docs/practice-tests/${testSlug}/question-imgs/${encPath(q.optionImgs[i])}" alt="option ${letter}"/>`)}</div>`
+        ? `<div class="opt-img-wrap">${window.KorahQuestionContent.html(`<img src="../data/practice-tests/${testSlug}/question-imgs/${encPath(q.optionImgs[i])}" alt="option ${letter}"/>`)}</div>`
         : `<span>${esc(text)}</span>`;
       return `<div class="option ${tone}${sel ? " is-selected" : ""}" data-letter="${letter}" role="button" tabindex="0">
         <span class="opt-key">${letter}</span>${optImg}

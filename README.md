@@ -26,7 +26,7 @@ and flashcards graded with "still learning" and "I know this". Progress is kept 
 words into named collections.
 
 ## Tailored practice (#28)
-`korah-bot/sat/tailored.html`, `korah-bot/sat/js/sat-tailored.js`, `korah-bot/sat/tailored.css`
+`korah-bot/sat/tailored.html`, `korah-bot/sat/js/sat-tailored.js`, `korah-bot/sat/css/tailored.css`
 
 Reads the existing `satSkills/{skillCd}` documents, ranks skills worst first by accuracy,
 and builds a question set weighted toward the difficulty the student is actually failing.
@@ -38,7 +38,7 @@ player and `recordAttempt()` close the loop. Spec is in
 
 ## Full length practice tests (#29)
 `korah-bot/sat/practice-test/index.html`, `player.html`, `player.js`, `practice-test.css`
-Data in `korah-bot/docs/practice-tests/test-4/` and `test-11/`
+Data in `korah-bot/sat/data/practice-tests/test-4/` and `test-11/`
 
 Two official tests extracted from the College Board PDFs into JSON, with question images,
 answer keys and conversion tables. The player is a one way state machine: RW Module 1, RW
@@ -49,7 +49,7 @@ single number. Results live on the hub page. The section is behind the auth wall
 source PDFs are not shipped.
 
 ## Grey color blocking on the study pages (#47)
-`korah-bot/study/study-grey.css`, `korah-bot/study/custom-select.css`,
+`korah-bot/study/css/study-grey.css`, `korah-bot/study/css/custom-select.css`,
 `korah-bot/study/js/custom-select.js`, all 8 pages in `korah-bot/study/`
 
 No `linear-gradient` and no native `<select>` left in `korah-bot/study/`. The feed hero,
@@ -63,7 +63,9 @@ pattern is written up in `docs/WIZARD-UI-PATTERNS.md`.
 * Latest Questions page at `korah-bot/sat/latest-questions.html`, linked from the bank page
   and the sidebar. See #37, which is not closed yet.
 * Grey color blocking applied to the sidebar, home, chat, SAT dashboard, SAT math chat and
-  the SAT practice player. This is part of #30, which is still open.
+  the SAT practice player. This is part of #30, which is still open. Home, the shared tokens in
+  `app/korah-chat.css`, the sidebar and the settings modal have since moved to the flat neutral
+  style from `index.html`, and the other pages were restyled to match. See `docs/UI-DESIGN-SYSTEM.md`.
 * SAT player question layout, topbar, footer and navigator reworked.
 * Commit message conventions added to `CLAUDE.md`.
 
@@ -118,7 +120,7 @@ Endpoint names are intentionally short to avoid leaking provider/source info in 
 | `GET /api/sat/s` | `api/sat/s.js` | Question bank stats (counts by domain/difficulty) |
 | `GET /api/college/c` | `api/college/c.js` | College list for College Match (SAT percentiles + admit rates) |
 
-Client files that call these routes: `app/korah-chat.js`, `sat/math-chat.js`, `study/js/study-api.js`, `sat/questions.html`, `sat/js/sat-player.js`, `sat/js/sat-bank.js`, `sat/college-match/js/college-page.js`.
+Client files that call these routes: `app/korah-chat.js`, `sat/js/math-chat.js`, `study/js/study-api.js`, `sat/questions.html`, `sat/js/sat-player.js`, `sat/js/sat-bank.js`, `sat/college-match/js/college-page.js`.
 
 > Do NOT rename these back to descriptive names (e.g. `gem-proxy`, `sat/questions`). The short names are intentional.
 
@@ -133,6 +135,30 @@ node scripts/sync-scorecard.js --key <key>     # https://api.data.gov/signup/
 
 That writes `korah-bot/api/college/data/colleges.js`, which `c.js` imports. Rerun
 it by hand when a new Scorecard year lands; it is not scheduled.
+
+# Repo map (Graphify)
+
+`graphify-out/` holds a knowledge graph of this repo (files, functions, imports, doc
+links), built with [Graphify](https://github.com/Graphify-Labs/graphify). The folder is
+gitignored, so each machine builds its own.
+
+```
+brew install uv                # once
+uv tool install graphifyy      # the CLI (note the double y)
+graphify install               # registers the /graphify skill for Claude Code
+graphify update .              # build or refresh the graph from code, no LLM needed
+```
+
+Use it instead of grepping:
+
+```
+graphify query "how does the SAT player load questions"
+graphify explain "sidebar-loader.js"
+```
+
+`graphify-out/graph.html` is the interactive view and `graphify-out/GRAPH_REPORT.md`
+lists the main hubs and communities. In Claude Code, `/graphify .` also pulls in the docs
+and images (that part uses the model). Rerun `graphify update .` after moving files.
 
 TIPS FOR DEVELOPMENT SOURCE CONTROL
 * You can't use LiveServer to preview your changes. As you go, you're gonna have to make a commit, wait a bit, then check Korah.app. 

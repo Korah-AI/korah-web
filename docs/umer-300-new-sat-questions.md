@@ -26,7 +26,7 @@ The existing player (`questions.html` + `sat-player.js`) already supports loadin
 | `korah-bot/sat/300-new-questions.html` | **Create** | New page (clone of `index.html`) |
 | `korah-bot/sat/js/sat-new-questions.js` | **Create** | Selection logic + hardcoded question data |
 | `korah-bot/sat/index.html` | **Modify** | Add CTA button linking to new page |
-| `korah-bot/sat/sat.css` | **Modify** | Add button styles |
+| `korah-bot/sat/css/sat.css` | **Modify** | Add button styles |
 
 ## Step-by-Step Plan
 
@@ -215,7 +215,7 @@ Insert after the `sat-bank-header-text` div (around line 155):
 </a>
 ```
 
-### Step 4: Add Button Styles to `sat/sat.css`
+### Step 4: Add Button Styles to `sat/css/sat.css`
 
 ```css
 /* New Questions CTA button */

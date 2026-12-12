@@ -8,7 +8,7 @@
 - **productivity.html** - Productivity/focus tools page (timers, mood-based recommendations)
 - **korah.js** - Shared Tailwind config (fonts, colors, animations) used across pages
 - **auth-guard.js** - Polls Firebase auth state and redirects unauthenticated users
-- **sidebar.html / sidebar-loader.js** - Shared sidebar markup and a loader script that fetches/injects it into any page
+- **sidebar-loader.js / sidebar-react/** - The sidebar is a React island: source in `sidebar-react/src`, built with `npm run build:sidebar` to `app/sidebar-react.js` and `app/sidebar-react.css` (both committed). The loader links those into any page with a `#sidebar-root`. To add or move a nav link, edit `sidebar-react/src/KorahSidebar.tsx` and rebuild. `sidebar.html` is the old markup, no longer loaded
 
 ## API (Vercel serverless backend)
 
@@ -50,7 +50,7 @@
 
 - **sat/index.html** - SAT question bank landing page
 - **sat/dashboard.html** - SAT progress dashboard
-- **sat/math-chat.html** and **sat/math-chat.js** - AI math tutor chat UI and its single-call classify-and-solve logic
+- **sat/math-chat.html** and **sat/js/math-chat.js** - AI math tutor chat UI and its single-call classify-and-solve logic
 - **sat/questions.html** - Practice question player page
 - **sat/rush.html** - Gamified endless practice mode page
 - **sat/js/sat-shared.js** - Shared catalog data (sections/domains/skills) used across SAT pages
@@ -58,7 +58,7 @@
 - **sat/js/sat-player.js** - Practice player logic (stopwatch, progress, calculator, question rendering)
 - **sat/js/sat-rush.js** - Logic for the "Practice Rush" gamified mode
 - **sat/js/sat-analytics.js** - Firestore-backed SAT performance tracking
-- **sat/js/desmos-js-examples/desmos-sat-walkthrough.html** and **.js** - Standalone Desmos calculator demo replicating an SAT regression walkthrough
+- **labs/desmos-examples/desmos-sat-walkthrough.html** and **.js** - Standalone Desmos calculator demo replicating an SAT regression walkthrough
 
 ## Study Directory
 

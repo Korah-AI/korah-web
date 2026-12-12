@@ -33,10 +33,11 @@ korah-bot/
 │   ├── study-plan.html        # SAT Study Planner wizard + calendar
 │   ├── rush.html              # Practice Rush (timed drills)
 │   ├── questions.html         # Question player
-│   ├── sat.css                # SAT-specific styles
-│   ├── sat-rush.css
-│   ├── sat-math.css
-│   ├── sat-player-theme.css
+│   ├── css/
+│   │   ├── sat.css            # SAT-specific styles
+│   │   ├── sat-rush.css
+│   │   ├── sat-math.css
+│   │   └── sat-player-theme.css
 │   ├── js/
 │   │   ├── sat-shared.js      # SAT catalog, constants
 │   │   ├── sat-bank.js        # Question bank UI
@@ -44,7 +45,7 @@ korah-bot/
 │   │   ├── sat-rush.js        # Rush mode logic
 │   │   ├── sat-analytics.js   # Dashboard analytics (Firestore)
 │   │   └── study-plan.js      # Study planner data module (Firestore CRUD, AI calls)
-│   └── desmos-json/           # Desmos templates
+│   └── data/desmos-json/      # Desmos templates
 ├── act/
 │   └── index.html             # ACT Practice (coming soon page)
 ├── ap/
@@ -233,7 +234,7 @@ function onConversationsChange(callback) {
 
 ### 4.2 Client Wrappers
 
-#### `sat/math-chat.js` — Desmos Math Chat
+#### `sat/js/math-chat.js` — Desmos Math Chat
 - **Three-phase pipeline**: classify → adapt → tutor
 - Loads Desmos template skeletons, sends all in one prompt
 - Streams response with typewriter effect
@@ -293,7 +294,7 @@ const content = data.choices?.[0]?.message?.content;
 - Adaptive difficulty
 - Streak tracking, XP rewards
 
-### 5.4 Desmos Math Chat (`sat/math-chat.html` + `sat/math-chat.js`)
+### 5.4 Desmos Math Chat (`sat/math-chat.html` + `sat/js/math-chat.js`)
 - Natural language math tutor
 - Loads Desmos graphs from template library
 - Three-phase: classify template → adapt to problem → explain
@@ -370,7 +371,7 @@ const content = data.choices?.[0]?.message?.content;
 | Progress | `.score-bar`, `.sat-progress-fill`, `.activity-ring` |
 | Modal | `.delete-modal`, `.goal-modal`, `.settings-modal` |
 
-### 6.3 SAT-Specific Styles (`sat/sat.css`)
+### 6.3 SAT-Specific Styles (`sat/css/sat.css`)
 - Section cards (English = purple gradient, Math = blue gradient)
 - Domain/topic trees with checkboxes
 - Question panel, answer choices, feedback
@@ -529,12 +530,12 @@ The Study Planner (`sat/js/study-plan.js` + `sat/study-plan.html`) follows all c
 | Question Bank | `sat/index.html`, `sat/js/sat-bank.js`, `sat/js/sat-shared.js` |
 | Question Player | `sat/questions.html`, `sat/js/sat-player.js` |
 | Practice Rush | `sat/rush.html`, `sat/js/sat-rush.js` |
-| Desmos Chat | `sat/math-chat.html`, `sat/math-chat.js` |
+| Desmos Chat | `sat/math-chat.html`, `sat/js/math-chat.js` |
 | Study Planner | `sat/study-plan.html`, `sat/js/study-plan.js` |
 | Study Module | `study/new.html`, `study/item.html`, `study/js/study-api.js`, `study/js/sidebar.js` |
 | General Chat | `chat.html`, `app/korah-chat.js` |
-| AI Proxy Client | `study/js/study-api.js`, `sat/math-chat.js` |
-| Styling | `korah.css`, `sat/sat.css` |
+| AI Proxy Client | `study/js/study-api.js`, `sat/js/math-chat.js` |
+| Styling | `korah.css`, `sat/css/sat.css` |
 | Transitions | `transitions/page-transitions.js`, `transitions/page-transitions.css` |
 
 ---

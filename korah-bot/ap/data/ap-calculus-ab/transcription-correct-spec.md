@@ -3,7 +3,7 @@
 **Status:** Draft for review
 **Owner:** AP practice app (attempt flow)
 **Course covered by this doc:** `ap-calculus-ab` (pattern applies to every FRQ course)
-**Related code:** `ap/attempt.html`, `ap/js/ap-attempt.js`, `ap/js/ap-grader.js`, `ap/ap.css`, `docs/ap-frq-spec.md`
+**Related code:** `ap/attempt.html`, `ap/js/ap-attempt.js`, `ap/js/ap-grader.js`, `ap/css/ap.css`, `docs/ap-frq-spec.md`
 
 ---
 
@@ -16,7 +16,7 @@ The AP FRQ attempt flow already has a **Transcription review** step (State 4 in
    images to `/api/r` (Gemini) with `TRANSCRIBE_SYSTEM` (`ap/js/ap-grader.js:119`),
    which returns a plain-text transcription with "LaTeX notation where possible".
 2. The result is dumped into a plain `<textarea id="transcript-box">`
-   (`ap/attempt.html:194`, styled `.ap-transcript-box` in `ap/ap.css:295`).
+   (`ap/attempt.html:194`, styled `.ap-transcript-box` in `ap/css/ap.css:295`).
 3. The student is expected to read it, fix errors with keyboard typing, and hit
    **Confirm and grade** (`ap/js/ap-attempt.js:529`). The confirmed string is
    stored as `confirmedTranscript` and fed verbatim into the grading call.
@@ -307,7 +307,7 @@ KorahMathEditor.TOKENS                     // the data-driven token catalog
 | `ap/attempt.html` | replace textarea, add palette host + script tag, rename reset button to "Reset to transcribed text"; Phase 3: `#answer-box` → contenteditable host, add `#answer-palette-host` + `#answer-count` |
 | `ap/js/ap-attempt.js` | re-bind transcribe/confirm/reset to editor API; `compare-student` renders math; Phase 3: mount answer editor (wrapMath, noun), read/validate on submit |
 | `ap/js/ap-grader.js` | `TRANSCRIBE_SYSTEM` delimiter mandate |
-| `ap/ap.css` | `.katex-chip`, `.latex-edit`, `.ap-math-palette`, layout + mobile rules |
+| `ap/css/ap.css` | `.katex-chip`, `.latex-edit`, `.ap-math-palette`, layout + mobile rules |
 | `ap/data/ap-calculus-ab/canned-transcript.json` | **new fixture** for canned mode |
 | `docs/ap-frq-spec.md` | update State 4 + transcription prompt sketch to match |
 | `ap/progress.html` + `ap/js/ap-progress.js` | Phase 2 — render math in transcript detail |

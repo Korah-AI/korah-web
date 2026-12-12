@@ -112,7 +112,7 @@ Each question contains:
   "unit": "unit-2",
   "stem": "Question text",
   "assets": [
-    { "path": "../../assets/calc-ab/mock-1/q1.svg", "alt": "Description" }
+    { "path": "../assets/calc-ab/mock-1/q1.svg", "alt": "Description" }
   ],
   "choices": [
     { "key": "A", "text": "Choice A" },
@@ -214,7 +214,7 @@ Before the exam becomes `ready`, document and obtain review for:
 2. **CED distribution:** the College Board CED version used, its unit weight
    bands, and the whole-question rounding used to select the unit counts.
 3. **Assets:** representative graphs, figures, or tables stored as SVG or PNG
-   under `korah-bot/ap/assets/calc-ab/mock-1/` and referenced by the questions.
+   under `korah-bot/ap/data/assets/calc-ab/mock-1/` and referenced by the questions.
 4. **Predicted-score curve:** released scoring evidence and the precise method
    used to map an MCQ-only raw score to a predicted AP score. Score-distribution
    percentages alone do not provide raw-score cut points.

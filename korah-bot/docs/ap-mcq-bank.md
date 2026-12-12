@@ -2,7 +2,7 @@
 
 Entry: the AP hub, `/ap/home.html` (sidebar AP tab and Home). Pick a course tile, or open `home.html#<course-slug>`.
 
-The feature follows the SAT question bank and reuses its styles (`sat/sat.css`):
+The feature follows the SAT question bank and reuses its styles (`sat/css/sat.css`):
 
 - **Hub** (`ap/home.html`, `ap/js/ap-home.js`): one tile per course in "My AP
   subjects". A tile opens `home.html#<course-slug>`, the unit picker with a question limit, filters, "Practice all units", a
@@ -183,7 +183,7 @@ Precalculus, add its independently computed value, in bank order, to that course
 
 To add a course, add it to `COURSES` in `ap/js/mcq-bank.js` (`tone` picks the tile
 color, `numbered`, `noun`, and an optional `unitOffset` control unit labels, `hasCalculator` and `hasKinds` turn on
-the matching filter), add a build function, and give the tile artwork in `ap/js/mcq.js`, a tile color in `ap/ap.css` and `ap/mcq.css`, and an icon in `COURSE_ICONS` in `ap/js/ap-home.js`.
+the matching filter), add a build function, and give the tile artwork in `ap/js/mcq.js`, a tile color in `ap/css/ap.css` and `ap/css/mcq.css`, and an icon in `COURSE_ICONS` in `ap/js/ap-home.js`.
 
 `schemaVersion` 2. Each question has `id`, `course`, `unit` (1-based), `calculator`
 (`calculator`, `non-calculator`, or `null` for history and physics), `kind` (physics
@@ -210,7 +210,7 @@ recomputed as well. All 50 AP Calculus calculator keys are recomputed
 independently with midpoint quadrature, Newton iteration, finite differences, or
 closed forms.
 
-In dark mode `sat/sat.css` inverts every inline SVG inside question content. `mcq.css`
+In dark mode `sat/css/sat.css` inverts every inline SVG inside question content. `mcq.css`
 turns that off for the AP player, because AP figures and KaTeX's radical signs already
 use the text color and would otherwise render black.
 
@@ -221,7 +221,7 @@ tile color, set from `data-tone` on `<body>`.
 ## Ask Korah
 
 The player has the same Ask Korah panel as the SAT player (`ap/js/mcq-ask-korah.js`,
-`ap/ask-korah.css`, markup in `ap/mcq-player.html`). It sends the current question to the
+`ap/css/ask-korah.css`, markup in `ap/mcq-player.html`). It sends the current question to the
 shared `/api/r` proxy with the header `X-Korah-Phase: ap-ask-korah`:
 
 - **Ask Korah tab:** a chat about the current question. The system prompt names the course

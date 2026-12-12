@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const read = name => JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 test('verified assessment content agrees between aggregate and module data', () => {
-  const aggregate=read('../docs/practice-tests/test-11/test-11.json');
-  const module=read('../docs/practice-tests/test-11/math-module-1.json');
+  const aggregate=read('../sat/data/practice-tests/test-11/test-11.json');
+  const module=read('../sat/data/practice-tests/test-11/math-module-1.json');
   assert.equal(aggregate.mathModule1.length,27);
   assert.equal(aggregate.mathModule1.filter(q=>q.stemHtml).length,13);
   for (const q of aggregate.mathModule1.filter(q=>q.stemHtml)) {
