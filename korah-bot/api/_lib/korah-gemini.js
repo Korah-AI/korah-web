@@ -41,14 +41,6 @@ export function validateAudio(data) {
   return wav;
 }
 
-const delivery = [
-  'Speak plainly, like a patient teacher working through a problem beside one student.',
-  'Use a warm, relaxed lower register with small, natural pitch changes.',
-  'Keep each thought flowing at an ordinary conversational pace. Let statements settle gently downward.',
-  'Say numbers clearly in the rhythm of the sentence. Pause briefly between ideas.',
-  'Keep your tone sincere and matter-of-fact, with no playful lilt, pointed stress or drawn-out words.',
-].join(' ');
-
 // Only call with text produced by a successful question or open-check response.
 // Each eligible interaction gets at most one speech request. Never retry paid calls.
 export async function replyAudio(body, result, key) {
@@ -61,7 +53,7 @@ export async function replyAudio(body, result, key) {
       model, store: false,
       input: [{ type: 'user_input', content: [{
         type: 'text', text,
-        annotations: [{ type: 'speech_metadata', style: delivery }],
+        annotations: [{ type: 'speech_metadata', style: 'Quiet, friendly one-to-one tutoring. Give the key idea a little emphasis and articulate numbers clearly.' }],
       }] }],
       response_format: { type: 'audio' },
       generation_config: { speech_config: [{ voice }] },

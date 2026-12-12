@@ -45,7 +45,7 @@ for entry in (here / "weights.sha256").read_text().splitlines():
     if digest(tmp) != checksum:
         raise SystemExit("Unexpected model checksum for " + name)
     tmp.replace(target)
-if not any((home / name).is_file() for name in ("calm-lesson.wav", "korah-designed.wav")) and not Path(os.getenv("KORAH_REFERENCE", home / "ref.wav")).is_file():
+if not Path(os.getenv("KORAH_REFERENCE", home / "ref.wav")).is_file():
     raise SystemExit("Provide the private Korah reference in " + str(home / "ref.wav"))
 print("Korah model files verified")
 

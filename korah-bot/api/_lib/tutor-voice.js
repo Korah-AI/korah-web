@@ -1,33 +1,15 @@
 // Shared by the lesson API and the offline MP3 compiler. Never expose
 // the worker URL or credentials in the browser.
 export const VOICE = 'Korah';
+export const VERSION = 'korah-1';
 
-
-function worker(path) {
+export async function requestSpeech(text, scripted = false, job) {
   const endpoint = process.env.KORAH_VOICE_URL || (!process.env.VERCEL && 'http://127.0.0.1:43171');
   if (!endpoint) throw new Error('Korah worker is not configured');
-  const url = new URL(path, endpoint);
+  const url = new URL('/speak', endpoint);
   const token = process.env.KORAH_VOICE_TOKEN;
   if (!['localhost', '127.0.0.1'].includes(url.hostname) && (url.protocol !== 'https:' || !token))
     throw new Error('Remote voice workers require HTTPS and a token');
-  return { url, token };
-}
-
-// Include the worker's actual reference fingerprint in the build metadata.
-// A changed reference invalidates only offline renders, never student playback.
-export async function voiceVersion() {
-  const { url, token } = worker('/health');
-  const res = await fetch(url, {
-    redirect: 'error', signal: AbortSignal.timeout(30000),
-    headers: token ? { Authorization: 'Bearer ' + token } : {},
-  });
-  const version = (await res.text()).trim();
-  if (!res.ok || !/^korah-[a-z0-9-]+$/.test(version)) throw new Error('Invalid Korah profile');
-  return version;
-}
-
-export async function requestSpeech(text, scripted = false, job) {
-  const { url, token } = worker('/speak');
   const response = await fetch(url, {
     method: 'POST', redirect: 'error',
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) },

@@ -1,13 +1,21 @@
 // Start scripts/korah-voice/serve.py, then run voice.cjs <course> [slug] [--force] [--part=beat-id].
 const fs = require('fs'), path = require('path');
-const { segmentsOf, parseSay } = require('../../korah-bot/ap/js/lesson-format.js');
+const { segmentsOf, parseSay, spreadTiming } = require('../../korah-bot/ap/js/lesson-format.js');
 const { compileCourse, textHash } = require('./compile.cjs');
 
 const { choiceSpeech } = require('../../korah-bot/ap/js/lesson-speech.js');
-const { alignSpeech } = require('./align-speech.cjs');
 const DATA = path.join(__dirname, '../../korah-bot/ap/data');
-const { renderSpeech, VOICE, voiceVersion } = require('../../korah-bot/api/_lib/tutor-voice.js');
+const { renderSpeech, VOICE, VERSION } = require('../../korah-bot/api/_lib/tutor-voice.js');
 const KBPS = Number(process.env.MP3_KBPS) || 64;
+
+// Leading and trailing silence in ms, so word timings cover only the speech.
+function silence(pcm, rate) {
+  const threshold = 900, win = Math.round(rate / 100);
+  const loud = i => { let m = 0; for (let k = i; k < Math.min(pcm.length, i + win); k++) m = Math.max(m, Math.abs(pcm[k])); return m > threshold; };
+  let a = 0; while (a < pcm.length && !loud(a)) a += win;
+  let b = pcm.length - win; while (b > a && !loud(b)) b -= win;
+  return { leadMs: (a / rate) * 1000, tailMs: ((pcm.length - b - win) / rate) * 1000 };
+}
 
 async function toMp3(pcm, rate) {
   const { Mp3Encoder } = await import('@breezystack/lamejs');
@@ -21,7 +29,7 @@ async function toMp3(pcm, rate) {
   return Buffer.concat(chunks);
 }
 
-async function voiceLesson(course, slug, part, force, version) {
+async function voiceLesson(course, slug, part, force) {
   const dir = path.join(DATA, course, 'lessons'), file = path.join(dir, slug + '.json');
   const lesson = JSON.parse(fs.readFileSync(file, 'utf8'));
   const audioDir = path.join(dir, 'audio', slug);
@@ -45,16 +53,16 @@ async function voiceLesson(course, slug, part, force, version) {
     const { target, spoken } = seg, words = spoken.split(' '), hash = textHash(spoken);
     const name = seg.key.replace(':', '-') + '.mp3', rel = `audio/${slug}/${name}`;
 
-    if (!force && target.audio?.voice === VOICE && target.audio.version === version && target.audio.url === rel && target.audio.textHash === hash && fs.existsSync(path.join(audioDir, name))) continue;
+    if (!force && target.audio?.voice === VOICE && target.audio.version === VERSION && target.audio.url === rel && target.audio.textHash === hash && fs.existsSync(path.join(audioDir, name))) continue;
     process.stdout.write(`  ${slug} ${seg.key} (${words.length} words)... `);
     const wav = await renderSpeech(spoken, true);
     const rate = 24000, pcm = new Int16Array(wav.buffer, wav.byteOffset + 44, (wav.length - 44) / 2);
-    const timing = alignSpeech(words, pcm, rate);
+    const durationMs = (pcm.length / rate) * 1000, { leadMs, tailMs } = silence(pcm, rate);
     fs.writeFileSync(path.join(audioDir, name), await toMp3(pcm, rate));
-    target.audio = { url: rel, ...timing, textHash: hash, voice: VOICE, version };
+    target.audio = { url: rel, ...spreadTiming(words, durationMs, leadMs, tailMs), textHash: hash, voice: VOICE, version: VERSION };
     fs.writeFileSync(file, JSON.stringify(lesson, null, 1) + '\n');
     made++;
-    console.log(`${(timing.durationMs / 1000).toFixed(1)}s`);
+    console.log(`${(durationMs / 1000).toFixed(1)}s`);
   }
   return made;
 }
@@ -64,14 +72,13 @@ async function main() {
   const [course, slug] = args.filter(a => !a.startsWith('--'));
   const part = args.find(a => a.startsWith('--part='))?.slice(7);
   if (!course) throw new Error('usage: node scripts/ap-lesson-build/voice.cjs <course> [slug] [--force]');
-  const version = await voiceVersion();
   const { problems } = compileCourse(course);
   if (problems.length) throw new Error(problems.join('\n'));
   const index = JSON.parse(fs.readFileSync(path.join(DATA, course, 'lessons', 'index.json'), 'utf8'));
   if (slug && !index.lessons.some(l => l.slug === slug)) throw new Error('Unknown lesson');
   const slugs = slug ? [slug] : index.lessons.map(l => l.slug);
   let made = 0;
-  for (const s of slugs) made += await voiceLesson(course, s, part, force, version);
+  for (const s of slugs) made += await voiceLesson(course, s, part, force);
   compileCourse(course); // refreshes index.json (minutes, voiced) from the voiced files
   console.log(`${course}: voiced ${made} part(s)`);
 }

@@ -1,4 +1,3 @@
-const {strider} = require('../pond-art.cjs');
 const { text, label, arrow, rect, ellipse, path } = require('../helpers.cjs');
 
 // Unit 1 follows one pond (see ../../BIOLOGY-UNIT-1.md). This lesson sets it up:
@@ -40,7 +39,7 @@ function dotted([x1, y1], [x2, y2]) {
     const a = i / n, b = (i + 0.55) / n;
     parts.push(`M${r(x1 + (x2 - x1) * a)} ${r(y1 + (y2 - y1) * a)} L${r(x1 + (x2 - x1) * b)} ${r(y1 + (y2 - y1) * b)}`);
   }
-  return path(parts.join(' '), { color: 'teal', width: 5 });
+  return path(parts.join(' '), { color: 'amber', width: 4 });
 }
 // The gap between a hydrogen and an oxygen, edge to edge.
 function gap(h, o) {
@@ -71,17 +70,19 @@ module.exports = {
   beats: [
     {
       id: 'hook', kind: 'teach', role: 'hook', title: 'Three strange things about a pond',
-      say: `[[water:5]][[indent:6]]Picture a pond on a summer afternoon. [[backlegs:8]][[midlegs:9]][[forelegs:9]][[abdomen:10]][[thorax:10]][[wing:10]][[stripe:10]][[head:10]][[eyes:10]][[glint:10]][[feelers:11]]There's a water strider [[stridername:6]][[namearrow:7]]standing right on top of the water.
-        [[q1:12]]It isn't floating the way a leaf floats. [[ripple:7]][[foot:9]][[footarrow:10]]Its legs press little dents into the surface, and the surface holds.
+      say: `[[surf:8]][[bug:8]][[legs:8]]Picture a pond on a summer afternoon. There's a water strider standing right on top of the water.
+        [[q1:12]]It isn't floating the way a leaf floats. Its legs press little dents into the surface, and the surface holds.
         [[q2:14]]The air above the pond is hot, but the water stays cool for hours.
         [[q3:14]]And in January, the pond freezes from the top down, while the fish keep swimming underneath.
         [[q4:14]]Three strange behaviours. All of them come from the shape of one small molecule.`,
       draw: {
-        ...strider,
-        q1: text(600, 535, 'A water strider stands on the surface', { anchor: 'middle', color: 'teal' }),
-        q2: text(600, 595, 'The air heats up fast, but the pond stays cool', { anchor: 'middle', color: 'amber' }),
-        q3: text(600, 655, 'In winter, ice forms on top and fish survive below', { anchor: 'middle', color: 'blue' }),
-        q4: label(600, 730, 'Why? The shape of one molecule.', { focus:true, anchor: 'middle', color: 'green', size: 30 }),
+        surf: path('M200 300 Q270 288 340 300 T480 300 T620 300 T760 300 T900 300 T1000 300', { color: 'blue', width: 4 }),
+        bug: ellipse(600, 262, 46, 13, { color: 'ink', fill: 'ink' }),
+        legs: path('M565 266 Q520 250 500 296 M635 266 Q680 250 700 296 M580 272 Q560 290 545 298 M620 272 Q640 290 655 298', { color: 'ink', width: 3 }),
+        q1: text(600, 360, 'A water strider stands on the surface', { anchor: 'middle', color: 'teal' }),
+        q2: text(600, 425, 'The air heats up fast, but the pond stays cool', { anchor: 'middle', color: 'amber' }),
+        q3: text(600, 490, 'In winter, ice forms on top and fish survive below', { anchor: 'middle', color: 'blue' }),
+        q4: label(600, 575, 'Why? The shape of one molecule.', { anchor: 'middle', color: 'green', size: 30 }),
       },
     },
     {
@@ -89,11 +90,11 @@ module.exports = {
       say: `${m1.mk(16)}Here's one water molecule. Oxygen sits in the middle, joined to two hydrogens by covalent bonds, which means the atoms share electrons.
         [[e1:18]]But they don't share them equally. Oxygen is more electronegative, so it pulls those shared electrons in closer to itself.
         [[dm:12]]That leaves the oxygen end slightly negative, [[dp1:6]][[dp2:6]]and each hydrogen slightly positive.
-        [[e2:29]]We call bonds like these polar covalent bonds. And because the molecule is bent, the two bond dipoles don't cancel. Water is electrically neutral overall, but it has a positive end and a negative end. That's polarity.`,
+        [[e2:18]]We call bonds like these polar covalent bonds. And because the molecule is bent, the charges don't cancel. The whole molecule is polar.`,
       draw: {
         ...m1.els,
-        e1: text(720, 90, 'Oxygen pulls shared electrons closer', { focus:true, size: 26, w: 440 }),
-        dm: label(360, 56, 'δ−', { focus:true, color: 'red', size: 30, anchor: 'middle' }),
+        e1: text(720, 90, 'Oxygen pulls the shared electrons harder', { size: 26, w: 440 }),
+        dm: label(360, 56, 'δ−', { color: 'red', size: 30, anchor: 'middle' }),
         dp1: label(m1.h1[0] - 58, m1.h1[1] - 20, 'δ+', { color: 'blue', size: 30, anchor: 'middle' }),
         dp2: label(m1.h2[0] + 58, m1.h2[1] - 20, 'δ+', { color: 'blue', size: 30, anchor: 'middle' }),
         e2: text(720, 200, 'Polar covalent bonds, bent shape: a polar molecule', { size: 26, color: 'green', w: 440 }),
@@ -111,7 +112,7 @@ module.exports = {
         hb1: dotted(...gap(m1.h2, m2.o)),
         ...m3.els,
         hb2: dotted(...gap(m1.h1, m3.o)),
-        hl: text(720, 300, 'Hydrogen bond: the δ+ H of one molecule attracts the δ− O of another. These weak bonds break and re-form.', { size: 26, color: 'teal', w: 440 }),
+        hl: text(720, 300, 'Hydrogen bond: the δ+ H of one molecule attracted to the δ− O of another. Weak, always breaking and re-forming.', { size: 26, color: 'amber', w: 440 }),
         hw: text(720, 470, 'They also form within DNA and proteins', { size: 26, color: 'muted', w: 440 }),
       },
     },
@@ -159,22 +160,17 @@ module.exports = {
       },
     },
     {
-      id: 'cohesion', kind: 'teach', role: 'example', title:  'Example: water climbing a cattail',
-      say: `[[plant:9]][[head:9]][[lens:12]]Now look at a cattail growing at the edge of the pond. [[tube:12]][[sap:12]]Inside its stem are xylem vessels, narrow tubes running from the roots to the leaves.
+      id: 'cohesion', kind: 'teach', role: 'example', title: 'Example: water climbing a cattail', dx: -93,
+      say: `[[tube:22]]Now look at a cattail growing at the edge of the pond. Inside its stem are xylem vessels, narrow tubes running from the roots to the leaves.
         [[chain:16]]The water in each tube is hydrogen bonded into one continuous column. That's cohesion again.
         [[coh:12]]Water also hydrogen bonds to the polar walls of the tube.
-        [[wall:10]][[adh:14]]Sticking to a different substance is called adhesion, and it helps the column hold on as it climbs.
+        [[adh:14]]Sticking to a different substance is called adhesion, and it helps the column hold on as it climbs.
         [[evap:10]][[evl:10]]Up at the leaf, water evaporates out through tiny pores. That's transpiration.
         [[pull:20]]As each molecule leaves, cohesion tugs the next one up behind it, all the way down to the roots. No pump required.`,
       draw: {
-        plant: path('M225 520 C218 373 217 248 205 157 M214 520 Q129 359 149 225 Q175 363 221 484 Q242 328 325 244 Q266 365 230 520 Z M156 523 q76 -8 132 0 M200 554 q44 -5 99 0 M203 112 L201 78',{color:'green',fill:'green',width:5}),
-        head: path('M189 122 q10 -18 25 -4 l6 84 q-11 24 -25 4 Z',{color:'ink',paint:'bronze',fill:'amber',width:3}),
-        lens: path('M254 355 a36 36 0 1 0 -72 0 a36 36 0 1 0 72 0 M241 327 L391 126 M241 382 L391 553',{color:'muted',width:2}),
-        sap: rect(404,126,112,432,{color:'blue',fill:'blue',width:1}),
         tube: path('M400 120 L400 560 M520 120 L520 560', { color: 'green', width: 5 }),
-        chain: path(Array.from({length:7},(_,i)=>`M440 ${530-62*i} a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0`+(i<6?' m20 -24 v-4 m0 -6 v-4':'')).join(' '), { color: 'blue', width: 3,fill:'blue' }),
+        chain: path('M460 540 L460 140', { color: 'blue', width: 18 }),
         coh: label(570, 300, 'cohesion: water to water', { color: 'blue', size: 26 }),
-        wall: path('M481 406 h6 m6 0 h6 m6 0 h6 M481 344 h6 m6 0 h6 m6 0 h6 M481 282 h6 m6 0 h6 m6 0 h6',{color:'teal',width:4}),
         adh: label(570, 380, 'adhesion: water to the tube walls', { color: 'teal', size: 26 }),
         evap: arrow(460, 120, 460, 40, { color: 'amber' }),
         evl: label(510, 50, 'transpiration: evaporation at the leaf', { color: 'amber', size: 26 }),
@@ -184,7 +180,7 @@ module.exports = {
     {
       id: 'heat', kind: 'teach', role: 'idea', title: 'Why the pond stays cool', dx: 120,
       say: `[[h0:12]]Back to that hot afternoon. Why does the pond warm up so slowly?
-        [[h1:18]]As water warms, its molecules move faster, and some of the energy also goes into disrupting hydrogen bonds.
+        [[h1:18]]When you heat water, a lot of that energy goes into breaking hydrogen bonds before the molecules can actually speed up.
         [[h2:16]]So water has a high specific heat. It soaks up a lot of energy for a small rise in temperature.
         [[h3:18]]That keeps the pond steady for the things living in it, and it keeps your body temperature steady too, since you're mostly water.
         [[h4:14]]Water also has a high heat of vaporization. To evaporate, a molecule has to break free of all its hydrogen bonds.
@@ -269,10 +265,10 @@ module.exports = {
         [[m2:16]]What boiling and evaporating break are the hydrogen bonds between molecules, so each molecule can escape as a gas.
         [[m3:14]]So on the exam, say hydrogen bonds between water molecules, not bonds inside them.`,
       draw: {
-        m0: text(140, 60, 'Mistake: "boiling breaks covalent bonds"', { color: 'red', weight: 700, size: 34 }),
-        m1: text(160, 160, 'Steam is still H₂O: the covalent bonds stay intact', { size: 28, color: 'green' }),
-        m2: text(160, 250, 'Boiling breaks hydrogen bonds between molecules', { size: 28, color: 'blue' }),
-        m3: label(160, 350, 'Say: between molecules, not inside them', { color: 'amber' }),
+        m0: text(80, 60, 'Mistake: "boiling breaks covalent bonds"', { color: 'red', weight: 700, size: 34 }),
+        m1: text(100, 160, 'Steam is still H₂O: the covalent bonds stay intact', { size: 28, color: 'green' }),
+        m2: text(100, 250, 'Boiling breaks hydrogen bonds between molecules', { size: 28, color: 'blue' }),
+        m3: label(100, 350, 'Say: between molecules, not inside them', { color: 'amber' }),
       },
     },
     {
@@ -306,11 +302,11 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 243,
-      say: `[[x0:12]]When you're asked how a property of water helps an organism, try this three-part explanation.
+      say: `[[x0:12]]Free-response questions about water almost always want a three-part answer.
         [[x1:12]]First, name the property, like cohesion or high specific heat.
         [[x2:12]]Second, link it to its cause, hydrogen bonding or polarity.
         [[x3:16]]Third, give the biological effect, like water reaching the leaves, or a body temperature that stays steady.
-        [[x4:12]]That middle step is what connects the chemistry to the biology.`,
+        [[x4:12]]Answers that skip that middle step are the ones that lose the point.`,
       draw: {
         x0: text(80, 60, 'AP exam: property, cause, effect', { color: 'amber', weight: 700, size: 34 }),
         x1: text(100, 150, '1. Name the property', {}),

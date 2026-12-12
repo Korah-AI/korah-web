@@ -43,16 +43,16 @@ module.exports = {
       id: 'hook', kind: 'teach', role: 'hook', title: 'One change out of a hundred and fifty',
       say: `[[t1:16]]Remember the radioactive sulfur we added to the pond? It ended up in the duckweed's proteins.
         ${mk(['hb1', 'hb2', 'hb3', 'hb4'], 14)}[[hbl:14]]Now think about our runner. Oxygen reaches their muscles carried by a protein in red blood cells, hemoglobin.
-        [[t2:20]]One chain in adult hemoglobin has a hundred and forty six amino acids. One specific substitution makes sickle hemoglobin. How can a change that small matter?
-        [[q:16]]Think about what happens when oxygen runs low. To answer that, we need to know how a protein gets its shape.`,
+        [[t2:20]]In one of hemoglobin's chains there are about a hundred and fifty amino acids. Change just one of them, and you get sickle cell disease.
+        [[q:16]]How can one small change matter that much? To answer that, we need to know how a protein gets its shape.`,
       draw: {
         t1: text(600, 50, 'Radioactive sulfur ended up in proteins', { anchor: 'middle', color: 'amber' }),
-        hb1: path('M485 190 c0 -27 23 -51 47 -39 c20 -22 67 8 61 37 q12 29 -20 36 q-23 26 -45 4 q-40 8 -43 -38 Z m20 -7 q15 -19 30 0 t31 -6 q4 28 -23 26 t-20 10',{ color: 'teal', fill: 'teal' }),
-        hb2: path('M605 190 c0 -27 23 -51 47 -39 c20 -22 67 8 61 37 q12 29 -20 36 q-23 26 -45 4 q-40 8 -43 -38 Z m20 -7 q15 -19 30 0 t31 -6 q4 28 -23 26 t-20 10',{ color: 'blue', fill: 'blue' }),
-        hb3: path('M485 290 c0 -27 23 -51 47 -39 c20 -22 67 8 61 37 q12 29 -20 36 q-23 26 -45 4 q-40 8 -43 -38 Z m20 -7 q15 -19 30 0 t31 -6 q4 28 -23 26 t-20 10',{ color: 'blue', fill: 'blue' }),
-        hb4: path('M605 290 c0 -27 23 -51 47 -39 c20 -22 67 8 61 37 q12 29 -20 36 q-23 26 -45 4 q-40 8 -43 -38 Z m20 -7 q15 -19 30 0 t31 -6 q4 28 -23 26 t-20 10',{ color: 'teal', fill: 'teal' }),
+        hb1: ellipse(540, 190, 55, 45, { color: 'teal', fill: 'teal' }),
+        hb2: ellipse(660, 190, 55, 45, { color: 'blue', fill: 'blue' }),
+        hb3: ellipse(540, 290, 55, 45, { color: 'blue', fill: 'blue' }),
+        hb4: ellipse(660, 290, 55, 45, { color: 'teal', fill: 'teal' }),
         hbl: label(600, 350, 'hemoglobin', { anchor: 'middle', size: 26, color: 'muted' }),
-        t2: text(600, 410, 'One substitution in the beta chain → sickle hemoglobin', { anchor: 'middle', w: 1000 }),
+        t2: text(600, 410, 'One amino acid changed out of about 150: sickle cell disease', { anchor: 'middle', w: 1000 }),
         q: label(600, 500, 'How does one change matter so much?', { anchor: 'middle', color: 'blue' }),
       },
     },
@@ -68,13 +68,13 @@ module.exports = {
         c: label(600, 228, 'C', { anchor: 'middle', size: 44 }),
         bl: line(570, 254, 480, 254, { width: 4 }),
         am: label(425, 232, 'H₂N', { anchor: 'middle', size: 36, color: 'blue' }),
-        aml: label(425, 305, 'amine group', { anchor: 'middle', size: 24, color: 'blue' }),
+        aml: label(425, 290, 'amine group', { anchor: 'middle', size: 24, color: 'blue' }),
         br: line(630, 254, 720, 254, { width: 4 }),
         cx: label(790, 232, 'COOH', { anchor: 'middle', size: 36, color: 'red' }),
-        cxl: label(790, 305, 'carboxyl group', { anchor: 'middle', size: 24, color: 'red' }),
-        bu: line(600, 220, 600, 182, { width: 4 }),
+        cxl: label(790, 290, 'carboxyl group', { anchor: 'middle', size: 24, color: 'red' }),
+        bu: line(600, 226, 600, 170, { width: 4 }),
         h: label(600, 124, 'H', { anchor: 'middle', size: 36 }),
-        bd: line(600, 294, 600, 340, { width: 4 }),
+        bd: line(600, 282, 600, 340, { width: 4 }),
         rg: rect(560, 342, 80, 60, { color: 'amber', r: 8 }),
         rgl: label(600, 352, 'R', { anchor: 'middle', size: 34, color: 'amber' }),
         twenty: text(600, 440, 'R group: the part that varies. About 20 amino acids.', { anchor: 'middle', size: 26, color: 'amber', w: 1000 }),
@@ -144,7 +144,7 @@ module.exports = {
       say: `[[links:8]][[bn:8]][[bp:8]][[bi:8]]Here's a short polypeptide. Each bead is an amino acid, coloured by its kind of R group.
         [[seq:16]]The exact order of amino acids is the protein's primary structure. It's held together by peptide bonds.
         [[dna:18]]And the order comes straight from the DNA. That's what the sequence of bases we saw last lesson is spelling out.
-        [[key:18]]The sequence determines which R groups are available to interact. How they interact also depends on the surroundings.`,
+        [[key:18]]The primary structure decides everything else, because it decides which R groups end up next to which.`,
       draw: {
         links: path(beadLinks, { color: 'ink', width: 3 }),
         bn: path(beadsOf('n'), { color: 'amber', width: 4 }),
@@ -176,18 +176,18 @@ module.exports = {
         [[core:10]][[t1:10]]Nonpolar R groups cluster in the middle, away from water. Those are hydrophobic interactions.
         [[hbm:10]][[t2:10]]Polar R groups form hydrogen bonds with each other.
         [[ion:10]][[t3:10]]Charged R groups with opposite charges form ionic interactions.
-        [[ss:12]][[t4:12]]Two cysteine side chains can form a covalent link between their sulfur atoms, a disulfide bridge.
-        [[back:14]]Remember the labeled sulfur? Some of it can end up in cysteines that form these bridges.`,
+        [[ss:12]][[t4:12]]And two R groups that contain sulfur can form a covalent link, a disulfide bridge.
+        [[back:14]]So that's where the radioactive sulfur went. Into bridges that help lock the protein's shape.`,
       draw: {
         fold: path(fold, { color: 'ink', width: 4 }),
         core: path(circles([[360, 230], [410, 270], [350, 290]], 14), { color: 'amber', width: 4 }),
-        t1: text(658, 80, 'hydrophobic interactions: nonpolar R groups inside', { size: 24, color: 'amber', w: 460 }),
+        t1: text(700, 80, 'hydrophobic interactions: nonpolar R groups inside', { size: 24, color: 'amber', w: 460 }),
         hbm: path('M240 285 L260 300 M268 306 L288 321', { color: 'blue', width: 4 }),
-        t2: text(658, 180, 'hydrogen bonds between polar R groups', { size: 24, color: 'blue', w: 460 }),
+        t2: text(700, 180, 'hydrogen bonds between polar R groups', { size: 24, color: 'blue', w: 460 }),
         ion: path(circles([[505, 245], [540, 280]], 10), { color: 'pink', width: 4 }),
-        t3: text(658, 270, 'ionic interactions between charged R groups', { size: 24, color: 'pink', w: 460 }),
+        t3: text(700, 270, 'ionic interactions between charged R groups', { size: 24, color: 'pink', w: 460 }),
         ss: line(405, 135, 440, 185, { color: 'green', width: 5 }),
-        t4: text(658, 360, 'disulfide bridges between cysteines', { size: 24, color: 'green', w: 460 }),
+        t4: text(700, 360, 'disulfide bridges between sulfur-containing R groups', { size: 24, color: 'green', w: 460 }),
         back: label(600, 470, 'The sulfur from 1.2: disulfide bridges', { anchor: 'middle', color: 'teal' }),
       },
     },
@@ -228,22 +228,19 @@ module.exports = {
     },
     {
       id: 'sickle', kind: 'teach', role: 'example', title: 'Worked example: sickle cell hemoglobin', dx: 70,
-      say: `[[n1:14]]Now we can answer the opening question. At position six of the usual beta chain, glutamate has a negatively charged side chain.
-        [[n2:14]]In sickle hemoglobin, valine takes its place. Valine has a nonpolar side chain.
+      say: `[[n1:14]]Now we can answer the opening question. In normal hemoglobin, one position holds an amino acid with an ionic R group.
+        [[n2:14]]In sickle cell hemoglobin, that position holds one with a nonpolar R group instead.
         [[n3:20]]That nonpolar R group sits on the outside of the protein, where it makes a sticky, hydrophobic patch.
         [[n4:18]]When oxygen is low, hemoglobin molecules stick to each other by those patches and form long stiff fibres.
-        [[rc:8]][[hollow:8]][[rim:9]][[sc:10]][[strands:12]][[n5:15]]The fibres bend the red blood cells into sickle shapes, which can block small blood vessels.
+        [[rc:8]][[sc:8]][[n5:14]]The fibres bend the red blood cells into sickle shapes, which can block small blood vessels.
         [[n6:12]]One changed R group, a changed shape, a changed function.`,
       draw: {
-        n1: text(100, 50, 'Usual beta chain: glutamate at position 6', { size: 28, color: 'blue' }),
-        n2: text(100, 120, 'Sickle hemoglobin: nonpolar valine at position 6', { size: 28, color: 'red' }),
+        n1: text(100, 50, 'Normal: an ionic R group at one position', { size: 28, color: 'blue' }),
+        n2: text(100, 120, 'Sickle cell: a nonpolar R group there instead', { size: 28, color: 'red' }),
         n3: text(100, 190, 'Nonpolar on the surface: a sticky hydrophobic patch', { size: 28, w: 640 }),
         n4: text(100, 290, 'Low oxygen: hemoglobin clumps into stiff fibres', { size: 28, w: 640 }),
-        rc: ellipse(880, 149, 85, 71, { color:'red',fill:'red',paint:'coral' }),
-        hollow: ellipse(880,149,41,32,{color:'red',fill:'red',paint:'blush',width:2}),
-        rim: path('M813 135 Q827 97 871 94 M831 113 L843 106',{highlight:true,width:5}),
-        sc: path('M786 363 C822 230 945 252 983 386 Q884 299 786 363 Z', {color:'red',fill:'red',paint:'coral',width:4}),
-        strands: path('M815 333 Q875 247 953 346 M825 335 Q880 274 944 343 M839 333 Q884 296 928 337',{color:'red',width:2}),
+        rc: ellipse(880, 160, 80, 80, { color: 'red', fill: 'red' }),
+        sc: path('M800 340 Q880 260 960 340 Q880 300 800 340 Z', { color: 'red', width: 4 }),
         n5: text(100, 390, 'Red blood cells sickle and block small vessels', { size: 28, color: 'red', w: 640 }),
         n6: label(100, 490, 'R group → shape → function', { color: 'green' }),
       },
@@ -318,7 +315,7 @@ module.exports = {
         answerIndex: 0,
       },
       reveal: {
-        say: `[[sr:16]]Disulfide bridges. The sulfur atoms of two cysteine side chains form a covalent bond. That's one place our label could end up.`,
+        say: `[[sr:16]]Disulfide bridges. Two sulfur-containing R groups bond covalently, which is where the duckweed's tagged sulfur ended up.`,
         draw: { sr: label(600, 40, 'Disulfide bridge: S–S between two R groups', { color: 'green', anchor: 'middle' }) },
       },
     },

@@ -4,7 +4,7 @@
 // "Ask Korah" replies appear inline on the board where they happen.
 // Recordings, Korah speech or a caption clock drive the drawing. Choice checks are graded here;
 // open checks and questions go to /api/ap/lesson.
-import { prepareBoard, createBoard, createPad, renderRich } from './lesson-board.js';
+import { createBoard, createPad, renderRich } from './lesson-board.js';
 import { createNarrator } from './lesson-voice.js';
 import { parseSay } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
@@ -48,7 +48,6 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
 
   const beats = lesson.beats;
   const boardEl = $('lpBoard');
-  await prepareBoard(boardEl,lesson);
   const board = createBoard(boardEl);
   createInk(boardEl, $('lpTools'), page);
   const audio = new Audio();
@@ -81,20 +80,6 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       // Offline development can still use the existing local voice worker.
       narrator.speak(reply, rate, after, after);
     }
-  }
-  // Reuse the exact response in this tab. Replaying never requests a new grade,
-  // explanation or voice generation.
-  function addReplay(container, audioData) {
-    if (!audioData) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'lp-btn ghost lp-reply-replay';
-    button.innerHTML = icon('replay') + 'Replay Korah';
-    button.onclick = () => {
-      stop();
-      narrator.speak('', rate, () => {}, () => {}, 0, {}, 'data:audio/wav;base64,' + audioData);
-    };
-    container.append(button);
   }
 
   const saved = (await progress?.get(courseSlug, lessonSlug).catch(() => null)) || null;
@@ -405,23 +390,10 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     };
 
     if (a.mode === 'choice') {
-      // Unit 1 sources put every correct option first. Vary the order while
-      // keeping the same letters on resume and the original indexes for audio.
-      const order = a.options.map((_,k)=>k);
-      if (courseSlug==='ap-biology' && lesson.unit===1) {
-        let seed = 40; // Five each of A, B, C and D across the current 20 checks.
-        for(const c of lessonSlug+beat.id) seed=(Math.imul(seed,31)+c.charCodeAt(0))>>>0;
-        for(let j=order.length-1;j>0;j--) {
-          const k=seed%(j+1);
-          [order[j],order[k]]=[order[k],order[j]];
-          seed=Math.floor(seed/(j+1));
-        }
-      }
-      const right=order.indexOf(a.answerIndex);
-      body.innerHTML = `<div class="lp-options">${order.map((k, pos) =>
-        `<button type="button" class="lp-option" data-k="${k}"><span class="lp-letter">${'ABCDE'[pos]}</span><span>${renderRich(a.options[k].text)}</span></button>`).join('')}</div>`;
+      body.innerHTML = `<div class="lp-options">${a.options.map((o, k) =>
+        `<button type="button" class="lp-option" data-k="${k}"><span class="lp-letter">${'ABCDE'[k]}</span><span>${renderRich(o.text)}</span></button>`).join('')}</div>`;
       const opts = [...body.querySelectorAll('.lp-option')];
-      const markRight = () => { opts.forEach(o => (o.disabled = true)); opts[right].classList.add('is-right'); };
+      const markRight = () => { opts.forEach(o => (o.disabled = true)); opts[a.answerIndex].classList.add('is-right'); };
       if (done) { markRight(); doneActions(i); return; }
       opts.forEach(btn => btn.addEventListener('click', () => {
         const k = +btn.dataset.k;
@@ -443,7 +415,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         }
         addShow(() => {
           markRight();
-          resolve(i, 'missed', attempts, `${icon('info', 'is-info')}<span>The answer is ${'ABCDE'[right]}. Here is why.</span>`);
+          resolve(i, 'missed', attempts, `${icon('info', 'is-info')}<span>The answer is ${'ABCDE'[a.answerIndex]}. Here is why.</span>`);
         });
         bringIntoView(actions);
       }));
@@ -515,7 +487,6 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       const explanation = [v.feedback, v.hint].filter(Boolean).join(' ');
       if (v.outcome === 'understood') {
         resolve(i, 'understood', attempts, `${icon('check_circle', 'is-good')}<span>${msg}</span>`, explanation, v.audio);
-        addReplay(fb.lastElementChild, v.audio);
         return;
       }
       fb.innerHTML = `${icon(v.outcome === 'partial' ? 'adjust' : 'lightbulb', 'is-warn')}<span>${msg}</span>`;
@@ -523,7 +494,6 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       submit.disabled = false;
       submit.innerHTML = `${icon('send')}Try again`;
       readReply(explanation, undefined, v.audio);
-      addReplay(fb.lastElementChild, v.audio);
       addShow(() => resolve(i, v.outcome, attempts, modelAnswer(a)));
       bringIntoView(actions);
     };
@@ -602,7 +572,6 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         }
       }
       if (!text) throw new Error();
-      addReplay(out, audioData);
       if (request === revision) readReply(text, undefined, audioData);
       history.push({ role: 'me', text: question }, { role: 'korah', text });
     } catch {

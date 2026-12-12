@@ -4,8 +4,8 @@
 <meta charset="UTF-8"/>
 <title>Lesson layout check</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/ap/vendor/katex/katex.min.css"/>
-<script src="/ap/vendor/katex/katex.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
 <link rel="stylesheet" href="/app/korah-chat.css"/>
 <link rel="stylesheet" href="/ap/css/ap.css"/>
 <link rel="stylesheet" href="/ap/css/lessons.css"/>
@@ -17,7 +17,7 @@
 // Served by check-layout.cjs. Builds every lesson exactly as the player does
 // (one section per beat, keep beats on the previous section, reveals in their
 // own section), draws everything, then measures what is actually on screen.
-import { prepareBoard, createBoard } from '/ap/js/lesson-board.js';
+import { createBoard } from '/ap/js/lesson-board.js';
 import { LESSON_COURSES } from '/ap/js/lesson-format.js';
 
 const W = 1200, MIN_GAP = 6, CENTER_TOLERANCE = 60, MIN_DRAW_MS = 250;
@@ -45,12 +45,11 @@ function measure(svg, id, b) {
     const html = fo.firstElementChild, span = html.firstElementChild;
     texts.push({ b: toSvg(svg, span.getBoundingClientRect()) });
     if (html.querySelector('.katex-error')) report(id, 'formula did not render (KaTeX error)');
-    if (html.classList.contains('lb-formula') && !html.querySelector('.katex')) report(id,'formula displayed as source');
     if (span.getBoundingClientRect().width > fo.getBoundingClientRect().width + 1) report(id, 'text is wider than its box and gets cut off');
   }
-  for (const t of b.g.querySelectorAll('text')) if(!t.closest('.lb-writing')) texts.push({ b: t.getBBox(), tick: true });
+  for (const t of b.g.querySelectorAll('text')) texts.push({ b: t.getBBox(), tick: true });
   for (const s of b.g.querySelectorAll('line, path, rect, ellipse, polygon')) {
-    if (typeof s.getTotalLength !== 'function' || s.closest('foreignObject,clipPath,.lb-writing')) continue; // KaTeX draws roots and arrows as inline SVG
+    if (typeof s.getTotalLength !== 'function' || s.closest('foreignObject')) continue; // KaTeX draws roots and arrows as inline SVG
     const len = s.getTotalLength();
     for (let d = 0; d <= len; d += 4) { const q = s.getPointAtLength(d); points.push([q.x, q.y]); }
   }
@@ -107,29 +106,14 @@ async function checkLesson(course, slug) {
   const lesson = await (await fetch(`/ap/data/${course}/lessons/${slug}.json`)).json();
   const root = document.getElementById('board');
   root.innerHTML = '';
-  await prepareBoard(root,lesson);
   const board = createBoard(root);
-  const sketch = root.classList.contains('lb-sketch') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pointed = false, traced = false;
   const sections = [], known = new Set();
   let prev = null;
   lesson.beats.forEach((beat, i) => {
     const where = `${slug} #${i + 1} ${beat.id}`;
     const add = (sec, part, w) => {
       checkTiming(w, part, known);
-      const handle=board.addPart(sec.s, part.draw, part.cues);
-      if (sketch) {
-        const {durationMs,wordStartsMs}=part.audio;
-        for (const f of [.2,.4,.6,.8,1]) {
-          handle.update(durationMs*f,wordStartsMs,durationMs);
-          if (!traced) traced=Array.from(sec.s.layer.querySelectorAll('.lb-writing path'))
-            .some(p=>+p.getAttribute('stroke-dashoffset')>0 && +p.getAttribute('stroke-dashoffset')<1);
-          if (!pointed && sec.s.cueLayer.querySelector('.lb-pointer')) pointed=true;
-        }
-        handle.reset();
-        if (sec.s.cueLayer.querySelector('.lb-pointer')) report(w,'guide remained after reset');
-      }
-      handle.finish();
+      board.addPart(sec.s, part.draw, part.cues).finish();
       for (const d of part.draw) if (d.el.allowOverlap) sec.allows[d.id] = d.el.allowOverlap;
     };
     let main;
@@ -144,7 +128,6 @@ async function checkLesson(course, slug) {
     }
     prev = node;
   });
-  if (sketch && !(traced && pointed)) report(slug,'expected both intermediate pen strokes and a guide pointer');
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   for (const sec of sections) {
     const items = new Map([...sec.s.items].map(([id, b]) => [id, { ...b, allow: sec.allows[id] }]));

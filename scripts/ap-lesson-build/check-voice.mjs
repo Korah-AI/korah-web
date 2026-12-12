@@ -3,24 +3,11 @@ import fs from 'node:fs';
 import { parseSay, LESSON_COURSES } from '../../korah-bot/ap/js/lesson-format.js';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
 import handler from '../../korah-bot/api/ap/lesson.js';
-import { choiceSpeech, spokenText } from '../../korah-bot/ap/js/lesson-speech.js';
-import { alignSpeech } from './align-speech.cjs';
-import { textHash } from './compile.cjs';
+import { spokenText } from '../../korah-bot/ap/js/lesson-speech.js';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
 let parts = 0, savedClips = 0;
-// A sentence boundary should line up with the voice returning after a pause.
-const testPcm = new Int16Array(48000).fill(2000);
-testPcm.fill(0, 19200, 28800);
-assert.deepEqual(alignSpeech(['Wait.', 'Next.'], testPcm).wordStartsMs, [0,1200]);
-assert.throws(()=>alignSpeech(['Hello'],new Int16Array(24000)),/Silent recording/);
-const versions = new Set();
-function verifyUnitClip(audio, text) {
-  assert.ok(audio?.url && audio.version && !audio.estimated, 'Missing recording for ' + text.slice(0,50));
-  assert.equal(audio.textHash, textHash(text));
-  versions.add(audio.version);
-}
 function verifyClip(dir, audio) {
   if (!audio?.url) return;
   assert.ok(fs.statSync(dir + audio.url).size > 1000);
@@ -32,25 +19,19 @@ for (const course of LESSON_COURSES) {
   const dir = 'ap/data/' + course + '/lessons/';
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json')) {
     const lesson = JSON.parse(fs.readFileSync(dir + file));
-    const checkUnit = process.argv.includes('--unit-1') && course==='ap-biology' && lesson.unit===1;
     for (const beat of lesson.beats) {
-      for (const option of beat.answer?.options || []) {
-        verifyClip(dir, option.audio);
-        if (checkUnit && option.misconception) verifyUnitClip(option.audio,choiceSpeech(option));
-      }
+      for (const option of beat.answer?.options || []) verifyClip(dir, option.audio);
     }
     for (const part of lesson.beats.flatMap(b => b.reveal ? [b, b.reveal] : [b])) {
       const { words, spoken } = parseSay(part.say);
       assert.equal(words.length, part.audio.wordStartsMs.length);
       assert.ok(spoken.length <= 1150);
       verifyClip(dir, part.audio);
-      if (checkUnit) verifyUnitClip(part.audio,spoken);
       parts++;
     }
   }
 }
 assert.ok(parts);
-if(process.argv.includes('--unit-1')) assert.equal(versions.size,1,'Unit 1 needs one consistent voice');
 const course = 'ap-biology', slug = '1-1-water-and-hydrogen-bonding';
 delete process.env.GEMINI_API_KEY;
 process.env.KORAH_VOICE_URL = 'http://127.0.0.1:43171';

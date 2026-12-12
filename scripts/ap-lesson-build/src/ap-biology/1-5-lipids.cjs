@@ -62,14 +62,13 @@ module.exports = {
   beats: [
     {
       id: 'hook', kind: 'teach', role: 'hook', title: 'Why rain beads on duckweed',
-      say: `[[frond:8]][[veins:10]]Look closely at a duckweed frond after rain. [[drops:10]]The water doesn't soak in. It sits on top in round beads.
+      say: `[[frond:10]][[drops:10]]Look closely at a duckweed frond after rain. The water doesn't soak in. It sits on top in round beads.
         [[wax:12]]The frond's surface is coated in a thin waxy layer.
         [[run:18]]Meanwhile our runner is carrying several times more energy stored as fat than as glycogen.
         [[q:16]]Wax and body fat look nothing alike, but they're in the same family. What makes these molecules avoid water?`,
       draw: {
-        frond: path('M292 226 C375 155 730 147 903 220 Q784 322 456 280 Q334 260 292 226 Z',{color:'green',fill:'green'}),
-        veins: path('M301 226 Q553 216 888 222 M441 223 Q486 190 546 178 M557 222 Q649 181 710 182 M686 222 Q768 199 801 199 M415 223 Q469 255 561 277 M558 222 Q650 264 748 258 M704 223 Q764 243 812 243',{color:'green',width:2}),
-        drops: path(circles([[470, 156], [585, 148], [700, 153], [790, 166]], 22), { color: 'blue',fill:'blue', width: 3,focus:true }),
+        frond: ellipse(600, 230, 300, 60, { color: 'green', fill: 'green' }),
+        drops: path(circles([[470, 150], [585, 140], [700, 152], [790, 160]], 22), { color: 'blue', width: 3 }),
         wax: label(600, 320, 'waxy surface: water beads up', { anchor: 'middle', size: 26, color: 'green' }),
         run: text(600, 400, 'A runner stores far more energy as fat than as glycogen', { anchor: 'middle', color: 'amber', w: 1000 }),
         q: label(600, 490, 'What makes a molecule avoid water?', { anchor: 'middle', color: 'blue' }),
@@ -79,25 +78,25 @@ module.exports = {
       id: 'nonpolar', kind: 'teach', role: 'idea', title: 'Nonpolar means hydrophobic',
       say: `[[w:14]]Remember why water is polar. Oxygen pulls the shared electrons harder than hydrogen does.
         [[hc:12]][[hcl:12]]Now look at a chain of carbons with hydrogens all along it, like the tails in fats and waxes.
-        [[ch:18]]Carbon and hydrogen share their electrons almost equally. That leaves very little charge separation. Overall, the chain is nonpolar.
+        [[ch:18]]Carbon and hydrogen share their electrons almost equally. So there are no partial charges. The chain is nonpolar.
         [[nob:16]]That means water can't form hydrogen bonds with it. Water molecules stay bonded to each other instead.
         [[hp:14]]Molecules like this are called hydrophobic, water fearing. Lipids are typically nonpolar and hydrophobic.`,
       draw: {
-        w: text(185, 60, 'Water: polar. O pulls electrons, so δ− and δ+', { size: 28, color: 'blue' }),
-        hc: path(tail(225, 200, 16).d, { color: 'ink', width: 4 }),
-        hcl: label(755, 185, 'C–H chain', { size: 28, color: 'ink' }),
-        ch: text(185, 280, 'C and H share electrons almost equally: little charge separation', { size: 28, w: 900 }),
-        nob: text(185, 390, 'Water can’t hydrogen bond to it, so water sticks to itself', { size: 28, color: 'teal', w: 900 }),
-        hp: label(185, 490, 'Lipids: nonpolar, hydrophobic', { color: 'green' }),
+        w: text(100, 60, 'Water: polar. O pulls electrons, so δ− and δ+', { size: 28, color: 'blue' }),
+        hc: path(tail(140, 200, 16).d, { color: 'ink', width: 4 }),
+        hcl: label(670, 185, 'C–H chain', { size: 28, color: 'ink' }),
+        ch: text(100, 280, 'C and H share electrons almost equally: no partial charges, nonpolar', { size: 28, w: 900 }),
+        nob: text(100, 390, 'Water can’t hydrogen bond to it, so water sticks to itself', { size: 28, color: 'teal', w: 900 }),
+        hp: label(100, 490, 'Lipids: nonpolar, hydrophobic', { color: 'green' }),
       },
     },
     {
       id: 'fat', kind: 'teach', role: 'idea', title: 'Building a fat',
-      say: `[[gl:10]][[gll:10]]Let's build a fat molecule, a triglyceride. What do we need? One glycerol,
-        ${mk(['fa1', 'fa2', 'fa3'], 12)}[[fal:12]]and three fatty acids. Each fatty acid has a hydrocarbon chain with a carboxyl group at one end.
+      say: `[[gl:10]][[gll:10]]A fat is built from two kinds of piece. One glycerol,
+        ${mk(['fa1', 'fa2', 'fa3'], 12)}[[fal:12]]and three fatty acids. Each fatty acid is a long carbon and hydrogen chain.
         [[how:16]]They're joined by the same reaction the duckweed used to build starch, dehydration synthesis.
         [[wout:16]]Each fatty acid that joins releases one water.
-        [[store:18]]Oxidizing those hydrogen-rich chains releases a lot of energy. Gram for gram, fat stores about twice the energy of carbohydrate.`,
+        [[store:18]]Those long chains are packed with energy-rich carbon and hydrogen bonds. Gram for gram, fat stores about twice the energy of carbohydrate.`,
       draw: {
         gl: rect(200, 150, 70, 240, { color: 'amber', r: 8 }),
         gll: label(235, 410, 'glycerol', { anchor: 'middle', size: 26, color: 'amber' }),
@@ -134,15 +133,15 @@ module.exports = {
       say: `[[s1:10]][[s1l:10]]Fatty acids come in two kinds. This one has only single bonds between its carbons.
         [[s1t:14]]It holds as many hydrogens as it possibly can, so it's called saturated. And it's straight.
         [[u1:10]][[u1d:10]]This one has a double bond between two of its carbons.
-        [[u1t:14]]Here it's a cis double bond. See the kink? A trans double bond would leave the chain much straighter. Fewer hydrogens, so it's unsaturated.
-        [[more:16]]More cis double bonds usually give you more kinks. The more double bonds, the more unsaturated the fatty acid.`,
+        [[u1t:14]]That double bond puts a kink in the chain. Fewer hydrogens, so it's unsaturated.
+        [[more:16]]Add more double bonds and you get more kinks. The more double bonds, the more unsaturated the fatty acid.`,
       draw: {
         s1: path(sat.d, { color: 'amber', width: 4 }),
         s1l: label(560, 135, 'saturated', { size: 28, color: 'amber' }),
         s1t: text(560, 190, 'only single bonds: straight', { size: 26, color: 'muted', w: 560 }),
         u1: path(unsat.d, { color: 'teal', width: 4 }),
         u1d: path(unsat.double, { color: 'red', width: 4 }),
-        u1t: text(560, 330, 'cis double bond → kinked, unsaturated', { size: 26, color: 'teal', w: 560 }),
+        u1t: text(560, 330, 'a C=C double bond: kinked, unsaturated', { size: 26, color: 'teal', w: 560 }),
         more: label(600, 520, 'More double bonds = more unsaturated', { anchor: 'middle', color: 'blue' }),
       },
     },
@@ -152,7 +151,7 @@ module.exports = {
         [[pkt:14]]Packed that tightly, they hold each other in place. That's a fat like butter, solid at room temperature.
         [[ls:12]][[lsl:12]]Kinked unsaturated tails can't pack like that. They keep bumping apart.
         [[lst:14]]So they slide past each other easily. That's an oil like olive oil, liquid at room temperature.
-        [[rule:14]]For tails of similar length, more cis double bonds usually lower the melting point.`,
+        [[rule:14]]The more unsaturated a lipid is, the more liquid it is at room temperature.`,
       draw: {
         pk: path(packed, { color: 'amber', width: 4 }),
         pkl: label(260, 300, 'saturated: tightly packed', { anchor: 'middle', size: 26, color: 'amber' }),
@@ -160,12 +159,12 @@ module.exports = {
         ls: path(loose, { color: 'teal', width: 4 }),
         lsl: label(800, 430, 'unsaturated: kinks keep them apart', { anchor: 'middle', size: 26, color: 'teal' }),
         lst: text(800, 480, 'liquid: olive oil', { anchor: 'middle', size: 26, w: 400 }),
-        rule: label(600, 580, 'Similar tail length + more cis double bonds → lower melting point', { anchor: 'middle', color: 'blue' }),
+        rule: label(600, 580, 'More unsaturated → more liquid at room temperature', { anchor: 'middle', color: 'blue' }),
       },
     },
     {
       id: 'check-liquid', kind: 'check', role: 'idea', title: 'Which fat is most liquid?',
-      say: `[[lq:20]]Compare three fats with equal chain lengths. Assume all the double bonds are cis. Which one is most likely to be liquid at room temperature?`,
+      say: `[[lq:20]]Three fats are each made from a single kind of fatty acid. Which one is most likely to be liquid at room temperature?`,
       draw: { lq: label(600, 60, 'Which fat is most liquid at room temperature?', { size: 32, anchor: 'middle' }) },
       answer: {
         mode: 'choice',
@@ -178,8 +177,8 @@ module.exports = {
         answerIndex: 0,
       },
       reveal: {
-        say: `[[lr:18]]Three cis double bonds give the most kinks. Those tails pack loosely, so fat C has the lowest melting point.`,
-        draw: { lr: label(600, 40, 'Most cis bonds → loosest packing → lowest melting point', { color: 'green', anchor: 'middle' }) },
+        say: `[[lr:18]]Three double bonds means the most kinks, the loosest packing, and so the most liquid fat.`,
+        draw: { lr: label(600, 40, 'Most double bonds → most kinks → most liquid', { color: 'green', anchor: 'middle' }) },
       },
     },
     {
@@ -233,8 +232,8 @@ module.exports = {
       },
       reveal: {
         say: `[[br1:12]]The heads are polar, so they sit happily in the water.
-          [[br2:14]]Grouping the nonpolar tails together limits how much of their surface touches water.
-          [[br3:14]]With water on both sides, two layers do that beautifully. Heads out, tails in.`,
+          [[br2:14]]The tails are nonpolar, so the water pushes them together, away from itself.
+          [[br3:14]]With water on both sides, the only arrangement that works is two layers: heads out, tails in.`,
         draw: {
           br1: label(600, 40, 'Polar heads face the water', { color: 'blue', anchor: 'middle' }),
           br2: label(600, 110, 'Nonpolar tails hide together inside', { color: 'amber', anchor: 'middle' }),
@@ -296,13 +295,13 @@ module.exports = {
     {
       id: 'recap', kind: 'teach', role: 'recap', title: 'Recap, and the other phosphorus molecule', dx: 140,
       say: `[[s1:12]]Lipids are typically nonpolar and hydrophobic.
-        [[s2:18]]Saturated fatty acids have only single bonds and pack tightly. Cis double bonds add kinks, which loosen packing and help membranes stay fluid.
+        [[s2:18]]Saturated fatty acids have only single bonds and pack tightly. Double bonds add kinks, and more unsaturated means more liquid.
         [[s3:18]]Fats store energy and insulate, steroids act as hormones, cholesterol steadies animal membranes, and phospholipids form the bilayer.
         [[s4:22]]Now think back to the duckweed with no phosphate. We've found one reason it stopped growing: no phospholipids for new membranes.
         [[s5:14]]But phosphorus also goes into DNA. What does DNA actually look like, and how does it store anything?`,
       draw: {
         s1: text(80, 60, 'Lipids: nonpolar, hydrophobic', { size: 28 }),
-        s2: text(80, 140, 'Saturated tails pack closely. Cis double bonds add kinks.', { size: 28, color: 'blue', w: 900 }),
+        s2: text(80, 140, 'Saturated: straight, packed. Unsaturated: kinked, more liquid.', { size: 28, color: 'blue', w: 900 }),
         s3: text(80, 250, 'Fats, steroids, cholesterol, phospholipids', { size: 28, color: 'green', weight: 700 }),
         s4: text(80, 330, 'No phosphate: no phospholipids, and no new DNA', { size: 28, color: 'pink' }),
         s5: label(80, 420, 'Next: how DNA is built', { color: 'amber' }),

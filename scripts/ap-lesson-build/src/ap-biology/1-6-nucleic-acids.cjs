@@ -10,15 +10,6 @@ const { text, math, label, arrow, rect, path } = require('../helpers.cjs');
 const mk = (ids, span) => ids.map(id => `[[${id}:${span}]]`).join('');
 const r = Math.round;
 
-// The sequence is board lettering so it remains readable without a math engine.
-const sampleDNA = {};
-[...'ATGGCATTCGAC'].forEach((base,i)=>{
-  const x=270+56*i, color={A:'green',T:'red',G:'amber',C:'blue'}[base];
-  sampleDNA['tile'+i]=rect(x-24,309,48,65,{color,fill:color,r:8,width:2});
-  sampleDNA['base'+i]=label(x,319,base,{anchor:'middle',size:34,color});
-});
-sampleDNA.more=label(960,316,'…',{anchor:'middle',size:36});
-
 const circle = (x, y, rad) => `M${x - rad} ${y} a${rad} ${rad} 0 1 0 ${2 * rad} 0 a${rad} ${rad} 0 1 0 ${-2 * rad} 0`;
 const pent = (x, y, rad) => 'M' + [0, 1, 2, 3, 4].map(k => {
   const a = -Math.PI / 2 + (2 * Math.PI / 5) * k;
@@ -65,16 +56,15 @@ module.exports = {
   beats: [
     {
       id: 'hook', kind: 'teach', role: 'hook', title: 'Four letters, copied every time',
-      say: `[[flask:9]][[solution:10]][[fl:12]]Back to the duckweed that ran out of phosphate. It stopped making new fronds.
+      say: `[[flask:10]][[fl:10]]Back to the duckweed that ran out of phosphate. It stopped making new fronds.
         [[cells:14]]Every new frond needs new cells, and every new cell needs its own complete copy of the plant's DNA.
-        ${mk(Object.keys(sampleDNA),14)}That DNA holds the plant's instructions, written in an alphabet of just four letters.
+        [[seq:14]]That DNA holds the plant's instructions, written in an alphabet of just four letters.
         [[q:20]]So how can four letters store instructions? And how does a cell copy them accurately, over and over? It starts with what the molecule is made of.`,
       draw: {
-        flask: path('M313 45 h60 q9 3 0 9 h-60 q-9 -5 0 -9 M324 54 v46 l-46 86 q-6 15 11 15 h108 q19 0 12 -15 l-47 -86 V54 M383 144 h-12 M392 163 h-12 M400 181 h-12',{color:'ink',width:3}),
-        solution: path('M310 137 Q341 128 377 137 L403 189 Q404 195 396 195 H291 Q282 195 285 189 Z',{color:'blue',fill:'blue',width:2}),
-        fl: label(679, 105, 'no phosphate → no new fronds', { anchor: 'middle', size: 30, color: 'pink' }),
+        flask: rect(380, 60, 440, 130, { color: 'pink', r: 10 }),
+        fl: label(600, 105, 'no phosphate: no new fronds', { anchor: 'middle', size: 26, color: 'pink' }),
         cells: text(600, 240, 'Each new cell needs a full copy of the DNA', { anchor: 'middle' }),
-        ...sampleDNA,
+        seq: math(600, 320, '\\mathrm{A\\,T\\,G\\,G\\,C\\,A\\,T\\,T\\,C\\,G\\,A\\,C}\\ldots', { size: 40, anchor: 'middle', color: 'green' }),
         q: label(600, 430, 'How do four letters store and copy instructions?', { anchor: 'middle', color: 'amber' }),
       },
     },
@@ -82,7 +72,7 @@ module.exports = {
       id: 'nucleotide', kind: 'teach', role: 'idea', title: 'A nucleotide has three parts',
       say: `[[ph:10]][[phl:10]]Nucleic acids are polymers, and their monomers are nucleotides. Each nucleotide has a phosphate group,
         [[su:8]][[sul:8]]a sugar with five carbons,
-        [[ba:10]][[bal:10]]and a nitrogenous base. Which part varies along the strand? The base. That's how the sequence carries information.
+        [[ba:10]][[bal:10]]and a nitrogenous base. The base is the part that carries the information.
         [[links:10]]All three are covalently bonded together into one unit.
         [[sugars:22]]The sugar comes in two versions. DNA uses deoxyribose, which is where the D in DNA comes from. RNA uses ribose.
         [[pchk:14]]And there's the phosphate. That's why the duckweed couldn't copy its DNA without it.`,
@@ -114,9 +104,9 @@ module.exports = {
     {
       id: 'strand', kind: 'teach', role: 'idea', title: 'A strand with two different ends', dx: -104,
       say: `[[sp:12]][[ss:12]][[sb:12]]${mk(LETTERS.map((_, i) => `sl${i}`), 12)}Now link nucleotides into a strand. Here are four, reading A, T, G, C.
-        [[slinks:16]]Follow the phosphate. It links two neighboring sugars through a covalent bond called a phosphodiester bond.
+        [[slinks:16]]The phosphate of each nucleotide bonds covalently to the sugar of the one before it, by dehydration synthesis again.
         [[bb:14]]That makes a sugar-phosphate backbone, with the bases sticking out to the side.
-        [[e5:14]]See that phosphate at the top? Here it's attached to carbon five of the sugar. That's the five prime end.
+        [[e5:14]]The two ends aren't the same. At the top, there's a free phosphate. We call that the five prime end.
         [[e3:16]]At the bottom, the sugar has a free hydroxyl group, O H. That's the three prime end.`,
       draw: {
         sp: path(strandP, { color: 'pink', width: 3 }),
@@ -292,10 +282,10 @@ module.exports = {
         [[x2:10]]Watch for T versus U. That tells you DNA or RNA.
         [[x3:18]]And in double-stranded DNA, pairing means A equals T and G equals C. That's what lets you work out base percentages.`,
       draw: {
-        x0: text(155, 60, 'AP exam: label 5′ and 3′', { color: 'amber', weight: 700, size: 34 }),
-        x1: text(175, 150, 'Partner strands: complementary and antiparallel', { size: 28 }),
-        x2: text(175, 220, 'T means DNA, U means RNA', { size: 28, color: 'teal' }),
-        x3: text(175, 290, 'Double-stranded DNA: A = T and G = C', { size: 28, color: 'blue' }),
+        x0: text(80, 60, 'AP exam: label 5′ and 3′', { color: 'amber', weight: 700, size: 34 }),
+        x1: text(100, 150, 'Partner strands: complementary and antiparallel', { size: 28 }),
+        x2: text(100, 220, 'T means DNA, U means RNA', { size: 28, color: 'teal' }),
+        x3: text(100, 290, 'Double-stranded DNA: A = T and G = C', { size: 28, color: 'blue' }),
       },
     },
     {
@@ -326,7 +316,7 @@ module.exports = {
       say: `[[s1:16]]A nucleotide is a phosphate, a five-carbon sugar and a nitrogenous base. The information is the sequence of bases.
         [[s2:16]]Strands have a five prime phosphate end and a three prime O H end, and they grow at the three prime end.
         [[s3:18]]DNA is an antiparallel double helix, with A paired to T and C to G by hydrogen bonds. RNA uses ribose and uracil, and is usually single stranded.
-        [[s4:20]]So the duckweed's DNA is a long sequence of instructions. Within a protein-coding gene, the sequence specifies the order of amino acids in a protein.
+        [[s4:20]]So the duckweed's DNA is a long sequence of instructions. Most of those instructions spell out one thing: the order of amino acids in a protein.
         [[s5:16]]And remember the radioactive sulfur that ended up in proteins? What is a protein, and why does the order matter so much?`,
       draw: {
         s1: text(80, 60, 'Nucleotide: phosphate + sugar + base', { size: 28 }),
