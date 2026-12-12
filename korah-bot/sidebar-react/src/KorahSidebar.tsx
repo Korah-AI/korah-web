@@ -70,7 +70,6 @@ const apGroups: Group[] = [
     label: "AP practice",
     items: [
       { label: "FRQ Practice", path: "/ap/index.html", icon: "assignment", accent: ["#fda4af", "#9f1239"] },
-      { label: "MCQ Practice", path: "/ap/mcqs.html", icon: "checklist", accent: ["#c4b5fd", "#5b21b6"] },
       { label: "Mock Exams", path: "/ap/exams.html", icon: "functions", accent: ["#fcd6a4", "#854d0e"] },
       { label: "AP Progress", path: "/ap/progress.html", icon: "trending_up", accent: ["#5eead4", "#0e7068"] },
     ],
