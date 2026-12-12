@@ -8,7 +8,7 @@ Math module images are split into two folders relative to this one:
 Every math question (all 54) has a `stemImg` field pointing at its crop. The player
 renders `q.stemImg` in place of the text stem (options stay selectable text), from:
 
-    ../docs/practice-tests/test-11/question-imgs/<stemImg>
+    ../data/practice-tests/test-11/question-imgs/<stemImg>
 
 ## Q18 (Math Module 1) — graph options
 
@@ -28,4 +28,4 @@ image is the option's content; the letter key is the selectable element.
 - `PTWindowScript.js` -> `renderStem(q)` renders `q.stemImg` when present, else the
   text `q.stem`. `renderMcq(...)` renders `q.optionImgs[i]` for option `i` when the
   array is present, else the text option.
-- Image base path: `../docs/practice-tests/test-11/question-imgs/`.
+- Image base path: `../data/practice-tests/test-11/question-imgs/`.

@@ -749,7 +749,7 @@
 
   // ── One attempt's question list ─────────────────────────
   function loadReview(a) {
-    var url = '../../docs/practice-tests/test-' + a.testId + '/test-' + a.testId + '.json';
+    var url = '../data/practice-tests/test-' + a.testId + '/test-' + a.testId + '.json';
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -831,7 +831,7 @@
     var body = '';
     if (q.passage) body += '<div class="pt-qstem">' + esc(q.passage) + '</div>';
     if (q.stemImg) {
-      body += '<img class="pt-qimg" alt="Question ' + q.n + '" src="../../docs/practice-tests/test-' +
+      body += '<img class="pt-qimg" alt="Question ' + q.n + '" src="../data/practice-tests/test-' +
         it.testId + '/question-imgs/' + encPath(q.stemImg) + '"/>';
     }
     body += '<div class="pt-qstem">' + esc(q.stem) + '</div>';

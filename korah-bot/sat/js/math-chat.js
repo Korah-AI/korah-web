@@ -42,7 +42,7 @@ console.log('math-chat.js loading...');
   async function loadTemplateIndex() {
     if (_templateIndex) return _templateIndex;
     try {
-      const res = await fetch('./template-index.json');
+      const res = await fetch('./data/template-index.json');
       _templateIndex = await res.json();
     } catch (e) {
       console.error('Failed to load template-index.json:', e);
@@ -53,14 +53,14 @@ console.log('math-chat.js loading...');
 
   async function loadExample(id) {
     if (_exampleCache[id]) return _exampleCache[id];
-    const res = await fetch(`./desmos-json/${id}.json`);
+    const res = await fetch(`./data/desmos-json/${id}.json`);
     _exampleCache[id] = await res.json();
     return _exampleCache[id];
   }
 
   async function loadTemplate(id) {
     if (_templateCache[id]) return _templateCache[id];
-    const res = await fetch(`./desmos-json/templates/${id}.json`);
+    const res = await fetch(`./data/desmos-json/templates/${id}.json`);
     _templateCache[id] = await res.json();
     return _templateCache[id];
   }

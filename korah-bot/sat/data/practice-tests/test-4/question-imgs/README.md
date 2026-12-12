@@ -8,7 +8,7 @@ Math module images are split into two folders relative to this one:
 Every math question (all 54) has a `stemImg` field pointing at its crop. The player
 renders `q.stemImg` in place of the text stem (options stay selectable text), from:
 
-    ../docs/practice-tests/test-4/question-imgs/<stemImg>
+    ../data/practice-tests/test-4/question-imgs/<stemImg>
 
 These images replaced the previous hand-drawn figure SVGs (now removed) and the old
 flat-named stem crops.
@@ -17,4 +17,4 @@ flat-named stem crops.
 
 - `PTWindowScript.js` -> `renderStem(q)` renders `q.stemImg` when present, else the
   text `q.stem`.
-- Image base path: `../docs/practice-tests/test-4/question-imgs/`.
+- Image base path: `../data/practice-tests/test-4/question-imgs/`.

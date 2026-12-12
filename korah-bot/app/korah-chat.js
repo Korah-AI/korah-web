@@ -2253,7 +2253,7 @@ ${FORMAT_INSTRUCTIONS}`.trim();
     setTyping(false);
 
     // Shimmer "Cooking up..." indicator while waiting for first content. Same markup and
-    // phrase cycle as sat/math-chat.js; stopThinkingCycle clears its timers.
+    // phrase cycle as sat/js/math-chat.js; stopThinkingCycle clears its timers.
     let thinkingIndicator = null;
     let stopThinkingCycle = () => {};
     if (contentElement) {

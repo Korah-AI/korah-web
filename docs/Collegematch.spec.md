@@ -138,9 +138,9 @@ Folder lives under `sat/` (repo convention for SAT content). New folder `sat/col
 
 ```
 sat/college-match/
-├── Collegematch.spec.md            # this spec
+├── (this spec now lives at docs/Collegematch.spec.md)
 ├── index.html                      # the page
-├── college.css                     # page-specific styles; core patterns come from sat.css / korah-chat.css
+├── college.css                     # page-specific styles; core patterns come from css/sat.css / korah-chat.css
 ├── js/
 │   ├── college-match.js            # PURE classification + tip generators (window.CollegeMatch). Reviewed hardest.
 │   └── college-page.js             # rendering, slider, filters, profile + route wiring (window.collegePage / Alpine)
@@ -159,7 +159,7 @@ Touched files:
 - `sidebar.html` — one nav link (§13).
 - `README.md` — add a row to the API Route Map table (§14).
 
-Page boilerplate copies `sat/rush.html`'s head exactly: page-transitions pair, theme bootstrap, fonts, Material Icons, Alpine defer, `sidebar-loader.js` defer, Tailwind CDN, `../app/korah-chat.css` (results in `../app/korah-chat.css` since the page is one level deeper than `rush.html`), then `../sat.css`, then `./college.css`. Body uses `sidebar-root` injection + `<main id="main-content" class="main-content">` + `chat-topbar` header. Navigation between pages only via `KorahTransitions.go()`. Firebase bootstrap mirrors `rush.html`'s module block, with `initSatAnalytics(app, uid)` initialized so `KorahSATAnalytics.getProfile()` is available.
+Page boilerplate copies `sat/rush.html`'s head exactly: page-transitions pair, theme bootstrap, fonts, Material Icons, Alpine defer, `sidebar-loader.js` defer, Tailwind CDN, `../app/korah-chat.css` (results in `../app/korah-chat.css` since the page is one level deeper than `rush.html`), then `../css/sat.css`, then `./college.css`. Body uses `sidebar-root` injection + `<main id="main-content" class="main-content">` + `chat-topbar` header. Navigation between pages only via `KorahTransitions.go()`. Firebase bootstrap mirrors `rush.html`'s module block, with `initSatAnalytics(app, uid)` initialized so `KorahSATAnalytics.getProfile()` is available.
 
 > **Naming note:** the folder is `sat/college-match/`. It was built as `college match` with a space, which forced percent-encoded URLs; renamed per §16 (Open Questions #1) so the sidebar href and anchor paths stay plain.
 
