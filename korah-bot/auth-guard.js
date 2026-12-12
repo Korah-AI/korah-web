@@ -13,7 +13,7 @@ export function startAuthGuard(auth, pathHint = '') {
   if (guardStarted) return;
   guardStarted = true;
 
-  const base = pathHint.startsWith('../') ? '../' : '';
+  const base = pathHint.match(/^(\.\.\/)*/)[0];
 
   const timer = setInterval(() => {
     if (!auth.currentUser) {
