@@ -7,6 +7,7 @@
 // open checks and questions go to /api/ap/lesson.
 import { createBoard, createPad, renderRich } from './lesson-board.js';
 import { parseSay } from './lesson-format.js';
+import { createInk } from './lesson-ink.js';
 import { getCourse, unitLabel } from './mcq-bank.js';
 
 const API = '/api/ap/lesson';
@@ -48,12 +49,14 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const beats = lesson.beats;
   const boardEl = $('lpBoard');
   const board = createBoard(boardEl);
+  createInk(boardEl, $('lpTools'), page);
   const audio = new Audio();
   audio.preload = 'auto';
 
   const saved = (await progress?.get(courseSlug, lessonSlug).catch(() => null)) || null;
   const checks = Object.fromEntries(Object.entries(saved?.checks || {}).map(([id, c]) => [id, { ...c, resolved: true }]));
   let furthest = saved?.furthestBeat || 0;
+  let finished = saved?.status === 'finished';
   let cur = null;        // { i, part, handle, starts, dur, tokens }
   let t = 0, playing = false, clockStart = 0, raf = 0, rate = 1, advanceTimer = 0, follow = true;
 
@@ -118,13 +121,20 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     bringIntoView(cur.part === 'main' ? (nodes[cur.i].title || nodes[cur.i].section.svg) : nodes[cur.i].revealSection.svg, 'top');
   });
 
-  // ── Track (jump to any part already reached) ──────────────────────────────
+  // ── Progress rail (jump to any part already reached) ─────────────────────
+  // Teach parts are bars, checks are question marks that turn into their result,
+  // and a flag marks the end of the lesson.
+  const CHECK_ICONS = { understood: 'check_circle', partial: 'adjust', missed: 'cancel' };
   function renderTrack() {
     $('lpTrack').innerHTML = beats.map((b, i) => {
       const o = checks[b.id]?.outcome;
-      const cls = ['lp-seg', b.kind === 'check' && 'is-check', i < cur.i && 'is-done', i === cur.i && 'is-current', o && `is-${o}`].filter(Boolean).join(' ');
-      return `<button type="button" class="${cls}" data-beat="${i}" title="${esc(b.title)}" ${i > furthest ? 'disabled' : ''}><i></i></button>`;
-    }).join('');
+      const done = i < cur.i || finished;
+      const cls = ['lp-seg', b.kind === 'check' && 'is-check', done && 'is-done', i === cur.i && !finished && 'is-current', o && `is-${o}`].filter(Boolean).join(' ');
+      const mark = b.kind === 'check' ? icon(CHECK_ICONS[o] || 'help_outline') : '<i></i>';
+      const label = b.kind === 'check' ? `Check: ${b.title}` : b.title;
+      return `<button type="button" class="${cls}" data-beat="${i}" title="${esc(label)}" aria-label="${esc(label)}" ${i > furthest ? 'disabled' : ''}>${mark}</button>`;
+    }).join('') + `<span class="lp-seg is-end${finished ? ' is-done' : ''}" title="End of the lesson">${icon(finished ? 'flag' : 'outlined_flag')}</span>`;
+    $('lpPct').textContent = `${finished ? 100 : Math.round((cur.i / beats.length) * 100)}%`;
   }
   $('lpTrack').addEventListener('click', e => {
     const b = e.target.closest('[data-beat]');
@@ -249,7 +259,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   });
   const ccKey = 'korah_lesson_captions';
   const applyCc = on => { $('lpCaption').hidden = !on; $('lpCc').setAttribute('aria-pressed', on); };
-  applyCc(localStorage.getItem(ccKey) !== 'off');
+  applyCc(localStorage.getItem(ccKey) === 'on'); // Off until the student turns them on.
   $('lpCc').addEventListener('click', () => {
     const on = $('lpCaption').hidden;
     localStorage.setItem(ccKey, on ? 'on' : 'off');
@@ -417,6 +427,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   // ── Finish, at the bottom of the board ────────────────────────────────────
   function finish() {
     stop();
+    finished = true;
+    renderTrack();
     const counts = { understood: 0, partial: 0, missed: 0 };
     beats.filter(b => b.kind === 'check').forEach(b => { const o = checks[b.id]?.outcome; if (o) counts[o]++; });
     progress?.save(courseSlug, lessonSlug, { status: 'finished', beat: beats.length - 1, furthestBeat: beats.length - 1, finishedAt: progress.serverTimestamp() }).catch(() => {});

@@ -1,0 +1,2466 @@
+{
+ "formatVersion": 1,
+ "course": "ap-biology",
+ "slug": "6-3-transcription-and-rna-processing",
+ "unit": 6,
+ "topic": "6.3",
+ "title": "Transcription and RNA processing",
+ "objectives": [
+  {
+   "code": "IST-1.N",
+   "statement": "Describe the mechanisms by which genetic information flows from DNA to RNA to protein."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "teach",
+   "role": "hook",
+   "title": "A recipe that never leaves the library",
+   "say": "In your cells, DNA stays inside the nucleus, like a reference book that never leaves the library. But proteins are built outside the nucleus, by ribosomes in the cytoplasm. So the cell makes a working copy of just one gene at a time, and sends the copy out. That copy is messenger RNA. This lesson is about how it is made, and how it is edited before it leaves.",
+   "draw": [
+    {
+     "id": "nuc",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "ellipse",
+      "cx": 380,
+      "cy": 240,
+      "rx": 200,
+      "ry": 150,
+      "color": "blue",
+      "fill": "blue"
+     }
+    },
+    {
+     "id": "dna",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 380,
+      "y": 222,
+      "text": "DNA stays here",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "out",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "arrow",
+      "x1": 590,
+      "y1": 240,
+      "x2": 760,
+      "y2": 240,
+      "color": "amber"
+     }
+    },
+    {
+     "id": "outl",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 675,
+      "y": 185,
+      "text": "mRNA copy",
+      "color": "amber",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "rib",
+     "atWord": 29,
+     "untilWord": 41,
+     "el": {
+      "type": "ellipse",
+      "cx": 850,
+      "cy": 240,
+      "rx": 70,
+      "ry": 50,
+      "color": "green",
+      "fill": "green"
+     }
+    },
+    {
+     "id": "ribl",
+     "atWord": 29,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 850,
+      "y": 310,
+      "text": "ribosome",
+      "color": "green",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "q",
+     "atWord": 48,
+     "untilWord": 64,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 440,
+      "text": "How is the copy made, and how is it edited?",
+      "anchor": "middle",
+      "color": "muted",
+      "w": 900
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 22043,
+    "wordStartsMs": [
+     0,
+     185,
+     466,
+     937,
+     1170,
+     1500,
+     1879,
+     2112,
+     2680,
+     2961,
+     3098,
+     3621,
+     3903,
+     4184,
+     4514,
+     4893,
+     5126,
+     5817,
+     6050,
+     6525,
+     6758,
+     7088,
+     7515,
+     7748,
+     8316,
+     8501,
+     9024,
+     9209,
+     9442,
+     10230,
+     10415,
+     10648,
+     10930,
+     11260,
+     11396,
+     11823,
+     12104,
+     12289,
+     12571,
+     12804,
+     13086,
+     13270,
+     13407,
+     13829,
+     14062,
+     14392,
+     14626,
+     14907,
+     15404,
+     15686,
+     15968,
+     16152,
+     16676,
+     17173,
+     17455,
+     17833,
+     18018,
+     18348,
+     18581,
+     18766,
+     18951,
+     19373,
+     19606,
+     19840,
+     20024,
+     20209,
+     20588,
+     20966,
+     21151
+    ],
+    "textHash": "bbb09cd618fc",
+    "estimated": true
+   }
+  },
+  {
+   "id": "central-dogma",
+   "kind": "teach",
+   "role": "idea",
+   "title": "DNA to RNA to protein",
+   "say": "Genetic information flows in one main direction. It starts in DNA. Transcription copies a gene's DNA sequence into RNA. Translation then reads the RNA to build a protein, a chain of amino acids. Today is the first step, transcription, plus the editing that happens to the RNA in eukaryotes.",
+   "draw": [
+    {
+     "id": "d",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 200,
+      "y": 180,
+      "text": "DNA",
+      "size": 44,
+      "color": "blue",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "t1",
+     "atWord": 11,
+     "untilWord": 23,
+     "el": {
+      "type": "arrow",
+      "x1": 270,
+      "y1": 210,
+      "x2": 500,
+      "y2": 210,
+      "color": "amber"
+     }
+    },
+    {
+     "id": "t1l",
+     "atWord": 11,
+     "untilWord": 23,
+     "el": {
+      "type": "label",
+      "x": 385,
+      "y": 140,
+      "text": "transcription",
+      "color": "amber",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "r",
+     "atWord": 11,
+     "untilWord": 23,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 180,
+      "text": "RNA",
+      "size": 44,
+      "color": "amber",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "t2",
+     "atWord": 19,
+     "untilWord": 31,
+     "el": {
+      "type": "arrow",
+      "x1": 700,
+      "y1": 210,
+      "x2": 930,
+      "y2": 210,
+      "color": "green"
+     }
+    },
+    {
+     "id": "t2l",
+     "atWord": 19,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 815,
+      "y": 140,
+      "text": "translation",
+      "color": "green",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "p",
+     "atWord": 19,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 1030,
+      "y": 180,
+      "text": "protein",
+      "size": 44,
+      "color": "green",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "note",
+     "atWord": 33,
+     "untilWord": 49,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 320,
+      "text": "Today: transcription, and RNA processing in eukaryotes",
+      "anchor": "middle",
+      "color": "muted",
+      "w": 1000
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 17582,
+    "wordStartsMs": [
+     0,
+     427,
+     1047,
+     1377,
+     1562,
+     1795,
+     2077,
+     2864,
+     3049,
+     3428,
+     3612,
+     4110,
+     4827,
+     5205,
+     5342,
+     5672,
+     5905,
+     6380,
+     6662,
+     7159,
+     7779,
+     8061,
+     8391,
+     8624,
+     8857,
+     9042,
+     9372,
+     9508,
+     10076,
+     10212,
+     10542,
+     10727,
+     11057,
+     11651,
+     11981,
+     12166,
+     12399,
+     12729,
+     13152,
+     14010,
+     14291,
+     14524,
+     14951,
+     15233,
+     15660,
+     15844,
+     16078,
+     16311,
+     16496
+    ],
+    "textHash": "668aa0bce678",
+    "estimated": true
+   }
+  },
+  {
+   "id": "polymerase",
+   "kind": "teach",
+   "role": "idea",
+   "title": "RNA polymerase reads the template",
+   "say": "A gene has two DNA strands. The top one here is the coding strand. The bottom one is the template strand, and it is the one that gets read. RNA polymerase moves along the template strand from its three prime end to its five prime end. It builds the RNA in the opposite direction, five prime to three prime, pairing each new base with the template. The pairing rules are the same as in DNA, except that RNA uses uracil in place of thymine. So A on the template gives U in the RNA. Notice that the RNA matches the coding strand, with U wherever the coding strand has T.",
+   "draw": [
+    {
+     "id": "cod",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 80,
+      "text": "A T G C C T",
+      "size": 34,
+      "anchor": "middle",
+      "color": "blue"
+     }
+    },
+    {
+     "id": "codl",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 30,
+      "text": "coding strand   5′ → 3′",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "tem",
+     "atWord": 14,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 160,
+      "text": "T A C G G A",
+      "size": 34,
+      "anchor": "middle",
+      "color": "teal"
+     }
+    },
+    {
+     "id": "teml",
+     "atWord": 14,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 215,
+      "text": "template strand   3′ → 5′ (read)",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "pol",
+     "atWord": 29,
+     "untilWord": 45,
+     "el": {
+      "type": "ellipse",
+      "cx": 897,
+      "cy": 175,
+      "rx": 80,
+      "ry": 50,
+      "color": "pink",
+      "fill": "pink"
+     }
+    },
+    {
+     "id": "poll",
+     "atWord": 29,
+     "untilWord": 45,
+     "el": {
+      "type": "label",
+      "x": 897,
+      "y": 240,
+      "text": "RNA polymerase",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "rna",
+     "atWord": 46,
+     "untilWord": 64,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 290,
+      "text": "A U G C C U",
+      "size": 34,
+      "anchor": "middle",
+      "color": "amber"
+     }
+    },
+    {
+     "id": "rnal",
+     "atWord": 46,
+     "untilWord": 64,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 345,
+      "text": "mRNA   built 5′ → 3′",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "pair",
+     "atWord": 66,
+     "untilWord": 84,
+     "el": {
+      "type": "text",
+      "x": 537,
+      "y": 420,
+      "text": "Pairing: A-U, T-A, G-C, C-G (uracil replaces thymine)",
+      "anchor": "middle",
+      "size": 26,
+      "w": 1000
+     }
+    },
+    {
+     "id": "same",
+     "atWord": 94,
+     "untilWord": 110,
+     "el": {
+      "type": "label",
+      "x": 537,
+      "y": 500,
+      "text": "mRNA = coding strand, with U for T",
+      "color": "green",
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 34284,
+    "wordStartsMs": [
+     0,
+     136,
+     418,
+     651,
+     884,
+     1118,
+     1808,
+     2042,
+     2275,
+     2508,
+     2790,
+     2974,
+     3208,
+     3586,
+     4228,
+     4462,
+     4840,
+     5073,
+     5258,
+     5491,
+     5966,
+     6486,
+     6719,
+     6904,
+     7088,
+     7322,
+     7555,
+     7836,
+     8118,
+     8664,
+     8897,
+     9469,
+     9799,
+     10129,
+     10362,
+     10837,
+     11216,
+     11497,
+     11730,
+     12060,
+     12390,
+     12624,
+     12808,
+     13042,
+     13323,
+     13653,
+     14150,
+     14335,
+     14714,
+     14947,
+     15180,
+     15365,
+     15598,
+     16073,
+     16738,
+     17019,
+     17349,
+     17534,
+     17864,
+     18335,
+     18762,
+     19043,
+     19276,
+     19558,
+     19840,
+     20073,
+     20812,
+     21045,
+     21472,
+     21802,
+     22035,
+     22268,
+     22550,
+     22735,
+     22920,
+     23294,
+     23672,
+     23954,
+     24187,
+     24468,
+     24847,
+     25032,
+     25362,
+     25546,
+     26237,
+     26422,
+     26558,
+     26743,
+     26976,
+     27452,
+     27782,
+     27918,
+     28103,
+     28336,
+     28833,
+     29212,
+     29493,
+     29726,
+     29960,
+     30386,
+     30620,
+     30998,
+     31517,
+     31799,
+     31935,
+     32410,
+     32644,
+     33022,
+     33400,
+     33634
+    ],
+    "textHash": "7124db337ac6",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-template",
+   "kind": "check",
+   "role": "idea",
+   "title": "Transcribe it",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "5′ AUGCCU 3′"
+     },
+     {
+      "text": "5′ ATGCCT 3′",
+      "misconception": "RNA uses uracil, not thymine. Wherever the template has A, the mRNA gets U."
+     },
+     {
+      "text": "3′ AUGCCU 5′",
+      "misconception": "The bases are right, but the ends are flipped. The mRNA is antiparallel to the template, so the end that pairs with the template’s 3′ end is the mRNA’s 5′ end."
+     },
+     {
+      "text": "5′ UACGGA 3′",
+      "misconception": "That copies the template with T swapped for U. The mRNA is complementary to the template: T pairs with A, A with U, C with G, G with C."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "A template strand reads three prime, T A C G G A, five prime. What mRNA is transcribed from it?",
+   "draw": [
+    {
+     "id": "c",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 60,
+      "text": "Template: 3′ T A C G G A 5′.  mRNA?",
+      "size": 34,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 6304,
+    "wordStartsMs": [
+     0,
+     136,
+     612,
+     990,
+     1320,
+     1650,
+     2121,
+     2257,
+     2394,
+     2530,
+     2666,
+     2803,
+     3080,
+     3362,
+     3956,
+     4237,
+     4519,
+     4704,
+     5324,
+     5606
+    ],
+    "textHash": "ab75d122a35e",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Pair each base: T gives A, A gives U, C gives G, and G gives C. The mRNA runs antiparallel to the template, so it reads five prime, A U G C C U, three prime.",
+    "draw": [
+     {
+      "id": "r1",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 40,
+       "text": "T→A   A→U   C→G   G→C",
+       "color": "muted",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "r2",
+      "atWord": 16,
+      "untilWord": 30,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 110,
+       "text": "5′  A U G C C U  3′",
+       "size": 34,
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 10401,
+     "wordStartsMs": [
+      0,
+      282,
+      563,
+      986,
+      1122,
+      1452,
+      1729,
+      1866,
+      2196,
+      2473,
+      2609,
+      2939,
+      3216,
+      3450,
+      3586,
+      3916,
+      4316,
+      4550,
+      4831,
+      5113,
+      5782,
+      5966,
+      6200,
+      6816,
+      7000,
+      7185,
+      7515,
+      7797,
+      8268,
+      8404,
+      8540,
+      8677,
+      8813,
+      8950,
+      9227,
+      9557
+     ],
+     "textHash": "4cfc3976eb93",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "example-coding",
+   "kind": "teach",
+   "role": "example",
+   "title": "Worked example: from the coding strand",
+   "say": "Sometimes you are given the coding strand instead. Say it reads five prime, A T G G C A T T C, three prime. The template is its complement, running the other way: three prime, T A C C G T A A G, five prime. Transcribe the template, and you get five prime, A U G G C A U U C, three prime. That is the coding strand again, with every T turned into U. That shortcut always works.",
+   "draw": [
+    {
+     "id": "e0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 40,
+      "text": "coding:   5′  A T G G C A T T C  3′",
+      "size": 32,
+      "color": "blue",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "e1",
+     "atWord": 24,
+     "untilWord": 42,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 120,
+      "text": "template:   3′  T A C C G T A A G  5′",
+      "size": 32,
+      "color": "teal",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "e2",
+     "atWord": 46,
+     "untilWord": 66,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 200,
+      "text": "mRNA:   5′  A U G G C A U U C  3′",
+      "size": 32,
+      "color": "amber",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "e3",
+     "atWord": 65,
+     "untilWord": 81,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 300,
+      "text": "Shortcut: mRNA = coding strand with T → U",
+      "color": "green",
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 23922,
+    "wordStartsMs": [
+     0,
+     524,
+     757,
+     990,
+     1320,
+     1553,
+     1932,
+     2310,
+     3001,
+     3234,
+     3419,
+     3749,
+     4030,
+     4501,
+     4638,
+     4774,
+     4910,
+     5047,
+     5183,
+     5320,
+     5456,
+     5592,
+     5870,
+     6200,
+     6794,
+     7027,
+     7502,
+     7687,
+     7920,
+     8633,
+     9060,
+     9293,
+     9623,
+     9997,
+     10327,
+     10798,
+     10934,
+     11070,
+     11207,
+     11343,
+     11480,
+     11616,
+     11752,
+     11889,
+     12166,
+     12448,
+     13042,
+     13614,
+     13847,
+     14463,
+     14696,
+     14929,
+     15162,
+     15444,
+     15915,
+     16051,
+     16188,
+     16324,
+     16460,
+     16597,
+     16733,
+     16870,
+     17006,
+     17283,
+     17613,
+     18207,
+     18489,
+     18674,
+     18907,
+     19285,
+     19664,
+     20134,
+     20416,
+     20746,
+     20882,
+     21261,
+     21542,
+     21943,
+     22224,
+     22700,
+     23078
+    ],
+    "textHash": "9ab6e61a3552",
+    "estimated": true
+   }
+  },
+  {
+   "id": "stages",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Starting and stopping",
+   "say": "Transcription starts at a promoter, a DNA sequence just before the gene where RNA polymerase binds. In eukaryotes, proteins called transcription factors help the polymerase bind there. The polymerase then unwinds the DNA and adds RNA nucleotides one at a time. That is elongation. At the end of the gene, the polymerase lets go and the RNA is released. That is termination.",
+   "draw": [
+    {
+     "id": "s0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 210,
+      "y": 60,
+      "text": "Initiation: RNA polymerase binds the promoter",
+      "color": "blue",
+      "weight": 700,
+      "size": 30
+     }
+    },
+    {
+     "id": "s1",
+     "atWord": 16,
+     "untilWord": 32,
+     "el": {
+      "type": "label",
+      "x": 230,
+      "y": 140,
+      "text": "eukaryotes: helped by transcription factors",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "atWord": 27,
+     "untilWord": 43,
+     "el": {
+      "type": "text",
+      "x": 210,
+      "y": 230,
+      "text": "Elongation: unwind, add nucleotides 5′ → 3′",
+      "color": "amber",
+      "weight": 700,
+      "size": 30
+     }
+    },
+    {
+     "id": "s3",
+     "atWord": 44,
+     "untilWord": 58,
+     "el": {
+      "type": "text",
+      "x": 210,
+      "y": 330,
+      "text": "Termination: polymerase releases the RNA",
+      "color": "green",
+      "weight": 700,
+      "size": 30
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 22378,
+    "wordStartsMs": [
+     0,
+     717,
+     1096,
+     1280,
+     1417,
+     2033,
+     2169,
+     2402,
+     2878,
+     3159,
+     3538,
+     3771,
+     4052,
+     4382,
+     4616,
+     5188,
+     5782,
+     5966,
+     6679,
+     7154,
+     7533,
+     8250,
+     8677,
+     8958,
+     9192,
+     9764,
+     10045,
+     10639,
+     10872,
+     11444,
+     11726,
+     12153,
+     12386,
+     12619,
+     12852,
+     13134,
+     13367,
+     13988,
+     14221,
+     14406,
+     14542,
+     15088,
+     15369,
+     15554,
+     16390,
+     16575,
+     16808,
+     17041,
+     17226,
+     17459,
+     17882,
+     18115,
+     18687,
+     18968,
+     19153,
+     19386,
+     19620,
+     19853,
+     20038,
+     20777,
+     21058,
+     21243
+    ],
+    "textHash": "a23f97f84808",
+    "estimated": true
+   }
+  },
+  {
+   "id": "processing",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Editing the RNA",
+   "say": "In eukaryotes, the first RNA made is pre-mRNA, and it is edited before it leaves the nucleus. A modified guanine nucleotide, the five prime cap, is added to the front. A long run of adenines, the poly A tail, is added to the back. Both protect the mRNA from being broken down, and help it leave the nucleus and attach to a ribosome. Then splicing cuts out the introns, the stretches that do not code, and joins the exons together. The result is mature mRNA.",
+   "draw": [
+    {
+     "id": "prel",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 50,
+      "text": "pre-mRNA",
+      "color": "muted",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "x1",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 220,
+      "y": 120,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "x1l",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 132,
+      "text": "exon 1",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "i1",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 360,
+      "y": 120,
+      "w": 120,
+      "h": 50,
+      "color": "muted",
+      "fill": "muted",
+      "r": 4
+     }
+    },
+    {
+     "id": "i1l",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 420,
+      "y": 132,
+      "text": "intron",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "x2",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 500,
+      "y": 120,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "x2l",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 570,
+      "y": 132,
+      "text": "exon 2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "i2",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 660,
+      "y": 120,
+      "w": 120,
+      "h": 50,
+      "color": "muted",
+      "fill": "muted",
+      "r": 4
+     }
+    },
+    {
+     "id": "i2l",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 720,
+      "y": 132,
+      "text": "intron",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "x3",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 800,
+      "y": 120,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "x3l",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 870,
+      "y": 132,
+      "text": "exon 3",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "cap",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "ellipse",
+      "cx": 185,
+      "cy": 145,
+      "rx": 20,
+      "ry": 20,
+      "color": "amber",
+      "fill": "amber"
+     }
+    },
+    {
+     "id": "capl",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 185,
+      "y": 190,
+      "text": "5′ cap",
+      "color": "amber",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "tail",
+     "atWord": 30,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M960 145 Q975 130 990 145 T1020 145 T1050 145",
+      "color": "amber",
+      "width": 4
+     }
+    },
+    {
+     "id": "taill",
+     "atWord": 30,
+     "untilWord": 44,
+     "el": {
+      "type": "label",
+      "x": 1005,
+      "y": 190,
+      "text": "poly-A tail",
+      "color": "amber",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "prot",
+     "atWord": 44,
+     "untilWord": 60,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 240,
+      "text": "cap and tail: protection, export, ribosome binding",
+      "color": "amber",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "matl",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 320,
+      "text": "mature mRNA: introns removed, exons joined",
+      "color": "green",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "cap2",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "ellipse",
+      "cx": 355,
+      "cy": 405,
+      "rx": 20,
+      "ry": 20,
+      "color": "amber",
+      "fill": "amber"
+     }
+    },
+    {
+     "id": "m1",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "rect",
+      "x": 390,
+      "y": 380,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "m1l",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "label",
+      "x": 460,
+      "y": 392,
+      "text": "exon 1",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "m2",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "rect",
+      "x": 530,
+      "y": 380,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "m2l",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 392,
+      "text": "exon 2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "m3",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "rect",
+      "x": 670,
+      "y": 380,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "m3l",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "label",
+      "x": 740,
+      "y": 392,
+      "text": "exon 3",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "tail2",
+     "atWord": 63,
+     "untilWord": 85,
+     "el": {
+      "type": "path",
+      "d": "M830 405 Q845 390 860 405 T890 405 T920 405",
+      "color": "amber",
+      "width": 4
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 27860,
+    "wordStartsMs": [
+     0,
+     185,
+     898,
+     1131,
+     1461,
+     1694,
+     1976,
+     2160,
+     2728,
+     2961,
+     3146,
+     3331,
+     3709,
+     4088,
+     4272,
+     4651,
+     4884,
+     5575,
+     5711,
+     6186,
+     6613,
+     7326,
+     7559,
+     7841,
+     8171,
+     8545,
+     8730,
+     9060,
+     9244,
+     9478,
+     10072,
+     10208,
+     10490,
+     10723,
+     10908,
+     11524,
+     11757,
+     12038,
+     12175,
+     12597,
+     12782,
+     13112,
+     13297,
+     13530,
+     14076,
+     14357,
+     14784,
+     15017,
+     15299,
+     15580,
+     15910,
+     16289,
+     16711,
+     16944,
+     17226,
+     17411,
+     17741,
+     17974,
+     18401,
+     18634,
+     19012,
+     19197,
+     19334,
+     20073,
+     20354,
+     20830,
+     21111,
+     21344,
+     21578,
+     22145,
+     22378,
+     22902,
+     23184,
+     23368,
+     23602,
+     24024,
+     24257,
+     24587,
+     24820,
+     25150,
+     25890,
+     26123,
+     26501,
+     26686,
+     27064
+    ],
+    "textHash": "c912ec25f91c",
+    "estimated": true
+   }
+  },
+  {
+   "id": "alt-splicing",
+   "kind": "teach",
+   "role": "example",
+   "title": "Example: one gene, more than one protein",
+   "say": "Here is a pre-mRNA with four exons. The cell does not always keep all of them. In one cell type, splicing keeps exons one, two and four. In another, it keeps exons one, three and four. The two mature mRNAs code for two different proteins, from the same gene. This is alternative splicing, and it is why humans make far more proteins than they have genes.",
+   "draw": [
+    {
+     "id": "pl",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 30,
+      "text": "pre-mRNA: exons 1 to 4, introns between",
+      "color": "muted",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "pa",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 250,
+      "y": 80,
+      "w": 140,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "pb",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 430,
+      "y": 80,
+      "w": 140,
+      "h": 50,
+      "color": "teal",
+      "fill": "teal",
+      "r": 4
+     }
+    },
+    {
+     "id": "pc",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 610,
+      "y": 80,
+      "w": 140,
+      "h": 50,
+      "color": "pink",
+      "fill": "pink",
+      "r": 4
+     }
+    },
+    {
+     "id": "pd",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "rect",
+      "x": 790,
+      "y": 80,
+      "w": 140,
+      "h": 50,
+      "color": "green",
+      "fill": "green",
+      "r": 4
+     }
+    },
+    {
+     "id": "a1",
+     "atWord": 16,
+     "untilWord": 32,
+     "el": {
+      "type": "rect",
+      "x": 320,
+      "y": 230,
+      "w": 120,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "a2",
+     "atWord": 16,
+     "untilWord": 32,
+     "el": {
+      "type": "rect",
+      "x": 440,
+      "y": 230,
+      "w": 120,
+      "h": 50,
+      "color": "teal",
+      "fill": "teal",
+      "r": 4
+     }
+    },
+    {
+     "id": "a3",
+     "atWord": 16,
+     "untilWord": 32,
+     "el": {
+      "type": "rect",
+      "x": 560,
+      "y": 230,
+      "w": 120,
+      "h": 50,
+      "color": "green",
+      "fill": "green",
+      "r": 4
+     }
+    },
+    {
+     "id": "al",
+     "atWord": 16,
+     "untilWord": 32,
+     "el": {
+      "type": "label",
+      "x": 800,
+      "y": 242,
+      "text": "mRNA A: 1, 2, 4",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "b1",
+     "atWord": 27,
+     "untilWord": 43,
+     "el": {
+      "type": "rect",
+      "x": 320,
+      "y": 330,
+      "w": 120,
+      "h": 50,
+      "color": "blue",
+      "fill": "blue",
+      "r": 4
+     }
+    },
+    {
+     "id": "b2",
+     "atWord": 27,
+     "untilWord": 43,
+     "el": {
+      "type": "rect",
+      "x": 440,
+      "y": 330,
+      "w": 120,
+      "h": 50,
+      "color": "pink",
+      "fill": "pink",
+      "r": 4
+     }
+    },
+    {
+     "id": "b3",
+     "atWord": 27,
+     "untilWord": 43,
+     "el": {
+      "type": "rect",
+      "x": 560,
+      "y": 330,
+      "w": 120,
+      "h": 50,
+      "color": "green",
+      "fill": "green",
+      "r": 4
+     }
+    },
+    {
+     "id": "bl",
+     "atWord": 27,
+     "untilWord": 43,
+     "el": {
+      "type": "label",
+      "x": 800,
+      "y": 342,
+      "text": "mRNA B: 1, 3, 4",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "res",
+     "atWord": 36,
+     "untilWord": 56,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 430,
+      "text": "Same gene, two mature mRNAs, two different proteins",
+      "anchor": "middle",
+      "color": "amber",
+      "weight": 700,
+      "w": 1000
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 21845,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     603,
+     1030,
+     1311,
+     1593,
+     2187,
+     2420,
+     2702,
+     2983,
+     3216,
+     3595,
+     3876,
+     4110,
+     4294,
+     4840,
+     5025,
+     5258,
+     5540,
+     5962,
+     6437,
+     6767,
+     7097,
+     7471,
+     7704,
+     7938,
+     8483,
+     8668,
+     9236,
+     9420,
+     9750,
+     10080,
+     10454,
+     10784,
+     11018,
+     11563,
+     11796,
+     12030,
+     12408,
+     12738,
+     13020,
+     13253,
+     13486,
+     14010,
+     14626,
+     14907,
+     15140,
+     15422,
+     15968,
+     16249,
+     16434,
+     17054,
+     17670,
+     17904,
+     18088,
+     18273,
+     18506,
+     18885,
+     19166,
+     19400,
+     19681,
+     20156,
+     20438,
+     20720,
+     21001
+    ],
+    "textHash": "2066a740f6b9",
+    "estimated": true
+   }
+  },
+  {
+   "id": "mistake",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "Common mistake: what gets cut, and what gets read",
+   "say": "A common mistake is to say that introns are cut out of the DNA. They are not. Splicing edits the pre-mRNA. The gene in the DNA keeps all its introns, and can be transcribed again. A second mistake is to say that RNA polymerase reads the coding strand. It reads the template strand. The coding strand only gets its name because the mRNA ends up matching it.",
+   "draw": [
+    {
+     "id": "m0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 230,
+      "y": 60,
+      "text": "Mistake: \"introns are cut out of the DNA\"",
+      "color": "red",
+      "weight": 700,
+      "size": 34
+     }
+    },
+    {
+     "id": "m1",
+     "atWord": 17,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 250,
+      "y": 160,
+      "text": "Splicing edits the pre-mRNA. The DNA keeps its introns.",
+      "size": 28,
+      "color": "green",
+      "w": 820
+     }
+    },
+    {
+     "id": "m2",
+     "atWord": 35,
+     "untilWord": 51,
+     "el": {
+      "type": "text",
+      "x": 250,
+      "y": 270,
+      "text": "RNA polymerase reads the template strand, not the coding strand",
+      "size": 28,
+      "color": "blue",
+      "w": 820
+     }
+    },
+    {
+     "id": "m3",
+     "atWord": 53,
+     "untilWord": 67,
+     "el": {
+      "type": "label",
+      "x": 250,
+      "y": 380,
+      "text": "The mRNA matches the coding strand (T → U)",
+      "color": "amber"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 21735,
+    "wordStartsMs": [
+     0,
+     136,
+     515,
+     942,
+     1126,
+     1311,
+     1544,
+     1826,
+     2253,
+     2486,
+     2719,
+     2952,
+     3137,
+     3370,
+     3868,
+     4149,
+     4382,
+     4880,
+     5355,
+     5685,
+     5918,
+     6609,
+     6842,
+     7124,
+     7308,
+     7542,
+     7775,
+     8105,
+     8338,
+     8571,
+     9139,
+     9372,
+     9605,
+     9790,
+     10410,
+     11004,
+     11141,
+     11519,
+     11946,
+     12131,
+     12316,
+     12549,
+     12830,
+     13064,
+     13636,
+     13966,
+     14199,
+     14577,
+     15220,
+     15404,
+     15734,
+     15968,
+     16443,
+     17085,
+     17318,
+     17697,
+     18075,
+     18357,
+     18638,
+     18872,
+     19153,
+     19580,
+     19813,
+     20095,
+     20376,
+     20561,
+     21036
+    ],
+    "textHash": "a79fbeda455d",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-explain",
+   "kind": "check",
+   "role": "idea",
+   "title": "One gene, many proteins",
+   "answer": {
+    "mode": "open",
+    "via": "text",
+    "expected": "The gene is transcribed into pre-mRNA, which is spliced: introns are removed and exons are joined. Through alternative splicing, different combinations of exons can be kept in the mature mRNA, so the same gene gives different mature mRNAs, which are translated into different proteins (different amino acid sequences).",
+    "criteria": [
+     "Describes splicing of pre-mRNA: introns removed and exons joined",
+     "States that different combinations of exons can be kept (alternative splicing)",
+     "Connects different mature mRNAs to different proteins or amino acid sequences"
+    ]
+   },
+   "say": "Explain how a single eukaryotic gene can code for more than one protein.",
+   "draw": [
+    {
+     "id": "w",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 50,
+      "text": "How can one gene code for more than one protein?",
+      "size": 32,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4514,
+    "wordStartsMs": [
+     0,
+     427,
+     660,
+     796,
+     1175,
+     1747,
+     2028,
+     2262,
+     2543,
+     2776,
+     3058,
+     3340,
+     3573
+    ],
+    "textHash": "dda84b3be1a0",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Pre-mRNA is spliced: introns out, exons joined. Alternative splicing keeps different combinations of exons in different cells. Different mature mRNAs are translated into different proteins.",
+    "draw": [
+     {
+      "id": "v1",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 40,
+       "text": "Splicing: introns out, exons joined",
+       "color": "blue",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "v2",
+      "atWord": 7,
+      "untilWord": 21,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 110,
+       "text": "Alternative splicing: different exon combinations",
+       "color": "amber",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "v3",
+      "atWord": 17,
+      "untilWord": 25,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 180,
+       "text": "Different mRNAs → different proteins",
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 11219,
+     "wordStartsMs": [
+      0,
+      427,
+      612,
+      1179,
+      1606,
+      1980,
+      2310,
+      2952,
+      3573,
+      4048,
+      4378,
+      4902,
+      5570,
+      5755,
+      6085,
+      6270,
+      6794,
+      7388,
+      7911,
+      8290,
+      8620,
+      8853,
+      9425,
+      9706,
+      10230
+     ],
+     "textHash": "6e3fc61b4c1b",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "exam-tip",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "AP exam tip",
+   "say": "Sequence questions are easy points that are easy to lose. Always label the five prime and three prime ends. The mRNA is complementary and antiparallel to the template, and identical to the coding strand, with U for T. And check which strand you were given. Many wrong answers come from transcribing the coding strand as if it were the template.",
+   "draw": [
+    {
+     "id": "x0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 230,
+      "y": 60,
+      "text": "AP exam: label 5′ and 3′ every time",
+      "color": "amber",
+      "weight": 700,
+      "size": 34
+     }
+    },
+    {
+     "id": "x1",
+     "atWord": 19,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 250,
+      "y": 160,
+      "text": "mRNA: complementary and antiparallel to the template, same as coding (U for T)",
+      "size": 28,
+      "w": 820
+     }
+    },
+    {
+     "id": "x2",
+     "atWord": 38,
+     "untilWord": 56,
+     "el": {
+      "type": "label",
+      "x": 250,
+      "y": 290,
+      "text": "Check which strand you were given",
+      "color": "red"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 20587,
+    "wordStartsMs": [
+     0,
+     475,
+     999,
+     1232,
+     1514,
+     1892,
+     2174,
+     2407,
+     2688,
+     2873,
+     3419,
+     3797,
+     4127,
+     4360,
+     4642,
+     4972,
+     5205,
+     5535,
+     5865,
+     6411,
+     6644,
+     6926,
+     7110,
+     7828,
+     8061,
+     8730,
+     8914,
+     9148,
+     9764,
+     9997,
+     10520,
+     10705,
+     10938,
+     11317,
+     11836,
+     12118,
+     12254,
+     12487,
+     12888,
+     13121,
+     13451,
+     13781,
+     14159,
+     14392,
+     14674,
+     15268,
+     15550,
+     15880,
+     16306,
+     16588,
+     16870,
+     17538,
+     17772,
+     18150,
+     18528,
+     18713,
+     18898,
+     19083,
+     19364,
+     19598
+    ],
+    "textHash": "f9af3ab26f9a",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-cap",
+   "kind": "check",
+   "role": "idea",
+   "title": "Cap and tail",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "They protect the mRNA from breakdown and help it leave the nucleus and bind a ribosome"
+     },
+     {
+      "text": "They cut the introns out of the pre-mRNA",
+      "misconception": "Introns are removed by splicing, done by the spliceosome. The cap and tail are added to the ends."
+     },
+     {
+      "text": "They code for the first and last amino acids of the protein",
+      "misconception": "The cap and tail are not translated into amino acids. They are added after transcription for protection and export."
+     },
+     {
+      "text": "They show RNA polymerase where to start transcribing",
+      "misconception": "The start site is marked by the promoter in the DNA. The cap and tail are added to the RNA afterwards."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What is the main role of the five prime cap and the poly A tail on a eukaryotic mRNA?",
+   "draw": [
+    {
+     "id": "k",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 60,
+      "text": "What do the 5′ cap and poly-A tail do?",
+      "size": 34,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 5380,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     700,
+     981,
+     1263,
+     1448,
+     1681,
+     1962,
+     2292,
+     2526,
+     2759,
+     2992,
+     3274,
+     3410,
+     3692,
+     3876,
+     4013,
+     4585
+    ],
+    "textHash": "409b15260008",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The cap and tail guard the ends of the mRNA from enzymes that would break it down, and help it get out of the nucleus and onto a ribosome.",
+    "draw": [
+     {
+      "id": "t1",
+      "atWord": 0,
+      "untilWord": 29,
+      "el": {
+       "type": "label",
+       "x": 600,
+       "y": 40,
+       "text": "Cap and tail: protection, export, ribosome binding",
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 8434,
+     "wordStartsMs": [
+      0,
+      233,
+      466,
+      700,
+      981,
+      1311,
+      1544,
+      1826,
+      2011,
+      2244,
+      2526,
+      2807,
+      3234,
+      3516,
+      3846,
+      4176,
+      4360,
+      4783,
+      5016,
+      5298,
+      5482,
+      5716,
+      5949,
+      6134,
+      6367,
+      6794,
+      7027,
+      7308,
+      7445
+     ],
+     "textHash": "c41f911ae32f",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Recap",
+   "say": "Information flows from DNA to RNA to protein. Transcription is the first step. RNA polymerase reads the template strand three prime to five prime, and builds mRNA five prime to three prime, with U in place of T. In eukaryotes, pre-mRNA gets a five prime cap and a poly A tail, and its introns are spliced out. Alternative splicing lets one gene make several proteins.",
+   "draw": [
+    {
+     "id": "s1",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 263,
+      "y": 60,
+      "text": "DNA → RNA → protein",
+      "size": 32,
+      "color": "blue",
+      "weight": 700
+     }
+    },
+    {
+     "id": "s2",
+     "atWord": 13,
+     "untilWord": 31,
+     "el": {
+      "type": "text",
+      "x": 263,
+      "y": 150,
+      "text": "Template read 3′ → 5′, mRNA built 5′ → 3′, U for T",
+      "size": 28,
+      "w": 900
+     }
+    },
+    {
+     "id": "s3",
+     "atWord": 38,
+     "untilWord": 54,
+     "el": {
+      "type": "text",
+      "x": 263,
+      "y": 250,
+      "text": "Pre-mRNA: 5′ cap, poly-A tail, introns spliced out",
+      "size": 28,
+      "color": "amber",
+      "weight": 700,
+      "w": 900
+     }
+    },
+    {
+     "id": "s4",
+     "atWord": 57,
+     "untilWord": 65,
+     "el": {
+      "type": "text",
+      "x": 263,
+      "y": 350,
+      "text": "Alternative splicing: one gene, several proteins",
+      "size": 28,
+      "color": "green"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 22034,
+    "wordStartsMs": [
+     0,
+     620,
+     950,
+     1232,
+     1465,
+     1650,
+     1883,
+     2068,
+     2759,
+     3476,
+     3661,
+     3894,
+     4224,
+     4770,
+     5003,
+     5575,
+     5905,
+     6138,
+     6613,
+     6992,
+     7322,
+     7652,
+     7836,
+     8118,
+     8589,
+     8822,
+     9200,
+     9482,
+     9764,
+     10094,
+     10278,
+     10608,
+     11079,
+     11361,
+     11497,
+     11682,
+     12012,
+     12197,
+     12597,
+     12782,
+     13495,
+     13922,
+     14203,
+     14340,
+     14621,
+     14951,
+     15184,
+     15418,
+     15554,
+     15836,
+     15972,
+     16394,
+     16628,
+     16861,
+     17288,
+     17521,
+     17948,
+     18445,
+     19065,
+     19540,
+     19822,
+     20055,
+     20337,
+     20618,
+     21045
+    ],
+    "textHash": "2833b3bff015",
+    "estimated": true
+   }
+  }
+ ]
+}

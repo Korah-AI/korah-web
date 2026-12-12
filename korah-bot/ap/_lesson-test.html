@@ -2,7 +2,7 @@
 <html lang="en" x-data="{
   theme: localStorage.getItem('korah_theme') || 'dark',
   activeTab: 'ap',
-  sidebarCollapsed: window.innerWidth <= 768 ? false : localStorage.getItem('korah_sidebar_collapsed') === 'true',
+  sidebarCollapsed: window.innerWidth > 768,
   mobileOpen: false,
   getEffectiveTheme() {
     if (this.theme === 'system') {
@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="./css/ap.css"/>
 <link rel="stylesheet" href="./css/lessons.css"/>
 </head>
-<body class="sat-grey ap-flat">
+<body class="sat-grey ap-flat lesson-focus">
 <style>
   html:not(.korah-page-ready) { background: #000 !important; }
   html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
@@ -79,7 +79,7 @@
       <span class="font-semibold tx text-sm" id="chat-title">Lessons</span>
     </div>
   </header>
-  <div class="ap-page lp-page" style="padding: 1.75rem clamp(1.25rem, 5vw, 5rem) 3.75rem;">
+  <div class="ap-page lp-page" style="padding: 1.25rem clamp(.75rem, 1.5vw, 1.5rem) 0;">
     <div class="lp-inner">
       <nav class="lp-crumb" aria-label="Breadcrumb">
         <a href="./home.html">AP Hub</a>
@@ -93,39 +93,63 @@
       </header>
 
       <div class="lp-stage" id="lpStage" hidden>
-        <div class="lp-board" id="lpBoard" aria-label="Lesson board"></div>
-
-        <div class="lp-dock" id="lpDock">
-          <div class="lp-start" id="lpStart">
-            <button type="button" class="lp-start-btn" id="lpStartBtn">
-              <span class="material-icons-round" aria-hidden="true">play_arrow</span>
-              <span id="lpStartLabel">Start lesson</span>
-            </button>
-            <span class="lp-start-meta" id="lpMeta"></span>
-            <button type="button" class="lp-link" id="lpStartOver" hidden>Start from the beginning</button>
-          </div>
-          <div class="lp-caption" id="lpCaption" aria-live="off"></div>
-          <div class="lp-controls">
-            <button type="button" class="lp-icon-btn" id="lpPrev" aria-label="Previous part" title="Previous part"><span class="material-icons-round">skip_previous</span></button>
-            <button type="button" class="lp-icon-btn is-main" id="lpPlay" aria-label="Play"><span class="material-icons-round">play_arrow</span></button>
-            <button type="button" class="lp-icon-btn" id="lpNext" aria-label="Next part"><span class="material-icons-round">skip_next</span></button>
-            <div class="lp-track" id="lpTrack" aria-label="Lesson parts"></div>
-            <button type="button" class="lp-follow" id="lpFollow" hidden><span class="material-icons-round" aria-hidden="true">south</span>Follow along</button>
-            <button type="button" class="lp-icon-btn" id="lpReplay" aria-label="Replay this part" title="Replay this part"><span class="material-icons-round">replay</span></button>
-            <button type="button" class="lp-rate" id="lpRate" aria-label="Playback speed" title="Playback speed">1×</button>
-            <button type="button" class="lp-icon-btn lp-cc" id="lpCc" aria-label="Captions" title="Captions" aria-pressed="true"><span class="material-icons-round">closed_caption</span></button>
-            <label class="lp-auto" title="Move to the next part automatically">
-              <input type="checkbox" id="lpAuto" checked/>
-              <span class="lp-toggle" aria-hidden="true"></span>
-              <span>Auto</span>
-            </label>
-          </div>
-          <form class="lp-ask-form" id="lpAskForm">
-            <span class="material-icons-round" aria-hidden="true">forum</span>
-            <textarea id="lpAskInput" rows="1" placeholder="Ask Korah about this lesson" aria-label="Ask Korah a question"></textarea>
-            <button type="submit" class="lp-send" aria-label="Send"><span class="material-icons-round">arrow_upward</span></button>
-          </form>
+        <div class="lp-tools" id="lpTools" role="toolbar" aria-label="Drawing tools" aria-orientation="vertical">
+          <button type="button" class="lp-tool" data-tool="select" title="Select (Esc)" aria-label="Select"><span class="material-icons-round">near_me</span></button>
+          <button type="button" class="lp-tool" data-tool="hand" title="Hand: drag to move around" aria-label="Hand"><span class="material-icons-round">pan_tool</span></button>
+          <button type="button" class="lp-tool" data-tool="text" title="Text" aria-label="Text"><span class="material-icons-round">title</span></button>
+          <button type="button" class="lp-tool" data-tool="pen" title="Pen" aria-label="Pen"><span class="material-icons-round">edit</span></button>
+          <button type="button" class="lp-tool" data-tool="line" title="Line" aria-label="Line"><span class="material-icons-round">horizontal_rule</span></button>
+          <button type="button" class="lp-tool" data-tool="eraser" title="Eraser" aria-label="Eraser"><span class="material-icons-round">auto_fix_normal</span></button>
+          <span class="lp-tools-sep" aria-hidden="true"></span>
+          <button type="button" class="lp-tool" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><span class="material-icons-round">undo</span></button>
+          <button type="button" class="lp-tool" data-act="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><span class="material-icons-round">redo</span></button>
+          <span class="lp-tools-sep" aria-hidden="true"></span>
+          <button type="button" class="lp-tool" data-act="clear" title="Clear my drawing" aria-label="Clear my drawing"><span class="material-icons-round">delete_outline</span></button>
         </div>
+
+        <div class="lp-sheet">
+          <div class="lp-board" id="lpBoard" aria-label="Lesson board"></div>
+
+          <div class="lp-dock" id="lpDock">
+            <div class="lp-start" id="lpStart">
+              <button type="button" class="lp-start-btn" id="lpStartBtn">
+                <span class="material-icons-round" aria-hidden="true">play_arrow</span>
+                <span id="lpStartLabel">Start lesson</span>
+              </button>
+              <span class="lp-start-meta" id="lpMeta"></span>
+              <button type="button" class="lp-link" id="lpStartOver" hidden>Start from the beginning</button>
+            </div>
+            <div class="lp-caption" id="lpCaption" aria-live="off"></div>
+            <div class="lp-dock-row">
+              <div class="lp-dock-left">
+                <button type="button" class="lp-follow" id="lpFollow" hidden><span class="material-icons-round" aria-hidden="true">south</span>Follow along</button>
+              </div>
+              <form class="lp-ask-form" id="lpAskForm">
+                <span class="material-icons-round" aria-hidden="true">forum</span>
+                <textarea id="lpAskInput" rows="1" placeholder="Ask Korah about this lesson" aria-label="Ask Korah a question"></textarea>
+                <button type="submit" class="lp-send" aria-label="Send"><span class="material-icons-round">arrow_upward</span></button>
+              </form>
+              <div class="lp-controls">
+                <button type="button" class="lp-icon-btn lp-cc" id="lpCc" aria-label="Captions" title="Captions" aria-pressed="false"><span class="material-icons-round">closed_caption</span></button>
+                <button type="button" class="lp-icon-btn" id="lpPrev" aria-label="Previous part" title="Previous part"><span class="material-icons-round">fast_rewind</span></button>
+                <button type="button" class="lp-icon-btn is-main" id="lpPlay" aria-label="Play"><span class="material-icons-round">play_arrow</span></button>
+                <button type="button" class="lp-icon-btn" id="lpNext" aria-label="Next part" title="Next part"><span class="material-icons-round">fast_forward</span></button>
+                <button type="button" class="lp-icon-btn" id="lpReplay" aria-label="Replay this part" title="Replay this part"><span class="material-icons-round">replay</span></button>
+                <button type="button" class="lp-rate" id="lpRate" aria-label="Playback speed" title="Playback speed">1×</button>
+                <label class="lp-auto" title="Move to the next part automatically">
+                  <input type="checkbox" id="lpAuto" checked/>
+                  <span class="lp-toggle" aria-hidden="true"></span>
+                  <span>Auto</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="lp-rail" aria-label="Lesson progress">
+          <span class="lp-rail-pct" id="lpPct">0%</span>
+          <div class="lp-track" id="lpTrack"></div>
+        </nav>
       </div>
     </div>
   </div>

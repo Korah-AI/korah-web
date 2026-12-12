@@ -6,7 +6,7 @@
 
 .ap-page { --ease: cubic-bezier(.23, 1, .32, 1); }
 .lp-page { padding-bottom: 0 !important; }
-.lp-inner { max-width: 62rem; margin: 0 auto; }
+.lp-inner { max-width: none; margin: 0 auto; }
 
 /* ── Header ─────────────────────────────────────────────────────────────── */
 .lp-crumb { display: flex; align-items: center; gap: .375rem; margin: 0 0 .75rem; color: var(--tx); font-size: .875rem; font-weight: 600; }
@@ -22,6 +22,51 @@
 
 .lp-stage[hidden] { display: none; }
 
+/* ── Stage: drawing tools | board | progress rail ───────────────────────── */
+.lp-stage { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) 2.75rem; gap: .75rem; align-items: start; }
+.lp-sheet { min-width: 0; }
+.lp-tools, .lp-rail { position: sticky; top: 1rem; }
+.lp-tools {
+  display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .375rem;
+  border-radius: .875rem; border: 1px solid var(--bd); background: var(--sf);
+}
+.lp-tool {
+  display: grid; place-items: center; width: 2.375rem; height: 2.375rem; border-radius: .625rem; border: 0;
+  background: none; color: var(--tx2); cursor: pointer; transition: background .15s ease, color .15s ease, transform .18s var(--ease);
+}
+.lp-tool:hover:not(:disabled) { background: var(--cu); color: var(--tx); transform: scale(1.06); }
+.lp-tool:active:not(:disabled) { transform: scale(.96); }
+.lp-tool:disabled { color: var(--tx3); opacity: .5; cursor: default; }
+.lp-tool[aria-pressed="true"] { background: var(--acc-fill); color: #fff; }
+.lp-tool .material-icons-round { font-size: 1.25rem; }
+.lp-tools-sep { width: 1.5rem; height: 1px; margin: .25rem 0; background: var(--bd); }
+
+/* The student's ink sits over the whole board and only takes the pointer when a tool is picked. */
+.lb-ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.lp-board:not([data-tool="select"]) .lb-ink { pointer-events: auto; }
+.lp-board[data-tool="pen"] .lb-ink, .lp-board[data-tool="line"] .lb-ink { cursor: crosshair; }
+.lp-board[data-tool="hand"] .lb-ink { cursor: grab; }
+.lp-board[data-tool="text"] .lb-ink { cursor: text; }
+.lp-board[data-tool="eraser"] .lb-ink { cursor: cell; }
+.lb-ink .lb-ink-line { stroke-width: 3.5; }
+.lb-ink-text { fill: var(--tone-orange); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 22px; font-weight: 600; }
+.lb-ink-input {
+  position: absolute; z-index: 4; min-width: 12rem; padding: .25rem .5rem; border-radius: .375rem;
+  border: 1px solid var(--tone-orange); background: var(--sf2); color: var(--tone-orange); font: inherit; font-size: 1rem; font-weight: 600;
+}
+.lb-ink-input:focus { outline: none; }
+
+/* Progress rail: a bar per part, a question mark per check, a flag at the end. */
+.lp-rail { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding-top: .25rem; }
+.lp-rail-pct { color: var(--tx2); font-size: .6875rem; font-weight: 800; }
+.lp-rail .lp-track { display: flex; flex-direction: column; align-items: center; gap: .3125rem; max-height: calc(100vh - 12rem); overflow-y: auto; scrollbar-width: none; }
+
+@media (max-width: 760px) {
+  .lp-stage { grid-template-columns: minmax(0, 1fr) 2.25rem; }
+  .lp-tools { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: center; position: static; }
+  .lp-tools-sep { width: 1px; height: 1.5rem; margin: 0 .25rem; }
+}
+
 /* ── The board ──────────────────────────────────────────────────────────── */
 .lp-board {
   display: flex; flex-direction: column; min-height: 60vh; padding: .75rem 0 2.5rem;
@@ -30,7 +75,8 @@
   --lb-ink: var(--tx); --lb-muted: var(--tx2);
   --lb-blue: var(--tone-blue); --lb-green: var(--tone-green); --lb-red: var(--tone-red);
   --lb-amber: var(--tone-amber); --lb-pink: var(--tone-pink); --lb-teal: var(--tone-teal);
-  --lb-gutter: 6.5%;
+  --lb-gutter: 3%;
+  position: relative;
 }
 .lb-section { display: block; width: 100%; height: auto; overflow: visible; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 .lb-tick { fill: var(--tx2); font-size: 22px; font-weight: 500; }
@@ -174,7 +220,14 @@
 .lp-word.is-said { color: var(--tx); }
 .lp-word .katex { font-size: 1.02em; }
 
-.lp-controls { display: flex; align-items: center; gap: .25rem; }
+.lp-dock-row { display: grid; grid-template-columns: 1fr minmax(0, 34rem) 1fr; align-items: center; gap: .75rem; }
+.lp-dock-left { display: flex; align-items: center; }
+.lp-controls { display: flex; align-items: center; justify-content: flex-end; gap: .25rem; }
+@media (max-width: 980px) {
+  .lp-dock-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lp-dock-left:empty, .lp-dock-left:has(> [hidden]:only-child) { display: none; }
+  .lp-ask-form { order: 2; grid-column: 1 / -1; }
+}
 .lp-icon-btn {
   display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border-radius: .5rem;
   background: none; border: 0; color: var(--tx); cursor: pointer; transition: background .15s ease, transform .18s var(--ease);
@@ -186,17 +239,22 @@
 .lp-icon-btn.is-main:hover { background: var(--acc-fill); filter: brightness(1.12); }
 .lp-icon-btn .material-icons-round { font-size: 1.375rem; }
 .lp-cc[aria-pressed="false"] { color: var(--tx3); }
-.lp-track { flex: 1; display: flex; gap: 3px; min-width: 3rem; margin: 0 .5rem; }
-.lp-seg { flex: 1; height: 1.25rem; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
+.lp-seg { display: grid; place-items: center; width: 1.75rem; padding: 0; border: 0; background: none; color: var(--tx3); cursor: pointer; flex: none; }
 .lp-seg:disabled { cursor: default; }
-.lp-seg i { display: block; width: 100%; height: .375rem; border-radius: 99px; background: var(--sf2); transition: transform .18s var(--ease); }
-.lp-seg:hover:not(:disabled) i { transform: scaleY(1.6); }
-.lp-seg.is-check { flex: .6; }
-.lp-seg.is-done i { background: var(--acc-fill); }
-.lp-seg.is-current i { background: color-mix(in srgb, var(--acc-fill) 45%, var(--sf2)); }
-.lp-seg.is-check.is-understood i { background: var(--fill-green); }
-.lp-seg.is-check.is-partial i { background: var(--fill-amber); }
-.lp-seg.is-check.is-missed i { background: var(--fill-red); }
+.lp-seg i { display: block; width: .3125rem; height: 1.125rem; border-radius: 99px; background: color-mix(in srgb, var(--tx) 16%, var(--sf2)); transition: transform .18s var(--ease); }
+.lp-seg:hover:not(:disabled) i { transform: scale(1.35); }
+.lp-seg .material-icons-round { font-size: 1.25rem; transition: transform .18s var(--ease); }
+.lp-seg:hover:not(:disabled) .material-icons-round { transform: scale(1.12); }
+.lp-seg.is-done i { background: var(--tx); }
+.lp-seg.is-current i { position: relative; background: var(--acc-fill); }
+.lp-seg.is-current i::after { content: ""; position: absolute; left: 50%; top: 50%; width: .625rem; height: .625rem; border-radius: 50%; transform: translate(.35rem, -50%); background: var(--acc-fill); box-shadow: 0 0 0 3px var(--bg, var(--sf)); }
+.lp-seg.is-check { color: var(--tx2); }
+.lp-seg.is-check.is-current { color: var(--acc); }
+.lp-seg.is-understood { color: var(--tone-green); }
+.lp-seg.is-partial { color: var(--tone-amber); }
+.lp-seg.is-missed { color: var(--tone-red); }
+.lp-seg.is-end { cursor: default; color: var(--tx3); }
+.lp-seg.is-end.is-done { color: var(--tone-green); }
 .lp-follow {
   display: inline-flex; align-items: center; gap: .25rem; height: 2rem; padding: 0 .625rem; border-radius: .5rem; flex: none;
   border: 0; background: var(--acc-fill); color: #fff; font: inherit; font-size: .75rem; font-weight: 700; cursor: pointer;
@@ -283,3 +341,6 @@
 @media (prefers-reduced-motion: reduce) {
   .lc-card, .lb-note, .lb-finish, .lb-cue { animation: none; }
 }
+
+/* A lesson page hides the sidebar entirely while it is collapsed; the topbar toggle brings it back. */
+.lesson-focus #sidebar-root [data-slot="sidebar-wrapper"][data-state="collapsed"] { display: none; }

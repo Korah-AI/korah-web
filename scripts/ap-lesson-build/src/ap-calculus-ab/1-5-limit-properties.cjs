@@ -10,7 +10,7 @@ module.exports = {
   ],
   beats: [
     {
-      id: 'hook', kind: 'teach', role: 'hook', title: 'Limits you can build',
+      id: 'hook', dx: 212, kind: 'teach', role: 'hook', title: 'Limits you can build',
       say: `[[q1:16]]Suppose you already know two facts: {the limit of f of x as x approaches three is four|$\\lim_{x\\to3}f(x)=4$},
         [[q2:16]]and {the limit of g of x as x approaches three is negative two|$\\lim_{x\\to3}g(x)=-2$}.
         [[ask:16]]Without a graph or a formula for either function, can you find the limit of f times g, or f over g?
@@ -23,7 +23,7 @@ module.exports = {
       },
     },
     {
-      id: 'rules', kind: 'teach', role: 'idea', title: 'The limit laws',
+      id: 'rules', dx: 328, kind: 'teach', role: 'idea', title: 'The limit laws',
       say: `[[t:8]]Here are the rules. Each one assumes both limits on the right exist.
         [[sum:14]]The limit of a sum is the sum of the limits, and the same goes for differences.
         [[const:12]]A constant multiple can be pulled outside the limit.
@@ -40,7 +40,7 @@ module.exports = {
       },
     },
     {
-      id: 'example-hook', kind: 'teach', role: 'example', title: 'Worked example: combining limits',
+      id: 'example-hook', dx: 214, kind: 'teach', role: 'example', title: 'Worked example: combining limits',
       say: `[[e0:12]]Back to our question. We know the limit of f is four and the limit of g is negative two.
         [[e1:16]]For the product, multiply the limits: four times negative two is negative eight.
         [[e2:16]]For the quotient, divide: four over negative two is negative two, and the bottom limit is not zero, so that is allowed.
@@ -72,7 +72,7 @@ module.exports = {
       },
     },
     {
-      id: 'substitution', kind: 'teach', role: 'idea', title: 'Direct substitution',
+      id: 'substitution', dx: 157, kind: 'teach', role: 'idea', title: 'Direct substitution',
       say: `[[d0:16]]Put the laws together and you get a shortcut. Polynomials and rational functions are built from sums, products and quotients.
         [[d1:18]]So for a polynomial p, {the limit of p of x as x approaches c is just p of c|$\\lim_{x\\to c}p(x)=p(c)$}.
         [[d2:14]]For a rational function, the same is true as long as the denominator is not zero at c.
@@ -85,7 +85,7 @@ module.exports = {
       },
     },
     {
-      id: 'example-zero', kind: 'teach', role: 'example', title: 'Worked example: when the bottom limit is zero',
+      id: 'example-zero', dx: 239, kind: 'teach', role: 'example', title: 'Worked example: when the bottom limit is zero',
       say: `[[z0:14]]Now try {the limit as x approaches negative one of x plus one, over x squared plus three x plus two|$\\lim_{x\\to-1}\\frac{x+1}{x^2+3x+2}$}.
         [[z1:16]]Substitute negative one and you get zero over zero. The quotient law does not apply, because the bottom limit is zero.
         [[z2:16]]Zero over zero is not an answer. It is a signal that the expression needs to be rewritten first, which is the next lesson's main skill.
@@ -100,7 +100,7 @@ module.exports = {
       },
     },
     {
-      id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: using a law that does not apply',
+      id: 'mistake', dx: 170, kind: 'teach', role: 'mistake', title: 'Common mistake: using a law that does not apply',
       say: `[[m0:14]]The most common mistake is splitting a limit when one of the pieces does not exist.
         [[m1:16]]Say the limit of f is three, but the limit of g does not exist because g jumps at c.
         [[m2:16]]You cannot write the limit of f plus g as three plus the limit of g, because that second limit is not a number.
@@ -143,7 +143,7 @@ module.exports = {
       },
     },
     {
-      id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip',
+      id: 'exam-tip', dx: 152, kind: 'teach', role: 'exam-tip', title: 'AP exam tip',
       say: `[[x0:12]]On the AP exam, these rules often show up with a table or a graph instead of formulas.
         [[x1:18]]You read each one-sided or two-sided limit from the graph, then combine them with the laws, exactly like we did with numbers.
         [[x2:16]]Write each limit you read off on its own line before combining. It earns credit and catches sign errors.
@@ -175,7 +175,7 @@ module.exports = {
       },
     },
     {
-      id: 'recap', kind: 'teach', role: 'recap', title: 'Recap',
+      id: 'recap', dx: 116, kind: 'teach', role: 'recap', title: 'Recap',
       say: `[[s1:16]]When the limits exist, limits of sums, differences, constant multiples, products, powers and roots behave the way you expect.
         [[s2:12]]Quotients work too, as long as the bottom limit is not zero.
         [[s3:14]]For polynomials, and for rational functions with a nonzero denominator, just substitute.

@@ -1,0 +1,1913 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "2-2-defining-the-derivative",
+ "unit": 2,
+ "topic": "2.2",
+ "title": "Defining the derivative of a function and using derivative notation",
+ "objectives": [
+  {
+   "code": "CHA-2.B",
+   "statement": "Represent the derivative of a function as the limit of a difference quotient."
+  },
+  {
+   "code": "CHA-2.C",
+   "statement": "Determine the equation of a line tangent to a curve at a given point."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "teach",
+   "role": "hook",
+   "title": "A rate at one instant",
+   "say": "Here is the curve {f of x equals x squared|$f(x)=x^2$}, and we want to know how fast it is rising. Between x equals one and x equals three, the output climbs from one to nine. The average rate of change is nine minus one, over three minus one, which is four. That is the slope of this secant line, drawn through the two points. But what is the rate of change at exactly x equals one? One point alone cannot make a slope.",
+   "draw": [
+    {
+     "id": "ax",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "axes",
+      "x": 110,
+      "y": 90,
+      "w": 480,
+      "h": 480,
+      "xlabel": "x",
+      "ylabel": "y",
+      "originX": 206,
+      "originY": 526.4,
+      "xticks": [
+       {
+        "at": 302,
+        "label": "1"
+       },
+       {
+        "at": 398,
+        "label": "2"
+       },
+       {
+        "at": 494,
+        "label": "3"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 439.1,
+        "label": "2"
+       },
+       {
+        "at": 351.8,
+        "label": "4"
+       },
+       {
+        "at": 264.5,
+        "label": "6"
+       },
+       {
+        "at": 177.3,
+        "label": "8"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M110 482.7 L114.2 486.4 L118.3 489.9 L122.5 493.3 L126.6 496.5 L130.8 499.6 L134.9 502.4 L139.1 505.1 L143.2 507.7 L147.4 510.1 L151.5 512.3 L155.7 514.4 L159.8 516.3 L164 518 L168.1 519.6 L172.3 521 L176.4 522.2 L180.6 523.3 L184.7 524.2 L188.9 525 L193 525.6 L197.2 526 L201.3 526.3 L205.5 526.4 L209.6 526.3 L213.8 526.1 L217.9 525.7 L222.1 525.1 L226.2 524.4 L230.4 523.6 L234.5 522.5 L238.7 521.3 L242.8 520 L247 518.4 L251.1 516.7 L255.3 514.9 L259.4 512.9 L263.6 510.7 L267.7 508.3 L271.9 505.8 L276 503.2 L280.2 500.3 L284.3 497.3 L288.5 494.2 L292.6 490.9 L296.8 487.4 L300.9 483.7 L305.1 479.9 L309.2 475.9 L313.4 471.8 L317.5 467.5 L321.7 463 L325.8 458.4 L330 453.6 L334.1 448.7 L338.3 443.6 L342.4 438.3 L346.6 432.8 L350.7 427.2 L354.9 421.5 L359 415.5 L363.2 409.4 L367.3 403.2 L371.5 396.8 L375.6 390.2 L379.8 383.4 L383.9 376.5 L388.1 369.4 L392.2 362.2 L396.4 354.8 L400.5 347.2 L404.7 339.5 L408.8 331.6 L413 323.6 L417.1 315.4 L421.3 307 L425.4 298.4 L429.6 289.7 L433.7 280.9 L437.9 271.8 L442 262.7 L446.2 253.3 L450.3 243.8 L454.5 234.1 L458.6 224.2 L462.8 214.2 L466.9 204.1 L471.1 193.7 L475.2 183.2 L479.4 172.6 L483.5 161.8 L487.7 150.8 L491.8 139.6 L496 128.3 L500.1 116.8 L504.3 105.2 L508.4 93.4"
+     }
+    },
+    {
+     "id": "p1",
+     "atWord": 20,
+     "untilWord": 32,
+     "el": {
+      "type": "dot",
+      "x": 302,
+      "y": 482.7,
+      "color": "pink"
+     }
+    },
+    {
+     "id": "p3",
+     "atWord": 20,
+     "untilWord": 32,
+     "el": {
+      "type": "dot",
+      "x": 494,
+      "y": 133.6,
+      "color": "pink"
+     }
+    },
+    {
+     "id": "avg",
+     "atWord": 35,
+     "untilWord": 55,
+     "el": {
+      "type": "formula",
+      "x": 660,
+      "y": 130,
+      "latex": "\\frac{f(3)-f(1)}{3-1}=\\frac{9-1}{2}=4",
+      "size": 32,
+      "color": "amber"
+     }
+    },
+    {
+     "id": "sec",
+     "atWord": 51,
+     "untilWord": 65,
+     "el": {
+      "type": "path",
+      "color": "amber",
+      "d": "M254 570 L256.7 565.1 L259.4 560.2 L262.1 555.3 L264.8 550.4 L267.5 545.5 L270.2 540.5 L272.9 535.6 L275.6 530.7 L278.3 525.8 L281 520.9 L283.7 516 L286.4 511.1 L289.1 506.2 L291.8 501.3 L294.5 496.4 L297.2 491.5 L299.9 486.5 L302.6 481.6 L305.3 476.7 L308 471.8 L310.7 466.9 L313.4 462 L316.1 457.1 L318.8 452.2 L321.5 447.3 L324.2 442.4 L326.9 437.5 L329.6 432.5 L332.3 427.6 L335 422.7 L337.7 417.8 L340.4 412.9 L343.1 408 L345.8 403.1 L348.5 398.2 L351.2 393.3 L353.9 388.4 L356.6 383.5 L359.3 378.5 L362 373.6 L364.7 368.7 L367.4 363.8 L370.1 358.9 L372.8 354 L375.5 349.1 L378.2 344.2 L380.9 339.3 L383.6 334.4 L386.3 329.5 L389 324.5 L391.7 319.6 L394.4 314.7 L397.1 309.8 L399.8 304.9 L402.5 300 L405.2 295.1 L407.9 290.2 L410.6 285.3 L413.3 280.4 L416 275.5 L418.7 270.5 L421.4 265.6 L424.1 260.7 L426.8 255.8 L429.5 250.9 L432.2 246 L434.9 241.1 L437.6 236.2 L440.3 231.3 L443 226.4 L445.7 221.5 L448.4 216.5 L451.1 211.6 L453.8 206.7 L456.5 201.8 L459.2 196.9 L461.9 192 L464.6 187.1 L467.3 182.2 L470 177.3 L472.7 172.4 L475.4 167.5 L478.1 162.5 L480.8 157.6 L483.5 152.7 L486.2 147.8 L488.9 142.9 L491.6 138 L494.3 133.1 L497 128.2 L499.7 123.3 L502.4 118.4 L505.1 113.5 L507.8 108.5 L510.5 103.6 L513.2 98.7"
+     }
+    },
+    {
+     "id": "q",
+     "atWord": 64,
+     "untilWord": 80,
+     "el": {
+      "type": "text",
+      "x": 660,
+      "y": 280,
+      "text": "Slope at exactly x = 1?",
+      "color": "muted"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 25040,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     700,
+     1030,
+     1166,
+     1351,
+     1487,
+     1866,
+     2002,
+     2570,
+     2803,
+     2988,
+     3269,
+     3454,
+     3736,
+     3969,
+     4250,
+     4435,
+     4620,
+     5262,
+     5689,
+     5826,
+     6204,
+     6437,
+     6670,
+     6807,
+     7185,
+     7656,
+     7889,
+     8268,
+     8646,
+     8928,
+     9161,
+     9346,
+     9891,
+     10124,
+     10551,
+     10833,
+     11018,
+     11396,
+     11581,
+     11862,
+     12192,
+     12566,
+     12848,
+     13178,
+     13508,
+     13882,
+     14212,
+     14397,
+     14942,
+     15224,
+     15409,
+     15642,
+     15972,
+     16157,
+     16438,
+     16817,
+     17239,
+     17569,
+     17996,
+     18229,
+     18462,
+     19105,
+     19338,
+     19620,
+     19804,
+     20038,
+     20319,
+     20504,
+     20882,
+     21067,
+     21494,
+     21630,
+     22009,
+     22506,
+     22739,
+     23069,
+     23399,
+     23778,
+     24059,
+     24196
+    ],
+    "textHash": "cd647539ef86",
+    "estimated": true
+   }
+  },
+  {
+   "id": "shrink",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Shrinking the gap",
+   "keep": true,
+   "say": "Move the second point closer. From one to two, the secant slope is four minus one, over one, which is three. From one to one and a half, the slope is two and a half. Call the gap h. As h shrinks to one tenth, then one hundredth, the slopes go two point one, then two point zero one. The secants are settling onto one line, the tangent line at x equals one, and their slopes are heading to two.",
+   "draw": [
+    {
+     "id": "s2",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "color": "teal",
+      "d": "M244.4 561.3 L246.6 558.3 L248.8 555.3 L251 552.3 L253.2 549.3 L255.4 546.3 L257.6 543.3 L259.8 540.3 L262 537.3 L264.2 534.3 L266.4 531.3 L268.6 528.3 L270.8 525.3 L273 522.3 L275.2 519.3 L277.4 516.3 L279.6 513.3 L281.8 510.3 L284 507.3 L286.2 504.3 L288.4 501.3 L290.6 498.3 L292.8 495.3 L295 492.3 L297.2 489.3 L299.4 486.3 L301.6 483.3 L303.8 480.3 L306 477.3 L308.2 474.3 L310.4 471.3 L312.6 468.3 L314.8 465.3 L317 462.3 L319.2 459.3 L321.4 456.3 L323.6 453.3 L325.8 450.3 L328 447.3 L330.2 444.3 L332.4 441.3 L334.6 438.3 L336.8 435.3 L339 432.3 L341.2 429.3 L343.4 426.3 L345.6 423.3 L347.8 420.3 L350 417.3 L352.2 414.3 L354.4 411.3 L356.6 408.3 L358.8 405.3 L361 402.3 L363.2 399.3 L365.4 396.3 L367.6 393.3 L369.8 390.3 L372 387.3 L374.2 384.3 L376.4 381.3 L378.6 378.3 L380.8 375.3 L383 372.3 L385.2 369.3 L387.4 366.3 L389.6 363.3 L391.8 360.3 L394 357.3 L396.2 354.3 L398.4 351.3 L400.6 348.3 L402.8 345.3 L405 342.3 L407.2 339.3 L409.4 336.3 L411.6 333.3 L413.8 330.3 L416 327.3 L418.2 324.3 L420.4 321.3 L422.6 318.3 L424.8 315.3 L427 312.3 L429.2 309.3 L431.4 306.3 L433.6 303.3 L435.8 300.3 L438 297.3 L440.2 294.3 L442.4 291.3 L444.6 288.3 L446.8 285.3 L449 282.3 L451.2 279.3 L453.4 276.3 L455.6 273.3"
+     }
+    },
+    {
+     "id": "s15",
+     "atWord": 21,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "color": "teal",
+      "d": "M234.8 559.1 L237.1 556.5 L239.4 553.9 L241.7 551.3 L244 548.6 L246.3 546 L248.6 543.4 L250.9 540.8 L253.2 538.2 L255.5 535.6 L257.8 533 L260.1 530.3 L262.4 527.7 L264.7 525.1 L267 522.5 L269.3 519.9 L271.6 517.3 L273.9 514.7 L276.2 512 L278.5 509.4 L280.8 506.8 L283.1 504.2 L285.4 501.6 L287.7 499 L290 496.4 L292.3 493.8 L294.6 491.1 L296.9 488.5 L299.2 485.9 L301.5 483.3 L303.8 480.7 L306.1 478.1 L308.4 475.5 L310.7 472.8 L313 470.2 L315.3 467.6 L317.6 465 L319.9 462.4 L322.2 459.8 L324.5 457.2 L326.8 454.5 L329.1 451.9 L331.4 449.3 L333.7 446.7 L336 444.1 L338.3 441.5 L340.6 438.9 L342.9 436.3 L345.2 433.6 L347.5 431 L349.8 428.4 L352.1 425.8 L354.4 423.2 L356.7 420.6 L359 418 L361.3 415.3 L363.6 412.7 L365.9 410.1 L368.2 407.5 L370.5 404.9 L372.8 402.3 L375.1 399.7 L377.4 397 L379.7 394.4 L382 391.8 L384.3 389.2 L386.6 386.6 L388.9 384 L391.2 381.4 L393.5 378.8 L395.8 376.1 L398.1 373.5 L400.4 370.9 L402.7 368.3 L405 365.7 L407.3 363.1 L409.6 360.5 L411.9 357.8 L414.2 355.2 L416.5 352.6 L418.8 350 L421.1 347.4 L423.4 344.8 L425.7 342.2 L428 339.5 L430.3 336.9 L432.6 334.3 L434.9 331.7 L437.2 329.1 L439.5 326.5 L441.8 323.9 L444.1 321.3 L446.4 318.6 L448.7 316 L451 313.4 L453.3 310.8 L455.6 308.2"
+     }
+    },
+    {
+     "id": "tab",
+     "atWord": 35,
+     "untilWord": 59,
+     "el": {
+      "type": "formula",
+      "x": 660,
+      "y": 380,
+      "latex": "\\begin{array}{c|cccc}h&1&0.5&0.1&0.01\\\\ \\hline \\text{slope}&3&2.5&2.1&2.01\\end{array}",
+      "size": 28
+     }
+    },
+    {
+     "id": "tan",
+     "atWord": 59,
+     "untilWord": 75,
+     "el": {
+      "type": "path",
+      "color": "green",
+      "d": "M206 570 L208.8 567.5 L211.6 564.9 L214.4 562.4 L217.2 559.8 L220 557.3 L222.8 554.7 L225.6 552.2 L228.4 549.6 L231.2 547.1 L234 544.5 L236.8 542 L239.6 539.5 L242.4 536.9 L245.2 534.4 L248 531.8 L250.8 529.3 L253.6 526.7 L256.4 524.2 L259.2 521.6 L262 519.1 L264.8 516.5 L267.6 514 L270.4 511.5 L273.2 508.9 L276 506.4 L278.8 503.8 L281.6 501.3 L284.4 498.7 L287.2 496.2 L290 493.6 L292.8 491.1 L295.6 488.5 L298.4 486 L301.2 483.5 L304 480.9 L306.8 478.4 L309.6 475.8 L312.4 473.3 L315.2 470.7 L318 468.2 L320.8 465.6 L323.6 463.1 L326.4 460.5 L329.2 458 L332 455.5 L334.8 452.9 L337.6 450.4 L340.4 447.8 L343.2 445.3 L346 442.7 L348.8 440.2 L351.6 437.6 L354.4 435.1 L357.2 432.5 L360 430 L362.8 427.5 L365.6 424.9 L368.4 422.4 L371.2 419.8 L374 417.3 L376.8 414.7 L379.6 412.2 L382.4 409.6 L385.2 407.1 L388 404.5 L390.8 402 L393.6 399.5 L396.4 396.9 L399.2 394.4 L402 391.8 L404.8 389.3 L407.6 386.7 L410.4 384.2 L413.2 381.6 L416 379.1 L418.8 376.5 L421.6 374 L424.4 371.5 L427.2 368.9 L430 366.4 L432.8 363.8 L435.6 361.3 L438.4 358.7 L441.2 356.2 L444 353.6 L446.8 351.1 L449.6 348.5 L452.4 346 L455.2 343.5 L458 340.9 L460.8 338.4 L463.6 335.8 L466.4 333.3 L469.2 330.7 L472 328.2 L474.8 325.6"
+     }
+    },
+    {
+     "id": "two",
+     "atWord": 73,
+     "untilWord": 80,
+     "el": {
+      "type": "label",
+      "x": 660,
+      "y": 510,
+      "text": "Slopes head to 2",
+      "color": "green"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 24613,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     893,
+     1223,
+     1866,
+     2147,
+     2380,
+     2565,
+     2939,
+     3172,
+     3551,
+     3881,
+     4066,
+     4347,
+     4677,
+     5051,
+     5333,
+     5707,
+     6037,
+     6222,
+     6816,
+     7097,
+     7330,
+     7515,
+     7748,
+     7982,
+     8118,
+     8540,
+     8774,
+     9104,
+     9288,
+     9522,
+     9755,
+     9891,
+     10437,
+     10718,
+     10952,
+     11185,
+     11585,
+     11770,
+     11906,
+     12333,
+     12518,
+     12751,
+     13222,
+     13504,
+     13737,
+     14401,
+     14634,
+     15013,
+     15198,
+     15431,
+     15761,
+     16135,
+     16416,
+     16650,
+     16980,
+     17261,
+     17758,
+     17992,
+     18418,
+     18652,
+     19127,
+     19408,
+     19642,
+     20064,
+     20297,
+     20724,
+     21006,
+     21190,
+     21327,
+     21705,
+     22079,
+     22312,
+     22642,
+     23021,
+     23254,
+     23681,
+     23866
+    ],
+    "textHash": "b01e5bb88d64",
+    "estimated": true
+   }
+  },
+  {
+   "id": "definition",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The derivative as a limit",
+   "say": "That limit is the derivative. {f prime of a is the limit as h approaches zero of f of a plus h, minus f of a, all over h|$f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$}. The fraction is a difference quotient, the slope of a secant from a to a plus h. Letting h go to zero turns the secant into the tangent. You will see the derivative written as f prime of x, as d y d x, or as y prime. They all mean the same thing. Some books let x approach a instead of using h. It is the same limit, written another way.",
+   "draw": [
+    {
+     "id": "def",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 60,
+      "latex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}",
+      "size": 52,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "sec",
+     "atWord": 29,
+     "untilWord": 45,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 240,
+      "text": "difference quotient = slope of a secant",
+      "color": "amber",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "lim",
+     "atWord": 46,
+     "untilWord": 60,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 310,
+      "text": "h → 0 turns the secant into the tangent",
+      "color": "green",
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "not",
+     "atWord": 57,
+     "untilWord": 77,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "f'(x),\\qquad \\frac{dy}{dx},\\qquad y'",
+      "size": 40,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "alt",
+     "atWord": 83,
+     "untilWord": 99,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 530,
+      "latex": "f'(a)=\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}",
+      "size": 34,
+      "color": "muted",
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 28744,
+    "wordStartsMs": [
+     0,
+     282,
+     612,
+     796,
+     1030,
+     1866,
+     2002,
+     2332,
+     2517,
+     2653,
+     2838,
+     3071,
+     3401,
+     3586,
+     3722,
+     4294,
+     4576,
+     4761,
+     4897,
+     5082,
+     5218,
+     5500,
+     5777,
+     6107,
+     6244,
+     6428,
+     6706,
+     6939,
+     7220,
+     7621,
+     7854,
+     8329,
+     8514,
+     8650,
+     9222,
+     9838,
+     10072,
+     10402,
+     10586,
+     10723,
+     11101,
+     11383,
+     11519,
+     11704,
+     11840,
+     12122,
+     12522,
+     12949,
+     13086,
+     13270,
+     13455,
+     13737,
+     14067,
+     14300,
+     14678,
+     14960,
+     15193,
+     15884,
+     16117,
+     16399,
+     16632,
+     16865,
+     17437,
+     17864,
+     18049,
+     18185,
+     18515,
+     18700,
+     18977,
+     19162,
+     19298,
+     19435,
+     19571,
+     19848,
+     20033,
+     20218,
+     20354,
+     20948,
+     21230,
+     21463,
+     21745,
+     21978,
+     22260,
+     22854,
+     23135,
+     23465,
+     23698,
+     23835,
+     24310,
+     24446,
+     24873,
+     25058,
+     25388,
+     25788,
+     25973,
+     26158,
+     26391,
+     26673,
+     27144,
+     27570,
+     27997
+    ],
+    "textHash": "e5a3d2d90147",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-build",
+   "kind": "check",
+   "role": "idea",
+   "title": "Build the limit",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{(3+h)^3-27}{h}\\)"
+     },
+     {
+      "text": "\\(\\displaystyle\\frac{(3+h)^3-27}{h}\\)",
+      "misconception": "Without the limit this is the slope of one secant line, an average rate. The derivative is the limit as h goes to 0."
+     },
+     {
+      "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{(3+h)^3-27}{3}\\)",
+      "misconception": "Divide by the change in x, which is h, not by 3."
+     },
+     {
+      "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{3^3+h-27}{h}\\)",
+      "misconception": "f(3 + h) means cube all of 3 + h, so it is (3 + h)³, not 3³ + h."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "For {f of x equals x cubed|$f(x)=x^3$}, which expression is equal to {f prime of three|$f'(3)$}?",
+   "draw": [
+    {
+     "id": "c",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 100,
+      "latex": "f(x)=x^3,\\qquad f'(3)=\\;?",
+      "size": 48,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4773,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     554,
+     691,
+     1069,
+     1206,
+     1676,
+     2006,
+     2578,
+     2763,
+     3093,
+     3278,
+     3414,
+     3744,
+     3929
+    ],
+    "textHash": "3926ed9b4a1d",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The change in output is f of three plus h, minus f of three, which is three plus h cubed minus twenty seven. Divide by the change in input, h, and take the limit as h goes to zero.",
+    "draw": [
+     {
+      "id": "r1",
+      "atWord": 0,
+      "untilWord": 16,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 40,
+       "latex": "f(3+h)-f(3)=(3+h)^3-27",
+       "size": 36,
+       "color": "green",
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "r2",
+      "atWord": 23,
+      "untilWord": 35,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 140,
+       "latex": "f'(3)=\\lim_{h\\to0}\\frac{(3+h)^3-27}{h}",
+       "size": 36,
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 11356,
+     "wordStartsMs": [
+      0,
+      233,
+      612,
+      796,
+      1175,
+      1360,
+      1496,
+      1681,
+      2011,
+      2292,
+      2570,
+      2900,
+      3036,
+      3221,
+      3692,
+      4022,
+      4206,
+      4536,
+      4818,
+      4954,
+      5284,
+      5614,
+      5993,
+      6587,
+      6965,
+      7150,
+      7383,
+      7762,
+      7946,
+      8417,
+      8694,
+      8928,
+      9209,
+      9442,
+      9772,
+      9957,
+      10094,
+      10375,
+      10560
+     ],
+     "textHash": "5867789dd94d",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "example-limit",
+   "kind": "teach",
+   "role": "example",
+   "title": "Worked example: a derivative from the definition",
+   "say": "Let us find f prime of three for f of x equals x squared, straight from the definition. The quotient is three plus h squared, minus nine, over h. Expand the top. Three plus h squared is nine plus six h plus h squared, and the nines cancel. Now every term on top has an h, so factor it out and cancel it with the h on the bottom. That leaves six plus h. As h goes to zero, six plus h goes to six. So f prime of three is six.",
+   "draw": [
+    {
+     "id": "e0",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 40,
+      "latex": "f'(3)=\\lim_{h\\to0}\\frac{(3+h)^2-9}{h}",
+      "size": 36,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "e1",
+     "atWord": 29,
+     "untilWord": 47,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 160,
+      "latex": "=\\lim_{h\\to0}\\frac{9+6h+h^2-9}{h}",
+      "size": 36,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "e2",
+     "atWord": 48,
+     "untilWord": 66,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 280,
+      "latex": "=\\lim_{h\\to0}\\frac{h(6+h)}{h}=\\lim_{h\\to0}(6+h)",
+      "size": 36,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "e3",
+     "atWord": 74,
+     "untilWord": 88,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "f'(3)=6",
+      "size": 44,
+      "color": "green",
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 26694,
+    "wordStartsMs": [
+     0,
+     233,
+     418,
+     700,
+     836,
+     1166,
+     1351,
+     1681,
+     1914,
+     2050,
+     2235,
+     2372,
+     2750,
+     2886,
+     3454,
+     3929,
+     4211,
+     4444,
+     5280,
+     5513,
+     5988,
+     6173,
+     6503,
+     6785,
+     6921,
+     7489,
+     7819,
+     8241,
+     8523,
+     8923,
+     9302,
+     9535,
+     10032,
+     10362,
+     10644,
+     10780,
+     11207,
+     11392,
+     11673,
+     11955,
+     12188,
+     12324,
+     12606,
+     12742,
+     13310,
+     13543,
+     13776,
+     14106,
+     14749,
+     14982,
+     15312,
+     15594,
+     15778,
+     16012,
+     16245,
+     16430,
+     16707,
+     16892,
+     17270,
+     17455,
+     17688,
+     17921,
+     18300,
+     18484,
+     18766,
+     18999,
+     19136,
+     19320,
+     19554,
+     20196,
+     20478,
+     20856,
+     21089,
+     21371,
+     21771,
+     21956,
+     22092,
+     22374,
+     22559,
+     22981,
+     23214,
+     23496,
+     23632,
+     23914,
+     24099,
+     24596,
+     24781,
+     24917,
+     25247,
+     25432,
+     25762,
+     25947
+    ],
+    "textHash": "61d5cd1b09d4",
+    "estimated": true
+   }
+  },
+  {
+   "id": "example-tangent",
+   "kind": "teach",
+   "role": "example",
+   "title": "Worked example: the tangent line",
+   "say": "Now use that slope. On the same curve, x squared, take the point where x is three. The point is three, f of three, which is three, nine. The slope there is f prime of three, which we just found is six. Point slope form gives the tangent line: y minus nine equals six times x minus three. If you want slope intercept form, that is y equals six x minus nine.",
+   "draw": [
+    {
+     "id": "ax5",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "axes",
+      "x": 110,
+      "y": 90,
+      "w": 480,
+      "h": 480,
+      "xlabel": "x",
+      "ylabel": "y",
+      "originX": 206,
+      "originY": 526.4,
+      "xticks": [
+       {
+        "at": 302,
+        "label": "1"
+       },
+       {
+        "at": 398,
+        "label": "2"
+       },
+       {
+        "at": 494,
+        "label": "3"
+       }
+      ],
+      "yticks": [
+       {
+        "at": 439.1,
+        "label": "2"
+       },
+       {
+        "at": 351.8,
+        "label": "4"
+       },
+       {
+        "at": 264.5,
+        "label": "6"
+       },
+       {
+        "at": 177.3,
+        "label": "8"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c5",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "color": "blue",
+      "d": "M110 482.7 L114.2 486.4 L118.3 489.9 L122.5 493.3 L126.6 496.5 L130.8 499.6 L134.9 502.4 L139.1 505.1 L143.2 507.7 L147.4 510.1 L151.5 512.3 L155.7 514.4 L159.8 516.3 L164 518 L168.1 519.6 L172.3 521 L176.4 522.2 L180.6 523.3 L184.7 524.2 L188.9 525 L193 525.6 L197.2 526 L201.3 526.3 L205.5 526.4 L209.6 526.3 L213.8 526.1 L217.9 525.7 L222.1 525.1 L226.2 524.4 L230.4 523.6 L234.5 522.5 L238.7 521.3 L242.8 520 L247 518.4 L251.1 516.7 L255.3 514.9 L259.4 512.9 L263.6 510.7 L267.7 508.3 L271.9 505.8 L276 503.2 L280.2 500.3 L284.3 497.3 L288.5 494.2 L292.6 490.9 L296.8 487.4 L300.9 483.7 L305.1 479.9 L309.2 475.9 L313.4 471.8 L317.5 467.5 L321.7 463 L325.8 458.4 L330 453.6 L334.1 448.7 L338.3 443.6 L342.4 438.3 L346.6 432.8 L350.7 427.2 L354.9 421.5 L359 415.5 L363.2 409.4 L367.3 403.2 L371.5 396.8 L375.6 390.2 L379.8 383.4 L383.9 376.5 L388.1 369.4 L392.2 362.2 L396.4 354.8 L400.5 347.2 L404.7 339.5 L408.8 331.6 L413 323.6 L417.1 315.4 L421.3 307 L425.4 298.4 L429.6 289.7 L433.7 280.9 L437.9 271.8 L442 262.7 L446.2 253.3 L450.3 243.8 L454.5 234.1 L458.6 224.2 L462.8 214.2 L466.9 204.1 L471.1 193.7 L475.2 183.2 L479.4 172.6 L483.5 161.8 L487.7 150.8 L491.8 139.6 L496 128.3 L500.1 116.8 L504.3 105.2 L508.4 93.4"
+     }
+    },
+    {
+     "id": "pt",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "dot",
+      "x": 494,
+      "y": 133.6,
+      "color": "pink"
+     }
+    },
+    {
+     "id": "r0",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 660,
+      "y": 120,
+      "latex": "\\text{point: }(3,\\,f(3))=(3,\\,9)",
+      "size": 30
+     }
+    },
+    {
+     "id": "r1",
+     "atWord": 28,
+     "untilWord": 42,
+     "el": {
+      "type": "formula",
+      "x": 660,
+      "y": 210,
+      "latex": "\\text{slope: }f'(3)=6",
+      "size": 30
+     }
+    },
+    {
+     "id": "tl",
+     "atWord": 42,
+     "untilWord": 60,
+     "el": {
+      "type": "path",
+      "color": "green",
+      "d": "M340.4 552.5 L342.2 547.8 L343.9 543 L345.7 538.2 L347.4 533.5 L349.2 528.7 L350.9 523.9 L352.7 519.1 L354.4 514.4 L356.2 509.6 L357.9 504.8 L359.7 500 L361.4 495.3 L363.2 490.5 L364.9 485.7 L366.7 481 L368.4 476.2 L370.2 471.4 L371.9 466.6 L373.7 461.9 L375.4 457.1 L377.2 452.3 L378.9 447.5 L380.7 442.8 L382.4 438 L384.2 433.2 L385.9 428.5 L387.7 423.7 L389.4 418.9 L391.2 414.1 L392.9 409.4 L394.7 404.6 L396.4 399.8 L398.2 395 L399.9 390.3 L401.7 385.5 L403.4 380.7 L405.2 376 L406.9 371.2 L408.7 366.4 L410.4 361.6 L412.2 356.9 L413.9 352.1 L415.7 347.3 L417.4 342.5 L419.2 337.8 L420.9 333 L422.7 328.2 L424.4 323.5 L426.2 318.7 L427.9 313.9 L429.7 309.1 L431.4 304.4 L433.2 299.6 L434.9 294.8 L436.7 290 L438.4 285.3 L440.2 280.5 L441.9 275.7 L443.7 271 L445.4 266.2 L447.2 261.4 L448.9 256.6 L450.7 251.9 L452.4 247.1 L454.2 242.3 L455.9 237.5 L457.7 232.8 L459.4 228 L461.2 223.2 L462.9 218.5 L464.7 213.7 L466.4 208.9 L468.2 204.1 L469.9 199.4 L471.7 194.6 L473.4 189.8 L475.2 185 L476.9 180.3 L478.7 175.5 L480.4 170.7 L482.2 166 L483.9 161.2 L485.7 156.4 L487.4 151.6 L489.2 146.9 L490.9 142.1 L492.7 137.3 L494.4 132.5 L496.2 127.8 L497.9 123 L499.7 118.2 L501.4 113.5 L503.2 108.7 L504.9 103.9 L506.7 99.1 L508.4 94.4"
+     }
+    },
+    {
+     "id": "r2",
+     "atWord": 42,
+     "untilWord": 60,
+     "el": {
+      "type": "formula",
+      "x": 660,
+      "y": 310,
+      "latex": "y-9=6(x-3)",
+      "size": 40,
+      "color": "green"
+     }
+    },
+    {
+     "id": "r3",
+     "atWord": 58,
+     "untilWord": 72,
+     "el": {
+      "type": "formula",
+      "x": 660,
+      "y": 420,
+      "latex": "y=6x-9",
+      "size": 32,
+      "color": "muted"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 22413,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     748,
+     1342,
+     1527,
+     1760,
+     2042,
+     2512,
+     2649,
+     3216,
+     3498,
+     3731,
+     4061,
+     4391,
+     4528,
+     4712,
+     5306,
+     5540,
+     5870,
+     6054,
+     6525,
+     6662,
+     6846,
+     7317,
+     7647,
+     7832,
+     8303,
+     8848,
+     9082,
+     9412,
+     9742,
+     9926,
+     10063,
+     10393,
+     10578,
+     11048,
+     11378,
+     11563,
+     11845,
+     12175,
+     12360,
+     12857,
+     13187,
+     13517,
+     13798,
+     14128,
+     14362,
+     14788,
+     15211,
+     15347,
+     15677,
+     15959,
+     16337,
+     16570,
+     16900,
+     17037,
+     17367,
+     17961,
+     18146,
+     18379,
+     18660,
+     18990,
+     19514,
+     19936,
+     20218,
+     20403,
+     20539,
+     20918,
+     21151,
+     21287,
+     21617
+    ],
+    "textHash": "d1527b13cbe5",
+    "estimated": true
+   }
+  },
+  {
+   "id": "mistake",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "Common mistake: letting h be zero too soon",
+   "say": "The most common mistake is putting h equal to zero before simplifying. Do that and every difference quotient becomes zero over zero, which tells you nothing. Zero over zero means simplify first. Cancel the h, then let h go to zero. A second trap is in the tangent line. The slope is f prime of a, not f of a. The point uses f of a for its height, and the slope uses f prime of a.",
+   "draw": [
+    {
+     "id": "m0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 330,
+      "y": 60,
+      "text": "Mistake: putting h = 0 too soon",
+      "color": "red",
+      "weight": 700,
+      "size": 34
+     }
+    },
+    {
+     "id": "m1",
+     "atWord": 12,
+     "untilWord": 28,
+     "el": {
+      "type": "formula",
+      "x": 350,
+      "y": 160,
+      "latex": "\\frac{(3+h)^2-9}{h}\\;\\xrightarrow{\\;h=0\\;}\\;\\frac{0}{0}",
+      "size": 34,
+      "color": "red"
+     }
+    },
+    {
+     "id": "m2",
+     "atWord": 26,
+     "untilWord": 42,
+     "el": {
+      "type": "label",
+      "x": 350,
+      "y": 290,
+      "text": "Simplify first: cancel the h, then let h → 0",
+      "color": "blue"
+     }
+    },
+    {
+     "id": "m3",
+     "atWord": 41,
+     "untilWord": 57,
+     "el": {
+      "type": "text",
+      "x": 350,
+      "y": 380,
+      "text": "Second trap: the slope is f′(a), not f(a)",
+      "color": "amber",
+      "weight": 700
+     }
+    },
+    {
+     "id": "m4",
+     "atWord": 60,
+     "untilWord": 74,
+     "el": {
+      "type": "formula",
+      "x": 350,
+      "y": 470,
+      "latex": "y-f(a)=f'(a)\\,(x-a)",
+      "size": 36,
+      "color": "green"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 23570,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     893,
+     1320,
+     1505,
+     1932,
+     2068,
+     2398,
+     2583,
+     2864,
+     3243,
+     4127,
+     4312,
+     4594,
+     4827,
+     5157,
+     5729,
+     6204,
+     6631,
+     6912,
+     7194,
+     7616,
+     7946,
+     8276,
+     8510,
+     9200,
+     9482,
+     9764,
+     10045,
+     10375,
+     10850,
+     11444,
+     11823,
+     12056,
+     12333,
+     12615,
+     12848,
+     12984,
+     13169,
+     13354,
+     13900,
+     14036,
+     14414,
+     14696,
+     14881,
+     15066,
+     15299,
+     15726,
+     16271,
+     16504,
+     16834,
+     17019,
+     17156,
+     17486,
+     17670,
+     17948,
+     18181,
+     18317,
+     18502,
+     18902,
+     19136,
+     19466,
+     19747,
+     19884,
+     20068,
+     20205,
+     20438,
+     20671,
+     21190,
+     21424,
+     21657,
+     21987,
+     22268,
+     22405,
+     22735,
+     22920
+    ],
+    "textHash": "13dd36ff5213",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-explain",
+   "kind": "check",
+   "role": "idea",
+   "title": "Use the definition",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "f(2+h) = (2+h)^2 + (2+h) = 6 + 5h + h^2 and f(2) = 6, so the quotient is (5h + h^2)/h = 5 + h for h ≠ 0. The limit as h → 0 is 5, so f'(2) = 5.",
+    "criteria": [
+     "Writes the difference quotient with f(2 + h) = (2 + h)^2 + (2 + h) and f(2) = 6, over h",
+     "Simplifies, for example to (5h + h^2)/h = 5 + h, cancelling h before taking the limit",
+     "Gets f'(2) = 5"
+    ]
+   },
+   "say": "For {f of x equals x squared plus x|$f(x)=x^2+x$}, use the limit definition to find {f prime of two|$f'(2)$}. Write the difference quotient, simplify it, and take the limit.",
+   "draw": [
+    {
+     "id": "w",
+     "atWord": 0,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 80,
+      "latex": "f(x)=x^2+x,\\qquad f'(2)=\\lim_{h\\to0}\\frac{f(2+h)-f(2)}{h}",
+      "size": 38,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "w2",
+     "atWord": 19,
+     "untilWord": 29,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 230,
+      "text": "Write it, simplify it, take the limit",
+      "color": "amber",
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9318,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     554,
+     691,
+     1069,
+     1206,
+     1632,
+     1914,
+     2191,
+     2424,
+     2658,
+     2988,
+     3560,
+     3744,
+     4026,
+     4162,
+     4492,
+     4677,
+     5174,
+     5504,
+     5738,
+     6310,
+     6926,
+     7401,
+     7726,
+     7960,
+     8241,
+     8474
+    ],
+    "textHash": "d07985a98352",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "f of two plus h is two plus h squared, plus two plus h, which is six plus five h plus h squared. And f of two is six. So the quotient is five h plus h squared, over h, which is five plus h. As h goes to zero, that goes to five.",
+    "draw": [
+     {
+      "id": "v1",
+      "atWord": 0,
+      "untilWord": 18,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 40,
+       "latex": "f(2+h)-f(2)=(6+5h+h^2)-6=5h+h^2",
+       "size": 34,
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "v2",
+      "atWord": 29,
+      "untilWord": 43,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 140,
+       "latex": "\\frac{5h+h^2}{h}=5+h",
+       "size": 36,
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "v3",
+      "atWord": 45,
+      "untilWord": 54,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 260,
+       "latex": "f'(2)=\\lim_{h\\to0}(5+h)=5",
+       "size": 38,
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 14748,
+     "wordStartsMs": [
+      0,
+      136,
+      321,
+      554,
+      836,
+      972,
+      1157,
+      1390,
+      1672,
+      1808,
+      2376,
+      2658,
+      2891,
+      3172,
+      3450,
+      3780,
+      3964,
+      4198,
+      4479,
+      4761,
+      4897,
+      5179,
+      5315,
+      6006,
+      6239,
+      6376,
+      6560,
+      6794,
+      6978,
+      7476,
+      7660,
+      7894,
+      8369,
+      8554,
+      8835,
+      8972,
+      9253,
+      9390,
+      9957,
+      10239,
+      10516,
+      10846,
+      11031,
+      11312,
+      11594,
+      11994,
+      12179,
+      12316,
+      12597,
+      12782,
+      13204,
+      13486,
+      13768,
+      13952
+     ],
+     "textHash": "4d9ec109fe20",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "exam-tip",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "AP exam tip",
+   "say": "On the AP exam, the definition often shows up in disguise, as a limit you are asked to recognise. Take {the limit as h approaches zero of the square root of nine plus h, minus three, over h|$\\lim_{h\\to0}\\frac{\\sqrt{9+h}-3}{h}$}. Match it to the definition. The function is the square root of x, and a is nine. So this limit is f prime of nine for f of x equals root x. No algebra needed. Watch for the other form too, with x approaching a and x minus a on the bottom.",
+   "draw": [
+    {
+     "id": "x0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 240,
+      "y": 60,
+      "text": "AP exam: spot the derivative in disguise",
+      "color": "amber",
+      "weight": 700,
+      "size": 34
+     }
+    },
+    {
+     "id": "x1",
+     "atWord": 19,
+     "untilWord": 39,
+     "el": {
+      "type": "formula",
+      "x": 260,
+      "y": 160,
+      "latex": "\\lim_{h\\to0}\\frac{\\sqrt{9+h}-3}{h}",
+      "size": 36
+     }
+    },
+    {
+     "id": "x2",
+     "atWord": 38,
+     "untilWord": 54,
+     "el": {
+      "type": "formula",
+      "x": 260,
+      "y": 290,
+      "latex": "f(x)=\\sqrt{x},\\quad a=9,\\quad f(9)=3",
+      "size": 32,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "x3",
+     "atWord": 55,
+     "untilWord": 71,
+     "el": {
+      "type": "formula",
+      "x": 260,
+      "y": 380,
+      "latex": "\\text{the limit is }f'(9)",
+      "size": 34,
+      "color": "green"
+     }
+    },
+    {
+     "id": "x4",
+     "atWord": 73,
+     "untilWord": 89,
+     "el": {
+      "type": "formula",
+      "x": 260,
+      "y": 470,
+      "latex": "\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}\\text{ is the same derivative}",
+      "size": 30,
+      "color": "muted"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 26641,
+    "wordStartsMs": [
+     0,
+     185,
+     418,
+     603,
+     1025,
+     1258,
+     1830,
+     2160,
+     2490,
+     2675,
+     2860,
+     3476,
+     3661,
+     3797,
+     4127,
+     4360,
+     4594,
+     4924,
+     5108,
+     5896,
+     6178,
+     6411,
+     6741,
+     6926,
+     7062,
+     7634,
+     7916,
+     8100,
+     8334,
+     8712,
+     8994,
+     9178,
+     9460,
+     9742,
+     10019,
+     10349,
+     10820,
+     11101,
+     11502,
+     11832,
+     12016,
+     12201,
+     12434,
+     13270,
+     13504,
+     13979,
+     14164,
+     14397,
+     14775,
+     15057,
+     15242,
+     15519,
+     15752,
+     15888,
+     16073,
+     16619,
+     16804,
+     17085,
+     17415,
+     17600,
+     17736,
+     18066,
+     18251,
+     18533,
+     18766,
+     18902,
+     19087,
+     19224,
+     19602,
+     19884,
+     20284,
+     20469,
+     20896,
+     21538,
+     21868,
+     22101,
+     22334,
+     22664,
+     22946,
+     23320,
+     23602,
+     23738,
+     24358,
+     24495,
+     24728,
+     24864,
+     25194,
+     25331,
+     25516,
+     25749
+    ],
+    "textHash": "2e8d380c70a7",
+    "estimated": true
+   }
+  },
+  {
+   "id": "check-tangent",
+   "kind": "check",
+   "role": "idea",
+   "title": "Write the tangent line",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(y-7=-2(x-4)\\)"
+     },
+     {
+      "text": "\\(y-4=-2(x-7)\\)",
+      "misconception": "The point is (4, 7): x is 4 and y is 7. The coordinates are swapped."
+     },
+     {
+      "text": "\\(y-7=4(x+2)\\)",
+      "misconception": "The slope is f′(4) = −2. The 4 is the x-coordinate, not the slope."
+     },
+     {
+      "text": "\\(y=-2x+7\\)",
+      "misconception": "7 is the height at x = 4, not at x = 0, so it is not the y-intercept."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Suppose {f of four is seven|$f(4)=7$} and {f prime of four is negative two|$f'(4)=-2$}. Which is the line tangent to the graph of f at x equals four?",
+   "draw": [
+    {
+     "id": "k",
+     "atWord": 0,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 80,
+      "latex": "f(4)=7,\\qquad f'(4)=-2",
+      "size": 48,
+      "anchor": "middle"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7888,
+    "wordStartsMs": [
+     0,
+     427,
+     563,
+     748,
+     1030,
+     1214,
+     1544,
+     1778,
+     1914,
+     2244,
+     2429,
+     2710,
+     2895,
+     3370,
+     3868,
+     4198,
+     4382,
+     4616,
+     4897,
+     5324,
+     5509,
+     5742,
+     6072,
+     6257,
+     6393,
+     6578,
+     6714,
+     7093
+    ],
+    "textHash": "bb3f845bc5d9",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The point is four, seven, and the slope is f prime of four, negative two. So y minus seven equals negative two times x minus four, which is y equals negative two x plus fifteen.",
+    "draw": [
+     {
+      "id": "t1",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 40,
+       "latex": "\\text{point }(4,\\,7),\\qquad\\text{slope }f'(4)=-2",
+       "size": 32,
+       "anchor": "middle"
+      }
+     },
+     {
+      "id": "t2",
+      "atWord": 15,
+      "untilWord": 31,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 140,
+       "latex": "y-7=-2(x-4)\\quad\\Longleftrightarrow\\quad y=-2x+15",
+       "size": 36,
+       "color": "green",
+       "anchor": "middle"
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 11052,
+     "wordStartsMs": [
+      0,
+      233,
+      563,
+      748,
+      1170,
+      1641,
+      1874,
+      2108,
+      2438,
+      2622,
+      2759,
+      3089,
+      3274,
+      3696,
+      4171,
+      4668,
+      4853,
+      4990,
+      5320,
+      5650,
+      6028,
+      6503,
+      6736,
+      7066,
+      7203,
+      7533,
+      7955,
+      8285,
+      8470,
+      8606,
+      8985,
+      9460,
+      9693,
+      9830,
+      10111
+     ],
+     "textHash": "025c987b6d92",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Recap",
+   "say": "An average rate of change is a difference quotient, the slope of a secant line. The derivative is the limit of that quotient as h goes to zero, the slope of the tangent line. Simplify before you let h be zero, because zero over zero tells you nothing. For a tangent line, use the point a, f of a, and the slope f prime of a, in point slope form.",
+   "draw": [
+    {
+     "id": "s1",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 200,
+      "y": 60,
+      "latex": "\\frac{f(a+h)-f(a)}{h}\\;\\text{: slope of a secant}",
+      "size": 32
+     }
+    },
+    {
+     "id": "s2",
+     "atWord": 15,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 200,
+      "y": 180,
+      "latex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}\\;\\text{: slope of the tangent}",
+      "size": 32
+     }
+    },
+    {
+     "id": "s3",
+     "atWord": 34,
+     "untilWord": 46,
+     "el": {
+      "type": "text",
+      "x": 200,
+      "y": 310,
+      "text": "Simplify, then let h → 0",
+      "color": "blue",
+      "weight": 700
+     }
+    },
+    {
+     "id": "s4",
+     "atWord": 48,
+     "untilWord": 66,
+     "el": {
+      "type": "formula",
+      "x": 200,
+      "y": 400,
+      "latex": "y-f(a)=f'(a)\\,(x-a)",
+      "size": 36,
+      "color": "green"
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 21278,
+    "wordStartsMs": [
+     0,
+     185,
+     612,
+     893,
+     1078,
+     1456,
+     1641,
+     1778,
+     2350,
+     2966,
+     3199,
+     3529,
+     3714,
+     3850,
+     4228,
+     4774,
+     5007,
+     5579,
+     5764,
+     5997,
+     6327,
+     6512,
+     6794,
+     7269,
+     7454,
+     7590,
+     7872,
+     8056,
+     8479,
+     8712,
+     9042,
+     9227,
+     9460,
+     9887,
+     10432,
+     10908,
+     11286,
+     11519,
+     11752,
+     11889,
+     12074,
+     12496,
+     12923,
+     13204,
+     13486,
+     13768,
+     14098,
+     14331,
+     15022,
+     15255,
+     15391,
+     15818,
+     16240,
+     16474,
+     16707,
+     17037,
+     17314,
+     17450,
+     17635,
+     17912,
+     18146,
+     18379,
+     18709,
+     18845,
+     19175,
+     19360,
+     19637,
+     19822,
+     20152,
+     20482
+    ],
+    "textHash": "a18c4d1856f6",
+    "estimated": true
+   }
+  }
+ ]
+}
