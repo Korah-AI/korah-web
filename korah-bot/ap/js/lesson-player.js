@@ -5,7 +5,7 @@
 // Recordings, device speech or a caption clock drive the drawing. Choice checks are graded here;
 // open checks and questions go to /api/ap/lesson.
 import { createBoard, createPad, renderRich } from './lesson-board.js';
-import { canSpeak, createNarrator, spokenReply } from './lesson-voice.js';
+import { createNarrator } from './lesson-voice.js';
 import { parseSay } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
 import { getCourse, unitLabel } from './mcq-bank.js';
@@ -53,7 +53,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const audio = new Audio();
   audio.preload = 'auto';
 
-  const narrator = createNarrator();
+  const narrator = createNarrator(courseSlug, lessonSlug);
   let sound = localStorage.getItem('korah_lesson_voice') !== 'off';
   let pendingReveal = false, speaking = false, revision = 0;
   function syncVoice() {
@@ -67,13 +67,14 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     speaking = false;
     clockStart = performance.now() - t / rate;
     applyCc(true);
+    $('lpVoice').title = 'Narration unavailable. Showing captions.';
   }
   function readReply(text, after = () => {}) {
     stop();
-    const reply = spokenReply(text);
-    if (!sound || !canSpeak || !reply) return after();
+    const reply = text.trim();
+    if (!sound || !reply) return after();
     pendingReveal = after === play;
-    narrator.speak(reply.split(/\s+/), rate, after, after);
+    narrator.speak(reply, rate, after, after);
   }
 
   const saved = (await progress?.get(courseSlug, lessonSlug).catch(() => null)) || null;
@@ -214,8 +215,9 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const voiced = () => Boolean(audio.getAttribute('src'));
   const onDraw = g => bringIntoView(g);
   function tick() {
-    if (speaking) t = Math.min(cur.dur - 1, (performance.now() - clockStart) * rate);
+    if (speaking) t = Math.min(cur.dur - 1, narrator.progress() * cur.dur);
     else t = voiced() ? audio.currentTime * 1000 : (performance.now() - clockStart) * rate;
+    $('lpPlay').classList.toggle('is-loading', Boolean(speaking && narrator.loading()));
     cur.handle.update(t, cur.starts, cur.dur, onDraw);
     updateCaption();
     if (t >= cur.dur || (voiced() && audio.ended)) return ended();
@@ -223,13 +225,9 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   }
   function narrate() {
     clockStart = performance.now() - t / rate;
-    if (!sound || !canSpeak) return applyCc(true);
+    if (!sound) return applyCc(true);
     speaking = true;
-    const start = Math.max(0, cur.starts.findLastIndex(ms => ms <= t));
-    narrator.speak(cur.words, rate, ended, fallback, index => {
-      t = cur.starts[index] ?? t;
-      clockStart = performance.now() - t / rate;
-    }, start);
+    narrator.speak(cur.spoken, rate, ended, fallback, t / cur.dur);
   }
   function play() {
     if (!cur || playing) return;
@@ -254,6 +252,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     revision++;
     clearTimeout(advanceTimer);
     narrator.cancel();
+    $('lpPlay').classList.remove('is-loading');
     speaking = false;
     playing = false;
     cancelAnimationFrame(raf);
@@ -309,8 +308,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   $('lpRate').addEventListener('click', () => {
     rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
     $('lpRate').textContent = `${rate}×`;
-    if (speaking) narrate();
-    else if (playing && !voiced()) clockStart = performance.now() - t / rate;
+    narrator.setRate(rate);
+    if (!speaking && playing && !voiced()) clockStart = performance.now() - t / rate;
     audio.playbackRate = rate;
   });
   const ccKey = 'korah_lesson_captions';
@@ -589,7 +588,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   load(resumeAt);
   $('lpStartLabel').textContent = resumeAt > 0 ? `Resume at "${beats[resumeAt].title}"` : 'Start lesson';
   $('lpStartOver').hidden = resumeAt === 0;
-  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min${canSpeak || beats.every(b => b.audio.url) ? '' : ' · captions only'}`;
+  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min · Tutor narration`;
   function begin() { $('lpStart').hidden = true; play(); }
   $('lpStartBtn').addEventListener('click', begin);
   $('lpStartOver').addEventListener('click', () => { $('lpStart').hidden = true; setFollow(true); load(0, 'main', true); });
