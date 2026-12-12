@@ -3,78 +3,45 @@ import fs from 'node:fs';
 import { parseSay, LESSON_COURSES } from '../../korah-bot/ap/js/lesson-format.js';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
 import handler from '../../korah-bot/api/ap/lesson.js';
-import { spokenText } from '../../korah-bot/ap/js/lesson-speech.js';
-import { fileURLToPath } from 'node:url';
+import { VOICE } from '../../korah-bot/api/_lib/tutor-voice.js';
 
-process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
-let parts = 0, savedClips = 0;
-function verifyClip(dir, audio) {
-  if (!audio?.url) return;
-  assert.ok(fs.statSync(dir + audio.url).size > 1000);
-  assert.ok(audio.durationMs > 0);
-  assert.ok(audio.wordStartsMs.every((ms,i,times) => ms >= 0 && ms < audio.durationMs && (!i || ms >= times[i-1])));
-  savedClips++;
-}
+process.chdir(new URL('../../korah-bot/', import.meta.url).pathname.replace(/^\/([A-Z]:)/i, '$1'));
+let parts = 0;
 for (const course of LESSON_COURSES) {
   const dir = 'ap/data/' + course + '/lessons/';
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json')) {
     const lesson = JSON.parse(fs.readFileSync(dir + file));
-    for (const beat of lesson.beats) {
-      for (const option of beat.answer?.options || []) verifyClip(dir, option.audio);
-    }
     for (const part of lesson.beats.flatMap(b => b.reveal ? [b, b.reveal] : [b])) {
       const { words, spoken } = parseSay(part.say);
       assert.equal(words.length, part.audio.wordStartsMs.length);
       assert.ok(spoken.length <= 1150);
-      verifyClip(dir, part.audio);
       parts++;
     }
   }
 }
 assert.ok(parts);
 const course = 'ap-biology', slug = '1-1-water-and-hydrogen-bonding';
-delete process.env.GEMINI_API_KEY;
-process.env.KORAH_VOICE_URL = 'http://127.0.0.1:43171';
-let wav, sent;
-const audio = Buffer.alloc(48);
-audio.write('RIFF');
-audio.write('WAVEfmt ',8);
-audio.writeUInt16LE(1,20);
-audio.writeUInt16LE(1,22);
-audio.writeUInt32LE(24000,24);
-audio.writeUInt16LE(16,34);
-audio.write('data',36);
-audio.writeUInt32LE(4,40);
-globalThis.fetch = async (url, opts) => {
-  assert.equal(url.hostname,'127.0.0.1');
-  sent = JSON.parse(opts.body);
-  return new Response(audio);
+process.env.GEMINI_API_KEY = 'mock';
+let wav;
+globalThis.fetch = async (_, opts) => {
+  const body = JSON.parse(opts.body);
+  assert.equal(body.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, VOICE);
+  assert.match(body.contents[0].parts[0].text, /soft-spoken/);
+  const inlineData = { data: 'AAAAAA==', mimeType: 'audio/L16;rate=24000' };
+  return Response.json({ candidates: [{ content: { parts: [{ inlineData }] } }] });
 };
-const call = body => handler({ method: 'POST', headers: {}, body: { course, slug, action: 'speak', ...body } },
+await handler({ method: 'POST', headers: {}, body: { course, slug, action: 'speak', text: 'Hello' } },
   { setHeader() {}, end(buf) { wav = buf; }, status: assert.fail });
-await call({ text:'Hello' });
-assert.deepEqual(sent, { text:'Hello', scripted:false });
-assert.deepEqual(wav, audio);
-const lesson = JSON.parse(fs.readFileSync('ap/data/' + course + '/lessons/' + slug + '.json'));
-await call({ beatId: lesson.beats[0].id, part: 'main', text:'client override' });
-assert.deepEqual(sent, { text:parseSay(lesson.beats[0].say).spoken, scripted:true });
-const check = lesson.beats.find(b=>b.answer?.mode==='choice');
-await call({ beatId:check.id, option:check.answer.options.findIndex(o=>o.misconception) });
-assert.equal(sent.scripted,true);
-assert.ok(sent.text.endsWith('Try another option.'));
-assert.equal(spokenText('**Try** $x^2 + 1$'), 'Try x squared plus 1');
+assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+assert.equal(wav.readUInt32LE(24), 24000);
+assert.equal(wav.length, 48);
 let active, calls = 0;
 globalThis.Audio = class {
   constructor() { active = this; this.duration = 10; }
   pause() {}
   async play() {}
 };
-globalThis.fetch = async (_, opts) => {
-  calls++;
-  if (calls === 1) return Response.json({ job: 'a'.repeat(48) }, { status: 202 });
-  assert.equal(JSON.parse(opts.body).job,'a'.repeat(48));
-  return new Response(wav);
-};
+globalThis.fetch = async () => { calls++; return new Response(wav); };
 const narrator = createNarrator(course, slug);
 await narrator.speak('New Gemini answer', 1, assert.fail, assert.fail, 0.4);
 active.onloadedmetadata();
@@ -83,11 +50,11 @@ const old = active;
 let done = false;
 await narrator.speak('New Gemini answer', 1, () => { done = true; }, assert.fail);
 old.onended();
-assert.equal(calls, 2);
+assert.equal(calls, 1);
 active.onended();
 assert.ok(done);
 globalThis.fetch = async () => Response.error();
 let failed = false;
 await narrator.speak('Another answer', 1, assert.fail, () => { failed = true; });
 assert.ok(failed);
-console.log(savedClips, 'saved clips,', parts, 'parts, TTS request, WAV, resume, cache, cancellation and fallback passed');
+console.log(parts, 'parts, TTS request, WAV, resume, cache, cancellation and fallback passed');

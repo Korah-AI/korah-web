@@ -11,13 +11,13 @@ module.exports = {
   ],
   beats: [
     {
-      id: 'hook', kind: 'teach', role: 'hook', title: 'The missing point from the cart video',
-      say: `[[ax:12]]In lesson one point one, a cart traveled along a track. Its position in meters was time squared. [[line1:16]]Here we graph its average velocity between two seconds and a nearby time, x. [[hole:9]]See that hole at {x equals two|$x=2$}?
-        [[def:19]]Here’s the same change in position divided by elapsed time. {F of x equals the quantity x squared minus four, divided by the quantity x minus two|$f(x)=\\frac{x^2-4}{x-2}$}.
-        [[undef:12]]Plug in two and the elapsed time is zero, so the average velocity is undefined.
-        [[q:14]]As x gets closer to two, [[>hole]]what velocity do those averages approach?`,
+      id: 'hook', kind: 'teach', role: 'hook', title: 'Close, but never there',
+      say: `[[ax:6]]Here is a graph that looks like [[line1:6]]an ordinary straight line, except for one tiny [[hole:4]]hole punched out at {x equals two|$x=2$}.
+        [[def:14]]Its formula is {f of x equals x squared minus four, over x minus two|$f(x)=\\frac{x^2-4}{x-2}$}.
+        [[undef:12]]Plug in two and the bottom becomes zero, so f of two simply does not exist.
+        [[q:10]]So here is the real question: as x creeps toward two, [[>hole]]what height is the graph heading for?`,
       draw: {
-        ax: axes(70, 110, 520, 460, [-1, 5], [-1, 7], { xticks: [1, 2, 3, 4], yticks: [2, 4, 6], xlabel: 'x', ylabel: 'f(x)' }),
+        ax: axes(70, 110, 520, 460, [-1, 5], [-1, 7], { xticks: [1, 2, 3, 4], yticks: [2, 4, 6], xlabel: 'x', ylabel: 'y' }),
         line1: curve('ax', x => x + 2, { from: -1, to: 5 }),
         hole: dot(2, 4, { on: 'ax', open: true, color: 'blue' }),
         def: math(650, 120, 'f(x)=\\dfrac{x^2-4}{x-2}', { size: 40 }),
@@ -31,13 +31,13 @@ module.exports = {
         [[rowl:12]]The outputs are three point nine, three point nine nine, three point nine nine nine.
         [[right:16]]Now from the right: two point one, two point zero one, two point zero zero one.
         [[rowr:12]]The outputs are four point one, four point zero one, four point zero zero one.
-        [[both:17]]Four meters per second. That’s the cart’s instantaneous velocity. Now we can give this approach from both sides a name.`,
+        [[both:10]]From both sides, the heights close in on four, even though the graph never actually lands there.`,
       draw: {
         left: arrow(0.4, 2.4, 1.8, 3.8, { on: 'ax', color: 'amber' }),
         rowl: math(650, 410, '\\begin{array}{c|ccc}x&1.9&1.99&1.999\\\\ \\hline f(x)&3.9&3.99&3.999\\end{array}', { size: 26 }),
         right: arrow(3.6, 5.6, 2.2, 4.2, { on: 'ax', color: 'teal' }),
         rowr: math(650, 530, '\\begin{array}{c|ccc}x&2.1&2.01&2.001\\\\ \\hline f(x)&4.1&4.01&4.001\\end{array}', { size: 26 }),
-        both: label(650, 660, 'Both sides approach 4 m/s', { color: 'green' }),
+        both: label(650, 660, 'Both sides head to 4', { color: 'green' }),
       },
     },
     {
@@ -140,26 +140,24 @@ module.exports = {
       },
     },
     {
-      id: 'check-explain', kind: 'check', role: 'idea', title: 'What does the hole mean for the cart?',
-      say: `[[e:14]]Think back to the cart. Explain why {the limit as x approaches two of f of x|$\\lim_{x\\to2}f(x)$} can equal four even though f of two does not exist. [[speed:12]]What does that four tell you about the cart?`,
-      draw: { speed: label(600, 340, 'What does the 4 measure?', { color: 'teal', anchor: 'middle' }), e: math(600, 140, '\\lim_{x\\to2}\\frac{x^2-4}{x-2}=4\\quad\\text{but}\\quad f(2)\\text{ undefined}', { size: 36, anchor: 'middle' }) },
+      id: 'check-explain', kind: 'check', role: 'idea', title: 'Explain it',
+      say: `[[e:14]]In one or two sentences, explain why {the limit as x approaches two of f of x|$\\lim_{x\\to2}f(x)$} can equal four even though f of two does not exist.`,
+      draw: { e: math(600, 140, '\\lim_{x\\to2}\\frac{x^2-4}{x-2}=4\\quad\\text{but}\\quad f(2)\\text{ undefined}', { size: 36, anchor: 'middle' }) },
       answer: {
         mode: 'open',
         via: 'either',
-        expected: 'A limit depends only on the values of f(x) for x near 2 (on both sides), not on the value at x = 2. As x approaches 2 from either side, f(x) gets arbitrarily close to 4, so the limit is 4 even though f(2) is undefined. The instantaneous velocity at 2 seconds is 4 m/s.',
+        expected: 'A limit depends only on the values of f(x) for x near 2 (on both sides), not on the value at x = 2. As x approaches 2 from either side, f(x) gets arbitrarily close to 4, so the limit is 4 even though f(2) is undefined.',
         criteria: [
           'Says the limit is determined by f(x) for x near 2 (approaching 2), not by the value at x = 2',
-          'Interprets 4 as the instantaneous velocity in meters per second at 2 seconds.',
           'Says f(x) gets close to 4 as x approaches 2 from both sides',
         ],
       },
       reveal: {
         say: `[[ev1:14]]A limit only looks at inputs near two, never at two itself.
-          [[ev2:16]]Near two, from both sides, the outputs close in on four, so the limit is four, hole or no hole. [[ev3:18]]That four is the velocity at two seconds, in meters per second. The hole only rules out averaging over zero time.`,
+          [[ev2:16]]Near two, from both sides, the outputs close in on four, so the limit is four, hole or no hole.`,
         draw: {
-          ev3: label(600, 310, 'Velocity at 2 s = 4 m/s', { color: 'teal', anchor: 'middle' }),
-          ev1: label(600, 90, 'limits look NEAR x = 2, never AT x = 2', { color: 'blue', anchor: 'middle' }),
-          ev2: label(600, 200, 'both sides → 4, so the limit is 4', { color: 'green', anchor: 'middle' }),
+          ev1: label(600, 320, 'limits look NEAR x = 2, never AT x = 2', { color: 'blue', anchor: 'middle' }),
+          ev2: label(600, 410, 'both sides → 4, so the limit is 4', { color: 'green', anchor: 'middle' }),
         },
       },
     },
@@ -211,12 +209,11 @@ module.exports = {
       say: `[[s1:16]]A limit describes the height a function approaches as the input approaches c, not the height at c.
         [[s2:14]]One-sided limits use a minus for the left and a plus for the right.
         [[s3:14]]The two-sided limit exists only when both one-sided limits exist and are equal.
-        [[s4:16]]The value at c can match the limit, differ from it, or be missing. [[cart:19]]For our cart, the average over zero seconds was undefined. The limit still gave us four meters per second.`,
+        [[s4:14]]And the value at c can match the limit, differ from it, or not exist at all.`,
       draw: {
         s1: math(80, 90, '\\lim_{x\\to c}f(x)=L\\;:\\;\\text{outputs NEAR }c\\text{ approach }L', { size: 32 }),
         s2: math(80, 210, 'x\\to c^-\\;\\text{left},\\qquad x\\to c^+\\;\\text{right}', { size: 32 }),
         s3: text(80, 320, 'Two-sided limit exists ⇔ left = right', { color: 'blue', weight: 700 }),
-        cart: math(80, 540, '\\lim_{x\\to2}\\dfrac{x^2-4}{x-2}=4\\ \\text{m/s}', { size: 34, color: 'green' }),
         s4: text(80, 420, 'f(c) may equal L, differ from L, or be undefined', { color: 'muted' }),
       },
     },

@@ -2,7 +2,7 @@
 // The whole lesson lives on one board that grows downward: each beat draws
 // below the last, and check answers, Korah's feedback, explanations and
 // "Ask Korah" replies appear inline on the board where they happen.
-// Recordings, Korah speech or a caption clock drive the drawing. Choice checks are graded here;
+// Recordings, device speech or a caption clock drive the drawing. Choice checks are graded here;
 // open checks and questions go to /api/ap/lesson.
 import { createBoard, createPad, renderRich } from './lesson-board.js';
 import { createNarrator } from './lesson-voice.js';
@@ -227,7 +227,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     clockStart = performance.now() - t / rate;
     if (!sound) return applyCc(true);
     speaking = true;
-    narrator.speak(cur.spoken, rate, ended, fallback, t / cur.dur, { beatId: beats[cur.i].id, part: cur.part });
+    narrator.speak(cur.spoken, rate, ended, fallback, t / cur.dur);
   }
   function play() {
     if (!cur || playing) return;
@@ -403,11 +403,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         btn.disabled = true;
         fb.innerHTML = `${icon('lightbulb', 'is-warn')}<span>${renderRich(a.options[k].misconception)} Try another option.</span>`;
         fb.hidden = false;
-        stop();
-        if (sound) {
-          const clip = a.options[k].audio?.url;
-          narrator.speak('', rate, () => {}, () => {}, 0, { beatId: beat.id, option: k }, clip ? base + clip : null);
-        }
+        readReply(a.options[k].misconception + ' Try another option.');
         addShow(() => {
           markRight();
           resolve(i, 'missed', attempts, `${icon('info', 'is-info')}<span>The answer is ${'ABCDE'[a.answerIndex]}. Here is why.</span>`);
