@@ -13,7 +13,7 @@ Reference implementations:
 | File | What it holds |
 | --- | --- |
 | `korah-bot/sat/rush.html` | The 3-step Practice Rush wizard, then a player view and a celebration view. |
-| `korah-bot/sat/sat-rush.css` | The shell (`.rush-step`, `.rush-card`, `.rush-diff`, `.rush-btn`). Also loaded by `study-plan.html` and `tests/question-content.html`, so shared selectors affect those pages. |
+| `korah-bot/sat/css/sat-rush.css` | The shell (`.rush-step`, `.rush-card`, `.rush-diff`, `.rush-btn`). Also loaded by `study-plan.html` and `tests/question-content.html`, so shared selectors affect those pages. |
 | `korah-bot/sat/js/sat-rush.js` | How tones are attached to rendered options (`SUBJECTS`, `DIFFICULTIES`, `TONES`). |
 | `korah-bot/sat/study-plan.html` | The 4-step Alpine wizard, memory-lights flash, popups and calendar. Scoped under `.sp-wizard`, which overrides the shared `sat-rush.css` rules. |
 

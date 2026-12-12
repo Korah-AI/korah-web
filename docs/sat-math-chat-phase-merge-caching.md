@@ -9,7 +9,7 @@ Related: [`sat-math-chat-architecture.md`](./sat-math-chat-architecture.md)
 ## Motivation
 
 Every SAT Math message runs three sequential AI round-trips before Phase 3 can stream
-(`korah-bot/sat/math-chat.js`):
+(`korah-bot/sat/js/math-chat.js`):
 
 1. **Phase 1** — classify: send problem + `template-index.json`, get `{ stateId, strategy }`.
 2. **Phase 2** — adapt: fetch that template's skeleton + verified example, get the adapted Desmos state.
@@ -98,7 +98,7 @@ after — and the only one that gets the blob off the wire on subsequent message
   the cached bytes.
 - None of this wiring exists today — the proxy currently just forwards `messages` verbatim.
 
-### Client (`korah-bot/sat/math-chat.js`)
+### Client (`korah-bot/sat/js/math-chat.js`)
 - Create the cache on load (or lazily on first message), refresh on TTL expiry, pass a cache
   reference on merged calls.
 - **Bust the cache whenever a skeleton file changes** (e.g. version/hash the library and

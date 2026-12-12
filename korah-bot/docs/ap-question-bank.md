@@ -26,7 +26,7 @@ home.html (hub)  ->  home.html#{course-slug} (selector)  ->  practice.html (play
 | `ap/practice.html` | Player. A copy of `sat/questions.html` with AP wiring. |
 | `ap/js/ap-player-source.js` | Feeds the SAT player from the AP JSON. |
 | `ap/js/ap-question-analytics.js` | Saves attempts and bookmarks to Firestore. |
-| `ap/ap.css` | Hub styles (`.ap-hub-*`). Player styles come from the `sat/` CSS. |
+| `ap/css/ap.css` | Hub styles (`.ap-hub-*`). Player styles come from the `sat/` CSS. |
 | `scripts/validate-ap-question-bank.js` | Validates every `questions.json`. |
 
 ## 1. Hub (`home.html`)
@@ -81,7 +81,7 @@ practice.html?course={slug}&units=unit-1,unit-3&subtopics=2.4,5.1
 ## 3. Player (`practice.html`)
 
 `practice.html` is a copy of `sat/questions.html`, so the UI is the same. It
-loads the shared `sat/sat.css`, `sat-player-theme.css`, `question-content.js`,
+loads the shared `sat/css/sat.css`, `sat-player-theme.css`, `question-content.js`,
 `sat-shared.js`, and `sat-player.js`. Differences from the SAT page:
 
 - `ap-player-source.js` replaces `window.fetch` for `/api/sat/q?...`. It reads
@@ -187,7 +187,7 @@ Example: AP Biology, slug `ap-biology`.
    `frqUnit`. This also puts the course in the FRQ picker (`ap/index.html`), and
    that page falls back to a placeholder when there is no `frqs.json`.
 3. **Card color.** Add the tone to one of the `:is(.ap-hub-course, ...)` groups in
-   `ap/ap.css` (each sets `--acc` for the icon and `--acc-fill` for the button)
+   `ap/css/ap.css` (each sets `--acc` for the icon and `--acc-fill` for the button)
    and map the slug in `TONES` at the top of `ap/js/ap-home.js`.
 4. **Validator.** In `scripts/validate-ap-question-bank.js`, add the file to
    `DEFAULT_FILES`, add the slug to the supported-course check in

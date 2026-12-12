@@ -1,6 +1,6 @@
 # SAT Math Chat — Architecture & Backend Design
 
-`korah-bot/sat/math-chat.js` is the client-side orchestration layer for the SAT Math tutoring feature. It coordinates four subsystems: a two-call AI pipeline, the Desmos Template Library, the Desmos graphing calculator, and the KorahDB session store. No separate server is required — the browser talks directly to `/api/r` (a Vercel serverless proxy) and persists everything locally.
+`korah-bot/sat/js/math-chat.js` is the client-side orchestration layer for the SAT Math tutoring feature. It coordinates four subsystems: a two-call AI pipeline, the Desmos Template Library, the Desmos graphing calculator, and the KorahDB session store. No separate server is required — the browser talks directly to `/api/r` (a Vercel serverless proxy) and persists everything locally.
 
 ---
 
@@ -94,7 +94,7 @@ The prompt includes:
 
 ## Desmos Template Library
 
-Templates live in `korah-bot/sat/`:
+Templates live in `korah-bot/sat/data/`:
 
 | File | Purpose |
 |---|---|

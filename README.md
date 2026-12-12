@@ -26,7 +26,7 @@ and flashcards graded with "still learning" and "I know this". Progress is kept 
 words into named collections.
 
 ## Tailored practice (#28)
-`korah-bot/sat/tailored.html`, `korah-bot/sat/js/sat-tailored.js`, `korah-bot/sat/tailored.css`
+`korah-bot/sat/tailored.html`, `korah-bot/sat/js/sat-tailored.js`, `korah-bot/sat/css/tailored.css`
 
 Reads the existing `satSkills/{skillCd}` documents, ranks skills worst first by accuracy,
 and builds a question set weighted toward the difficulty the student is actually failing.
@@ -38,7 +38,7 @@ player and `recordAttempt()` close the loop. Spec is in
 
 ## Full length practice tests (#29)
 `korah-bot/sat/practice-test/index.html`, `player.html`, `player.js`, `practice-test.css`
-Data in `korah-bot/docs/practice-tests/test-4/` and `test-11/`
+Data in `korah-bot/sat/data/practice-tests/test-4/` and `test-11/`
 
 Two official tests extracted from the College Board PDFs into JSON, with question images,
 answer keys and conversion tables. The player is a one way state machine: RW Module 1, RW
@@ -49,7 +49,7 @@ single number. Results live on the hub page. The section is behind the auth wall
 source PDFs are not shipped.
 
 ## Grey color blocking on the study pages (#47)
-`korah-bot/study/study-grey.css`, `korah-bot/study/custom-select.css`,
+`korah-bot/study/css/study-grey.css`, `korah-bot/study/css/custom-select.css`,
 `korah-bot/study/js/custom-select.js`, all 8 pages in `korah-bot/study/`
 
 No `linear-gradient` and no native `<select>` left in `korah-bot/study/`. The feed hero,
@@ -120,7 +120,7 @@ Endpoint names are intentionally short to avoid leaking provider/source info in 
 | `GET /api/sat/s` | `api/sat/s.js` | Question bank stats (counts by domain/difficulty) |
 | `GET /api/college/c` | `api/college/c.js` | College list for College Match (SAT percentiles + admit rates) |
 
-Client files that call these routes: `app/korah-chat.js`, `sat/math-chat.js`, `study/js/study-api.js`, `sat/questions.html`, `sat/js/sat-player.js`, `sat/js/sat-bank.js`, `sat/college-match/js/college-page.js`.
+Client files that call these routes: `app/korah-chat.js`, `sat/js/math-chat.js`, `study/js/study-api.js`, `sat/questions.html`, `sat/js/sat-player.js`, `sat/js/sat-bank.js`, `sat/college-match/js/college-page.js`.
 
 > Do NOT rename these back to descriptive names (e.g. `gem-proxy`, `sat/questions`). The short names are intentional.
 

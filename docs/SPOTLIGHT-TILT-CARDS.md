@@ -13,9 +13,9 @@ Where it used to live, if you meet leftovers:
   `college-prep/index.html` had a delegated `pointermove` script and `::before` overlays
   driven by `--spotlight-x`, `--spotlight-y` and `--spotlight-opacity`. The scripts are
   commented out in place with "Replaced by" notes and the CSS is gone.
-- `ap/ap.css` had a spotlight `::before` on `.ap-exam-card`; it is removed.
+- `ap/css/ap.css` had a spotlight `::before` on `.ap-exam-card`; it is removed.
 - The React `spotlight-card` component under `korah-bot/ui-components/` is untracked and
   unrelated to the live pages.
 
 The earlier vanilla implementation is in git history (search for "Spotlight card effect" in
-`sat/sat-rush.css`) if it is ever needed for something that is not an app card.
+`sat/css/sat-rush.css`) if it is ever needed for something that is not an app card.

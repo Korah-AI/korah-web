@@ -1,7 +1,7 @@
 # Practice Test Logic Spec
 
 ## These files provide context
-- korah-bot/docs/practice-tests/scoring-sat-practice-test-4-digital.pdf
+- korah-bot/sat/data/practice-tests/scoring-sat-practice-test-4-digital.pdf
 - korah-bot/sat/questions.html
   - the "player" that displays the visual content on the page, you will create a practice test section very similar to that of the rest of the sections included with a redirect to a separate page
 - korah-bot/sat/js/sat-player.js

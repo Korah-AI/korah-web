@@ -10,7 +10,7 @@ Reference pages, in order of how cleanly they show the style:
 | --- | --- |
 | `korah-bot/index.html` | The landing page. The `--ln-*` tokens at the top are the source of the whole palette. |
 | `korah-bot/home.html` | The app version: shell, filled tone cards, watermark icons, buttons, onboarding modal. |
-| `korah-bot/ap/home.html` and `ap/ap.css` | The page shell and spacing the other pages copy. |
+| `korah-bot/ap/home.html` and `ap/css/ap.css` | The page shell and spacing the other pages copy. |
 | `korah-bot/app/chat-ui.css` | The chat surface shared by `chat.html` and `sat/math-chat.html`. |
 | `korah-bot/app/toast.css` | Toasts. |
 
@@ -232,8 +232,8 @@ blue circle. The welcome screen uses `.sat-prompt-list` / `.sat-prompt-row` quic
 (`.quick-prompt-btn`, `data-prompt`, `data-requires-auth`); both controllers send the
 prompt on click. The thinking indicator is `.thinking-indicator` with
 `.thinking-shimmer-text` ("Cooking up."), built in `app/korah-chat.js` and
-`sat/math-chat.js`; the timers must be cleared on the first chunk, on error and in a
-`finally`. `sat-math.css` keeps only the split layout, graph panel and resize handle.
+`sat/js/math-chat.js`; the timers must be cleared on the first chunk, on error and in a
+`finally`. `sat/css/sat-math.css` keeps only the split layout, graph panel and resize handle.
 
 ## 8. Copy
 
@@ -256,12 +256,12 @@ practicing"). No exclamation marks on routine UI text. No em dashes.
 
 - Pages scoped to the old system (`.sat-grey`, `.sp-wizard`, `.korah-grey`) were restyled
   in place; some of those class names remain even though the grey colour blocking is gone.
-- `app/korah-chat-grey.css` and the dead `.ap-qb-*` rules in `ap/ap.css` are unused and
+- `app/korah-chat-grey.css` and the dead `.ap-qb-*` rules in `ap/css/ap.css` are unused and
   still hold old styles.
 - The question players (`sat/questions.html`, `ap/practice.html`, `ap/mcq-player.html`,
   `sat/practice-test/player.html`) keep their own player chrome with the new tokens but no
   stars.
-- `ap/ask-korah.css` (the Ask Korah panel on `mcq-player.html`) still has a purple
+- `ap/css/ask-korah.css` (the Ask Korah panel on `mcq-player.html`) still has a purple
   gradient and 3D shadows.
 - `korah-bot/UI-UX.md` still describes the old glass and purple look in its component
   catalogue.

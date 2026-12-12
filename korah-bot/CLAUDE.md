@@ -150,7 +150,7 @@ page checklist. Reference pages are `index.html`, `home.html` and `ap/home.html`
 
 **Building a wizard or multi-step flow?** Also read `../docs/WIZARD-UI-PATTERNS.md` (step shell,
 selected states as tone fills, memory-lights flash, popups), with the reference implementations
-in `korah-bot/sat/rush.html`, `sat-rush.css`, `js/sat-rush.js` and `sat/study-plan.html`.
+in `korah-bot/sat/rush.html`, `css/sat-rush.css`, `js/sat-rush.js` and `sat/study-plan.html`.
 
 ### UI conventions
 
@@ -161,7 +161,7 @@ in `korah-bot/sat/rush.html`, `sat-rush.css`, `js/sat-rush.js` and `sat/study-pl
   positioning (e.g. `translateY(-50%)` centering).
 
 - **Dropdowns all use the same shell and motion.** Reference implementations:
-  `.sat-filter-menu` / `.sat-filter-option` in `korah-bot/sat/sat.css` and
+  `.sat-filter-menu` / `.sat-filter-option` in `korah-bot/sat/css/sat.css` and
   `.mood-dropdown` / `.mood-option` in `korah-bot/app/korah-chat.css`. Copy this,
   renaming the classes and pointing `--acc` at the control's tone:
 

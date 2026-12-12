@@ -652,7 +652,7 @@ that personalization will improve as more skills receive attempts.
 |------|----------------|
 | `sat/tailored.html` | New authenticated page shell, ranked-priority UI, loading states, and actions |
 | `sat/js/sat-tailored.js` | Normalize statistics, rank skills, select difficulties and questions, explain recommendations, and build the player URL |
-| `sat/tailored.css` | Responsive Tailored Practice styles matching current Korah SAT patterns |
+| `sat/css/tailored.css` | Responsive Tailored Practice styles matching current Korah SAT patterns |
 | `sat/js/sat-shared.js` | Parse and emit the restricted `mode=tailored` query parameter |
 | `sat/js/sat-player.js` | Pass `tailored` to `recordAttempt()` when launched from Tailored Practice |
 | `sat/dashboard.html` | Add the main Tailored Practice entry point |
