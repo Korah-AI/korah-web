@@ -10,9 +10,9 @@ export function createGuide(root) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function animate(now) {
     if (!guide.isConnected || guide.hidden || reduced.matches) return;
-    if (now-last>=50) {
-      last=now;
-      guide.innerHTML=korahFrame(mood,((now-start)%3200)/3200,'lesson-fur');
+    if (now-last>=100) {
+      last=now-((now-start)%100);
+      guide.innerHTML=korahFrame(mood,((now-start)%3200)/3200);
     }
     frame=requestAnimationFrame(animate);
   }
@@ -22,7 +22,7 @@ export function createGuide(root) {
     mood=name;
     guide.hidden=false;
     start=performance.now();
-    last=0;
+    last=-Infinity;
     animate(start);
   }
   function hide() {
