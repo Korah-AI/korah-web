@@ -1,3 +1,4 @@
+const {globin}=require('../biology-illustrations.cjs');
 const { text, math, label, arrow, rect, ellipse, path, line } = require('../helpers.cjs');
 
 // The last Unit 1 lesson. 1.6 ended with DNA spelling out the order of amino
@@ -90,13 +91,13 @@ module.exports = {
         [[g3t:12]]Opposite charges attract each other strongly.
         [[why:18]]Hold on to these three. How the R groups along a chain interact with each other is what decides the protein's shape.`,
       draw: {
-        g1: path(circles([[250, 130]], 40), { color: 'amber', width: 4 }),
+        g1: path(circles([[250, 130]], 40), { color: 'amber', fill:'amber', width: 4 }),
         g1l: label(250, 190, 'nonpolar', { anchor: 'middle', size: 28, color: 'amber' }),
         g1t: text(250, 240, 'hydrophobic: avoids water', { anchor: 'middle', size: 24, w: 300 }),
-        g2: path(circles([[600, 130]], 40), { color: 'blue', width: 4 }),
+        g2: path(circles([[600, 130]], 40), { color: 'blue', fill:'blue', width: 4 }),
         g2l: label(600, 190, 'polar', { anchor: 'middle', size: 28, color: 'blue' }),
         g2t: text(600, 240, 'hydrophilic: hydrogen bonds', { anchor: 'middle', size: 24, w: 300 }),
-        g3: path(circles([[950, 130]], 40), { color: 'pink', width: 4 }),
+        g3: path(circles([[950, 130]], 40), { color: 'pink', fill:'pink', width: 4 }),
         g3l: label(950, 190, 'ionic', { anchor: 'middle', size: 28, color: 'pink' }),
         g3t: text(950, 240, 'charged: + attracts −', { anchor: 'middle', size: 24, w: 300 }),
         why: label(600, 360, 'R group interactions decide the shape', { anchor: 'middle', color: 'green' }),
@@ -173,18 +174,19 @@ module.exports = {
     {
       id: 'tertiary', kind: 'teach', role: 'idea', title: 'Tertiary structure: the whole fold',
       say: `[[fold:14]]Then the whole chain folds up into one three-dimensional shape. That's tertiary structure, and the R groups drive it.
-        [[core:10]][[t1:10]]Nonpolar R groups cluster in the middle, away from water. Those are hydrophobic interactions.
+        [[foldpath:12]][[core:10]][[t1:10]]Nonpolar R groups cluster in the middle, away from water. Those are hydrophobic interactions.
         [[hbm:10]][[t2:10]]Polar R groups form hydrogen bonds with each other.
         [[ion:10]][[t3:10]]Charged R groups with opposite charges form ionic interactions.
         [[ss:12]][[t4:12]]Two cysteine side chains can form a covalent link between their sulfur atoms, a disulfide bridge.
         [[back:14]]Remember the labeled sulfur? Some of it can end up in cysteines that form these bridges.`,
       draw: {
-        fold: path(fold, { color: 'ink', width: 4 }),
-        core: path(circles([[360, 230], [410, 270], [350, 290]], 14), { color: 'amber', width: 4 }),
+        fold: path(fold, { color: 'ink',fill:'teal',width:5 }),
+        foldpath:path('M238 204 C240 165 284 116 329 141 S308 215 292 196 S334 155 358 184 S462 195 486 217 S484 325 451 300 S414 350 368 326 S319 336 297 307',{color:'teal',width:6}),
+        core: path(circles([[360, 230], [410, 270], [350, 290]], 14), { color: 'amber', fill:'amber', width: 4 }),
         t1: text(658, 80, 'hydrophobic interactions: nonpolar R groups inside', { size: 24, color: 'amber', w: 460 }),
         hbm: path('M240 285 L260 300 M268 306 L288 321', { color: 'blue', width: 4 }),
         t2: text(658, 180, 'hydrogen bonds between polar R groups', { size: 24, color: 'blue', w: 460 }),
-        ion: path(circles([[505, 245], [540, 280]], 10), { color: 'pink', width: 4 }),
+        ion: path(circles([[505, 245], [540, 280]], 10), { color: 'pink', fill:'pink', width: 4 }),
         t3: text(658, 270, 'ionic interactions between charged R groups', { size: 24, color: 'pink', w: 460 }),
         ss: line(405, 135, 440, 185, { color: 'green', width: 5 }),
         t4: text(658, 360, 'disulfide bridges between cysteines', { size: 24, color: 'green', w: 460 }),
@@ -198,10 +200,10 @@ module.exports = {
         [[levels:22]]So that's four levels. Sequence, local coils and sheets, the whole fold, and how chains fit together. All four determine what a protein can do.
         [[fn:14]]For hemoglobin, that's picking up oxygen in the lungs and letting it go in the runner's muscles.`,
       draw: {
-        q1: ellipse(330, 180, 80, 62, { color: 'teal', fill: 'teal' }),
-        q2: ellipse(490, 180, 80, 62, { color: 'blue', fill: 'blue' }),
-        q3: ellipse(330, 320, 80, 62, { color: 'blue', fill: 'blue' }),
-        q4: ellipse(490, 320, 80, 62, { color: 'teal', fill: 'teal' }),
+        q1: globin(330,180,'teal'),
+        q2: globin(490,180,'blue'),
+        q3: globin(330,320,'blue'),
+        q4: globin(490,320,'teal'),
         ql: text(640, 140, 'Quaternary: several polypeptides fitted together', { size: 26, color: 'blue', w: 480 }),
         levels: text(640, 250, 'Primary, secondary, tertiary, quaternary: all four determine function', { size: 26, color: 'green', w: 480 }),
         fn: text(640, 370, 'Hemoglobin: carries oxygen to muscles', { size: 26, color: 'muted', w: 480 }),

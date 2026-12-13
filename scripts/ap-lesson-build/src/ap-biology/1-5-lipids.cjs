@@ -49,7 +49,7 @@ const fa = [190, 270, 350].map(y => tail(300, y, 13, { step: 30, amp: 9 }));
 const HX = Array.from({ length: 15 }, (_, i) => 250 + i * 50);
 const topHeads = HX.map(x => [x, 240]);
 const botHeads = HX.map(x => [x, 460]);
-const tails = HX.flatMap(x => [`M${x - 6} 256 L${x - 6} 340 M${x + 6} 256 L${x + 6} 340`, `M${x - 6} 444 L${x - 6} 360 M${x + 6} 444 L${x + 6} 360`]).join(' ');
+const tails = HX.flatMap(x => [`M${x - 6} 256 L${x - 6} 340 M${x + 6} 256 v48 l10 12 v24`, `M${x - 6} 444 L${x - 6} 360 M${x + 6} 444 v-48 l10 -12 v-24`]).join(' ');
 
 module.exports = {
   slug: '1-5-lipids',
@@ -78,12 +78,13 @@ module.exports = {
     {
       id: 'nonpolar', kind: 'teach', role: 'idea', title: 'Nonpolar means hydrophobic',
       say: `[[w:14]]Remember why water is polar. Oxygen pulls the shared electrons harder than hydrogen does.
-        [[hc:12]][[hcl:12]]Now look at a chain of carbons with hydrogens all along it, like the tails in fats and waxes.
+        [[hc:12]][[carbons:14]][[hcl:12]]Now look at a chain of carbons with hydrogens all along it, like the tails in fats and waxes.
         [[ch:18]]Carbon and hydrogen share their electrons almost equally. That leaves very little charge separation. Overall, the chain is nonpolar.
         [[nob:16]]That means water can't form hydrogen bonds with it. Water molecules stay bonded to each other instead.
         [[hp:14]]Molecules like this are called hydrophobic, water fearing. Lipids are typically nonpolar and hydrophobic.`,
       draw: {
         w: text(185, 60, 'Water: polar. O pulls electrons, so δ− and δ+', { size: 28, color: 'blue' }),
+        carbons:path(circles(Array.from({length:17},(_,i)=>[225+i*30,191+(i%2)*18]),6),{color:'ink',fill:'ink',paint:'shell',width:2}),
         hc: path(tail(225, 200, 16).d, { color: 'ink', width: 4 }),
         hcl: label(755, 185, 'C–H chain', { size: 28, color: 'ink' }),
         ch: text(185, 280, 'C and H share electrons almost equally: little charge separation', { size: 28, w: 900 }),
@@ -95,11 +96,12 @@ module.exports = {
       id: 'fat', kind: 'teach', role: 'idea', title: 'Building a fat',
       say: `[[gl:10]][[gll:10]]Let's build a fat molecule, a triglyceride. What do we need? One glycerol,
         ${mk(['fa1', 'fa2', 'fa3'], 12)}[[fal:12]]and three fatty acids. Each fatty acid has a hydrocarbon chain with a carboxyl group at one end.
-        [[how:16]]They're joined by the same reaction the duckweed used to build starch, dehydration synthesis.
+        [[ester:13]][[how:16]]They're joined by the same reaction the duckweed used to build starch, dehydration synthesis.
         [[wout:16]]Each fatty acid that joins releases one water.
         [[store:18]]Oxidizing those hydrogen-rich chains releases a lot of energy. Gram for gram, fat stores about twice the energy of carbohydrate.`,
       draw: {
-        gl: rect(200, 150, 70, 240, { color: 'amber', r: 8 }),
+        gl: rect(200,150,70,240,{color:'amber',fill:'amber',r:24}),
+        ester:path('M270 181 H300 M270 261 H300 M270 341 H300',{color:'teal',width:7}),
         gll: label(235, 410, 'glycerol', { anchor: 'middle', size: 26, color: 'amber' }),
         fa1: path(fa[0].d, { color: 'ink', width: 4 }),
         fa2: path(fa[1].d, { color: 'ink', width: 4 }),
@@ -205,14 +207,14 @@ module.exports = {
         ${mk(['tophead', 'bothead', 'tails'], 16)}The heads face outward, into the water. The tails tuck inward, hiding from water in the middle.
         [[name:12]]Two layers, back to back. A lipid bilayer, the basic structure of every cell membrane.`,
       draw: {
-        h1h: path(circles([[150, 60]], 22), { color: 'blue', width: 4 }),
+        h1h: path(circles([[150, 60]], 22), { color: 'blue', fill:'blue', width: 4 }),
         h1t: path('M143 82 L143 160 M157 82 L157 160', { color: 'amber', width: 4 }),
         h1l: text(200, 40, 'polar phosphate head: hydrophilic', { size: 24, color: 'blue', w: 360 }),
         h1: label(200, 120, 'two tails: hydrophobic', { size: 24, color: 'amber' }),
         wt: label(720, 175, 'water', { size: 26, color: 'blue', anchor: 'middle' }),
-        tophead: path(circles(topHeads, 16), { color: 'blue', width: 3 }),
+        tophead: path(circles(topHeads, 16), { color: 'blue', fill:'blue', width: 3 }),
         tails: path(tails, { color: 'amber', width: 3 }),
-        bothead: path(circles(botHeads, 16), { color: 'blue', width: 3 }),
+        bothead: path(circles(botHeads, 16), { color: 'blue', fill:'blue', width: 3 }),
         wb: label(720, 495, 'water', { size: 26, color: 'blue', anchor: 'middle' }),
         name: label(600, 570, 'Lipid bilayer: heads out, tails in', { anchor: 'middle', color: 'green' }),
       },

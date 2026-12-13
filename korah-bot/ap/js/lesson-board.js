@@ -62,6 +62,7 @@ function build(e, layer) {
   switch (e.type) {
     case 'line': case 'arrow': {
       if (sketch && e.type==='arrow') {
+        e={...e,color:'teal'};
         const {x1,y1,x2,y2}=e;
         const dx=x2-x1, dy=y2-y1;
         const k=Math.min(.19,30/Math.max(1,Math.hypot(dx,dy)));
@@ -135,6 +136,10 @@ function build(e, layer) {
       html.appendChild(inner);
       fo.appendChild(html);
       if(sketch) {
+        if (e.type==='text' || (e.type==='label' && e.text.length>5)) {
+          const ink = {pink:'#9b287d',red:'#993161',amber:'#75399d',blue:'#4734ac',green:'#6233ad',teal:'#6634b7'};
+          html.style.setProperty('--c',ink[e.color] || colorVar(e.color));
+        }
         if (/^[OH]$/.test(e.text)) html.style.setProperty('--c','var(--lb-ink)');
         if(e.type!=='formula') writing=handwriting(html,g,e);
         if(!writing) {
@@ -195,14 +200,52 @@ function build(e, layer) {
 }
 
 let washId=0;
-export function createBoard(root) {
+export function createBoard(root, pause) {
   const sketch=root.classList.contains('lb-sketch');
   const guide=sketch ? createGuide(root) : null;
   const all = new Map(); // element id -> { b, section }, latest wins
 
+  function enlarge(svg) {
+    if (root.dataset.tool && root.dataset.tool!=='select') return;
+    pause?.();
+    const dialog=document.createElement('dialog');
+    dialog.className='lb-zoom';
+    dialog.setAttribute('aria-label','Enlarged lesson drawing');
+    const close=document.createElement('button');
+    close.textContent='Close drawing';
+    close.type='button';
+    close.onclick=()=>dialog.close();
+    const viewport=document.createElement('div');
+    viewport.className='lp-board lb-sketch';
+    const copy=svg.cloneNode(true);
+    copy.removeAttribute('tabindex');
+    copy.querySelector('.lb-pointer')?.remove();
+    // The diagram is a snapshot. Give the cloned fill masks private IDs.
+    for(const clip of copy.querySelectorAll('clipPath')) {
+      copy.querySelector('[clip-path="url(#'+clip.id+')"]')?.setAttribute('clip-path','url(#zoom-'+clip.id+')');
+      clip.id='zoom-'+clip.id;
+    }
+    viewport.append(copy);
+    dialog.append(close,viewport);
+    document.body.append(dialog);
+    dialog.onclose=()=>dialog.remove();
+    dialog.addEventListener('keydown',e=>e.stopPropagation());
+    dialog.showModal();
+    viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;
+  }
+
   // A new section inserted after `after` (or at the end of the board).
   function newSection(after = null) {
     const svg = el('svg', { class: 'lb-section', viewBox: `0 0 ${W} ${PAD * 2}`, role: 'img' });
+    if(sketch && pause) {
+      svg.setAttribute('tabindex','0');
+      svg.setAttribute('role','button');
+      svg.setAttribute('aria-label','Enlarge this drawing');
+      svg.addEventListener('click',()=>enlarge(svg));
+      svg.addEventListener('keydown',e=>{
+        if(e.key==='Enter'||e.key===' ') {e.preventDefault(); e.stopPropagation(); enlarge(svg);}
+      });
+    }
     if (after) after.after(svg); else root.appendChild(svg);
     const layer = el('g', {}, svg);
     const cueLayer = el('g', {}, svg);
@@ -283,7 +326,7 @@ export function createBoard(root) {
     };
   }
 
-  return { newSection, addPart };
+  return { newSection, addPart, react:(section,name)=>guide?.react(section,name) };
 }
 
 // A writing pad for open checks: orange ink, sent to the grader as a PNG.

@@ -1,3 +1,6 @@
+const {hydration,iceNetwork,thermal,ring}=require('../biology-illustrations.cjs');
+const sodiumShell=hydration(330,false),chlorideShell=hydration(870,true);
+const lattice=iceNetwork();
 const {strider} = require('../pond-art.cjs');
 const { text, label, arrow, rect, ellipse, path } = require('../helpers.cjs');
 
@@ -48,7 +51,7 @@ function gap(h, o) {
   return [[h[0] + ux * (RH + 4), h[1] + uy * (RH + 4)], [o[0] - ux * (RO + 4), o[1] - uy * (RO + 4)]];
 }
 // Molecules drawn as round blobs: a short thick stroke per molecule.
-const blobs = pts => pts.map(([x, y]) => `M${x - 3} ${y} L${x + 3} ${y}`).join(' ');
+const blobs = pts => pts.map(([x,y]) => ring(x,y,12)).join(' ');
 
 // One molecule, then a neighbour off each hydrogen, oxygen first.
 const m1 = water('w1', 360, 150);
@@ -141,19 +144,21 @@ module.exports = {
     {
       id: 'surface', kind: 'teach', role: 'idea', title: 'How the surface holds a strider',
       say: `[[pond:8]][[mol:8]]Let's zoom in on the top of the pond. Down in the water, every molecule is surrounded by neighbours.
-        [[surfm:12]]But the molecules right at the surface have no water above them.
+        [[surfm:12]][[boundary:10]][[air:10]]But the molecules right at the surface have no water above them.
         [[pa1:6]][[pa2:6]][[pa3:6]]So their hydrogen bonds pull them down and sideways, toward the neighbours they do have.
         [[note1:14]]That pulls the top layer tight, a bit like the skin on a drum.
         [[term:18]]That's surface tension. Water molecules sticking to each other is called cohesion, and surface tension is cohesion at the surface.
         [[stri:16]]A water strider's legs are covered in water-repellent hairs, so they press on that skin instead of breaking through it.`,
       draw: {
-        pond: rect(300, 190, 600, 280, { color: 'blue', r: 8 }),
-        mol: path(blobs(inner), { color: 'blue', width: 22 }),
-        surfm: path(blobs(top), { color: 'amber', width: 22 }),
+        pond: rect(300, 190, 600, 280, { color: 'blue', fill:'blue', r: 8 }),
+        mol: path(blobs(inner), { color:'blue',fill:'blue',width:3 }),
+        boundary:path('M300 187 Q340 180 380 187 T460 187 T540 187 T620 187 T700 187 T780 187 T860 187 L900 188',{color:'blue',width:3}),
+        air:label(600,126,'Air above the pond',{anchor:'middle',color:'muted'}),
+        surfm: path(blobs(top), { color:'amber',fill:'amber',width:3 }),
         pa1: arrow(600, 234, 600, 272, { color: 'amber', width: 3 }),
         pa2: arrow(586, 220, 546, 220, { color: 'amber', width: 3 }),
         pa3: arrow(614, 220, 654, 220, { color: 'amber', width: 3 }),
-        note1: text(600, 500, 'Surface molecules are pulled down and sideways, never up', { anchor: 'middle', size: 26 }),
+        note1: text(600, 500, 'Surface molecules experience a net inward attraction', { anchor: 'middle', size: 26 }),
         term: label(600, 570, 'Surface tension = cohesion at the surface', { anchor: 'middle', color: 'green' }),
         stri: text(600, 640, 'Water-repellent legs press on the surface without breaking it', { anchor: 'middle', size: 26, color: 'teal' }),
       },
@@ -182,20 +187,21 @@ module.exports = {
       },
     },
     {
-      id: 'heat', kind: 'teach', role: 'idea', title: 'Why the pond stays cool', dx: 120,
-      say: `[[h0:12]]Back to that hot afternoon. Why does the pond warm up so slowly?
+      id: 'heat', kind: 'teach', role: 'idea', title: 'Why the pond stays cool', dx: 55,
+      say: `[[sun:10]][[pondheat:10]][[h0:12]]Back to that hot afternoon. Why does the pond warm up so slowly?
         [[h1:18]]As water warms, its molecules move faster, and some of the energy also goes into disrupting hydrogen bonds.
         [[h2:16]]So water has a high specific heat. It soaks up a lot of energy for a small rise in temperature.
         [[h3:18]]That keeps the pond steady for the things living in it, and it keeps your body temperature steady too, since you're mostly water.
-        [[h4:14]]Water also has a high heat of vaporization. To evaporate, a molecule has to break free of all its hydrogen bonds.
-        [[h5:18]]Think about the last time you went for a run. Where does the energy to evaporate your sweat come from? Your skin. That's evaporative cooling.`,
+        [[skin:14]][[sweat:14]][[h4:14]]Water also has a high heat of vaporization. To evaporate, a molecule has to break free of all its hydrogen bonds.
+        [[steam:13]][[h5:18]]Think about the last time you went for a run. Where does the energy to evaporate your sweat come from? Your skin. That's evaporative cooling.`,
       draw: {
+        ...thermal,
         h0: text(80, 50, 'High specific heat', { color: 'amber', weight: 700, size: 34 }),
-        h1: text(100, 125, 'Added heat first breaks hydrogen bonds, then speeds molecules up', { size: 26, w: 760 }),
+        h1: text(100, 125, 'Energy disrupts hydrogen bonds as molecules speed up', { size: 26, w: 655 }),
         h2: label(100, 215, 'Lots of energy, small temperature change', { color: 'blue' }),
         h3: label(100, 285, 'Steady pond, steady body temperature', { color: 'green' }),
         h4: text(80, 385, 'High heat of vaporization', { color: 'amber', weight: 700, size: 34 }),
-        h5: text(100, 460, 'Evaporating sweat takes heat from your skin: evaporative cooling', { size: 26, color: 'blue', w: 760 }),
+        h5: text(100, 460, 'Evaporating sweat takes heat from your skin: evaporative cooling', { size: 26, color: 'blue', w: 655 }),
       },
     },
     {
@@ -229,7 +235,7 @@ module.exports = {
     {
       id: 'ice', kind: 'teach', role: 'idea', title: 'Why the pond freezes from the top',
       say: `[[liq:14]][[liqd:14]][[liql:14]]Now it's January. In liquid water, hydrogen bonds keep breaking, so the molecules can crowd close together.
-        [[sol:16]][[sold:16]][[soll:16]]As water freezes, each molecule locks into four steady hydrogen bonds, and those hold the molecules further apart.
+        [[sol:16]][[sold:16]][[latticepoints:17]][[soll:16]]As water freezes, each molecule locks into four steady hydrogen bonds, and those hold the molecules further apart.
         [[den:12]]So ice is less dense than liquid water. It floats.
         [[life:18]]A floating sheet of ice insulates the water underneath. The pond freezes from the top down, and the fish make it through the winter.`,
       draw: {
@@ -237,7 +243,7 @@ module.exports = {
         liqd: path('M200 140 L206 140 M260 170 L266 170 M320 130 L326 130 M380 160 L386 160 M440 140 L446 140 M220 220 L226 220 M290 240 L296 240 M350 210 L356 210 M420 230 L426 230 M190 300 L196 300 M250 320 L256 320 M310 290 L316 290 M380 330 L386 330 M450 300 L456 300 M230 270 L236 270 M410 280 L416 280', { color: 'blue', width: 18 }),
         liql: label(320, 395, 'liquid: packed close', { color: 'blue', size: 24, anchor: 'middle' }),
         sol: rect(700, 80, 360, 300, { color: 'teal' }),
-        sold: path('M790 150 L830 130 L870 150 L870 190 L830 210 L790 190 Z M910 150 L950 130 L990 150 L990 190 L950 210 L910 190 Z M850 250 L890 230 L930 250 L930 290 L890 310 L850 290 Z', { color: 'teal', width: 4 }),
+        sold:lattice[0], latticepoints:lattice[1],
         soll: label(880, 395, 'ice: open lattice', { color: 'teal', size: 24, anchor: 'middle' }),
         den: text(600, 460, 'Hydrogen bonds hold ice molecules apart: less dense, so it floats', { anchor: 'middle', size: 26, w: 900 }),
         life: label(600, 540, 'Ice on top insulates the water below', { color: 'green', anchor: 'middle' }),
@@ -247,8 +253,8 @@ module.exports = {
       id: 'solvent', kind: 'teach', role: 'idea', title: 'What else is in the pond?',
       say: `[[na:12]][[nal:12]]Pond water is never just water. Drop in some salt and it splits into positive sodium ions
         [[cl:8]][[cll:8]]and negative chloride ions.
-        [[nao:16]]Water molecules turn their slightly negative oxygens toward each sodium ion,
-        [[clh:14]]and their slightly positive hydrogens toward each chloride.
+        [[nao:14]][[naoxygen:14]][[nahydrogen:14]][[nadots:14]]Water molecules turn their slightly negative oxygens toward each sodium ion,
+        [[clh:12]][[cloxygen:12]][[clhydrogen:12]][[cldots:12]]and their slightly positive hydrogens toward each chloride.
         [[shell:18]]These shells of water pull the ions apart and keep them dissolved. Water dissolves ions and polar molecules this way.
         [[pond2:20]]So the pond is also carrying dissolved ions that rain and soil washed in, like nitrate and phosphate. Hold on to those two. They matter next lesson.`,
       draw: {
@@ -256,8 +262,8 @@ module.exports = {
         nal: label(330, 233, 'Na⁺', { color: 'pink', size: 24, anchor: 'middle' }),
         cl: ellipse(870, 250, 56, 56, { color: 'green', fill: 'green' }),
         cll: label(870, 233, 'Cl⁻', { color: 'green', size: 24, anchor: 'middle' }),
-        nao: path('M330 140 L330 160 M330 340 L330 360 M220 250 L240 250 M420 250 L440 250', { color: 'red', width: 22 }),
-        clh: path('M870 130 L870 148 M870 352 L870 370 M750 250 L768 250 M972 250 L990 250', { color: 'blue', width: 18 }),
+        nao:sodiumShell[0], naoxygen:sodiumShell[1], nahydrogen:sodiumShell[2], nadots:sodiumShell[3],
+        clh:chlorideShell[0], cloxygen:chlorideShell[1], clhydrogen:chlorideShell[2], cldots:chlorideShell[3],
         shell: text(600, 430, 'Water shells: δ− O faces Na⁺, δ+ H faces Cl⁻', { anchor: 'middle', size: 28, w: 900 }),
         pond2: label(600, 515, 'Pond water carries nitrate and phosphate ions', { color: 'amber', anchor: 'middle' }),
       },

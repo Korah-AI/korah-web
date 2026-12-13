@@ -9,12 +9,12 @@ const { text, math, label, arrow, rect, ellipse, line, path } = require('../help
 const mk = (ids, span) => ids.map(id => `[[${id}:${span}]]`).join('');
 
 // A generic monomer block, with an optional label inside.
-const block = (x, y, color, w = 230) => rect(x, y, w, 110, { color, r: 10 });
+const block = (x, y, color, w = 230) => rect(x, y, w, 110, { color, fill:color, r: 24 });
 const inside = (x, y, t, color) => label(x, y + 40, t, { anchor: 'middle', size: 26, color });
 
 // Five linked glucose blocks for the polymerization beat.
 const CHAIN = [260, 400, 540, 680, 820];
-const chain = Object.fromEntries(CHAIN.map((x, i) => [`c${i + 1}`, rect(x, 110, 120, 80, { color: 'green', r: 8 })]));
+const chain = Object.fromEntries(CHAIN.map((x, i) => [`c${i + 1}`, path(`M${x} 150 l30 -41 h60 l30 41 -30 41 h-60Z`,{color:'green',fill:'green',width:3})]));
 const GAPS = [390, 530, 670, 810];
 const bonds = Object.fromEntries(GAPS.map((x, i) => [`b${i + 1}`, line(x - 10, 150, x + 10, 150, { color: 'green', width: 6 })]));
 const waters = Object.fromEntries(GAPS.map((x, i) => [`w${i + 1}`, label(x, 225, 'H₂O', { anchor: 'middle', size: 24, color: 'blue' })]));

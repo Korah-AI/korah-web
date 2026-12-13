@@ -47,24 +47,20 @@ Experimental data in 1.2 is labelled on the board as "Illustrative data, not a r
 
 ## Status
 
-| Topic | Authored | Compiled | Layout checked | Browser checked | Voiced |
-| --- | --- | --- | --- | --- | --- |
-| 1.1 | yes | yes | yes | earlier version only | no |
-| 1.2 | yes | yes | yes | no | no |
-| 1.3 | yes | yes | yes | yes, all checks walked | no |
-| 1.4 | yes | yes | yes | no | no |
-| 1.5 | yes | yes | yes | no | no |
-| 1.6 | yes | yes | yes | yes, all checks walked | no |
-| 1.7 | yes | yes | yes | yes, all checks walked | no |
+All seven Unit 1 lessons are compiled and voiced. They contain 98 teaching segments, 20 multiple-choice checks and 8 written checks. The 186 local Korah recordings cover the teaching segments, 28 explanations and 60 hints.
 
-- **Audio.** Timings are estimates (`audio.estimated`) until the voice pipeline records the lessons. No audio was generated, and the voice engine is unchanged.
-- **Open checks.** The browser walk ran without the grading API, so it used "Show answer". The rubrics (`expected` and `criteria`) have not yet been tried against the live grader.
+The sketchbook uses pond-art.cjs and biology-illustrations.cjs for diagrams, sketch-pen.js for lettering and sketch-guide.js with korah-motion.js for 12 animated poses. Select a diagram to pause and enlarge it. Top captions use lesson-captions.js to group 4–9 words at a time. Word timing is estimated from recording duration and pauses.
+
+The app uses Gemini for student questions and written grading with optional spoken feedback. The standalone biology-preview/Unit-1.html includes explanations for self-review and runs offline.
 
 ## Validation results
 
-- `node compile.cjs ap-biology`: 10 lessons compiled with no errors.
-- `node check-layout.cjs`: all 15 lessons (both courses) report no problems.
-- `node check-voice.mjs`: 242 parts. TTS request, WAV, resume, cache, cancellation and fallback all passed. The check is mocked, so it made no paid calls.
+Run from scripts/ap-lesson-build.
+
+- `node check-layout.cjs` checks layout across 15 lessons.
+- `node check-voice.mjs --unit-1` checks the recordings and 1,044 caption phrases.
+- `node check-gemini-routing.mjs` uses simulated replies for questions and grading. Live Gemini responses remain unverified.
+- Browser walkthroughs covered all 28 checks.
 
 ## Known issues and remaining work
 

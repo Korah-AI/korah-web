@@ -62,9 +62,9 @@ module.exports = {
       draw: {
         st: path(chainPath(starchHook, seq(5), 24), { color: 'green', fill:'green',width: 3,focus:true }),
         stl: label(380, 180, 'starch: stored food', { anchor: 'middle', size: 26, color: 'green' }),
-        c1: path(chainPath(cellRows[0], seq(5), 24), { color: 'teal', width: 3 }),
-        c2: path(chainPath(cellRows[1], seq(5), 24), { color: 'teal', width: 3 }),
-        c3: path(chainPath(cellRows[2], seq(5), 24), { color: 'teal', width: 3 }),
+        c1: path(chainPath(cellRows[0], seq(5), 24), { color: 'teal', fill:'teal', width: 3 }),
+        c2: path(chainPath(cellRows[1], seq(5), 24), { color: 'teal', fill:'teal', width: 3 }),
+        c3: path(chainPath(cellRows[2], seq(5), 24), { color: 'teal', fill:'teal', width: 3 }),
         links: path(cellRows[0].map(([x]) => `M${x} 119 v3 m0 6 v3 M${x} 189 v3 m0 6 v3`).join(' '), {color:'blue',width:3}),
         cel: label(860, 280, 'cellulose: cell wall', { anchor: 'middle', size: 26, color: 'teal' }),
         q1: text(600, 360, 'Both built by dehydration synthesis', { anchor: 'middle' }),
@@ -80,11 +80,11 @@ module.exports = {
         [[poly:8]][[polyl:8]]Link many monosaccharides with covalent bonds, and you get a polysaccharide, a complex carbohydrate.
         [[what:18]]Starch, glycogen and cellulose are all polysaccharides made of glucose. What makes them different is how the chain is put together.`,
       draw: {
-        g: path(chainPath([[200, 120]], [], 40), { color: 'green', width: 4 }),
+        g: path(chainPath([[200, 120]], [], 40), { color: 'green', fill:'green', width: 4 }),
         gl: label(270, 100, 'glucose: a monosaccharide', { size: 28, color: 'green' }),
         gf: math(270, 160, '\\mathrm{C_6H_{12}O_6}', { size: 34 }),
         others: label(270, 240, 'also: fructose, the sugar in fruit', { size: 26, color: 'muted' }),
-        poly: path(chainPath(row(200, 360, 8, 96), seq(8), 26), { color: 'green', width: 3 }),
+        poly: path(chainPath(row(200, 360, 8, 96), seq(8), 26), { color: 'green', fill:'green', width: 3 }),
         polyl: label(170, 420, 'polysaccharide: many monosaccharides, covalently linked', { size: 26, color: 'blue' }),
         what: text(170, 500, 'Starch, glycogen, cellulose: all glucose. The difference is in how the chain is built.', { size: 26, w: 900 }),
       },
@@ -96,9 +96,9 @@ module.exports = {
         [[same:14]]Count them. Both have ten glucose units. Same monomer, same number, different shape.
         [[ends:16]]Notice one more thing. The linear chain has two ends. The branched one has several.`,
       draw: {
-        lin: path(chainPath(linear, seq(10), 26), { color: 'teal', width: 3 }),
+        lin: path(chainPath(linear, seq(10), 26), { color: 'teal', fill:'teal', width: 3 }),
         linl: label(170, 190, 'linear: one long chain', { size: 26, color: 'teal' }),
-        br: path(chainPath(branched, branchedLinks, 26), { color: 'green', width: 3 }),
+        br: path(chainPath(branched, branchedLinks, 26), { color: 'green', fill:'green', width: 3 }),
         brl: label(170, 260, 'branched: side chains off the main chain', { size: 26, color: 'green' }),
         same: label(600, 560, 'Both: 10 glucose. Different shape.', { anchor: 'middle', color: 'blue' }),
         ends: label(600, 630, 'Linear: 2 ends. Branched: many ends.', { anchor: 'middle', color: 'amber' }),
@@ -128,16 +128,18 @@ module.exports = {
       },
     },
     {
-      id: 'storage', kind: 'teach', role: 'example', title: 'Starch and glycogen: stored glucose', dx: 127,
+      id: 'storage', kind: 'teach', role: 'example', title: 'Starch and glycogen: stored glucose', dx: 0,
       say: `[[s0:16]]Now the real molecules. Plants store glucose as starch, inside their cells. Our duckweed is packed with it.
-        [[s1:16]]Starch usually contains two polymers. Amylose is mostly unbranched and coils up. Amylopectin has branches.
+        [[coil:14]][[s1:16]]Starch usually contains two polymers. Amylose is mostly unbranched and coils up. Amylopectin has branches.
         [[g0:16]]Animals store glucose as glycogen, mainly in the liver and the muscles. And glycogen is very highly branched.
-        [[g1:18]]Think about a runner at the start of a sprint. The muscles suddenly need glucose, fast.
+        [[gly:15]][[g1:18]]Think about a runner at the start of a sprint. The muscles suddenly need glucose, fast.
         [[g2:18]]Each branch gives enzymes another end to work on. They release most units as glucose one phosphate, which muscle can use for fuel.`,
       draw: {
+        coil:path('M726 112 c0 -52 49 -52 49 0 s-27 51 -27 0 s75 -52 75 0 s-27 51 -27 0 s75 -52 75 0 s-27 51 -27 0 s76 -52 76 0 s-27 51 -27 0 s76 -52 76 0',{color:'green',width:8}),
+        gly:path(chainPath([...row(815,290,8,39),[893,251],[932,251],[971,251],[932,329],[971,329],[1010,329],[971,212],[1049,368]], [...seq(8),[1,8],[8,9],[9,10],[2,11],[11,12],[12,13],[9,14],[13,15]],12),{color:'amber',fill:'amber',width:3}),
         s0: text(100, 60, 'Starch: plants store glucose', { size: 32, weight: 700, color: 'green' }),
         s1: text(120, 130, 'amylose coils, amylopectin branches', { size: 26 }),
-        g0: text(100, 230, 'Glycogen: animals store glucose (liver, muscles)', { size: 32, weight: 700, color: 'amber' }),
+        g0: text(100, 230, 'Glycogen stores glucose in animals', { size: 32, weight: 700, color: 'amber' }),
         g1: text(120, 300, 'very highly branched', { size: 26 }),
         g2: text(120, 370, 'Many ends: glucose released fast when muscles need it', { size: 26, color: 'blue', w: 860 }),
       },
@@ -169,9 +171,9 @@ module.exports = {
         [[digest:20]]And the enzymes that break starch don't fit cellulose's bonds. Your body doesn't make one that does, so cellulose passes through you as fibre.
         [[cows:14]]Cows and termites can live on it because microbes in their guts make the enzymes for them.`,
       draw: {
-        f1: path(chainPath(fib[0], seq(8), 26), { color: 'teal', width: 3 }),
-        f2: path(chainPath(fib[1], seq(8), 26), { color: 'teal', width: 3 }),
-        f3: path(chainPath(fib[2], seq(8), 26), { color: 'teal', width: 3 }),
+        f1: path(chainPath(fib[0], seq(8), 26), { color: 'teal', fill:'teal', width: 3 }),
+        f2: path(chainPath(fib[1], seq(8), 26), { color: 'teal', fill:'teal', width: 3 }),
+        f3: path(chainPath(fib[2], seq(8), 26), { color: 'teal', fill:'teal', width: 3 }),
         hb: path(hbonds.join(' '), { color: 'amber', width: 3 }),
         fibre: label(600, 330, 'Straight chains + hydrogen bonds = strong fibres', { anchor: 'middle', color: 'teal' }),
         digest: text(600, 410, 'Your enzymes don’t fit cellulose’s bonds: it passes through as fibre', { anchor: 'middle', size: 26, w: 1000 }),

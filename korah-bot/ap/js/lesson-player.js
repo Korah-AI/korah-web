@@ -6,6 +6,7 @@
 // open checks and questions go to /api/ap/lesson.
 import { prepareBoard, createBoard, createPad, renderRich } from './lesson-board.js';
 import { createNarrator } from './lesson-voice.js';
+import { captions } from './lesson-captions.js';
 import { parseSay } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
 import { getCourse, unitLabel } from './mcq-bank.js';
@@ -49,7 +50,15 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const beats = lesson.beats;
   const boardEl = $('lpBoard');
   await prepareBoard(boardEl,lesson);
-  const board = createBoard(boardEl);
+  const sketch = boardEl.classList.contains('lb-sketch');
+  if (sketch) {
+    boardEl.before($('lpCaption'));
+    $('lpCaption').classList.add('lp-phrase');
+  }
+  const board = createBoard(boardEl,stop);
+  function react(name) {
+    if(cur) board.react(cur.handle.section,name);
+  }
   createInk(boardEl, $('lpTools'), page);
   const audio = new Audio();
   audio.preload = 'auto';
@@ -150,7 +159,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   function bringIntoView(node, edge = 'bottom') {
     if (!follow || !node) return;
     const r = node.getBoundingClientRect();
-    const top = page.getBoundingClientRect().top + 16;
+    const top = page.getBoundingClientRect().top + 16 + (sketch ? $('lpCaption').offsetHeight : 0);
     const bottom = $('lpDock').getBoundingClientRect().top - 24;
     let dy = 0;
     if (edge === 'top' || r.top < top) dy = r.top - top;
@@ -187,10 +196,15 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
 
   // ── Captions ──────────────────────────────────────────────────────────────
   function renderCaption() {
+    if (sketch) {
+      cur.caption=captions($('lpCaption'),cur.tokens,cur.starts,renderRich);
+      return;
+    }
     $('lpCaption').innerHTML = cur.tokens.map((tk, k) => `<span class="lp-word" data-k="${k}">${renderRich(tk.show)}</span>`).join(' ');
     $('lpCaption').scrollTop = 0;
   }
   function updateCaption() {
+    if (cur.caption) return cur.caption(t);
     const box = $('lpCaption'), spans = box.children;
     let last = null;
     cur.tokens.forEach((tk, k) => {
@@ -215,6 +229,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     handle.reset();
     const beatChanged = cur?.i !== i;
     cur = { i, part, handle, ...parseSay(seg.say), starts: seg.audio.wordStartsMs, dur: seg.audio.durationMs };
+    const expressions = {hook:'Welcome',idea:'Explaining',example:'Reading',mistake:'Surprised','exam-tip':'Idea',recap:'Proud'};
+    react(part==='reveal' ? 'Explaining' : beat.kind==='check' ? 'Curious' : expressions[beat.role] || 'Explaining');
     t = 0;
     renderCaption();
     updateCaption();
@@ -286,6 +302,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     updateCaption();
     const beat = beats[cur.i];
     if (beat.kind === 'check' && cur.part === 'main') {
+      react('Listening');
       const a = nodes[cur.i].answer;
       bringIntoView(a);
       a.querySelector('textarea')?.focus({ preventScroll: true });
@@ -334,7 +351,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   });
   const ccKey = 'korah_lesson_captions';
   const applyCc = on => { $('lpCaption').hidden = !on; $('lpCc').setAttribute('aria-pressed', on); };
-  applyCc(localStorage.getItem(ccKey) === 'on'); // Off until the student turns them on.
+  applyCc(sketch ? localStorage.getItem(ccKey)!=='off' : localStorage.getItem(ccKey)==='on');
   $('lpCc').addEventListener('click', () => {
     const on = $('lpCaption').hidden;
     localStorage.setItem(ccKey, on ? 'on' : 'off');
@@ -382,6 +399,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     doneActions(i);
     setFollow(true);
     load(i, 'reveal');
+    react(outcome==='understood' ? 'Celebrating' : 'Encouraging');
     readReply(feedback, play, audioData);
   }
 
@@ -433,6 +451,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
           return;
         }
         btn.classList.add('is-wrong');
+        react('Encouraging');
         btn.disabled = true;
         fb.innerHTML = `${icon('lightbulb', 'is-warn')}<span>${renderRich(a.options[k].misconception)} Try another option.</span>`;
         fb.hidden = false;
@@ -483,6 +502,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       const request = revision;
       attempts++;
       submit.disabled = true;
+      react('Thinking');
       submit.innerHTML = `${icon('hourglass_top')}Checking`;
       fb.hidden = true;
       let v;
@@ -495,6 +515,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         v = await r.json();
         if (!r.ok) throw new Error(v.error || 'Grader error');
       } catch {
+        react('Encouraging');
         fb.innerHTML = `${icon('error', 'is-bad')}<span>Korah could not check that right now. Try again, or show the answer.</span>`;
         fb.hidden = false;
         submit.disabled = false;
@@ -523,6 +544,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       submit.disabled = false;
       submit.innerHTML = `${icon('send')}Try again`;
       readReply(explanation, undefined, v.audio);
+      react('Encouraging');
       addReplay(fb.lastElementChild, v.audio);
       addShow(() => resolve(i, v.outcome, attempts, modelAnswer(a)));
       bringIntoView(actions);
@@ -533,6 +555,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   // ── Finish, at the bottom of the board ────────────────────────────────────
   function finish() {
     stop();
+    react('Celebrating');
     finished = true;
     renderTrack();
     const counts = { understood: 0, partial: 0, missed: 0 };
@@ -567,6 +590,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     const request = revision;
     input.value = '';
     input.disabled = true;
+    react('Thinking');
     const note = div('lb-note', `
       <div class="lb-note-q">${icon('person')}<span>${renderRich(question)}</span></div>
       <div class="lb-note-a">${icon('auto_awesome')}<span class="lp-typing">Thinking</span></div>`);
@@ -603,9 +627,13 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       }
       if (!text) throw new Error();
       addReplay(out, audioData);
-      if (request === revision) readReply(text, undefined, audioData);
+      if (request === revision) {
+        react('Idea');
+        readReply(text, undefined, audioData);
+      }
       history.push({ role: 'me', text: question }, { role: 'korah', text });
     } catch {
+      if (request===revision) react('Encouraging');
       out.className = text ? '' : 'is-error';
       out.innerHTML = text ? renderRich(text) : 'Korah could not answer right now. Try again in a moment.';
     }

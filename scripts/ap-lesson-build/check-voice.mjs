@@ -5,11 +5,13 @@ import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
 import handler from '../../korah-bot/api/ap/lesson.js';
 import { choiceSpeech, spokenText } from '../../korah-bot/ap/js/lesson-speech.js';
 import { alignSpeech } from './align-speech.cjs';
+import { captionPages } from '../../korah-bot/ap/js/lesson-captions.js';
 import { textHash } from './compile.cjs';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
 let parts = 0, savedClips = 0;
+let phraseCount = 0;
 // A sentence boundary should line up with the voice returning after a pause.
 const testPcm = new Int16Array(48000).fill(2000);
 testPcm.fill(0, 19200, 28800);
@@ -40,7 +42,19 @@ for (const course of LESSON_COURSES) {
       }
     }
     for (const part of lesson.beats.flatMap(b => b.reveal ? [b, b.reveal] : [b])) {
-      const { words, spoken } = parseSay(part.say);
+      const { words, tokens, spoken } = parseSay(part.say);
+      if (checkUnit) {
+        const pages=captionPages(tokens);
+        let next=0;
+        for(const {start,end} of pages) {
+          assert.equal(start,next);
+          assert.ok(end-start>=4 && end-start<=9);
+          assert.ok(part.audio.wordStartsMs[tokens[start].from] < part.audio.durationMs);
+          next=end;
+        }
+        assert.equal(next,tokens.length);
+        phraseCount+=pages.length;
+      }
       assert.equal(words.length, part.audio.wordStartsMs.length);
       assert.ok(spoken.length <= 1150);
       verifyClip(dir, part.audio);
@@ -51,6 +65,7 @@ for (const course of LESSON_COURSES) {
 }
 assert.ok(parts);
 if(process.argv.includes('--unit-1')) assert.equal(versions.size,1,'Unit 1 needs one consistent voice');
+if(phraseCount) console.log(phraseCount,'caption phrases of 4–9 words verified');
 const course = 'ap-biology', slug = '1-1-water-and-hydrogen-bonding';
 delete process.env.GEMINI_API_KEY;
 process.env.KORAH_VOICE_URL = 'http://127.0.0.1:43171';

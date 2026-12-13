@@ -1,3 +1,4 @@
+const {fronds}=require('../biology-illustrations.cjs');
 const { text, math, label, arrow, rect, ellipse, path, axes, curve } = require('../helpers.cjs');
 
 // Returns to the pond from 1.1: duckweed takes in water, carbon dioxide and the
@@ -44,18 +45,20 @@ module.exports = {
   beats: [
     {
       id: 'hook', kind: 'teach', role: 'hook', title: 'Duckweed does not eat',
-      say: `[[water:6]][[fr1:6]][[fr2:6]][[fr3:6]][[fr4:6]][[roots:6]][[ripples:8]]Let's go back to the pond. Floating on top is a carpet of tiny plants called duckweed.
-        [[d1:14]]Each one is only a few millimetres across, and in good conditions a patch of it can double in a few days.
+      say: `[[water:6]][[fr1:6]][[fr2:6]][[fr3:6]][[fr4:6]][[roots:12]][[ripples:8]]Let's go back to the pond. Floating on top is a carpet of tiny plants called duckweed.
+        [[frondlabel:10]][[rootlabel:10]][[rootarrow:11]][[leafarrow:11]][[d1:14]]Each one is only a few millimetres across, and in good conditions a patch of it can double in a few days.
         [[d2:14]]Every new frond is made of new molecules, millions of them, built from scratch.
         [[d3:12]]But duckweed doesn't eat anything. So where do all those atoms come from?`,
       draw: {
         water: path('M180 330 Q250 318 320 330 T460 330 T600 330 T740 330 T880 330 T1020 330', { color: 'blue', width: 4 }),
-        fr1: ellipse(470, 318, 60, 18, { focus:true, color: 'green', fill: 'green' }),
+        fr1: ellipse(470, 318, 60, 24, { focus:true, color: 'green', fill: 'green' }),
         fr2: ellipse(565, 312, 48, 15, { color: 'green', fill: 'green' }),
         fr3: ellipse(720, 320, 64, 18, { color: 'green', fill: 'green' }),
         fr4: ellipse(810, 314, 44, 14, { color: 'green', fill: 'green' }),
         ripples: path('M273 347 q45 -6 106 1 M361 375 q37 -4 59 0 M865 345 q64 -4 94 1 M748 386 q20 -4 42 0',{color:'blue',width:2}),
         roots: path('M470 336 C462 363 482 383 466 420 M565 327 C578 353 556 382 567 400 M720 338 C710 370 730 391 716 430 M810 328 Q801 361 813 395 M418 319 Q462 310 510 316 M481 315 l-16 -9 M531 312 Q558 306 599 312 M668 321 Q718 311 766 318 M737 317 l-18 -9 M780 314 q29 -8 59 0', { color: 'green', width: 2 }),
+        frondlabel:label(360,198,'Floating frond',{anchor:'middle',color:'green'}), leafarrow:arrow(397,239,446,290),
+        rootlabel:label(923,404,'Root',{anchor:'middle',color:'blue'}), rootarrow:arrow(878,420,822,386),
         d1: text(600, 470, 'A patch of duckweed can double in a few days', { anchor: 'middle', color: 'green' }),
         d2: text(600, 540, 'Every new frond is made of new molecules', { anchor: 'middle' }),
         d3: label(600, 620, 'Where do the atoms come from?', { anchor: 'middle', color: 'amber' }),
@@ -67,7 +70,7 @@ module.exports = {
         [[sc:10]][[scl:10]]Duckweed takes in carbon dioxide from the air. Through photosynthesis, that carbon becomes part of a sugar.
         [[sn:10]][[snl:10]]Remember those nitrate ions washed in by the rain? They carry nitrogen.
         [[sp:6]][[spl:6]]Phosphate carries phosphorus, [[ss:6]][[ssl:6]]and sulfate carries sulfur.
-        [[duck:12]][[dl:12]][[in:12]]Duckweed takes all of these in. Atoms from its environment become the plant.`,
+        [[duck:12]][[veins:12]][[waves:12]][[dl:12]][[in:12]]Duckweed takes all of these in. Atoms from its environment become the plant.`,
       draw: {
         sw: math(120, 90, '\\mathrm{H_2O}', { size: 36, color: 'blue' }),
         swl: label(330, 96, 'water: H and O', { size: 26, color: 'muted' }),
@@ -80,8 +83,7 @@ module.exports = {
         ss: math(120, 490, '\\mathrm{SO_4^{2-}}', { size: 36, color: 'amber' }),
         ssl: label(330, 496, 'sulfate: S', { size: 26, color: 'muted' }),
         in: arrow(660, 300, 830, 300, { color: 'amber' }),
-        duck: ellipse(960, 300, 90, 28, { color: 'green', fill: 'green' }),
-        dl: label(960, 350, 'duckweed', { color: 'green', size: 26, anchor: 'middle' }),
+        ...fronds,
       },
     },
     {

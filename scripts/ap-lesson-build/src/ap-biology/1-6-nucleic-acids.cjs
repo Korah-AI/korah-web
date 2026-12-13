@@ -1,3 +1,4 @@
+const {twistedDNA}=require('../biology-illustrations.cjs');
 const { text, math, label, arrow, rect, path } = require('../helpers.cjs');
 
 // 1.5 ended by asking about the other phosphorus molecule from 1.2: DNA, which
@@ -45,7 +46,7 @@ const rightP = LY.map(y => circle(950, y, 20)).join(' ');
 const rightS = LY.map(y => pent(870, y, 28)).join(' ');
 const rightB = LY.map(y => box(705, y - 22, 120, 44)).join(' ');
 const rightL = LY.map((y, i) => `M930 ${y} L898 ${y} M842 ${y} L825 ${y}` + (i > 0 ? ` M874 ${y - 28} L942 ${LY[i - 1] + 18}` : '')).join(' ');
-const hbonds = LY.map(y => [0, 1, 2, 3, 4].map(k => `M${503 + k * 40} ${y} L${523 + k * 40} ${y}`).join(' ')).join(' ');
+const hbonds = LY.flatMap((y,i)=>(i===0||i===3?[-6,6]:[-11,0,11]).map(dy=>[0,1,2,3,4,5,6].map(k=>`M${505+k*28} ${y+dy} h16`).join(' '))).join(' ');
 const pairLetters = Object.assign({}, ...PAIRS.flatMap(([a, b], i) => [
   { [`la${i}`]: label(435, LY[i] - 16, a, { anchor: 'middle', size: 26, color: 'green' }) },
   { [`ra${i}`]: label(765, LY[i] - 16, b, { anchor: 'middle', size: 26, color: 'green' }) },
@@ -87,11 +88,11 @@ module.exports = {
         [[sugars:22]]The sugar comes in two versions. DNA uses deoxyribose, which is where the D in DNA comes from. RNA uses ribose.
         [[pchk:14]]And there's the phosphate. That's why the duckweed couldn't copy its DNA without it.`,
       draw: {
-        ph: path(circle(300, 200, 40), { color: 'pink', width: 4 }),
+        ph: path(circle(300, 200, 40), { color: 'pink', fill:'pink', width: 4 }),
         phl: label(300, 270, 'phosphate', { anchor: 'middle', size: 26, color: 'pink' }),
-        su: path(pent(500, 205, 58), { color: 'blue', width: 4 }),
+        su: path(pent(500, 205, 58), { color: 'blue', fill:'blue', width: 4 }),
         sul: label(500, 285, 'five-carbon sugar', { anchor: 'middle', size: 26, color: 'blue' }),
-        ba: path(box(640, 160, 200, 90), { color: 'green', width: 4 }),
+        ba: path(box(640, 160, 200, 90), { color: 'green', fill:'green', width: 4 }),
         bal: label(740, 270, 'nitrogenous base', { anchor: 'middle', size: 26, color: 'green' }),
         links: path('M340 200 L444 200 M556 205 L640 205', { color: 'ink', width: 4 }),
         sugars: text(600, 360, 'DNA: deoxyribose. RNA: ribose.', { anchor: 'middle', size: 28, color: 'blue', w: 1000 }),
@@ -119,9 +120,9 @@ module.exports = {
         [[e5:14]]See that phosphate at the top? Here it's attached to carbon five of the sugar. That's the five prime end.
         [[e3:16]]At the bottom, the sugar has a free hydroxyl group, O H. That's the three prime end.`,
       draw: {
-        sp: path(strandP, { color: 'pink', width: 3 }),
-        ss: path(strandS, { color: 'blue', width: 3 }),
-        sb: path(strandB, { color: 'green', width: 3 }),
+        sp: path(strandP, { color: 'pink', fill:'pink', width: 3 }),
+        ss: path(strandS, { color: 'blue', fill:'blue', width: 3 }),
+        sb: path(strandB, { color: 'green', fill:'green', width: 3 }),
         ...Object.fromEntries(LETTERS.map((l, i) => [`sl${i}`, label(605, SY[i] - 16, l, { anchor: 'middle', size: 26, color: 'green' })])),
         slinks: path(strandLinks, { color: 'ink', width: 3 }),
         bb: label(760, 250, 'sugar-phosphate backbone', { size: 26, color: 'muted' }),
@@ -167,15 +168,15 @@ module.exports = {
         [[up:8]][[down:8]][[t5:8]][[b5:8]]We say the strands are antiparallel.
         ${mk(Object.keys(pairLetters), 14)}The bases point inward and pair up. A always pairs with T, and C always pairs with G.
         [[hb:16]]Each pair is held together by hydrogen bonds, the same kind of attraction we saw between water molecules.
-        [[helix:16]]In real DNA, the whole ladder twists into a spiral. That's the double helix.`,
+        [[rungs:13]][[strandone:13]][[strandtwo:14]][[over:14]][[helix:16]]In real DNA, the whole ladder twists into a spiral. That's the double helix.`,
       draw: {
-        lp: path(leftP, { color: 'pink', width: 3 }),
-        ls: path(leftS, { color: 'blue', width: 3 }),
-        lb: path(leftB, { color: 'green', width: 3 }),
+        lp: path(leftP, { color: 'pink', fill:'pink', width: 3 }),
+        ls: path(leftS, { color: 'blue', fill:'blue', width: 3 }),
+        lb: path(leftB, { color: 'green', fill:'green', width: 3 }),
         ll: path(leftL, { color: 'ink', width: 3 }),
-        rp: path(rightP, { color: 'pink', width: 3 }),
-        rs: path(rightS, { color: 'blue', width: 3 }),
-        rb: path(rightB, { color: 'green', width: 3 }),
+        rp: path(rightP, { color: 'pink', fill:'pink', width: 3 }),
+        rs: path(rightS, { color: 'blue', fill:'blue', width: 3 }),
+        rb: path(rightB, { color: 'green', fill:'green', width: 3 }),
         rl: path(rightL, { color: 'ink', width: 3 }),
         down: arrow(170, 120, 170, 430, { color: 'amber', width: 3 }),
         t5: label(170, 70, '5′', { anchor: 'middle', size: 30, color: 'amber' }),
@@ -183,6 +184,7 @@ module.exports = {
         b5: label(1030, 450, '5′', { anchor: 'middle', size: 30, color: 'amber' }),
         ...pairLetters,
         hb: path(hbonds, { color: 'amber', width: 3 }),
+        ...twistedDNA(),
         helix: label(600, 500, 'Antiparallel, paired by hydrogen bonds, twisted into a double helix', { anchor: 'middle', size: 26, color: 'blue' }),
       },
     },
