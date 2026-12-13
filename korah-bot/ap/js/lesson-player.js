@@ -50,6 +50,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   $('lpStage').hidden = false;
 
   const beats = lesson.beats;
+  const captionOnly = courseSlug === 'ap-biology' && beats.every(b => !b.audio?.url);
   const boardEl = $('lpBoard');
   await prepareBoard(boardEl,lesson);
   const sketch = boardEl.classList.contains('lb-sketch');
@@ -264,7 +265,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   }
   function narrate() {
     clockStart = performance.now() - t / rate;
-    if (!sound) return applyCc(true);
+    if (!sound || captionOnly) return applyCc(true);
     speaking = true;
     narrator.speak(cur.spoken, rate, ended, fallback, t / cur.dur, { beatId: beats[cur.i].id, part: cur.part });
   }
@@ -469,7 +470,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         stop();
         if (sound) {
           const clip = a.options[k].audio?.url;
-          narrator.speak('', rate, () => {}, () => {}, 0, { beatId: beat.id, option: k }, clip ? base + clip : null);
+          if (clip || !captionOnly) narrator.speak('', rate, () => {}, () => {}, 0, { beatId: beat.id, option: k }, clip ? base + clip : null);
         }
         addShow(() => {
           markRight();
@@ -668,7 +669,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   load(resumeAt);
   $('lpStartLabel').textContent = resumeAt > 0 ? `Resume at "${beats[resumeAt].title}"` : 'Start lesson';
   $('lpStartOver').hidden = resumeAt === 0;
-  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min · Tutor narration`;
+  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min · ${captionOnly?'Captions':'Tutor narration'}`;
   function begin() { $('lpStart').hidden = true; play(); }
   $('lpStartBtn').addEventListener('click', begin);
   $('lpStartOver').addEventListener('click', () => { $('lpStart').hidden = true; setFollow(true); load(0, 'main', true); });

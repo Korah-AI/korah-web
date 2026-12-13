@@ -73,7 +73,7 @@ async function main() {
   if (problems.length) throw new Error(problems.join('\n'));
   const index = JSON.parse(fs.readFileSync(path.join(DATA, course, 'lessons', 'index.json'), 'utf8'));
   if (slug && !index.lessons.some(l => l.slug === slug)) throw new Error('Unknown lesson');
-  const slugs = slug ? [slug] : index.lessons.map(l => l.slug);
+  const slugs = slug ? [slug] : args.includes('--batch') ? require('./recording-batch.json') : index.lessons.map(l => l.slug);
   let made = 0;
   for (const s of slugs) made += await voiceLesson(course, s, part, force, voice);
   compileCourse(course); // refreshes index.json (minutes, voiced) from the voiced files

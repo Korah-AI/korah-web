@@ -11,8 +11,12 @@ const read=f=>JSON.parse(fs.readFileSync(new URL(f,dir)));
 const pendingFile=new URL('./pending-biology.json',import.meta.url);
 const pending=JSON.parse(fs.readFileSync(pendingFile));
 const plain=line=>line.slice(line.lastIndexOf(']]')+2);
+// Freeze the authorized paid batch. New curriculum needs separate recording approval.
+const batch=JSON.parse(fs.readFileSync(new URL('./recording-batch.json',import.meta.url)));
+const includeNew=process.argv.includes('--include-new');
 const jobs=new Map();
 for(const {slug,topic} of read('index.json').lessons){
+ if(!includeNew && !batch.includes(slug))continue;
  const lesson=read(slug+'.json');
  for(const {from,to} of pending[slug]||[]){
    const beat=lesson.beats.find(b=>b.say.includes(plain(from)));
@@ -41,9 +45,9 @@ if(process.argv.includes('--package')){
  fs.writeFileSync(pendingFile,'{}\n');
  const run=(file,...args)=>execFileSync(process.execPath,[fileURLToPath(new URL(file,import.meta.url)),...args],
    {stdio:'inherit',env:{...process.env,KORAH_CACHE_ONLY:'1'}});
- run('voice.cjs','ap-biology','--force','--cached');
+ run('voice.cjs','ap-biology','--force','--cached',...(includeNew?[]:['--batch']));
  run('encouragement.mjs','--force','--cached');
- run('check-voice.mjs','--all-recorded');
+ run('check-voice.mjs',includeNew?'--all-recorded':'--batch');
  process.exit(0);
 }
 if(!process.argv.includes('--render'))process.exit();

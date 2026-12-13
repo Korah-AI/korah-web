@@ -7,7 +7,7 @@ const reaction = (a, b) => x => a + (b - a) * step(x) + 3.5 * Math.exp(-((x - 5)
 module.exports = {
   slug: '3-4-cellular-energy',
   unit: 3,
-  topic: '3.4',
+  topic: '3.3',
   title: 'Cellular energy',
   objectives: [
     { code: 'ENE-1.H', statement: 'Describe the role of energy in living organisms.' },

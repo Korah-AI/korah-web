@@ -65,9 +65,11 @@ globalThis.fetch = async (url, opts) => {
   assert.ok(criteria.length);
   return Response.json(event(JSON.stringify({ feedback:'Good.', hint:'Look again.', criteria })));
 };
+// One simulated student per lesson, keeping each within normal request limits.
+let student=0;
 async function call(body) {
   let result;
-  await handler({method:'POST', headers:{}, body:{course,slug,audio:true,...body}}, {
+  await handler({method:'POST', headers:{}, socket:{remoteAddress:'192.0.2.'+(student+1)}, body:{course,slug,audio:true,...body}}, {
     status(code) { assert.equal(code,200); return this; }, setHeader() {}, end() {},
     json(x) { result = x; }, write(line) { result = JSON.parse(line.slice(6)); },
   });
@@ -94,8 +96,10 @@ for (const url of ['audio/saved.mp3', 'audio/saved.mp3', 'data:audio/wav;base64,
 }
 assert.deepEqual([local,text,speech],[3,4,2]);
 const biology = 'ap/data/ap-biology/lessons/';
-let graded=0;
-for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons.filter(l=>l.unit===1)){
+let graded=0,asked=0;
+for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons){
+  asked++;
+  student=asked;
   const courseInfo={course:'ap-biology',slug:l.slug};
   const {beats}=JSON.parse(fs.readFileSync(biology+l.slug+'.json'));
   const reply=await call({...courseInfo,action:'ask',question:'Can you explain that diagram?',beatIndex:1});
@@ -108,11 +112,11 @@ for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons.filter(
     graded++;
   }
 }
-assert.deepEqual([text,speech],[11+graded,9+graded]);
+assert.deepEqual([text,speech],[4+asked+graded,2+asked+graded]);
 const builder = await scriptVoice(false,false);
 assert.match(builder.version,/^korah-web-[a-f0-9]{12}$/);
 assert.deepEqual(await builder.render('One. Two.'),wav);
-assert.deepEqual([text,speech],[11+graded,10+graded]);
+assert.deepEqual([text,speech],[4+asked+graded,3+asked+graded]);
 console.log('Script builder uses the same saved Gemini voice and delivery as replies.');
 process.env.KORAH_REPLY_ENGINE = 'local';
 const phrases = [];
@@ -130,5 +134,5 @@ for (const action of ['ask', 'grade_check']) {
   assert.equal(pcm.readUInt32LE(40),pcm.length-44);
   assert.deepEqual(phrases.splice(0),['Why does water stick together?', 'Think about hydrogen bonds.']);
 }
-console.log('AP Biology Unit 1 passed 7 spoken questions and',graded,'spoken open checks with mock Gemini.');
+console.log('AP Biology passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
 console.log('Passed: zero Gemini calls on scripts, hints, reveals and replay. One TTS per audible answer or grade. None when muted.');

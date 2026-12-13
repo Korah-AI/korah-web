@@ -2,7 +2,7 @@ import { handwriting } from './sketch-pen.js';
 import { createGuide } from './sketch-guide.js';
 
 export async function prepareBoard(root,lesson) {
-  const sketch = lesson.course === 'ap-biology' && lesson.unit === 1;
+  const sketch = lesson.course === 'ap-biology';
   root.classList.toggle('lb-sketch',sketch);
   await document.fonts.load('28px "Round Marker"').catch(()=>{});
 }
