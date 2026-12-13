@@ -70,7 +70,8 @@ module.exports = {
         [[sc:10]][[scl:10]]Duckweed takes in carbon dioxide from the air. Through photosynthesis, that carbon becomes part of a sugar.
         [[sn:10]][[snl:10]]Remember those nitrate ions washed in by the rain? They carry nitrogen.
         [[sp:6]][[spl:6]]Phosphate carries phosphorus, [[ss:6]][[ssl:6]]and sulfate carries sulfur.
-        [[duck:12]][[veins:12]][[waves:12]][[dl:12]][[in:12]]Duckweed takes all of these in. Atoms from its environment become the plant.`,
+        [[duck:12]][[veins:12]][[waves:12]][[dl:12]][[in:12]]Duckweed takes all of these in. Atoms from its environment become the plant.
+        [[>in]]That's a lot of names at once. [[>duck]]Pick one atom and trace it. Where did the carbon in [[>sc]]a new leaf come from? The carbon dioxide. [[>scl]]That's the kind of connection you're looking for.`,
       draw: {
         sw: math(120, 90, '\\mathrm{H_2O}', { size: 36, color: 'blue' }),
         swl: label(330, 96, 'water: H and O', { size: 26, color: 'muted' }),

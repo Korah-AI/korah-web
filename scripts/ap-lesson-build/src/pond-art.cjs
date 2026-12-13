@@ -32,7 +32,7 @@ const strider={
   glint:path('M693 198 l4 0 M698 239 l4 0 M678 224 q10 -4 20 -2',{highlight:true,width:5}),
   feelers:ink('M720 216 L766 192 L843 178 L895 147 M726 227 L783 231 L861 212 L918 224',3.6),
   stridername:label(924,50,'Water strider',{size:32,anchor:'middle',color:'ink',focus:true}),
-  namearrow:arrow(828,65,620,184,{color:'teal',width:3}),
+  namearrow:arrow(797,65,620,184,{color:'teal',width:3}),
   ripple:path(contact.map(([x,y])=>`M${x-74} ${y-4} q19 -19 121 -11 M${x+74} ${y+1} q-9 21 -129 12`).join(' '),{color:'blue',width:2.4}),
   foot:label(974,357,'Surface dimple',{color:'blue',anchor:'middle',size:27,focus:true}),
   footarrow:arrow(938,398,838,452,{color:'blue',width:3}),

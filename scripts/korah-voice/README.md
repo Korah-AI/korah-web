@@ -6,7 +6,7 @@ Korah runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/Re
 
 The scripted MP3 builder always uses the local model. It never calls Gemini. For the live site set GEMINI_API_KEY and KORAH_GEMINI_VOICE_ID in the **server** environment using the same Google project. The current values are stored in the ignored korah-bot/.env.local file. Restart the server after configuration. Avoid serving that file through a static development server. No local worker URL is needed in production when all scripts are packaged.
 
-With KORAH_GEMINI_VOICE_ID configured, the default for audible ask and grade_check replies is one Gemini speech call after the text response. The server adjusts pitch, speech level, tonal balance and existing pauses against the Unit 1 recordings. This is an approximation. The local reference stays private. Replays, muted replies and saved narration make no paid speech calls.
+With KORAH_GEMINI_VOICE_ID configured, the default for audible ask and grade_check replies is one Gemini speech call after the text response. The server adjusts pitch, speech level, tonal balance and existing pauses against the selected calculus recording. This is an approximation. The local reference stays private. Replays, muted replies and saved narration make no paid speech calls.
 
 KORAH_REPLY_ENGINE=local prefers the private worker and falls back to the stored web voice if configured. Without a voice ID, development uses the worker unless KORAH_REPLY_ENGINE=gemini is set. Script generation always uses the private worker.
 
@@ -64,3 +64,9 @@ Omit --cuda on CPU-only machines. Set KORAH_DEVICE=cpu to force CPU inference. T
 ## Optional remote worker hosting
 
 The Python model runs separately from the Vercel web functions. Serve the worker behind an authenticated HTTPS reverse proxy. Keep loopback binding for a proxy on the same host. For private network binding, set KORAH_BIND and KORAH_VOICE_TOKEN. Use a strong private token on both services. Configure KORAH_VOICE_URL with the worker's HTTPS origin and KORAH_VOICE_TOKEN in the web server environment. Do not put either in client JavaScript. Keep the model directory on persistent storage. Protect the student-facing synthesis route with your production access controls and usage limits before opening it to public traffic. The local worker and private weights are excluded from Git. Deploy published MP3s together with their compiled JSON.
+
+## Reusable Gemini tutor auditions
+
+Rowan, Eli, Miles, Theo and Reed each have a private record in .korah-voice/tutors. Keep those records outside the website. The comparison is voice-auditions/Tutors/Compare.html. Replay the saved examples without calling Gemini. To preview a named profile, set KORAH_PREVIEW_TUTOR in the local server environment before launching preview-live.mjs. For production, use the chosen record's id as KORAH_GEMINI_VOICE_ID in the same Gemini project. Never provision voices as part of serving a student request.
+
+Use a conversational indoor voice with clear, soft consonants. Connect words within each thought, allow a quiet natural breath between ideas and give the learner about half a second to absorb an observation. Leave more room after a question. Acknowledge the exact reasoning that worked. When a student is stuck, slow down, name one familiar starting point and give them one small next step. Avoid forced breathing, stage directions, generic praise and credit for incorrect answers.

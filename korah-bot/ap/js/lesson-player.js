@@ -9,6 +9,8 @@ import { createNarrator } from './lesson-voice.js';
 import { captions } from './lesson-captions.js';
 import { parseSay } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
+import { roundMarker } from './round-marker.js';
+import { acknowledgement } from './lesson-encouragement.js';
 import { getCourse, unitLabel } from './mcq-bank.js';
 
 const API = '/api/ap/lesson';
@@ -131,11 +133,12 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         n.title = div('lb-beat-title' + (beat.kind === 'check' ? ' is-check' : ''),
           `${beat.kind === 'check' ? icon('quiz') : `<span class="lb-beat-num">${i + 1}</span>`}<span>${beat.kind === 'check' ? 'Your turn' : esc(beat.title)}</span>`);
         n.title.dataset.beat = i;
+        if (beat.kind !== 'check') roundMarker(n.title.lastElementChild, i);
         place(n.title, tailBefore(i));
         n.section = board.newSection(n.title);
         n.tail = n.section.svg;
       }
-      n.main = board.addPart(n.section, beat.draw, beat.cues);
+      n.main = board.addPart(n.section, beat.draw, beat.cues, beat.kind === 'check');
       if (beat.kind === 'check') {
         n.answer = div('lb-answer');
         n.answer.dataset.beat = i;
@@ -387,7 +390,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     box.querySelector('.lp-act-next').onclick = () => { setFollow(true); i === beats.length - 1 ? finish() : load(i + 1, 'main', true); };
   }
 
-  function resolve(i, outcome, attempts, note, feedback = '', audioData) {
+  function resolve(i, outcome, attempts, note, feedback = '', audioData, praise) {
     const beat = beats[i];
     record(beat, outcome, attempts);
     const a = nodes[i].answer;
@@ -399,7 +402,12 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     doneActions(i);
     setFollow(true);
     load(i, 'reveal');
-    react(outcome==='understood' ? 'Celebrating' : 'Encouraging');
+    react(praise || outcome==='understood' ? 'Celebrating' : 'Encouraging');
+    if (sound && praise) {
+      pendingReveal = true;
+      narrator.speak('', rate, play, play, 0, {}, './data/encouragement/'+praise.key+'.mp3');
+      return;
+    }
     readReply(feedback, play, audioData);
   }
 
@@ -446,14 +454,17 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         attempts++;
         if (k === a.answerIndex) {
           markRight();
+          const praise=acknowledgement(courseSlug,lessonSlug,beat.id,attempts);
           resolve(i, attempts === 1 ? 'understood' : 'partial', attempts,
-            `${icon('check_circle', 'is-good')}<span>${attempts === 1 ? 'Correct.' : 'Correct on a second look.'}</span>`);
+            `${icon('check_circle', 'is-good')}<span>${esc(praise.text)}</span>`, '', null, praise);
           return;
         }
         btn.classList.add('is-wrong');
         react('Encouraging');
         btn.disabled = true;
-        fb.innerHTML = `${icon('lightbulb', 'is-warn')}<span>${renderRich(a.options[k].misconception)} Try another option.</span>`;
+        const nextStep=attempts===1 ? 'Take another look at the diagram and try again.' :
+          'You can try again, or choose “Show answer” and we’ll work through it together.';
+        fb.innerHTML = `${icon('lightbulb', 'is-warn')}<span>${renderRich(a.options[k].misconception)} ${nextStep}</span>`;
         fb.hidden = false;
         stop();
         if (sound) {
@@ -510,7 +521,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         const r = await fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'grade_check', audio: sound, course: courseSlug, slug: lessonSlug, beatId: beat.id, answer, boardPng: ink ? pad.toPng() : undefined }),
+          body: JSON.stringify({ action: 'grade_check', audio: sound, course: courseSlug, slug: lessonSlug, beatId: beat.id, retry: attempts>1, answer, boardPng: ink ? pad.toPng() : undefined }),
         });
         v = await r.json();
         if (!r.ok) throw new Error(v.error || 'Grader error');

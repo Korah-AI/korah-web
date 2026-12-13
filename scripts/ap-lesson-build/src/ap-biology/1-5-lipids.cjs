@@ -81,7 +81,8 @@ module.exports = {
         [[hc:12]][[carbons:14]][[hcl:12]]Now look at a chain of carbons with hydrogens all along it, like the tails in fats and waxes.
         [[ch:18]]Carbon and hydrogen share their electrons almost equally. That leaves very little charge separation. Overall, the chain is nonpolar.
         [[nob:16]]That means water can't form hydrogen bonds with it. Water molecules stay bonded to each other instead.
-        [[hp:14]]Molecules like this are called hydrophobic, water fearing. Lipids are typically nonpolar and hydrophobic.`,
+        [[hp:14]]Molecules like this are called hydrophobic, water fearing. Lipids are typically nonpolar and hydrophobic.
+        [[>hp]]If the word hydrophobic is throwing you off, [[>w]]think about oil in a glass of water. [[>hc]]The oil gathers into drops. [[>nob]]That's the behavior we're trying to explain.`,
       draw: {
         w: text(185, 60, 'Water: polar. O pulls electrons, so δ− and δ+', { size: 28, color: 'blue' }),
         carbons:path(circles(Array.from({length:17},(_,i)=>[225+i*30,191+(i%2)*18]),6),{color:'ink',fill:'ink',paint:'shell',width:2}),
@@ -93,7 +94,7 @@ module.exports = {
       },
     },
     {
-      id: 'fat', kind: 'teach', role: 'idea', title: 'Building a fat',
+      id: 'fat', kind: 'teach', role: 'idea', title: 'Building a fat', dx: -38,
       say: `[[gl:10]][[gll:10]]Let's build a fat molecule, a triglyceride. What do we need? One glycerol,
         ${mk(['fa1', 'fa2', 'fa3'], 12)}[[fal:12]]and three fatty acids. Each fatty acid has a hydrocarbon chain with a carboxyl group at one end.
         [[ester:13]][[how:16]]They're joined by the same reaction the duckweed used to build starch, dehydration synthesis.

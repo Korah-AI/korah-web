@@ -35,8 +35,8 @@ const matched = matchKorah(tone);
 assert.notEqual(matched,tone);
 assert.equal(matched.readUInt32LE(40),matched.length-44);
 assert.equal(matched.readUInt32LE(4),matched.length-8);
-assert.ok(matched.length>93000 && matched.length<99000);
-assert.ok(matched.subarray(68000,74000).every(v=>v===0));
+assert.ok(matched.length>105000 && matched.length<110000);
+assert.ok(matched.subarray(73000,86000).every(v=>v===0));
 let text = 0, speech = 0, local = 0;
 globalThis.fetch = async (url, opts) => {
   const payload = JSON.parse(opts.body);
@@ -125,4 +125,3 @@ for (const action of ['ask', 'grade_check']) {
 }
 console.log('AP Biology Unit 1 passed 7 spoken questions and',graded,'spoken open checks with mock Gemini.');
 console.log('Passed: zero Gemini calls on scripts, hints, reveals and replay. One TTS per audible answer or grade. None when muted.');
-

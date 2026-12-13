@@ -86,7 +86,8 @@ module.exports = {
         [[ba:10]][[bal:10]]and a nitrogenous base. Which part varies along the strand? The base. That's how the sequence carries information.
         [[links:10]]All three are covalently bonded together into one unit.
         [[sugars:22]]The sugar comes in two versions. DNA uses deoxyribose, which is where the D in DNA comes from. RNA uses ribose.
-        [[pchk:14]]And there's the phosphate. That's why the duckweed couldn't copy its DNA without it.`,
+        [[pchk:14]]And there's the phosphate. That's why the duckweed couldn't copy its DNA without it.
+        [[>su]]Let's take that one piece at a time. [[>sul]]Can you find the sugar? Now look for what's attached to it. [[>ph]]A phosphate and a base. [[>ba]]That's one complete nucleotide.`,
       draw: {
         ph: path(circle(300, 200, 40), { color: 'pink', fill:'pink', width: 4 }),
         phl: label(300, 270, 'phosphate', { anchor: 'middle', size: 26, color: 'pink' }),
@@ -100,7 +101,7 @@ module.exports = {
       },
     },
     {
-      id: 'bases', kind: 'teach', role: 'idea', title: 'Five bases, two alphabets', dx: 60,
+      id: 'bases', kind: 'teach', role: 'idea', title: 'Five bases, two alphabets', dx: 125,
       say: `[[b0:12]]There are five nitrogenous bases to know. Adenine, thymine, guanine, cytosine, and uracil.
         [[b1:14]]DNA uses A, T, G and C. Those are the four letters in the duckweed's DNA.
         [[b2:14]]RNA uses A, U, G and C. Uracil takes the place of thymine.

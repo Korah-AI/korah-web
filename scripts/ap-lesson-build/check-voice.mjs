@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parseSay, LESSON_COURSES } from '../../korah-bot/ap/js/lesson-format.js';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
+import { acknowledgement } from '../../korah-bot/ap/js/lesson-encouragement.js';
 import handler from '../../korah-bot/api/ap/lesson.js';
 import { choiceSpeech, spokenText } from '../../korah-bot/ap/js/lesson-speech.js';
 import { alignSpeech } from './align-speech.cjs';
@@ -36,6 +37,13 @@ for (const course of LESSON_COURSES) {
     const lesson = JSON.parse(fs.readFileSync(dir + file));
     const checkUnit = process.argv.includes('--unit-1') && course==='ap-biology' && lesson.unit===1;
     for (const beat of lesson.beats) {
+      if (checkUnit && beat.answer?.mode==='choice') {
+        for (const attempt of [1,2]) {
+          const {key,text}=acknowledgement(course,lesson.slug,beat.id,attempt);
+          assert.equal(key,attempt===1?beat.id:'retry');
+          assert.ok(text && fs.statSync('ap/data/encouragement/'+key+'.mp3').size>1000);
+        }
+      }
       for (const option of beat.answer?.options || []) {
         verifyClip(dir, option.audio);
         if (checkUnit && option.misconception) verifyUnitClip(option.audio,choiceSpeech(option));

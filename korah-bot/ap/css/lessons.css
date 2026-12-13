@@ -49,7 +49,7 @@
 .lp-board[data-tool="text"] .lb-ink { cursor: text; }
 .lp-board[data-tool="eraser"] .lb-ink { cursor: cell; }
 .lb-ink .lb-ink-line { stroke-width: 3.5; }
-.lb-ink-text { fill: var(--tone-orange); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 22px; font-weight: 600; }
+.lb-ink-text { fill: var(--tone-orange); font-family: 'Round Marker'; font-size: 22px; font-weight: 600; }
 .lb-ink-input {
   position: absolute; z-index: 4; min-width: 12rem; padding: .25rem .5rem; border-radius: .375rem;
   border: 1px solid var(--tone-orange); background: var(--sf2); color: var(--tone-orange); font: inherit; font-size: 1rem; font-weight: 600;
@@ -78,7 +78,7 @@
   --lb-gutter: 3%;
   position: relative;
 }
-.lb-section { display: block; width: 100%; height: auto; overflow: visible; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.lb-section { display: block; width: 100%; height: auto; overflow: visible; font-family: 'Round Marker'; }
 .lb-tick { fill: var(--tx2); font-size: 22px; font-weight: 500; }
 .lb-axis-label { fill: var(--tx2); font-size: 24px; font-style: italic; font-weight: 600; }
 .lb-fo { overflow: visible; }
@@ -336,6 +336,9 @@
 .lc-bar i { display: block; height: 100%; background: var(--acc-fill); }
 .lc-state { font-size: .8125rem; font-weight: 700; color: var(--tx2); white-space: nowrap; }
 .lc-state.is-finished { color: var(--tone-green); }
+.lc-state.is-finished, .lp-rail-pct, .lb-finish h2, .lb-finish-stats {
+  font-family:'Round Marker';
+}
 .lc-empty { padding: 2rem; border-radius: 1rem; background: var(--sf); border: 1px solid var(--bd); color: var(--tx2); text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -361,15 +364,15 @@
 }
 
 /* Biology Unit 1 • dotted paper and room for the guide on either side. */
-@font-face { font-family: KorahPen; src: url("../sketch/pen.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: 'Round Marker'; src: url("../sketch/round-marker.woff2") format("woff2"); font-display: swap; }
 .lp-board.lb-sketch {
   --lb-paper:#fffdf7; --lb-ink:#25334c; --lb-muted:#49586c; --lb-blue:#195ca5;
   --lb-red:#b33434; --lb-green:#18724c; --lb-teal:#087861; --lb-amber:#945515; --lb-pink:#9b3164;
   background:radial-gradient(#e8e4da 1px,transparent 1.2px) 0 0 / 20px 20px,var(--lb-paper);
 }
-.lb-sketch .lb-section { width:86%; align-self:center; font-family:KorahPen, sans-serif; }
+.lb-sketch .lb-section { width:86%; align-self:center; font-family:'Round Marker'; }
 .lb-sketch .lb-html { font-weight:400; }
-.lb-sketch .lb-beat-title { color:var(--lb-ink); font: 1.36rem/1.3 KorahPen,sans-serif; border-color:#c5cdc6; }
+.lb-sketch .lb-beat-title { color:var(--lb-ink); font: 1.36rem/1.3 'Round Marker'; border-color:#c5cdc6; }
 .lb-sketch .lb-beat-title.is-current { color:var(--lb-teal); }
 .lb-sketch .lb-beat-num { font:600 .8rem system-ui; background:#dcefe7; color:#165e51; }
 .lb-sketch .lb-beat-title.is-current .lb-beat-num { background:#087861; color:white; }
@@ -411,3 +414,29 @@
 .lb-zoom > button { margin:.65rem 1rem; padding:.5rem .9rem; border-radius:12px; background:#6634b7; color:white; font:600 15px system-ui; cursor:pointer; border:0 }
 .lb-zoom > .lp-board.lb-sketch { min-height:0; max-height:76dvh; display:block; padding:0; overflow:auto; overscroll-behavior:contain }
 .lb-zoom .lb-sketch > .lb-section {width:max(100%,1040px);max-width:none}
+.lb-marker { position:relative; display:inline-flex; flex-wrap:wrap; gap:0 .32em; min-width:0; font-size:clamp(1rem,1.42vw,1.34rem); }
+.lb-marker > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.lb-marker > svg { max-width:100%; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion:no-preference) {
+  .lb-marker path { stroke-dasharray:1 1; animation:marker-write .16s ease-out backwards; }
+  @keyframes marker-write { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+}
+
+/* Printed assessment UI stays light even inside dark application chrome. */
+.lb-beat-title.is-check, .lb-section .lb-html.lb-prompt,
+.lp-board > :is(.lb-answer,.lp-check-actions,.lb-note,.lb-finish) {
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+.lb-section .lb-html.lb-prompt { font-weight:600; }
+.lb-sketch .lb-beat-title.is-check { font-size:1rem; font-weight:600; }
+.lp-board > :is(.lb-answer,.lp-check-actions) {
+  color-scheme:light;
+  --sf:#fffefa; --sf2:#fff; --bd:#d9d4e1; --cu:#f4effc;
+  --tx:#282137; --tx2:#494358; --tx3:#645e70;
+  --tone-green:#12653f; --tone-amber:#86520b; --tone-red:#ac2944;
+  --fill-green:#13824e; --fill-red:#b72e46; --acc:#6934b9;
+  background:var(--sf); color:var(--tx); padding:1rem; border-radius:.8rem;
+}
+.lp-board .lb-answer .lp-option.is-right { background:#effbf3; }
+.lp-board .lb-answer .lp-option.is-wrong { background:#fff3f4; opacity:1; }
+.lp-board .lb-answer.is-done .lp-option:not(.is-right):not(.is-wrong) { opacity:1; color:var(--tx3); }

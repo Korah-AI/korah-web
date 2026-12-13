@@ -1,4 +1,4 @@
-// Match the web voice to the seven Unit 1 opening clips. Work on PCM only.
+// Match the web voice to the selected calculus recording. Work on PCM only.
 // Unsupported WAV encodings pass through without being reinterpreted.
 export function matchKorah(wav) {
   if (wav.length < 24044 || wav.toString('ascii',12,16)!=='fmt ' ||
@@ -27,8 +27,8 @@ export function matchKorah(wav) {
     if(lag) pitches.push(24000/lag);
   }
   pitches.sort((a,b)=>a-b);
-  const median=pitches.length>=6?pitches[Math.floor(pitches.length/2)]:118;
-  const rate=Math.min(1.045,Math.max(.98,118/median));
+  const median=pitches.length>=6?pitches[Math.floor(pitches.length/2)]:102;
+  const rate=Math.min(1,Math.max(.965,102/median));
 
   // Gentle broad EQ. Keep the consonants clear and leave quiet inhalations intact.
   function bell(hz,q,db) {
@@ -43,9 +43,9 @@ export function matchKorah(wav) {
       x[i]=y;
     }
   }
-  bell(135,.8,-1.6);
-  bell(1050,.9,.8);
-  bell(7600,.65,-3.5);
+  bell(135,.8,2.4);
+  bell(850,.8,-1.1);
+  bell(6800,.75,1.25);
 
   // Extend only existing phrase breaks, never cut or replace a breath.
   const gaps=new Map();
@@ -54,10 +54,10 @@ export function matchKorah(wav) {
     let power=0;
     for(let j=i;j<i+240;j++) power+=x[j]**2;
     if(power<.004) { quiet+=240; continue; }
-    if(quiet>=4320 && quiet<10080 && i-quiet-last>28800) {
+    if(quiet>=3120 && quiet<12000 && i-quiet-last>30000) {
       let at=i-quiet+240;
       for(let j=at+1;j<i-240;j++) if(Math.abs(x[j])<Math.abs(x[at])) at=j;
-      if(Math.abs(x[at])<.0005) gaps.set(Math.round(at/rate),Math.min(2400,Math.round(10080-quiet/rate)));
+      if(Math.abs(x[at])<.0005) gaps.set(Math.round(at/rate),Math.max(0,Math.min(4800,Math.round(12000-quiet/rate))));
       last=i;
     }
     quiet=0;
@@ -79,7 +79,7 @@ export function matchKorah(wav) {
   }
   if(!count) return wav;
   for(const sample of out) peak=Math.max(peak,Math.abs(sample));
-  const gain=Math.min(1.25,.114/Math.sqrt(sum/count),.93/peak);
+  const gain=Math.min(1.25,.101/Math.sqrt(sum/count),.93/peak);
   const result=Buffer.alloc(44+out.length*2);
   wav.copy(result,0,0,44);
   result.writeUInt32LE(result.length-8,4);

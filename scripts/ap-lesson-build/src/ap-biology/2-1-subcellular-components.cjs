@@ -39,7 +39,7 @@ module.exports = {
       },
     },
     {
-      id: 'endomembrane', kind: 'teach', role: 'idea', title: 'The endomembrane route',
+      id: 'endomembrane', kind: 'teach', role: 'idea', title: 'The endomembrane route', dx: 50,
       say: `[[nuc2:10]][[nl:10]]The insulin gene in the nucleus is copied into a message that heads out to a ribosome.
         [[rer:16]][[rl:16]]The ribosome sits on the rough ER, and feeds the new protein straight inside it, where it folds.
         [[a1:8]][[v1:8]][[vl:8]]A piece of ER buds off as a vesicle, a small membrane bubble carrying the protein.

@@ -92,7 +92,8 @@ module.exports = {
       say: `${m1.mk(16)}Here's one water molecule. Oxygen sits in the middle, joined to two hydrogens by covalent bonds, which means the atoms share electrons.
         [[e1:18]]But they don't share them equally. Oxygen is more electronegative, so it pulls those shared electrons in closer to itself.
         [[dm:12]]That leaves the oxygen end slightly negative, [[dp1:6]][[dp2:6]]and each hydrogen slightly positive.
-        [[e2:29]]We call bonds like these polar covalent bonds. And because the molecule is bent, the two bond dipoles don't cancel. Water is electrically neutral overall, but it has a positive end and a negative end. That's polarity.`,
+        [[e2:29]]We call bonds like these polar covalent bonds. And because the molecule is bent, the two bond dipoles don't cancel. Water is electrically neutral overall, but it has a positive end and a negative end. That's polarity.
+        [[>w1-o]]If that feels odd, try this. Put a finger on [[>dm]]the oxygen. That's the slightly negative end. [[>e2]]Now look at the whole molecule. Still neutral. Those two ideas fit together.`,
       draw: {
         ...m1.els,
         e1: text(720, 90, 'Oxygen pulls shared electrons closer', { focus:true, size: 26, w: 440 }),

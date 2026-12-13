@@ -8,6 +8,15 @@ import handler from '../../korah-bot/api/ap/lesson.js';
 
 process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
 if (existsSync('.env.local')) process.loadEnvFile('.env.local');
+const tutor = process.env.KORAH_PREVIEW_TUTOR;
+if (tutor) {
+  if (!['Rowan','Eli','Miles','Theo','Reed'].includes(tutor)) throw Error('Unknown tutor');
+  const { readFile } = await import('node:fs/promises');
+  const { id } = JSON.parse(await readFile('../.korah-voice/tutors/'+tutor+'.json','utf8'));
+  if (!/^voice_[a-zA-Z0-9_-]+$/.test(id)) throw Error('Missing saved voice');
+  process.env.KORAH_GEMINI_VOICE_ID = id;
+  process.env.KORAH_REPLY_ENGINE = 'gemini';
+}
 const host = '127.0.0.1:8093';
 const origin = 'http://' + host;
 const types = {html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',

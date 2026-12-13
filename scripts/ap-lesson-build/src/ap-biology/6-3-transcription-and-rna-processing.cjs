@@ -105,7 +105,7 @@ module.exports = {
       },
     },
     {
-      id: 'stages', kind: 'teach', role: 'idea', title: 'Starting and stopping', dx: 130,
+      id: 'stages', kind: 'teach', role: 'idea', title: 'Starting and stopping', dx: 205,
       say: `[[s0:16]]Transcription starts at a promoter, a DNA sequence just before the gene where RNA polymerase binds.
         [[s1:16]]In eukaryotes, proteins called transcription factors help the polymerase bind there.
         [[s2:16]]The polymerase then unwinds the DNA and adds RNA nucleotides one at a time. That is elongation.

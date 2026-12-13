@@ -47,7 +47,7 @@ Experimental data in 1.2 is labelled on the board as "Illustrative data, not a r
 
 ## Status
 
-All seven Unit 1 lessons are compiled and voiced. They contain 98 teaching segments, 20 multiple-choice checks and 8 written checks. The 186 local Korah recordings cover the teaching segments, 28 explanations and 60 hints.
+All seven Unit 1 lessons are compiled and voiced. They contain 98 teaching segments, 20 multiple-choice checks and 8 written checks. The 186 local Korah recordings cover the teaching segments, 28 explanations and 60 hints. A separate set of 20 specific acknowledgements and a retry clip plays only after a correct choice. Regenerate with node encouragement.mjs --force after editing lesson-encouragement.js.
 
 The sketchbook uses pond-art.cjs and biology-illustrations.cjs for diagrams, sketch-pen.js for lettering and sketch-guide.js with korah-motion.js for 12 animated poses. Select a diagram to pause and enlarge it. Top captions use lesson-captions.js to group 4–9 words at a time. Word timing is estimated from recording duration and pauses.
 
@@ -58,7 +58,7 @@ The app uses Gemini for student questions and written grading with optional spok
 Run from scripts/ap-lesson-build.
 
 - `node check-layout.cjs` checks layout across 15 lessons.
-- `node check-voice.mjs --unit-1` checks the recordings and 1,044 caption phrases.
+- `node check-voice.mjs --unit-1` checks the recordings and 1,074 caption phrases.
 - `node check-gemini-routing.mjs` uses simulated replies for questions and grading. Live Gemini responses remain unverified.
 - Browser walkthroughs covered all 28 checks.
 

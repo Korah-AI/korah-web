@@ -64,7 +64,8 @@ module.exports = {
         [[br:6]][[cx:6]][[cxl:6]]On the other side is a carboxyl group, C O O H.
         [[bu:6]][[h:6]]There's a single hydrogen on top.
         [[bd:12]][[rg:12]][[rgl:12]]And at the bottom is the R group. That's the only part that changes from one amino acid to the next.
-        [[twenty:14]]Cells use about twenty different amino acids, which means twenty different R groups.`,
+        [[twenty:14]]Cells use about twenty different amino acids, which means twenty different R groups.
+        [[>twenty]]You can leave the twenty names for later. [[>rg]]For now, cover up the R group. [[>c]]See how the rest stays the same? [[>rgl]]That's the pattern that matters here.`,
       draw: {
         c: label(600, 228, 'C', { anchor: 'middle', size: 44 }),
         bl: line(570, 254, 480, 254, { width: 4 }),

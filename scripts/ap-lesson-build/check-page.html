@@ -117,7 +117,7 @@ async function checkLesson(course, slug) {
     const where = `${slug} #${i + 1} ${beat.id}`;
     const add = (sec, part, w) => {
       checkTiming(w, part, known);
-      const handle=board.addPart(sec.s, part.draw, part.cues);
+      const handle=board.addPart(sec.s, part.draw, part.cues, part.kind==='check');
       if (sketch) {
         const {durationMs,wordStartsMs}=part.audio;
         for (const f of [.2,.4,.6,.8,1]) {

@@ -31,8 +31,8 @@ async function post(resource, key, body, timeout) {
 }
 
 // Only the explicit setup command calls this. Never create voices on page load.
-export function designVoice(key) {
-  return post('/voices', key, { store: true, voice: profile }, 90000);
+export function designVoice(key, voice = profile) {
+  return post('/voices', key, { store: true, voice }, 90000);
 }
 
 export function validateAudio(data) {
@@ -44,15 +44,12 @@ export function validateAudio(data) {
 }
 
 const delivery = [
-  'Speak plainly, like a patient teacher working through a problem beside one student.',
-  'Use a warm, relaxed mid-low register centered near 118 Hz. Let the pitch move naturally with the idea.',
-  'Start softly, articulate clearly and keep a smooth, fully voiced tone. Avoid pushing down into vocal fry.',
-  'Keep the same soft, clear, close-mic American male voice throughout. Let statements settle gently downward.',
-  'Speak in connected phrases. Ease into a new term, then give the student a moment to absorb it.',
-  'Allow a quiet natural intake of breath at a change of thought. Avoid exaggerated inhales or breathy speech.',
-  'Leave a short beat between ideas and about half a second after a question or before a hint.',
-  'Say numbers clearly in the rhythm of the sentence.',
-  'Keep your tone sincere and matter-of-fact, with no playful lilt, pointed stress or drawn-out words.',
+  'You are sitting next to one student, working something out together. Speak in a calm, warm American male voice.',
+  'Stay in a comfortable low register near 102 Hz, with a soft onset and clear consonants. Let your voice rise a little when you wonder aloud.',
+  'Connect the words within a thought. Give the student a brief moment to picture each step before moving on.',
+  'Pause about half a second between observations, a little longer after a question. Allow a quiet natural intake of breath when changing ideas.',
+  'Land softly on the last word. Keep the delivery understated and unhurried, with no presenter rhythm or theatrical sighs.',
+  'When the student gets it right, let a small smile come through as you name what they understood. If they are stuck, slow down for the first concrete step and give them time to think.',
 ].join(' ');
 
 // Preserve the model's own breaths. Add room between complete thoughts only.
@@ -116,4 +113,3 @@ export async function replyAudio(body, result, key) {
     return { audio: null };
   }
 }
-

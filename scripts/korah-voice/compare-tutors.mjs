@@ -1,0 +1,13 @@
+// Assemble a private, self-contained comparison with no credentials or network calls.
+import fs from 'node:fs';
+const folder=new URL('../../voice-auditions/Tutors/',import.meta.url);
+const styles=['Quiet baritone','Conversational and light','Deep and measured','Bright and curious','Warm storyteller'];
+const tracks=fs.readdirSync(folder).filter(f=>/^0[1-5]-\w+\.wav$/.test(f)).sort();
+if(tracks.length!==5) throw Error('Five WAVs required');
+const cards=tracks.map((file,i)=>`<article><span>0${i+1}</span><div><strong>${file.slice(3,-4)}</strong><small>${styles[i]}</small></div><audio aria-label="${file.slice(3,-4)}" controls preload="metadata" src="data:audio/wav;base64,${fs.readFileSync(new URL(file,folder)).toString('base64')}"></audio></article>`).join('');
+fs.writeFileSync(new URL('Compare.html',folder),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Korah · Five tutor voices</title>
+<style>*{box-sizing:border-box}body{background:radial-gradient(#ded8ee 1px,transparent 1px) 0 0 /20px 20px,#faf8ff;color:#292045;font:16px/1.45 system-ui;margin:0}main{max-width:850px;margin:4vh auto;padding:20px}header{letter-spacing:2px;font-weight:700;font-size:13px;color:#6639c3}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.3px;line-height:1.1;margin:14px 0}p{max-width:650px}article{display:grid;align-items:center;grid-template-columns:44px 1fr minmax(270px,55%);gap:14px;background:white;border-radius:18px;padding:16px;margin:12px 0;border:1px solid #e7e0f6}article.active{border-color:#753ed1;box-shadow:0 3px 14px #6336aa13}span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f1ebff;color:#6435b5;font-weight:700}strong{font-size:19px}small{display:block;color:#685c7c}audio{width:100%;height:42px}blockquote{margin:24px 0 0;border-left:3px solid #7740d5;padding:0 18px;color:#53436b}@media(max-width:620px){article{grid-template-columns:44px 1fr}audio{grid-column:1/-1}}</style>
+<main><header>KORAH &nbsp; / &nbsp; AP BIOLOGY</header><h1>Five tutor voices</h1><p>Each tutor responds to the same student. Listen for the change from reassurance to a hint, then the pause before the question.</p>${cards}
+<blockquote>Yes, you spotted the difference. The dotted line connects two separate water molecules. If the two bonds still look alike, try this. Start at the hydrogen and follow the line. Does it lead to an oxygen in the same molecule, or a different one?</blockquote></main>
+<script>const players=[...document.querySelectorAll('audio')];for(const player of players)player.onplay=()=>{for(const other of players){if(other!==player)other.pause();other.parentNode.classList.toggle('active',other===player)}};</script></html>`);
+

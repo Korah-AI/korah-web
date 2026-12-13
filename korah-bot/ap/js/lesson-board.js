@@ -4,7 +4,7 @@ import { createGuide } from './sketch-guide.js';
 export async function prepareBoard(root,lesson) {
   const sketch = lesson.course === 'ap-biology' && lesson.unit === 1;
   root.classList.toggle('lb-sketch',sketch);
-  if (sketch) await document.fonts.load('28px KorahPen').catch(()=>{});
+  await document.fonts.load('28px "Round Marker"').catch(()=>{});
 }
 
 // The lesson board: one continuous surface that grows downward. Each beat
@@ -53,7 +53,7 @@ function arrowHead(x1, y1, x2, y2, color, g) {
 }
 
 // Builds one element. Returns { g, set(p) } where set draws it to progress p in [0, 1].
-function build(e, layer) {
+function build(e, layer, question) {
   const g = el('g', { class: 'lb-el' }, layer);
   const sketch = !!layer.closest('.lb-sketch');
   let writing, arrowTip;
@@ -141,11 +141,15 @@ function build(e, layer) {
           html.style.setProperty('--c',ink[e.color] || colorVar(e.color));
         }
         if (/^[OH]$/.test(e.text)) html.style.setProperty('--c','var(--lb-ink)');
-        if(e.type!=='formula') writing=handwriting(html,g,e);
-        if(!writing) {
-          inner.style.display='inline-block';
-          html=inner;
-        }
+      }
+      if(question && e.type!=='formula') {
+        html.classList.add('lb-prompt');
+        const ratio=(width-6)*g.getScreenCTM().a/inner.getBoundingClientRect().width;
+        if(ratio<1) html.style.fontSize=parseFloat(html.style.fontSize)*ratio+'px';
+      } else if(e.type!=='formula') writing=handwriting(html,g,e);
+      if(sketch && !writing) {
+        inner.style.display='inline-block';
+        html=inner;
       }
       // Size the box to its content so the section is only as tall as it needs to be.
       fo.setAttribute('height', Math.ceil(fo.firstChild.offsetHeight || (e.size || 30) * 1.6) + 8);
@@ -260,9 +264,9 @@ export function createBoard(root, pause) {
   }
 
   // Adds one beat part's elements to a section, undrawn. Returns its playback handle.
-  function addPart(section, draws, partCues) {
+  function addPart(section, draws, partCues, question=false) {
     const items = draws.map(d => {
-      const b = build(d.el, section.layer);
+      const b = build(d.el, section.layer, question);
       section.items.set(d.id, b);
       all.set(d.id, { b, section });
       return { d, b, started: false };
@@ -316,6 +320,9 @@ export function createBoard(root, pause) {
           const hit = section.items.has(c.point) ? { b: section.items.get(c.point), section } : all.get(c.point);
           if (!hit) return;
           const bb = hit.b.g.getBBox(), pad = 12;
+          if (guide && !reduceMotion()) guide.point(hit.section, hit.b.edge || {
+            x:bb.x, y:bb.y+bb.height/2, w:bb.width
+          });
           const ring = el('rect', { x: bb.x - pad, y: bb.y - pad, width: bb.width + pad * 2, height: bb.height + pad * 2, rx: 14, class: 'lb-cue' }, hit.section.cueLayer);
           setTimeout(() => ring.remove(), 1800);
           onDraw?.(hit.b.g);

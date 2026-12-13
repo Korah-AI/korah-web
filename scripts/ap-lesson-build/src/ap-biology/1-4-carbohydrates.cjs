@@ -78,7 +78,8 @@ module.exports = {
         [[gf:16]]Its formula is {C six H twelve O six|$\\mathrm{C_6H_{12}O_6}$}. See those three elements? Carbon, hydrogen and oxygen.
         [[others:12]]Fructose, the sugar in fruit, is another monosaccharide.
         [[poly:8]][[polyl:8]]Link many monosaccharides with covalent bonds, and you get a polysaccharide, a complex carbohydrate.
-        [[what:18]]Starch, glycogen and cellulose are all polysaccharides made of glucose. What makes them different is how the chain is put together.`,
+        [[what:18]]Starch, glycogen and cellulose are all polysaccharides made of glucose. What makes them different is how the chain is put together.
+        [[>gl]]You don't have to memorize three structures right now. [[>poly]]Look for one difference. Does the chain branch, [[>what]]or does it run straight?`,
       draw: {
         g: path(chainPath([[200, 120]], [], 40), { color: 'green', fill:'green', width: 4 }),
         gl: label(270, 100, 'glucose: a monosaccharide', { size: 28, color: 'green' }),

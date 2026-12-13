@@ -53,7 +53,8 @@ module.exports = {
         [[t2:10]]Amino acids are the monomers that build proteins.
         [[t3:12]]And nucleotides are the monomers that build nucleic acids, DNA and RNA.
         [[t4:22]]Fats are built with the same kind of reaction you're about to see, from glycerol and fatty acids, but they aren't long repeating chains.
-        [[t5:12]]Big molecules like these are called macromolecules. Macro just means large.`,
+        [[t5:12]]Big molecules like these are called macromolecules. Macro just means large.
+        [[>t0]]If monomer and polymer keep getting mixed up, picture one bead. [[>t1]]That's your monomer. [[>t2]]Thread a whole string of them together, and [[>t3]]you've got a model of a polymer.`,
       draw: {
         t0: text(170, 60, 'monomer: one unit     polymer: a chain of them', { size: 30, weight: 700, color: 'blue' }),
         t1: text(190, 150, 'glucose → starch, cellulose, glycogen', { size: 28, color: 'green' }),
