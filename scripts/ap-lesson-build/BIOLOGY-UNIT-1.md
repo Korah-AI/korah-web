@@ -57,13 +57,12 @@ The app uses Gemini for student questions and written grading with optional spok
 
 Run from scripts/ap-lesson-build.
 
-- `node check-layout.cjs` checks layout across 15 lessons.
-- `node check-voice.mjs --unit-1` checks the recordings and 1,074 caption phrases.
+- `node check-layout.cjs` checks layout across 10 lessons.
+- `node check-voice.mjs --unit-1` checks the recordings and the timed caption phrases.
 - `node check-gemini-routing.mjs` uses simulated replies for questions and grading. Live Gemini responses remain unverified.
 - Browser walkthroughs covered all 28 checks.
 
 ## Known issues and remaining work
 
 - Lessons `2-1-subcellular-components`, `3-4-cellular-energy` and `6-3-transcription-and-rna-processing` use pre-2025 codes (SYI-1.D, ENE-1.H, IST-1.N) and old topic numbering. Check them against this CED before linking them from Unit 1.
-- AP Calculus AB lessons have not been checked against the current Calculus CED.
 - Units 2–8 are not written yet.

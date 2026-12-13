@@ -26,7 +26,19 @@ async function post(resource, key, body, timeout) {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error('Gemini voice service returned HTTP ' + res.status);
+  if (!res.ok) {
+    const error = new Error('Gemini voice service returned HTTP ' + res.status);
+    if (res.status===429) {
+      const failure=(await res.json().catch(()=>null))?.error;
+      const info=failure?.details || [];
+      error.quotaType=/per day|daily/i.test(failure?.message)?'daily':
+        /per minute|rate limit/i.test(failure?.message)?'minute':
+        /billing|credit|spend/i.test(failure?.message)?'billing':'capacity';
+      error.retryDelay=info.find(d=>d.retryDelay)?.retryDelay;
+      error.quota=info.flatMap(d=>d.violations || []).map(v=>v.quotaId).filter(Boolean).join(',');
+    }
+    throw error;
+  }
   return res.json();
 }
 
@@ -35,8 +47,8 @@ export function designVoice(key, voice = profile) {
   return post('/voices', key, { store: true, voice }, 90000);
 }
 
-export function validateAudio(data) {
-  if (typeof data !== 'string' || data.length > 3600000) throw new Error('Missing or oversized audio');
+export function validateAudio(data, limit=3600000) {
+  if (typeof data !== 'string' || data.length > limit) throw new Error('Missing or oversized audio');
   const wav = Buffer.from(data, 'base64');
   if (wav.length <= 44 || wav.toString('ascii', 0, 4) !== 'RIFF' ||
       wav.toString('ascii', 8, 12) !== 'WAVE') throw new Error('Invalid WAV');
@@ -81,8 +93,24 @@ async function lessonVoice(text) {
   return { audio: audio.toString('base64') };
 }
 
-// Only call with text produced by a successful question or open-check response.
-// Each eligible interaction gets at most one speech request. Never retry paid calls.
+// Shared by the explicit MP3 builder and the two eligible live reply actions.
+// Never invoke this from the playback or missing-clip endpoint.
+export async function synthesizeKorah(text, key, voice, scripted=false) {
+  if (!voice || !key || !text.trim() || text.length > 1150) throw Error('Invalid Korah speech request');
+  const interaction = await post('/interactions', key, {
+    model, store: false,
+    input: [{ type: 'user_input', content: [{
+      type: 'text', text,
+      annotations: [{ type: 'speech_metadata', style: delivery }],
+    }] }],
+    response_format: { type: 'audio' },
+    generation_config: { speech_config: [{ voice }] },
+  }, 90000);
+  const audio = interaction.steps?.filter(step => step.type === 'model_output')
+    .flatMap(step => step.content || []).findLast(c => c.type === 'audio') || interaction.output_audio;
+  return matchKorah(validateAudio(audio?.data,scripted?9600000:3600000),scripted?7200000:2700000);
+}
+
 export async function replyAudio(body, result, key) {
   const voice = process.env.KORAH_GEMINI_VOICE_ID;
   if (body.audio !== true || !['ask', 'grade_check'].includes(body.action)) return {};
@@ -96,18 +124,7 @@ export async function replyAudio(body, result, key) {
   }
   if (!voice) return { audio: null };
   try {
-    const interaction = await post('/interactions', key, {
-      model, store: false,
-      input: [{ type: 'user_input', content: [{
-        type: 'text', text,
-        annotations: [{ type: 'speech_metadata', style: delivery }],
-      }] }],
-      response_format: { type: 'audio' },
-      generation_config: { speech_config: [{ voice }] },
-    }, 45000);
-    const audio = interaction.steps?.filter(step => step.type === 'model_output')
-      .flatMap(step => step.content || []).findLast(c => c.type === 'audio') || interaction.output_audio;
-    return { audio: matchKorah(validateAudio(audio?.data)).toString('base64') };
+    return { audio: (await synthesizeKorah(text,key,voice)).toString('base64') };
   } catch (err) {
     console.warn('Korah reply audio unavailable', err.name);
     return { audio: null };

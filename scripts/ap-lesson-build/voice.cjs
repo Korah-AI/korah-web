@@ -1,4 +1,4 @@
-// Start scripts/korah-voice/serve.py, then run voice.cjs <course> [slug] [--force] [--part=beat-id].
+// Gemini by default. --local selects the legacy worker. --force replaces saved recordings.
 const fs = require('fs'), path = require('path');
 const { segmentsOf, parseSay } = require('../../korah-bot/ap/js/lesson-format.js');
 const { compileCourse, textHash } = require('./compile.cjs');
@@ -6,7 +6,7 @@ const { compileCourse, textHash } = require('./compile.cjs');
 const { choiceSpeech } = require('../../korah-bot/ap/js/lesson-speech.js');
 const { alignSpeech } = require('./align-speech.cjs');
 const DATA = path.join(__dirname, '../../korah-bot/ap/data');
-const { renderSpeech, VOICE, voiceVersion } = require('../../korah-bot/api/_lib/tutor-voice.js');
+const { VOICE } = require('../../korah-bot/api/_lib/tutor-voice.js');
 const KBPS = Number(process.env.MP3_KBPS) || 64;
 
 async function toMp3(pcm, rate) {
@@ -21,7 +21,7 @@ async function toMp3(pcm, rate) {
   return Buffer.concat(chunks);
 }
 
-async function voiceLesson(course, slug, part, force, version) {
+async function voiceLesson(course, slug, part, force, {version,render,cached}) {
   const dir = path.join(DATA, course, 'lessons'), file = path.join(dir, slug + '.json');
   const lesson = JSON.parse(fs.readFileSync(file, 'utf8'));
   const audioDir = path.join(dir, 'audio', slug);
@@ -42,12 +42,15 @@ async function voiceLesson(course, slug, part, force, version) {
   if (part && !clips.some(c => c.key === part)) throw new Error('Unknown part ' + part);
   for (const seg of clips) {
     if (part && part !== seg.key) continue;
+    if (process.argv.includes('--cached') && !cached?.(seg.spoken)) continue;
     const { target, spoken } = seg, words = spoken.split(' '), hash = textHash(spoken);
     const name = seg.key.replace(':', '-') + '.mp3', rel = `audio/${slug}/${name}`;
 
-    if (!force && target.audio?.voice === VOICE && target.audio.version === version && target.audio.url === rel && target.audio.textHash === hash && fs.existsSync(path.join(audioDir, name))) continue;
+    const current=target.audio?.voice===VOICE && target.audio.url===rel &&
+      target.audio.textHash===hash && fs.existsSync(path.join(audioDir,name));
+    if (current && (!force || (process.argv.includes('--cached') && target.audio.version===version))) continue;
     process.stdout.write(`  ${slug} ${seg.key} (${words.length} words)... `);
-    const wav = await renderSpeech(spoken, true);
+    const wav = await render(spoken);
     const rate = 24000, pcm = new Int16Array(wav.buffer, wav.byteOffset + 44, (wav.length - 44) / 2);
     const timing = alignSpeech(words, pcm, rate);
     fs.writeFileSync(path.join(audioDir, name), await toMp3(pcm, rate));
@@ -64,14 +67,15 @@ async function main() {
   const [course, slug] = args.filter(a => !a.startsWith('--'));
   const part = args.find(a => a.startsWith('--part='))?.slice(7);
   if (!course) throw new Error('usage: node scripts/ap-lesson-build/voice.cjs <course> [slug] [--force]');
-  const version = await voiceVersion();
+  const {scriptVoice}=await import('../korah-voice/scripted.mjs');
+  const voice = await scriptVoice(args.includes('--local'));
   const { problems } = compileCourse(course);
   if (problems.length) throw new Error(problems.join('\n'));
   const index = JSON.parse(fs.readFileSync(path.join(DATA, course, 'lessons', 'index.json'), 'utf8'));
   if (slug && !index.lessons.some(l => l.slug === slug)) throw new Error('Unknown lesson');
   const slugs = slug ? [slug] : index.lessons.map(l => l.slug);
   let made = 0;
-  for (const s of slugs) made += await voiceLesson(course, s, part, force, version);
+  for (const s of slugs) made += await voiceLesson(course, s, part, force, voice);
   compileCourse(course); // refreshes index.json (minutes, voiced) from the voiced files
   console.log(`${course}: voiced ${made} part(s)`);
 }

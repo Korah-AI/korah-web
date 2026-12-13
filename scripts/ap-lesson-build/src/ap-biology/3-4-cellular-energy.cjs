@@ -144,8 +144,8 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: does life break the second law?', dx: 140,
-      say: `[[m0:16]]A common mistake is to say that living things break the second law, because they build order out of disorder.
-        [[m1:16]]They do not. A cell's order is paid for by the disorder it releases: heat, and small molecules like carbon dioxide and water.
+      say: `[[m0:16]]If a cell builds order, is it breaking the second law of thermodynamics?
+        [[m1:16]]No. Widen your view. As the cell builds that order, it releases heat into its surroundings.
         [[m2:14]]Add up the cell and its surroundings, and total entropy still goes up.
         [[m3:16]]A second slip: cells do not create energy. They convert it, from food or light into ATP, and finally into heat.`,
       draw: {
@@ -182,7 +182,7 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 150,
-      say: `[[x0:14]]Coupling questions often give you delta G values. Add them up, and check the sign of the total.
+      say: `[[x0:14]]See two delta G values? Add them first. Then ask, which way does the sign point?
         [[x1:16]]A negative total means the coupled process can proceed. Say the word coupled in your answer.
         [[x2:18]]For pathway questions, remember that the product of each step is the reactant of the next. Blocking one enzyme starves every step after it.`,
       draw: {

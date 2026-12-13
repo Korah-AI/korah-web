@@ -8,7 +8,7 @@ delete process.env.GEMINI_API_KEY;
 async function speak(request) {
   for (let i = 0; i < 20; i++) {
     let code = 200, result;
-    const body = { action: 'speak', course: 'ap-calculus-ab', slug: '1-1-change-at-an-instant', ...request };
+    const body = { action: 'speak', course: 'ap-biology', slug: '1-1-water-and-hydrogen-bonding', ...request };
     await handler({ method: 'POST', headers: {}, body }, {
       setHeader() {}, status(value) { code = value; return this; },
       json(value) { result = value; }, end(value) { result = value; },
@@ -22,11 +22,11 @@ async function speak(request) {
   throw new Error('Synthesis timeout');
 }
 const start = Date.now();
-const saved = await speak({ beatId: 'freeze', part: 'main' });
-assert.deepEqual(await speak({ beatId: 'freeze', part: 'main' }), saved);
+const saved = await speak({ beatId: 'polarity', part: 'main' });
+assert.deepEqual(await speak({ beatId: 'polarity', part: 'main' }), saved);
 console.log('Two identical scripted clips in', Date.now() - start, 'ms');
 const t = Date.now();
-const generated = await speak({ text: 'That four is a velocity. It tells us how fast the cart was moving at exactly two seconds.' });
+const generated = await speak({ text: 'Cohesion is the attraction between water molecules.' });
 assert.notDeepEqual(generated, saved);
 console.log('New reply in', Date.now()-t, 'ms;', (generated.length-44)/48000, 'seconds of audio');
 if (process.argv.includes('--save')) fs.writeFileSync('../voice-auditions/Korah-reply.wav', generated);

@@ -1,6 +1,6 @@
 // Match the web voice to the selected calculus recording. Work on PCM only.
 // Unsupported WAV encodings pass through without being reinterpreted.
-export function matchKorah(wav) {
+export function matchKorah(wav, maxBytes=2700000) {
   if (wav.length < 24044 || wav.toString('ascii',12,16)!=='fmt ' ||
       wav.readUInt16LE(20)!==1 || wav.readUInt16LE(22)!==1 ||
       wav.readUInt32LE(24)!==24000 || wav.readUInt16LE(34)!==16 ||
@@ -64,7 +64,7 @@ export function matchKorah(wav) {
   }
   const length=Math.floor((x.length-1)/rate);
   const out=new Float32Array(length+[...gaps.values()].reduce((a,b)=>a+b,0));
-  if(out.length*2+44>2700000) return wav;
+  if(out.length*2+44>maxBytes) return wav;
   let pos=0, peak=0, sum=0, count=0;
   for(let i=0;i<length;i++){
     pos+=gaps.get(i)||0;

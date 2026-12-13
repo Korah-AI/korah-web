@@ -136,7 +136,7 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: plants and mitochondria', dx: 150,
-      say: `[[m0:14]]A common mistake is to think that plant cells have chloroplasts instead of mitochondria.
+      say: `[[m0:14]]If a plant cell has chloroplasts, does it still need mitochondria? Yes.
         [[m1:16]]Plant cells have both. Chloroplasts make sugar from light, and mitochondria break that sugar down to make ATP.
         [[m2:16]]At night, and in roots that never see light, mitochondria are the plant's only source of ATP from respiration.
         [[m3:14]]A second slip is calling ribosomes membrane-bound organelles. They have no membrane at all.`,
@@ -174,7 +174,7 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 150,
-      say: `[[x0:16]]Read the task verb. Describe means say what the structure does. Explain means say how its structure lets it do that.
+      say: `[[x0:16]]Look at the verb first. Describe what you see. To explain, connect the shape to its function.
         [[x1:18]]For example, the folded cristae give the inner membrane a large surface area, so it can hold more of the proteins that make ATP.
         [[x2:16]]The stacked thylakoids do the same for the light reactions. More membrane means more reactions at once.
         [[x3:12]]Structure, then how it helps the function. That pairing earns the point.`,

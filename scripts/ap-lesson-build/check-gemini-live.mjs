@@ -7,10 +7,10 @@ if (fs.existsSync('.env.local')) process.loadEnvFile('.env.local');
 if (!process.env.KORAH_GEMINI_VOICE_ID || !process.env.GEMINI_API_KEY) throw Error('Missing Gemini configuration');
 const question = process.argv[2];
 if (!question) throw Error('Supply a test question. This uses Gemini tokens.');
-const body = { action: 'ask', course: 'ap-calculus-ab', slug: '1-1-change-at-an-instant',
+const body = { action: 'ask', course: 'ap-biology', slug: '1-1-water-and-hydrogen-bonding',
   beatIndex: 7, question, audio: true };
 const grade = process.argv.includes('--grade');
-if (grade) Object.assign(body, { action: 'grade_check', beatId: 'transfer', answer: question });
+if (grade) Object.assign(body, { action: 'grade_check', beatId: 'check-humid', answer: question });
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (...args) => {
   const r = await realFetch(...args);

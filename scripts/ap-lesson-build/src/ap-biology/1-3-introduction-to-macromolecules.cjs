@@ -202,7 +202,7 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: hydrolysis is not dissolving', dx: 108,
-      say: `[[m0:14]]A common mix-up: hydrolysis just means something dissolving in water.
+      say: `[[m0:14]]If sugar dissolves in water, have we just watched hydrolysis?
         [[m1:18]]It's an understandable guess, since both involve water. But think back to the salt in the pond. Water surrounded the ions and held them apart.
         [[m2:12]]No covalent bonds broke, and the water molecules stayed whole.
         [[m3:16]]In hydrolysis, a covalent bond between monomers is broken, and the water itself is split and becomes part of the products.`,
@@ -282,7 +282,7 @@ module.exports = {
     },
     {
       id: 'recap', kind: 'teach', role: 'recap', title: 'Recap, and a puzzle about glucose', dx: 120,
-      say: `[[s1:16]]Many macromolecules are polymers. Their monomers are joined by covalent bonds. Remember the exception? Fats aren't polymers.
+      say: `[[s1:16]]Think back to our beads. Covalent bonds join monomers into a polymer. Remember the exception? Fats aren't polymers.
         [[s2:18]]Dehydration synthesis removes an H from one monomer and an OH from the other, releasing water and forming a bond.
         [[s3:16]]Hydrolysis adds water across a bond, putting an H on one side and an OH on the other, and breaking it.
         [[s4:22]]Now here's a puzzle. The duckweed's starch is a chain of glucose. Its cell walls are made of cellulose, and that's a chain of glucose too.

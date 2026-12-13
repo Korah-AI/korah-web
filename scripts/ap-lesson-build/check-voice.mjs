@@ -19,6 +19,7 @@ testPcm.fill(0, 19200, 28800);
 assert.deepEqual(alignSpeech(['Wait.', 'Next.'], testPcm).wordStartsMs, [0,1200]);
 assert.throws(()=>alignSpeech(['Hello'],new Int16Array(24000)),/Silent recording/);
 const versions = new Set();
+const checkAll = process.argv.includes('--all-recorded');
 function verifyUnitClip(audio, text) {
   assert.ok(audio?.url && audio.version && !audio.estimated, 'Missing recording for ' + text.slice(0,50));
   assert.equal(audio.textHash, textHash(text));
@@ -35,7 +36,7 @@ for (const course of LESSON_COURSES) {
   const dir = 'ap/data/' + course + '/lessons/';
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json')) {
     const lesson = JSON.parse(fs.readFileSync(dir + file));
-    const checkUnit = process.argv.includes('--unit-1') && course==='ap-biology' && lesson.unit===1;
+    const checkUnit = (checkAll || process.argv.includes('--unit-1') || process.argv.includes('--migration')) && course==='ap-biology' && lesson.unit===1;
     for (const beat of lesson.beats) {
       if (checkUnit && beat.answer?.mode==='choice') {
         for (const attempt of [1,2]) {
@@ -46,7 +47,7 @@ for (const course of LESSON_COURSES) {
       }
       for (const option of beat.answer?.options || []) {
         verifyClip(dir, option.audio);
-        if (checkUnit && option.misconception) verifyUnitClip(option.audio,choiceSpeech(option));
+        if ((checkUnit || checkAll) && option.misconception) verifyUnitClip(option.audio,choiceSpeech(option));
       }
     }
     for (const part of lesson.beats.flatMap(b => b.reveal ? [b, b.reveal] : [b])) {
@@ -66,13 +67,19 @@ for (const course of LESSON_COURSES) {
       assert.equal(words.length, part.audio.wordStartsMs.length);
       assert.ok(spoken.length <= 1150);
       verifyClip(dir, part.audio);
-      if (checkUnit) verifyUnitClip(part.audio,spoken);
+      if (checkUnit || checkAll) verifyUnitClip(part.audio,spoken);
       parts++;
     }
   }
 }
 assert.ok(parts);
-if(process.argv.includes('--unit-1')) assert.equal(versions.size,1,'Unit 1 needs one consistent voice');
+if(checkAll || process.argv.includes('--unit-1')) assert.equal(versions.size,1,'Expected one consistent voice');
+if(checkAll) assert.match([...versions][0],/^korah-web-/);
+if(process.argv.includes('--migration')) {
+  assert.equal([...versions].filter(v=>v.startsWith('korah-web-')).length,1);
+  assert.ok(versions.size<=2);
+  console.log('Unit 1 voice profiles during migration:',versions.size);
+}
 if(phraseCount) console.log(phraseCount,'caption phrases of 4–9 words verified');
 const course = 'ap-biology', slug = '1-1-water-and-hydrogen-bonding';
 delete process.env.GEMINI_API_KEY;

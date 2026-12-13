@@ -271,8 +271,8 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: which bonds break?', dx: 150,
-      say: `[[m0:14]]Here's a mistake I see all the time: saying that boiling water breaks its covalent bonds.
-        [[m1:16]]It's an easy slip, because something clearly breaks apart. But steam is still made of whole water molecules.
+      say: `[[m0:14]]When water boils, do the covalent bonds inside each molecule break?
+        [[m1:16]]It's tempting to say yes. Something clearly comes apart. But steam is still made of whole water molecules.
         [[m2:16]]What boiling and evaporating break are the hydrogen bonds between molecules, so each molecule can escape as a gas.
         [[m3:14]]So on the exam, say hydrogen bonds between water molecules, not bonds inside them.`,
       draw: {

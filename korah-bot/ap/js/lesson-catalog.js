@@ -10,7 +10,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 export async function renderCatalog({ progress = null, guest = false } = {}) {
   const asked = new URLSearchParams(location.search).get('course');
-  const slug = LESSON_COURSES.includes(asked) ? asked : LESSON_COURSES[0];
+  const slug = asked && getCourse(asked) ? asked : LESSON_COURSES[0];
   const course = getCourse(slug);
   const tone = TONES[course.tone] || 'blue';
   const page = document.querySelector('.ap-page');
@@ -22,6 +22,10 @@ export async function renderCatalog({ progress = null, guest = false } = {}) {
     const c = getCourse(s);
     return `<a class="lc-tab${s === slug ? ' is-active' : ''}" href="?course=${s}">${esc(c.name)}</a>`;
   }).join('');
+  if (!LESSON_COURSES.includes(slug)) {
+    $('lcList').innerHTML = '<div class="lc-empty">No lessons for this course yet.</div>';
+    return;
+  }
 
   const [index, done] = await Promise.all([
     fetch(`./data/${slug}/lessons/index.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),

@@ -1,14 +1,16 @@
 # Korah voice
 
-Korah runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX) with a private 24 kHz voice reference. The reference and weights are local. The audition in `voice-auditions/Korah.wav` includes manual editing. New speech has automatic cleanup, loudness control, pause trimming and phrasing, so individual takes vary.
+Korah is the approved Theo audition. Use its existing saved voice ID for new narration and live responses. The private record is in .korah-voice/tutors/Korah.json. The public sample is voice-auditions/Korah-web.wav. The original audition label remains in the comparison archive.
+
+Legacy narration runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX) with a private 24 kHz voice reference. The reference and weights are local. The audition in `voice-auditions/Korah.wav` includes manual editing. New speech has automatic cleanup, loudness control, pause trimming and phrasing, so individual takes vary.
 
 ## Gemini voice for student replies
 
-The scripted MP3 builder always uses the local model. It never calls Gemini. For the live site set GEMINI_API_KEY and KORAH_GEMINI_VOICE_ID in the **server** environment using the same Google project. The current values are stored in the ignored korah-bot/.env.local file. Restart the server after configuration. Avoid serving that file through a static development server. No local worker URL is needed in production when all scripts are packaged.
+New scripted MP3s and encouragement clips use the same Gemini voice and delivery settings as live replies. Generation incurs a one-time charge per clip. Playback is static. For the live site set GEMINI_API_KEY and KORAH_GEMINI_VOICE_ID in the **server** environment using the same Google project. The current values are stored in the ignored korah-bot/.env.local file. Restart the server after configuration. Avoid serving that file through a static development server. No local worker URL is needed in production when all scripts are packaged.
 
 With KORAH_GEMINI_VOICE_ID configured, the default for audible ask and grade_check replies is one Gemini speech call after the text response. The server adjusts pitch, speech level, tonal balance and existing pauses against the selected calculus recording. This is an approximation. The local reference stays private. Replays, muted replies and saved narration make no paid speech calls.
 
-KORAH_REPLY_ENGINE=local prefers the private worker and falls back to the stored web voice if configured. Without a voice ID, development uses the worker unless KORAH_REPLY_ENGINE=gemini is set. Script generation always uses the private worker.
+KORAH_REPLY_ENGINE=local prefers the private worker and falls back to the stored web voice if configured. Without a voice ID, development uses the worker unless KORAH_REPLY_ENGINE=gemini is set. Use --local on the script builder to explicitly select the legacy worker.
 
 To try the API locally, run node scripts/ap-lesson-build/preview-live.mjs from the repository root with the worker running. Open http://127.0.0.1:8093/ap/_lesson-test.html?course=ap-biology&lesson=1-1-water-and-hydrogen-bonding . Real questions and written grades use Gemini tokens.
 
@@ -32,11 +34,11 @@ The AP lesson API connects to that address by default outside Vercel. For a loca
 
 ## Generate or verify clips
 
-Use Node 24 with the root npm dependencies installed. Keep the worker running. Example commands follow.
+Use Node 24 with the root npm dependencies installed. The default Gemini builder needs no worker. The first three commands can incur Gemini charges.
 
 ```sh
-node scripts/ap-lesson-build/voice.cjs ap-calculus-ab 1-1-change-at-an-instant
-node scripts/ap-lesson-build/voice.cjs ap-calculus-ab 1-2-defining-limits --part=hook
+node scripts/ap-lesson-build/voice.cjs ap-biology 1-1-water-and-hydrogen-bonding
+node scripts/ap-lesson-build/voice.cjs ap-biology 1-2-elements-of-life --part=hook
 node scripts/ap-lesson-build/voice.cjs ap-biology
 node scripts/ap-lesson-build/check-voice.mjs
 node scripts/ap-lesson-build/check-korah-live.mjs
@@ -45,7 +47,7 @@ node scripts/ap-lesson-build/check-layout.cjs
 
 The compiler reads authored sources and saves MP3s and metadata alongside each published lesson. It writes progress after each clip and skips unchanged recordings on restart. Avoid concurrent builds of the same course. Check the audio by ear before publishing, especially formulas, letter names and tables. Word timings are estimates fitted to actual audio duration.
 
-The player uses static MP3s first. For a missing segment or choice hint, the API resolves its ID from the lesson JSON and the worker saves a reusable WAV in the private scripted cache. Run the builder to package the cached speech as static MP3 files. The --force flag repackages clips from that cache. The compiler reads the profile fingerprint from /health before building. Changes to the reference invalidate old MP3s on the next build. For processing changes, bump VERSION in engine.py.
+The player uses static MP3s first. For a missing segment or choice hint, the API resolves its ID from the lesson JSON and the worker saves a reusable WAV in the private scripted cache. Run the builder to package the cached speech as static MP3 files. Existing MP3s with unchanged script text are preserved. Use --force only for an intentional re-recording. Rebuilding from cached WAV files is free. Only uncached scripts generate new speech. Set KORAH_CACHE_ONLY=1 to reject any cache miss. The legacy worker cache is used only with --local.
 
 In local fallback mode, fresh text is split into phrases. The browser prepares the next reply chunk while the current one plays. Generated feedback is held in memory and excluded from the disk cache. The worker processes one synthesis at a time with up to four outstanding tasks. An unfinished job returns a random ticket after eight seconds. Subsequent requests retrieve the result from that worker. Canceled playback stops browser polling. A synthesis already running can still finish. Keep one worker instance or use sticky routing. Text and captions remain available on failure.
 
@@ -70,3 +72,9 @@ The Python model runs separately from the Vercel web functions. Serve the worker
 Rowan, Eli, Miles, Theo and Reed each have a private record in .korah-voice/tutors. Keep those records outside the website. The comparison is voice-auditions/Tutors/Compare.html. Replay the saved examples without calling Gemini. To preview a named profile, set KORAH_PREVIEW_TUTOR in the local server environment before launching preview-live.mjs. For production, use the chosen record's id as KORAH_GEMINI_VOICE_ID in the same Gemini project. Never provision voices as part of serving a student request.
 
 Use a conversational indoor voice with clear, soft consonants. Connect words within each thought, allow a quiet natural breath between ideas and give the learner about half a second to absorb an observation. Leave more room after a question. Acknowledge the exact reasoning that worked. When a student is stuck, slow down, name one familiar starting point and give them one small next step. Avoid forced breathing, stage directions, generic praise and credit for incorrect answers.
+
+## Biology voice migration
+
+Run `node scripts/ap-lesson-build/stage-biology.mjs` to count remaining clips without using Gemini. The private cache is keyed by voice and spoken text. Keep it on the machine running the migration. The pending revisions in scripts/ap-lesson-build/pending-biology.json stay separate until their audio is ready so that the existing narration and captions agree.
+
+After the daily quota refreshes, `node scripts/ap-lesson-build/stage-biology.mjs --render` generates only missing recordings and stops on a daily limit. Use `node scripts/ap-lesson-build/stage-biology.mjs --package` once all requests are cached to apply the remaining scripts, rebuild the MP3s and check their timings. The packaging step disables paid speech calls. Use `node scripts/ap-lesson-build/check-voice.mjs --migration` while both profiles are present and `--all-recorded` once the migration is complete.

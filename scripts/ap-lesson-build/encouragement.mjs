@@ -1,7 +1,7 @@
-// Offline synthesis only. Keep positive feedback separate from answer reveals.
+// Generate once and reuse. Keep positive feedback separate from answer reveals.
 import fs from 'node:fs';
 import {Mp3Encoder} from '@breezystack/lamejs';
-import {renderSpeech} from '../../korah-bot/api/_lib/tutor-voice.js';
+import {scriptVoice} from '../korah-voice/scripted.mjs';
 import {acknowledgement} from '../../korah-bot/ap/js/lesson-encouragement.js';
 const dir=new URL('../../korah-bot/ap/data/ap-biology/lessons/',import.meta.url);
 const read=file=>JSON.parse(fs.readFileSync(new URL(file,dir)));
@@ -12,10 +12,12 @@ for(const {slug,unit} of read('index.json').lessons) if(unit===1)
   for(const beat of read(slug+'.json').beats) if(beat.answer?.mode==='choice')
     clips.push(acknowledgement('ap-biology',slug,beat.id,1));
 if(new Set(clips.map(c=>c.key)).size!==22)throw Error('Missing acknowledgement');
+const voice=await scriptVoice(process.argv.includes('--local'));
 for(const {key,text} of clips){
+  if(process.argv.includes('--cached') && !voice.cached?.(text))continue;
   const dest=new URL(key+'.mp3',folder);
   if(fs.existsSync(dest)&&!process.argv.includes('--force'))continue;
-  const wav=await renderSpeech(text,true);
+  const wav=await voice.render(text);
   const pcm=new Int16Array(wav.buffer,wav.byteOffset+44,(wav.length-44)/2);
   const enc=new Mp3Encoder(1,24000,64),parts=[];
   for(let j=0;j<pcm.length;j+=1152)parts.push(Buffer.from(enc.encodeBuffer(pcm.subarray(j,j+1152))));

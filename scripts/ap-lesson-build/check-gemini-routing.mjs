@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import handler from '../../korah-bot/api/ap/lesson.js';
 import { replyAudio } from '../../korah-bot/api/_lib/korah-gemini.js';
 import { matchKorah } from '../../korah-bot/api/_lib/korah-match.js';
+import { scriptVoice } from '../korah-voice/scripted.mjs';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
 
 process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
@@ -12,11 +13,12 @@ process.env.GEMINI_API_KEY = 'test-only';
 process.env.KORAH_GEMINI_VOICE_ID = 'voice_test';
 delete process.env.KORAH_REPLY_ENGINE;
 process.env.KORAH_VOICE_URL = 'http://127.0.0.1:43171';
-const course = 'ap-calculus-ab', slug = '1-1-change-at-an-instant';
+const course = 'ap-biology', slug = '1-1-water-and-hydrogen-bonding';
 const lesson = JSON.parse(fs.readFileSync('ap/data/' + course + '/lessons/' + slug + '.json'));
 const open = lesson.beats.find(b => b.answer?.mode === 'open');
 const choice = lesson.beats.find(b => b.answer?.mode === 'choice');
 const wav = Buffer.alloc(48);
+wav.writeUInt32LE(wav.length-8,4);
 wav.write('RIFF'); wav.write('WAVEfmt ', 8);
 wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22); wav.writeUInt32LE(24000,24);
 wav.writeUInt16LE(16,34); wav.write('data',36); wav.writeUInt32LE(4,40);
@@ -77,7 +79,7 @@ for (const segment of [{beatId:lesson.beats[0].id}, {beatId:open.id,part:'reveal
 }
 assert.deepEqual([local,text,speech],[3,0,0]);
 assert.deepEqual(await replyAudio({action:'speak',audio:true},'Untrusted','test'), {});
-const ask = {action:'ask',question:'Explain the velocity.'};
+const ask = {action:'ask',question:'Explain cohesion.'};
 const grade = {action:'grade_check',beatId:open.id,answer:'Six.'};
 for (const req of [ask,grade]) {
   assert.equal((await call({...req,audio:false})).audio,undefined);
@@ -107,6 +109,11 @@ for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons.filter(
   }
 }
 assert.deepEqual([text,speech],[11+graded,9+graded]);
+const builder = await scriptVoice(false,false);
+assert.match(builder.version,/^korah-web-[a-f0-9]{12}$/);
+assert.deepEqual(await builder.render('One. Two.'),wav);
+assert.deepEqual([text,speech],[11+graded,10+graded]);
+console.log('Script builder uses the same saved Gemini voice and delivery as replies.');
 process.env.KORAH_REPLY_ENGINE = 'local';
 const phrases = [];
 globalThis.fetch = async (url, opts) => {

@@ -162,7 +162,7 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: what gets cut, and what gets read', dx: 150,
-      say: `[[m0:16]]A common mistake is to say that introns are cut out of the DNA. They are not.
+      say: `[[m0:16]]When we say an intron gets cut out, do we mean the DNA? No.
         [[m1:16]]Splicing edits the pre-mRNA. The gene in the DNA keeps all its introns, and can be transcribed again.
         [[m2:16]]A second mistake is to say that RNA polymerase reads the coding strand. It reads the template strand.
         [[m3:14]]The coding strand only gets its name because the mRNA ends up matching it.`,
@@ -200,7 +200,7 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 150,
-      say: `[[x0:14]]Sequence questions are easy points that are easy to lose. Always label the five prime and three prime ends.
+      say: `[[x0:14]]Give yourself a starting point before you copy any bases. Always label the five prime and three prime ends.
         [[x1:16]]The mRNA is complementary and antiparallel to the template, and identical to the coding strand, with U for T.
         [[x2:18]]And check which strand you were given. Many wrong answers come from transcribing the coding strand as if it were the template.`,
       draw: {

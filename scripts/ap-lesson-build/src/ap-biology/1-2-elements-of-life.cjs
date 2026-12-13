@@ -225,7 +225,7 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: phosphorus means DNA', dx: 231,
-      say: `[[m0:16]]Here's a shortcut that goes wrong: if a molecule contains phosphorus, it must be DNA.
+      say: `[[m0:16]]Suppose you find phosphorus in a molecule. Can you call it DNA yet?
         [[m1:18]]You can see why people think it. Phosphorus is the classic DNA tag. But RNA has phosphorus too, and so do phospholipids.
         [[m2:16]]Nitrogen has the same problem. Both proteins and nucleic acids contain nitrogen. That clue alone can't tell them apart.
         [[m3:12]]In these examples, sulfur points to proteins. Remember cysteine and methionine?`,
@@ -278,7 +278,7 @@ module.exports = {
     },
     {
       id: 'recap', kind: 'teach', role: 'recap', title: 'Recap, and how the pieces join', dx: 120,
-      say: `[[s1:14]]Living things build their molecules from atoms they take in from the environment.
+      say: `[[s1:14]]Trace one atom from the pond into a leaf. That's how duckweed builds its molecules.
         [[s2:12]]Carbon, hydrogen and oxygen are in all four families of biological molecules.
         [[s3:18]]Nitrogen goes into proteins and nucleic acids, phosphorus into nucleic acids and phospholipids, and sulfur into proteins.
         [[s4:22]]So the duckweed has its atoms. But a starch grain or a protein is a long chain made of smaller pieces. How does a cell link small molecules into big ones?
