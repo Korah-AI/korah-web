@@ -1,4 +1,4 @@
-const { text, rect, line, arrow } = require('./helpers.cjs');
+const { text, rect, line } = require('./helpers.cjs');
 
 const note = (s,y=50,color='blue',size=30,x=600,w=970) =>
   text(x,y,s,{anchor:'middle',color,size,w});
@@ -17,7 +17,7 @@ function notes(s) {
 }
 
 module.exports = function lesson(d) {
-  const {topic,slug,title,steps:[a,b,c],values:[measure,left,l,right,r]}=d;
+  const {topic,slug,title,steps:[,b],values:[measure,left,l,right,r]}=d;
   const [unit,num]=topic.split('.').map(Number);
   const beats=[];
   function teach(id,role,title,part) { beats.push({id,kind:'teach',role,title,...part}); }
@@ -28,13 +28,10 @@ module.exports = function lesson(d) {
     beats.push({id,title,kind:'check',role:'idea',...part,
       answer:{mode:'choice',options,answerIndex},reveal});
   }
-  teach('hook','hook',title,{...card(d.hook),say:'[[note:12]]'+d.hook+' [[>note]]Take a moment to make a prediction. We can check it together.'});
+  const {hero,ask,trace}=require('./atlas/index.cjs')(d);
+  teach('hook','hook',title,{draw:{note:note(d.hook),...hero},say:'[[note:10]]'+ask});
   teach('mechanism','idea','How it works',notes(d.concept));
-  teach('trace','idea','Trace the connection',{
-    say:'[[a:6]]Start here. '+a+'. [[ab:5]][[b:7]]Follow that to the middle. '+b+'. [[bc:5]][[c:7]]Now connect it to the last step. '+c+'. [[>b]]Try explaining the middle step in your own words.',
-    draw:{a:note(a,100,'blue',30),ab:arrow(600,172,600,233,{color:'blue'}),
-      b:note(b,260,'teal',30),bc:arrow(600,332,600,393,{color:'teal'}),c:note(c,420,'green',30)}
-  });
+  teach('trace','idea','Trace the connection',trace);
   choice('concept','Check your reasoning',card(d.question),d.key,d.distractors,
     [d.hint, d.hint.split('. ').slice(-1)[0]+' Think about '+b.toLowerCase()+'.'],
     notes(d.key+'. '+d.hint));

@@ -1,9 +1,10 @@
 // Each specimen is drawn on a 280 x 220 local board. Absolute SVG commands
 // make the same ink scalable from a close-up to a sequence of panels.
 const {path,label,arrow}=require('../helpers.cjs');
-const B='blue',G='teal',R='red',Y='amber',P='pink',I='ink',M='muted';
+const B='blue',G='green',R='red',Y='amber',P='pink',I='ink',M='muted';
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
-const p=(d,color=I,fill,width=3)=>path(d,{color,width,...(fill?{fill:color,paint:fill}:{})});
+const pigments={green:'fern',pink:'lilac',teal:'violet',muted:'paper'};
+const p=(d,color=I,fill,width=3)=>path(d,{color,width,...(fill?{fill:color,paint:pigments[fill]||fill}:{})});
 const oval=(x,y,a,b=a)=>`M${x-a} ${y} C${x-a} ${y-1.33*b} ${x+a} ${y-1.33*b} ${x+a} ${y} C${x+a} ${y+1.33*b} ${x-a} ${y+1.33*b} ${x-a} ${y}Z`;
 const o=(x,y,a,b=a,c=B,f=c)=>p(oval(x,y,a,b),c,f);
 const dots=(pts,r=5,c=G,f=c)=>p(pts.map(([x,y])=>oval(x,y,r)).join(' '),c,f,2);

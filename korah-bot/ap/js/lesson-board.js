@@ -17,7 +17,7 @@ export async function prepareBoard(root,lesson) {
 const NS = 'http://www.w3.org/2000/svg';
 const W = 1200;
 const PAD = 36;
-const paints = {coral:'#ef9087',blush:'#ffd5cb',pool:'#b6def2',shell:'#394054',honey:'#edb363',bronze:'#c58647',eye:'#162132'};
+const paints = {fern:'#bce4c2',lilac:'#e4ccf8',violet:'#bb94ec',paper:'#fffdf7',coral:'#ef9087',blush:'#ffd5cb',pool:'#b6def2',shell:'#394054',honey:'#edb363',bronze:'#c58647',eye:'#162132'};
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
