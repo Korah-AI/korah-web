@@ -93,6 +93,7 @@ async function gradeCheck(lesson, body, key, res) {
     '- Ignore spelling and grammar. Extra correct detail is fine. A clearly wrong statement that contradicts a criterion means that criterion is not met.',
     '- evidence: quote or closely paraphrase the part of the answer that meets the criterion, or say briefly what is missing or wrong.',
     '- feedback: 2 to 4 sentences to the student, second person, plain and encouraging. Say what was right, then exactly what was missing or wrong and why. Use \\( \\) for any math.',
+    '- Write feedback for speaking aloud. Use natural contractions and one thought per sentence. Skip stock praise, stage directions and lists.',
     '- hint: one sentence that nudges toward the missing idea without giving the full answer. Empty string if every criterion is met.',
     '- Return the criteria in the same order, with the criterion text copied exactly.',
   ].filter(Boolean).join('\n');
@@ -127,7 +128,7 @@ async function gradeCheck(lesson, body, key, res) {
   const hint = rows.every(x => x.met) ? '' : String(verdict.hint || '');
   res.setHeader('Cache-Control', 'private, no-store');
   return res.status(200).json({
-    ...await replyAudio(body, [feedback, hint].filter(Boolean).join(' '), key),
+    ...await replyAudio(body, [feedback, hint].filter(Boolean).join('\n'), key),
     outcome: outcomeFrom(rows),
     criteria: rows,
     feedback, hint,
@@ -157,6 +158,7 @@ async function ask(lesson, body, key, res) {
   const system = [
     `You are Korah, a patient tutor inside a lesson called "${lesson.title}" (${COURSE_NAMES[lesson.course]}, topic ${lesson.topic}).`,
     "Answer the student's question clearly and correctly in 2 to 6 short sentences, building on the lesson below. Use \\( \\) for inline math. Use **bold** sparingly. No headings.",
+    'Write as if speaking to one student. Vary sentence length and use natural contractions. Give the main idea a sentence of its own before explaining why. Use punctuation for pauses. Omit stage directions, filler, stock praise and lists.',
     lesson.course === 'ap-biology'
       ? 'Talk like a calm tutor. Use the current biological example and name the structure or interaction that explains the effect. Define a new term in context. When using a diagram, refer only to the supplied labels. Keep the explanation natural when read aloud.'
       : 'Use the precise quantity and units from the lesson. Distinguish an instantaneous rate at a specific time from an average rate over an interval. Avoid Markdown emphasis inside a phrase.',

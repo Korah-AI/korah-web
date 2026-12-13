@@ -4,11 +4,13 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import handler from '../../korah-bot/api/ap/lesson.js';
 import { replyAudio } from '../../korah-bot/api/_lib/korah-gemini.js';
+import { matchKorah } from '../../korah-bot/api/_lib/korah-match.js';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
 
 process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
 process.env.GEMINI_API_KEY = 'test-only';
 process.env.KORAH_GEMINI_VOICE_ID = 'voice_test';
+delete process.env.KORAH_REPLY_ENGINE;
 process.env.KORAH_VOICE_URL = 'http://127.0.0.1:43171';
 const course = 'ap-calculus-ab', slug = '1-1-change-at-an-instant';
 const lesson = JSON.parse(fs.readFileSync('ap/data/' + course + '/lessons/' + slug + '.json'));
@@ -19,6 +21,22 @@ wav.write('RIFF'); wav.write('WAVEfmt ', 8);
 wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22); wav.writeUInt32LE(24000,24);
 wav.writeUInt16LE(16,34); wav.write('data',36); wav.writeUInt32LE(4,40);
 const data = wav.toString('base64');
+// A mono test tone with a pause and an extra RIFF chunk, as in saved Gemini clips.
+const tone = Buffer.alloc(44+96000+12);
+wav.copy(tone);
+tone.writeUInt32LE(tone.length-8,4);
+tone.writeUInt32LE(96000,40);
+tone.write('JUNK',96044);
+tone.writeUInt32LE(4,96048);
+for(let i=0;i<48000;i++){
+  if(i<33600 || i>=39600) tone.writeInt16LE(Math.round(6500*Math.sin(i*2*Math.PI*105/24000)),44+i*2);
+}
+const matched = matchKorah(tone);
+assert.notEqual(matched,tone);
+assert.equal(matched.readUInt32LE(40),matched.length-44);
+assert.equal(matched.readUInt32LE(4),matched.length-8);
+assert.ok(matched.length>93000 && matched.length<99000);
+assert.ok(matched.subarray(68000,74000).every(v=>v===0));
 let text = 0, speech = 0, local = 0;
 globalThis.fetch = async (url, opts) => {
   const payload = JSON.parse(opts.body);
@@ -30,6 +48,7 @@ globalThis.fetch = async (url, opts) => {
   if (String(url).endsWith('/interactions')) {
     speech++;
     assert.equal(payload.store, false);
+    assert.match(payload.input[0].content[0].annotations[0].style, /intake of breath/);
     assert.equal(payload.generation_config.speech_config[0].voice, 'voice_test');
     assert.ok(['One. Two.', 'Good. Look again.'].includes(payload.input[0].content[0].text));
     return Response.json({ steps: [{type:'model_output',content:[{type:'audio',data}]}] });
@@ -88,6 +107,22 @@ for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons.filter(
   }
 }
 assert.deepEqual([text,speech],[11+graded,9+graded]);
+process.env.KORAH_REPLY_ENGINE = 'local';
+const phrases = [];
+globalThis.fetch = async (url, opts) => {
+  assert.equal(new URL(url).hostname, '127.0.0.1');
+  const payload = JSON.parse(opts.body);
+  assert.equal(payload.scripted, false);
+  phrases.push(payload.text);
+  return new Response(wav);
+};
+for (const action of ['ask', 'grade_check']) {
+  const result = await replyAudio({action,audio:true}, 'Why does water stick together?\nThink about hydrogen bonds.', 'test');
+  const pcm = Buffer.from(result.audio,'base64');
+  assert.equal(pcm.length,44+8+360*48);
+  assert.equal(pcm.readUInt32LE(40),pcm.length-44);
+  assert.deepEqual(phrases.splice(0),['Why does water stick together?', 'Think about hydrogen bonds.']);
+}
 console.log('AP Biology Unit 1 passed 7 spoken questions and',graded,'spoken open checks with mock Gemini.');
 console.log('Passed: zero Gemini calls on scripts, hints, reveals and replay. One TTS per audible answer or grade. None when muted.');
 

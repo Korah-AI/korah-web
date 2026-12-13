@@ -6,7 +6,11 @@ Korah runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/Re
 
 The scripted MP3 builder always uses the local model. It never calls Gemini. For the live site set GEMINI_API_KEY and KORAH_GEMINI_VOICE_ID in the **server** environment using the same Google project. The current values are stored in the ignored korah-bot/.env.local file. Restart the server after configuration. Avoid serving that file through a static development server. No local worker URL is needed in production when all scripts are packaged.
 
-The ask and grade_check actions each generate text. When narration is enabled they send the completed answer or feedback plus hint to Gemini 3.8 Flash TTS once and return the audio with the response. The TTS request uses the stored voice ID. Empty answers, replies over 1,000 normalized characters, oversized audio or a speech error leave text available. The standalone speak endpoint never calls Gemini. Missing scripted recordings require the local worker or fall back to captions. Without a voice ID, development can still use the local worker for replies.
+With KORAH_GEMINI_VOICE_ID configured, the default for audible ask and grade_check replies is one Gemini speech call after the text response. The server adjusts pitch, speech level, tonal balance and existing pauses against the Unit 1 recordings. This is an approximation. The local reference stays private. Replays, muted replies and saved narration make no paid speech calls.
+
+KORAH_REPLY_ENGINE=local prefers the private worker and falls back to the stored web voice if configured. Without a voice ID, development uses the worker unless KORAH_REPLY_ENGINE=gemini is set. Script generation always uses the private worker.
+
+To try the API locally, run node scripts/ap-lesson-build/preview-live.mjs from the repository root with the worker running. Open http://127.0.0.1:8093/ap/_lesson-test.html?course=ap-biology&lesson=1-1-water-and-hydrogen-bonding . Real questions and written grades use Gemini tokens.
 
 Run node scripts/ap-lesson-build/check-gemini-routing.mjs to test the billing boundaries offline. The separate check-gemini-live.mjs command sends a real question supplied as its first argument and uses tokens. Add --grade for a sample open-check submission instead. Never use actual student data in test files.
 
@@ -60,4 +64,3 @@ Omit --cuda on CPU-only machines. Set KORAH_DEVICE=cpu to force CPU inference. T
 ## Optional remote worker hosting
 
 The Python model runs separately from the Vercel web functions. Serve the worker behind an authenticated HTTPS reverse proxy. Keep loopback binding for a proxy on the same host. For private network binding, set KORAH_BIND and KORAH_VOICE_TOKEN. Use a strong private token on both services. Configure KORAH_VOICE_URL with the worker's HTTPS origin and KORAH_VOICE_TOKEN in the web server environment. Do not put either in client JavaScript. Keep the model directory on persistent storage. Protect the student-facing synthesis route with your production access controls and usage limits before opening it to public traffic. The local worker and private weights are excluded from Git. Deploy published MP3s together with their compiled JSON.
-

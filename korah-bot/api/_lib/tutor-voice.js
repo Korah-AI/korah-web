@@ -50,9 +50,10 @@ export async function requestSpeech(text, scripted = false, job) {
 }
 
 
-export async function renderSpeech(text, scripted = false) {
+export async function renderSpeech(text, scripted = false, deadline = Infinity) {
   let result = await requestSpeech(text, scripted);
   for (let i = 0; result.job && i < 450; i++) {
+    if (Date.now() >= deadline) throw new Error('Korah voice timed out');
     result = await requestSpeech(null, false, result.job);
   }
   if (result.job) throw new Error('Korah voice timed out');
