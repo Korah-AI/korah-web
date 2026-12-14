@@ -29,3 +29,18 @@ Each lesson should answer a question the previous lesson made worth asking. Writ
 ## Narration
 
 Korah is the approved working voice name. Compare delivery against voice-auditions/Korah.wav. The local engine, saved MP3 builder and dynamic reply service are documented in [the Korah voice guide](../korah-voice/README.md). The audition includes hand edits, so generated delivery will vary.
+
+## AP Calculus AB
+
+Follow the [College Board course description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf). Preserve the gaps at 6.11 through 6.13 and 7.5 for BC-only topics. The AB index has 81 lessons.
+
+- Unit 1 introduces the cart at two seconds. Keep the left and right time intervals visible when moving from 1.1 to 1.2.
+- Unit 2 returns to the cart. Connect the shrinking interval to the derivative definition.
+- Unit 3 uses a radius-five circle for implicit differentiation. Save that constraint for 5.12.
+- Unit 4 distinguishes position, velocity and acceleration. Carry the units forward when interpreting rates.
+- Unit 5 revisits the cubic x³ − 3x for sign changes and concavity. Keep the river side unfenced between 5.10 and 5.11.
+- Unit 6 moves from rectangles under x² on [0, 2] to exact accumulation. Contrast signed change with distance in Unit 8.
+- Unit 7 keeps the surroundings at 20 degrees. Return to the cooling model when solving for temperature from an initial condition.
+- Unit 8 carries slice dimensions from area into volume. When moving from disks to washers, measure both radii from the axis of rotation.
+
+Compile with `node scripts/ap-lesson-build/compile.cjs ap-calculus-ab`. Check with `node scripts/ap-lesson-build/check-layout.cjs ap-calculus-ab`. Leave caption timing estimated until Umer requests the Korah recording pass.

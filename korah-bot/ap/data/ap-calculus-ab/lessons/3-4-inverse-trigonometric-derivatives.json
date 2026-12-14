@@ -1,0 +1,1426 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "3-4-inverse-trigonometric-derivatives",
+ "title": "Inverse trigonometric derivatives",
+ "topic": "3.4",
+ "unit": 3,
+ "objectives": [
+  {
+   "code": "3.4",
+   "statement": "Explain why arcsine has no finite derivative at one."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Inverse trigonometric derivatives",
+   "say": "How fast does an angle change as its sine gets close to one? Suppose sine of our angle is one half. We want the slope of the inverse sine at that input.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "How fast does an angle change as its sine gets close to one?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 13,
+     "untilWord": 32,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "y=\\arcsin x,\\ x=1/2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9569,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     796,
+     981,
+     1311,
+     1690,
+     1874,
+     2108,
+     2389,
+     2671,
+     3001,
+     3186,
+     3683,
+     4110,
+     4391,
+     4576,
+     4809,
+     5139,
+     5324,
+     5557,
+     6103,
+     6288,
+     6569,
+     6802,
+     7132,
+     7317,
+     7550,
+     7977,
+     8259,
+     8444,
+     8725
+    ],
+    "textHash": "bf71d2aab3a1",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Read input as a sine value and height as the angle in radians. The curve gets steeper near the endpoints as the corresponding cosine shrinks.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 255,
+      "x2": 923,
+      "y2": 255,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 249 L924 255 L911 261 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 239,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-1.6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "1.6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M290 416.99 L294.31 399.78 L298.61 392.62 L302.92 387.11 L307.22 382.45 L311.53 378.33 L315.83 374.59 L320.14 371.14 L324.44 367.91 L328.75 364.87 L333.06 361.99 L337.36 359.23 L341.67 356.59 L345.97 354.05 L350.28 351.59 L354.58 349.21 L358.89 346.9 L363.19 344.65 L367.5 342.46 L371.81 340.32 L376.11 338.22 L380.42 336.17 L384.72 334.16 L389.03 332.19 L393.33 330.25 L397.64 328.35 L401.94 326.47 L406.25 324.62 L410.56 322.8 L414.86 321 L419.17 319.23 L423.47 317.48 L427.78 315.74 L432.08 314.03 L436.39 312.34 L440.69 310.66 L445 309 L449.31 307.35 L453.61 305.72 L457.92 304.1 L462.22 302.49 L466.53 300.9 L470.83 299.32 L475.14 297.75 L479.44 296.19 L483.75 294.64 L488.06 293.1 L492.36 291.57 L496.67 290.05 L500.97 288.53 L505.28 287.02 L509.58 285.52 L513.89 284.03 L518.19 282.54 L522.5 281.06 L526.81 279.58 L531.11 278.11 L535.42 276.64 L539.72 275.18 L544.03 273.72 L548.33 272.27 L552.64 270.82 L556.94 269.37 L561.25 267.92 L565.56 266.48 L569.86 265.04 L574.17 263.6 L578.47 262.17 L582.78 260.73 L587.08 259.3 L591.39 257.86 L595.69 256.43 L600 255 L604.31 253.57 L608.61 252.14 L612.92 250.7 L617.22 249.27 L621.53 247.83 L625.83 246.4 L630.14 244.96 L634.44 243.52 L638.75 242.08 L643.06 240.63 L647.36 239.18 L651.67 237.73 L655.97 236.28 L660.28 234.82 L664.58 233.36 L668.89 231.89 L673.19 230.42 L677.5 228.94 L681.81 227.46 L686.11 225.97 L690.42 224.48 L694.72 222.98 L699.03 221.47 L703.33 219.95 L707.64 218.43 L711.94 216.9 L716.25 215.36 L720.56 213.81 L724.86 212.25 L729.17 210.68 L733.47 209.1 L737.78 207.51 L742.08 205.9 L746.39 204.28 L750.69 202.65 L755 201 L759.31 199.34 L763.61 197.66 L767.92 195.97 L772.22 194.26 L776.53 192.52 L780.83 190.77 L785.14 189 L789.44 187.2 L793.75 185.38 L798.06 183.53 L802.36 181.65 L806.67 179.75 L810.97 177.81 L815.28 175.84 L819.58 173.83 L823.89 171.78 L828.19 169.68 L832.5 167.54 L836.81 165.35 L841.11 163.1 L845.42 160.79 L849.72 158.41 L854.03 155.95 L858.33 153.41 L862.64 150.77 L866.94 148.01 L871.25 145.13 L875.56 142.09 L879.86 138.86 L884.17 135.41 L888.47 131.67 L892.78 127.55 L897.08 122.89 L901.39 117.38 L905.69 110.22 L910 93.01",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M290 379.62 L294.31 377.97 L298.61 376.31 L302.92 374.66 L307.22 373.01 L311.53 371.35 L315.83 369.7 L320.14 368.04 L324.44 366.39 L328.75 364.74 L333.06 363.08 L337.36 361.43 L341.67 359.78 L345.97 358.12 L350.28 356.47 L354.58 354.81 L358.89 353.16 L363.19 351.51 L367.5 349.85 L371.81 348.2 L376.11 346.54 L380.42 344.89 L384.72 343.24 L389.03 341.58 L393.33 339.93 L397.64 338.27 L401.94 336.62 L406.25 334.97 L410.56 333.31 L414.86 331.66 L419.17 330.01 L423.47 328.35 L427.78 326.7 L432.08 325.04 L436.39 323.39 L440.69 321.74 L445 320.08 L449.31 318.43 L453.61 316.77 L457.92 315.12 L462.22 313.47 L466.53 311.81 L470.83 310.16 L475.14 308.51 L479.44 306.85 L483.75 305.2 L488.06 303.54 L492.36 301.89 L496.67 300.24 L500.97 298.58 L505.28 296.93 L509.58 295.27 L513.89 293.62 L518.19 291.97 L522.5 290.31 L526.81 288.66 L531.11 287.01 L535.42 285.35 L539.72 283.7 L544.03 282.04 L548.33 280.39 L552.64 278.74 L556.94 277.08 L561.25 275.43 L565.56 273.77 L569.86 272.12 L574.17 270.47 L578.47 268.81 L582.78 267.16 L587.08 265.5 L591.39 263.85 L595.69 262.2 L600 260.54 L604.31 258.89 L608.61 257.24 L612.92 255.58 L617.22 253.93 L621.53 252.27 L625.83 250.62 L630.14 248.97 L634.44 247.31 L638.75 245.66 L643.06 244 L647.36 242.35 L651.67 240.7 L655.97 239.04 L660.28 237.39 L664.58 235.74 L668.89 234.08 L673.19 232.43 L677.5 230.77 L681.81 229.12 L686.11 227.47 L690.42 225.81 L694.72 224.16 L699.03 222.5 L703.33 220.85 L707.64 219.2 L711.94 217.54 L716.25 215.89 L720.56 214.23 L724.86 212.58 L729.17 210.93 L733.47 209.27 L737.78 207.62 L742.08 205.97 L746.39 204.31 L750.69 202.66 L755 201 L759.31 199.35 L763.61 197.7 L767.92 196.04 L772.22 194.39 L776.53 192.73 L780.83 191.08 L785.14 189.43 L789.44 187.77 L793.75 186.12 L798.06 184.47 L802.36 182.81 L806.67 181.16 L810.97 179.5 L815.28 177.85 L819.58 176.2 L823.89 174.54 L828.19 172.89 L832.5 171.23 L836.81 169.58 L841.11 167.93 L845.42 166.27 L849.72 164.62 L854.03 162.96 L858.33 161.31 L862.64 159.66 L866.94 158 L871.25 156.35 L875.56 154.7 L879.86 153.04 L884.17 151.39 L888.47 149.73 L892.78 148.08 L897.08 146.43 L901.39 144.77 L905.69 143.12 L910 141.46",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 201,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 290,
+      "y": 416.99,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "dot",
+      "x": 910,
+      "y": 93.01,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Inverse sine  •  principal branch",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M382.20000000000005 556 Q600 550 817.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8544,
+    "wordStartsMs": [
+     0,
+     282,
+     612,
+     796,
+     933,
+     1214,
+     1544,
+     1778,
+     2156,
+     2341,
+     2574,
+     2904,
+     3089,
+     3780,
+     4013,
+     4343,
+     4624,
+     5051,
+     5333,
+     5566,
+     6090,
+     6274,
+     6508,
+     7225,
+     7603
+    ],
+    "textHash": "1391f34b6d2e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Use an inverse branch where the angle is unique. Implicit differentiation of sine gives a cosine factor. On the principal arcsine branch that cosine is nonnegative.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Use an inverse branch where the angle is unique.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 9,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arccos x)'=-\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}",
+      "size": 27,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9912,
+    "wordStartsMs": [
+     0,
+     233,
+     418,
+     845,
+     1223,
+     1553,
+     1786,
+     2116,
+     2301,
+     2944,
+     3419,
+     4233,
+     4418,
+     4699,
+     5029,
+     5166,
+     5544,
+     6186,
+     6371,
+     6604,
+     7128,
+     7555,
+     7933,
+     8215,
+     8593,
+     8778
+    ],
+    "textHash": "3b8f2b67a4c9",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The Pythagorean identity converts cosine to a square root. For sine one half the cosine is root three over two.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "y=\\arcsin x,\\ x=1/2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "\\frac1{\\sqrt{1-1/4}}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 13,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "\\frac2{\\sqrt3}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 6894,
+    "wordStartsMs": [
+     0,
+     233,
+     854,
+     1329,
+     1804,
+     2182,
+     2367,
+     2504,
+     2882,
+     3428,
+     3661,
+     3942,
+     4176,
+     4457,
+     4690,
+     5069,
+     5254,
+     5535,
+     5865,
+     6147
+    ],
+    "textHash": "6ad99790796c",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Arcsine",
+      "misconception": "The principal arccosine branch falls as its input rises."
+     },
+     {
+      "text": "Arccosine"
+     },
+     {
+      "text": "Arctangent",
+      "misconception": "On the principal arcsine branch that cosine is nonnegative."
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "Which inverse trig derivative is negative inside its domain?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Which inverse trig derivative is negative inside its domain?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3774,
+    "wordStartsMs": [
+     0,
+     330,
+     757,
+     1038,
+     1610,
+     1795,
+     2270,
+     2649,
+     2882
+    ],
+    "textHash": "2cb19f846ffd",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Arccosine. Use an inverse branch where the angle is unique.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 10,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "Arccosine",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 3981,
+     "wordStartsMs": [
+      0,
+      788,
+      1021,
+      1206,
+      1632,
+      2011,
+      2341,
+      2574,
+      2904,
+      3089
+     ],
+     "textHash": "99eaaa70e1f0",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "The principal arccosine branch falls as its input rises. Inspect the sign before substituting. Take a breath and check that step once more.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "The principal arccosine branch falls as its input rises. Inspect the sign before substituting.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 8584,
+    "wordStartsMs": [
+     0,
+     233,
+     757,
+     1280,
+     1659,
+     1989,
+     2174,
+     2407,
+     2737,
+     3331,
+     3758,
+     3991,
+     4272,
+     4651,
+     5584,
+     5865,
+     6002,
+     6380,
+     6613,
+     6943,
+     7225,
+     7506,
+     7788
+    ],
+    "textHash": "5c88471563b6",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(\\frac15\\)",
+      "misconception": "You have the outer derivative. The angle input also changes twice as fast."
+     },
+     {
+      "text": "\\(\\frac23\\)",
+      "misconception": "Square the whole input twice x before adding one in the denominator."
+     },
+     {
+      "text": "\\(\\frac25\\)"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Find the slope of arctangent of twice x at one.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "y=\\arctan(2x),\\ x=1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Find the slope of arctangent of twice x at one.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3185,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     845,
+     1030,
+     1602,
+     1786,
+     2116,
+     2253,
+     2438
+    ],
+    "textHash": "def138261013",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The inside rate contributes two. At one the denominator is one plus four.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 4,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "y=\\arctan(2x),\\ x=1",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 4,
+      "untilWord": 8,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "\\frac{2}{1+(2x)^2}\\bigg\\vert_{x=1}",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 8,
+      "untilWord": 13,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "\\frac25",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 10,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 4778,
+     "wordStartsMs": [
+      0,
+      233,
+      612,
+      893,
+      1514,
+      2011,
+      2196,
+      2429,
+      2662,
+      3282,
+      3467,
+      3700,
+      3982
+     ],
+     "textHash": "f5b6145d96e2",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "The arctangent is increasing and flattening. The slope at one should be positive, but smaller than the slope at the origin.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 255,
+      "x2": 923,
+      "y2": 255,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 249 L924 255 L911 261 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 239,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-1.6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "1.6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 391.72 L294.31 391.38 L298.61 391.03 L302.92 390.67 L307.22 390.3 L311.53 389.92 L315.83 389.53 L320.14 389.13 L324.44 388.71 L328.75 388.29 L333.06 387.85 L337.36 387.4 L341.67 386.93 L345.97 386.45 L350.28 385.96 L354.58 385.44 L358.89 384.92 L363.19 384.37 L367.5 383.81 L371.81 383.23 L376.11 382.62 L380.42 382 L384.72 381.35 L389.03 380.68 L393.33 379.99 L397.64 379.27 L401.94 378.52 L406.25 377.75 L410.56 376.94 L414.86 376.11 L419.17 375.23 L423.47 374.33 L427.78 373.38 L432.08 372.4 L436.39 371.37 L440.69 370.3 L445 369.17 L449.31 368 L453.61 366.78 L457.92 365.49 L462.22 364.15 L466.53 362.74 L470.83 361.26 L475.14 359.7 L479.44 358.07 L483.75 356.35 L488.06 354.54 L492.36 352.64 L496.67 350.63 L500.97 348.51 L505.28 346.27 L509.58 343.91 L513.89 341.42 L518.19 338.78 L522.5 335.99 L526.81 333.05 L531.11 329.93 L535.42 326.64 L539.72 323.17 L544.03 319.5 L548.33 315.64 L552.64 311.57 L556.94 307.29 L561.25 302.81 L565.56 298.13 L569.86 293.25 L574.17 288.18 L578.47 282.94 L582.78 277.55 L587.08 272.03 L591.39 266.41 L595.69 260.72 L600 255 L604.31 249.28 L608.61 243.59 L612.92 237.97 L617.22 232.45 L621.53 227.06 L625.83 221.82 L630.14 216.75 L634.44 211.87 L638.75 207.19 L643.06 202.71 L647.36 198.43 L651.67 194.36 L655.97 190.5 L660.28 186.83 L664.58 183.36 L668.89 180.07 L673.19 176.95 L677.5 174.01 L681.81 171.22 L686.11 168.58 L690.42 166.09 L694.72 163.73 L699.03 161.49 L703.33 159.37 L707.64 157.36 L711.94 155.46 L716.25 153.65 L720.56 151.93 L724.86 150.3 L729.17 148.74 L733.47 147.26 L737.78 145.85 L742.08 144.51 L746.39 143.22 L750.69 142 L755 140.83 L759.31 139.7 L763.61 138.63 L767.92 137.6 L772.22 136.62 L776.53 135.67 L780.83 134.77 L785.14 133.89 L789.44 133.06 L793.75 132.25 L798.06 131.48 L802.36 130.73 L806.67 130.01 L810.97 129.32 L815.28 128.65 L819.58 128 L823.89 127.38 L828.19 126.77 L832.5 126.19 L836.81 125.63 L841.11 125.08 L845.42 124.56 L849.72 124.04 L854.03 123.55 L858.33 123.07 L862.64 122.6 L866.94 122.15 L871.25 121.71 L875.56 121.29 L879.86 120.87 L884.17 120.47 L888.47 120.08 L892.78 119.7 L897.08 119.33 L901.39 118.97 L905.69 118.62 L910 118.28",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M755 420 L755 409.26 M755 398.53 L755 387.79 M755 377.05 L755 366.31 M755 355.58 L755 344.84 M755 334.1 L755 323.36 M755 312.63 L755 301.89 M755 291.15 L755 280.41 M755 269.68 L755 258.94 M755 248.2 L755 237.46 M755 226.73 L755 215.99 M755 205.25 L755 194.51 M755 183.78 L755 173.04 M755 162.3 L755 151.56",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M290 140.83 L307.88 140.83 M325.77 140.83 L343.65 140.83 M361.54 140.83 L379.42 140.83 M397.31 140.83 L415.19 140.83 M433.08 140.83 L450.96 140.83 M468.85 140.83 L486.73 140.83 M504.62 140.83 L522.5 140.83 M540.38 140.83 L558.27 140.83 M576.15 140.83 L594.04 140.83 M611.92 140.83 L629.81 140.83 M647.69 140.83 L665.58 140.83 M683.46 140.83 L701.35 140.83 M719.23 140.83 L737.12 140.83",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M290 264.58 L294.31 263.43 L298.61 262.28 L302.92 261.14 L307.22 259.99 L311.53 258.85 L315.83 257.7 L320.14 256.55 L324.44 255.41 L328.75 254.26 L333.06 253.12 L337.36 251.97 L341.67 250.83 L345.97 249.68 L350.28 248.53 L354.58 247.39 L358.89 246.24 L363.19 245.1 L367.5 243.95 L371.81 242.8 L376.11 241.66 L380.42 240.51 L384.72 239.37 L389.03 238.22 L393.33 237.08 L397.64 235.93 L401.94 234.78 L406.25 233.64 L410.56 232.49 L414.86 231.35 L419.17 230.2 L423.47 229.05 L427.78 227.91 L432.08 226.76 L436.39 225.62 L440.69 224.47 L445 223.33 L449.31 222.18 L453.61 221.03 L457.92 219.89 L462.22 218.74 L466.53 217.6 L470.83 216.45 L475.14 215.3 L479.44 214.16 L483.75 213.01 L488.06 211.87 L492.36 210.72 L496.67 209.58 L500.97 208.43 L505.28 207.28 L509.58 206.14 L513.89 204.99 L518.19 203.85 L522.5 202.7 L526.81 201.55 L531.11 200.41 L535.42 199.26 L539.72 198.12 L544.03 196.97 L548.33 195.83 L552.64 194.68 L556.94 193.53 L561.25 192.39 L565.56 191.24 L569.86 190.1 L574.17 188.95 L578.47 187.8 L582.78 186.66 L587.08 185.51 L591.39 184.37 L595.69 183.22 L600 182.08 L604.31 180.93 L608.61 179.78 L612.92 178.64 L617.22 177.49 L621.53 176.35 L625.83 175.2 L630.14 174.05 L634.44 172.91 L638.75 171.76 L643.06 170.62 L647.36 169.47 L651.67 168.33 L655.97 167.18 L660.28 166.03 L664.58 164.89 L668.89 163.74 L673.19 162.6 L677.5 161.45 L681.81 160.3 L686.11 159.16 L690.42 158.01 L694.72 156.87 L699.03 155.72 L703.33 154.58 L707.64 153.43 L711.94 152.28 L716.25 151.14 L720.56 149.99 L724.86 148.85 L729.17 147.7 L733.47 146.55 L737.78 145.41 L742.08 144.26 L746.39 143.12 L750.69 141.97 L755 140.83 L759.31 139.68 L763.61 138.53 L767.92 137.39 L772.22 136.24 L776.53 135.1 L780.83 133.95 L785.14 132.8 L789.44 131.66 L793.75 130.51 L798.06 129.37 L802.36 128.22 L806.67 127.08 L810.97 125.93 L815.28 124.78 L819.58 123.64 L823.89 122.49 L828.19 121.35 L832.5 120.2 L836.81 119.05 L841.11 117.91 L845.42 116.76 L849.72 115.62 L854.03 114.47 L858.33 113.33 L862.64 112.18 L866.94 111.03 L871.25 109.89 L875.56 108.74 L879.86 107.6 L884.17 106.45 L888.47 105.3 L892.78 104.16 L897.08 103.01 L901.39 101.87 L905.69 100.72 L910 99.58",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 140.83,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Arctangent of twice the input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 19,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M408.6 556 Q600 550 791.4 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 7607,
+    "wordStartsMs": [
+     0,
+     233,
+     805,
+     990,
+     1562,
+     1795,
+     2631,
+     2864,
+     3194,
+     3379,
+     3612,
+     3991,
+     4176,
+     4792,
+     5025,
+     5452,
+     5733,
+     5966,
+     6296,
+     6481,
+     6714
+    ],
+    "textHash": "ca9ac1916a6c",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Check the inverse branch before choosing a square root sign. For arcsine and arccosine the derivative formulas require inputs strictly between negative one and one.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Check the inverse branch before choosing a square root sign.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 10,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arccos x)'=-\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}",
+      "size": 27,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9657,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     990,
+     1368,
+     1747,
+     2222,
+     2358,
+     2737,
+     3018,
+     3564,
+     3797,
+     4224,
+     4457,
+     4981,
+     5214,
+     5786,
+     6261,
+     6688,
+     7066,
+     7542,
+     7968,
+     8444,
+     8677,
+     8910
+    ],
+    "textHash": "da308a0497d7",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The slope grows without bound from the left. The positive square root of one minus x squared approaches zero in the denominator.",
+    "criteria": [
+     "The slope grows without bound from the left.",
+     "The positive square root of one minus x squared approaches zero in the denominator."
+    ]
+   },
+   "say": "Explain why arcsine has no finite derivative at one. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Explain why arcsine has no finite derivative at one. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4738,
+    "wordStartsMs": [
+     0,
+     427,
+     660,
+     1087,
+     1320,
+     1505,
+     1883,
+     2455,
+     2640,
+     3137,
+     3419,
+     3700
+    ],
+    "textHash": "59aa0ddfd97f",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The slope grows without bound from the left. The positive square root of one minus x squared approaches zero in the denominator.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 8,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The slope grows without bound from the left.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 8,
+      "untilWord": 22,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The positive square root of one minus x squared approaches zero in the denominator.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 7796,
+     "wordStartsMs": [
+      0,
+      233,
+      563,
+      893,
+      1320,
+      1650,
+      1932,
+      2165,
+      2710,
+      2944,
+      3419,
+      3797,
+      4079,
+      4264,
+      4497,
+      4827,
+      4963,
+      5390,
+      5962,
+      6244,
+      6428,
+      6662
+     ],
+     "textHash": "2fd93c264b14",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Use an inverse branch where the angle is unique. Implicit differentiation of sine gives a cosine factor. On the principal arcsine branch that cosine is nonnegative. Should you start with the chain rule or the product rule for x times sine of x squared?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arccos x)'=-\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}",
+      "size": 27,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 26,
+     "untilWord": 44,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Should you start with the chain rule or the product rule for x times sine of x squared?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 15100,
+    "wordStartsMs": [
+     0,
+     233,
+     418,
+     845,
+     1223,
+     1553,
+     1786,
+     2116,
+     2301,
+     2944,
+     3419,
+     4233,
+     4418,
+     4699,
+     5029,
+     5166,
+     5544,
+     6186,
+     6371,
+     6604,
+     7128,
+     7555,
+     7933,
+     8215,
+     8593,
+     8778,
+     9662,
+     10041,
+     10274,
+     10604,
+     10886,
+     11119,
+     11449,
+     11730,
+     11915,
+     12148,
+     12575,
+     12857,
+     13090,
+     13226,
+     13556,
+     13838,
+     14023,
+     14159
+    ],
+    "textHash": "8dff3e1d733e",
+    "estimated": true
+   }
+  }
+ ]
+}

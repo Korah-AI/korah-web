@@ -162,7 +162,7 @@ try {
     const res = await fetch(`/ap/data/${course}/lessons/index.json`);
     const index = res.ok ? await res.json() : { lessons: [] };
     for (const l of index.lessons) {
-      if (only && l.slug !== only) continue;
+      if (only && course !== only && l.slug !== only) continue;
       await checkLesson(course, l.slug);
       count++;
     }

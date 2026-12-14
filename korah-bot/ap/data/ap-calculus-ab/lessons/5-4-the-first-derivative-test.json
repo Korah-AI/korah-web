@@ -1,0 +1,1459 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "5-4-the-first-derivative-test",
+ "title": "The first derivative test",
+ "topic": "5.4",
+ "unit": 5,
+ "objectives": [
+  {
+   "code": "5.4",
+   "statement": "Classify zero for negative x to the fourth using derivative signs."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "The first derivative test",
+   "say": "At which turns of our cubic do we get a hilltop and a valley? Revisit the first boundary of our cubic, negative one. We already know how the slopes behave on each side.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "At which turns of our cubic do we get a hilltop and a valley?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 14,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "f=x^3-3x,\\quad x=-1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10476,
+    "wordStartsMs": [
+     0,
+     185,
+     515,
+     845,
+     1030,
+     1263,
+     1593,
+     1778,
+     1962,
+     2196,
+     2332,
+     2759,
+     2992,
+     3128,
+     3771,
+     4198,
+     4431,
+     4761,
+     5236,
+     5421,
+     5654,
+     6125,
+     6600,
+     7097,
+     7282,
+     7709,
+     7990,
+     8224,
+     8457,
+     8835,
+     9214,
+     9398,
+     9680
+    ],
+    "textHash": "2f32102cbf9e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Read the direction before and after each flat tangent. The left point changes from climbing to descending. The right one does the reverse.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 255,
+      "x2": 923,
+      "y2": 255,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 249 L924 255 L911 261 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 239,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-2.15",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2.15",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M290 398.9 L294.31 385.75 L298.61 373.06 L302.92 360.84 L307.22 349.08 L311.53 337.76 L315.83 326.88 L320.14 316.44 L324.44 306.43 L328.75 296.84 L333.06 287.66 L337.36 278.89 L341.67 270.53 L345.97 262.56 L350.28 254.97 L354.58 247.77 L358.89 240.95 L363.19 234.5 L367.5 228.4 L371.81 222.67 L376.11 217.28 L380.42 212.24 L384.72 207.53 L389.03 203.15 L393.33 199.09 L397.64 195.35 L401.94 191.92 L406.25 188.8 L410.56 185.97 L414.86 183.43 L419.17 181.17 L423.47 179.19 L427.78 177.48 L432.08 176.04 L436.39 174.85 L440.69 173.91 L445 173.21 L449.31 172.76 L453.61 172.53 L457.92 172.53 L462.22 172.74 L466.53 173.17 L470.83 173.8 L475.14 174.62 L479.44 175.64 L483.75 176.85 L488.06 178.23 L492.36 179.78 L496.67 181.5 L500.97 183.37 L505.28 185.4 L509.58 187.57 L513.89 189.88 L518.19 192.32 L522.5 194.89 L526.81 197.58 L531.11 200.37 L535.42 203.28 L539.72 206.28 L544.03 209.37 L548.33 212.55 L552.64 215.81 L556.94 219.15 L561.25 222.54 L565.56 226 L569.86 229.51 L574.17 233.07 L578.47 236.66 L582.78 240.29 L587.08 243.94 L591.39 247.62 L595.69 251.31 L600 255 L604.31 258.69 L608.61 262.38 L612.92 266.06 L617.22 269.71 L621.53 273.34 L625.83 276.93 L630.14 280.49 L634.44 284 L638.75 287.46 L643.06 290.85 L647.36 294.19 L651.67 297.45 L655.97 300.63 L660.28 303.72 L664.58 306.72 L668.89 309.63 L673.19 312.42 L677.5 315.11 L681.81 317.68 L686.11 320.12 L690.42 322.43 L694.72 324.6 L699.03 326.63 L703.33 328.5 L707.64 330.22 L711.94 331.77 L716.25 333.15 L720.56 334.36 L724.86 335.38 L729.17 336.2 L733.47 336.83 L737.78 337.26 L742.08 337.47 L746.39 337.47 L750.69 337.24 L755 336.79 L759.31 336.09 L763.61 335.15 L767.92 333.96 L772.22 332.52 L776.53 330.81 L780.83 328.83 L785.14 326.57 L789.44 324.03 L793.75 321.2 L798.06 318.08 L802.36 314.65 L806.67 310.91 L810.97 306.85 L815.28 302.47 L819.58 297.76 L823.89 292.72 L828.19 287.33 L832.5 281.6 L836.81 275.5 L841.11 269.05 L845.42 262.23 L849.72 255.03 L854.03 247.44 L858.33 239.47 L862.64 231.11 L866.94 222.34 L871.25 213.16 L875.56 203.57 L879.86 193.56 L884.17 183.12 L888.47 172.24 L892.78 160.92 L897.08 149.16 L901.39 136.94 L905.69 124.25 L910 111.1",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "line",
+      "x1": 369.3,
+      "y1": 172.5,
+      "x2": 542.33,
+      "y2": 172.5,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "line",
+      "x1": 657.67,
+      "y1": 337.5,
+      "x2": 830.7,
+      "y2": 337.5,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 455.81,
+      "y": 172.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 744.19,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "arrow",
+      "x1": 326.05,
+      "y1": 250.88,
+      "x2": 392.37,
+      "y2": 174.56,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "layer-2-5",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "arrow",
+      "x1": 646.14,
+      "y1": 325.13,
+      "x2": 700.93,
+      "y2": 361.43,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Two changes in direction",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 21,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M441.6 556 Q600 550 758.4 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "layer-2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8535,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     1038,
+     1417,
+     1650,
+     1980,
+     2262,
+     2543,
+     3234,
+     3467,
+     3749,
+     4079,
+     4506,
+     4787,
+     5262,
+     5447,
+     6283,
+     6516,
+     6846,
+     7080,
+     7361,
+     7594
+    ],
+    "textHash": "8c7ea9aa2519",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "For a continuous function, a change from rising to falling gives a local maximum. Falling to rising gives a local minimum. Check signs on both sides.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "For a continuous function, a change from rising to falling gives a local maximum.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 14,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "+\\to-:\\max,\\qquad -\\to+:\\min",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9279,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     942,
+     1558,
+     1694,
+     2072,
+     2354,
+     2732,
+     2917,
+     3344,
+     3674,
+     3810,
+     4140,
+     4831,
+     5258,
+     5443,
+     5821,
+     6151,
+     6288,
+     6618,
+     7308,
+     7638,
+     7968,
+     8153,
+     8435
+    ],
+    "textHash": "a8e645b1c72f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "Left of negative one the slopes are positive. Just to its right they are negative. The curve turns at height two.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "f=x^3-3x,\\quad x=-1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 7,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "f':+\\to-,\\ f(-1)=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 14,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "\\text{local maximum}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 7246,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     942,
+     1175,
+     1408,
+     1786,
+     2020,
+     2759,
+     3040,
+     3225,
+     3458,
+     3788,
+     4070,
+     4303,
+     5042,
+     5276,
+     5606,
+     5936,
+     6120,
+     6499
+    ],
+    "textHash": "fe18f3325a35",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "A local maximum",
+      "misconception": "A zero without a sign switch can be a flat spot on a rising curve."
+     },
+     {
+      "text": "A local minimum",
+      "misconception": "Check signs on both sides."
+     },
+     {
+      "text": "No local turn"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "What if a derivative stays positive on both sides of an isolated critical number?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What if a derivative stays positive on both sides of an isolated critical number?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4989,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     603,
+     1175,
+     1505,
+     1980,
+     2165,
+     2446,
+     2776,
+     2961,
+     3146,
+     3621,
+     4096
+    ],
+    "textHash": "d29e27112fed",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "No local turn. For a continuous function, a change from rising to falling gives a local maximum.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "No local turn",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6142,
+     "wordStartsMs": [
+      0,
+      185,
+      515,
+      1060,
+      1294,
+      1430,
+      2002,
+      2618,
+      2754,
+      3133,
+      3414,
+      3793,
+      3978,
+      4404,
+      4734,
+      4871,
+      5201
+     ],
+     "textHash": "9cbc00dee979",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "A zero without a sign switch can be a flat spot on a rising curve. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A zero without a sign switch can be a flat spot on a rising curve.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 15,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 7206,
+    "wordStartsMs": [
+     0,
+     136,
+     418,
+     845,
+     981,
+     1263,
+     1641,
+     1874,
+     2059,
+     2196,
+     2477,
+     2759,
+     2944,
+     3080,
+     3458,
+     4052,
+     4286,
+     4858,
+     5091,
+     5663,
+     5848,
+     6129,
+     6362
+    ],
+    "textHash": "0c218a47382b",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(\\text{local minimum}\\)"
+     },
+     {
+      "text": "\\(\\text{local maximum}\\)",
+      "misconception": "A maximum requires positive slopes on the left. Test zero in the derivative."
+     },
+     {
+      "text": "\\(\\text{neither}\\)",
+      "misconception": "Check slightly to the left and right of one. The signs differ."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Classify the turn at positive one.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "f=x^3-3x,\\quad x=1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Classify the turn at positive one.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2397,
+    "wordStartsMs": [
+     0,
+     475,
+     708,
+     990,
+     1175,
+     1650
+    ],
+    "textHash": "2f8ba4215d7e",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The same derivative now changes from negative to positive. The valley floor is at negative two.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "f=x^3-3x,\\quad x=1",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 5,
+      "untilWord": 10,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "f':-\\to+,\\ f(1)=-2",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 10,
+      "untilWord": 16,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "\\text{local minimum}",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 13,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 5961,
+     "wordStartsMs": [
+      0,
+      233,
+      515,
+      1087,
+      1320,
+      1747,
+      2028,
+      2504,
+      2688,
+      3428,
+      3661,
+      4039,
+      4369,
+      4554,
+      4739,
+      5214
+     ],
+     "textHash": "eab6cdb70fb6",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "Zoom in around positive one. To the left the curve descends, and to the right it rises. That sign pattern picks out a valley.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 255,
+      "x2": 923,
+      "y2": 255,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 249 L924 255 L911 261 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 239,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 255 L294.31 257.29 L298.61 259.58 L302.92 261.87 L307.22 264.16 L311.53 266.44 L315.83 268.72 L320.14 270.99 L324.44 273.26 L328.75 275.52 L333.06 277.77 L337.36 280.01 L341.67 282.25 L345.97 284.47 L350.28 286.68 L354.58 288.88 L358.89 291.06 L363.19 293.23 L367.5 295.39 L371.81 297.53 L376.11 299.65 L380.42 301.76 L384.72 303.85 L389.03 305.92 L393.33 307.96 L397.64 309.99 L401.94 311.99 L406.25 313.97 L410.56 315.93 L414.86 317.86 L419.17 319.77 L423.47 321.65 L427.78 323.5 L432.08 325.33 L436.39 327.13 L440.69 328.89 L445 330.63 L449.31 332.33 L453.61 334 L457.92 335.63 L462.22 337.24 L466.53 338.8 L470.83 340.33 L475.14 341.83 L479.44 343.28 L483.75 344.7 L488.06 346.07 L492.36 347.41 L496.67 348.7 L500.97 349.96 L505.28 351.16 L509.58 352.33 L513.89 353.45 L518.19 354.52 L522.5 355.55 L526.81 356.53 L531.11 357.46 L535.42 358.34 L539.72 359.17 L544.03 359.94 L548.33 360.67 L552.64 361.34 L556.94 361.96 L561.25 362.53 L565.56 363.04 L569.86 363.49 L574.17 363.89 L578.47 364.22 L582.78 364.5 L587.08 364.72 L591.39 364.87 L595.69 364.97 L600 365 L604.31 364.97 L608.61 364.87 L612.92 364.71 L617.22 364.48 L621.53 364.19 L625.83 363.82 L630.14 363.39 L634.44 362.89 L638.75 362.31 L643.06 361.67 L647.36 360.95 L651.67 360.16 L655.97 359.3 L660.28 358.36 L664.58 357.34 L668.89 356.25 L673.19 355.08 L677.5 353.83 L681.81 352.5 L686.11 351.09 L690.42 349.6 L694.72 348.03 L699.03 346.37 L703.33 344.63 L707.64 342.8 L711.94 340.89 L716.25 338.9 L720.56 336.81 L724.86 334.64 L729.17 332.38 L733.47 330.02 L737.78 327.58 L742.08 325.04 L746.39 322.41 L750.69 319.69 L755 316.88 L759.31 313.96 L763.61 310.95 L767.92 307.85 L772.22 304.64 L776.53 301.34 L780.83 297.94 L785.14 294.43 L789.44 290.83 L793.75 287.12 L798.06 283.31 L802.36 279.39 L806.67 275.37 L810.97 271.24 L815.28 267.01 L819.58 262.67 L823.89 258.22 L828.19 253.66 L832.5 248.98 L836.81 244.2 L841.11 239.31 L845.42 234.3 L849.72 229.18 L854.03 223.94 L858.33 218.59 L862.64 213.12 L866.94 207.53 L871.25 201.83 L875.56 196 L879.86 190.06 L884.17 183.99 L888.47 177.8 L892.78 171.49 L897.08 165.06 L901.39 158.5 L905.69 151.81 L910 145",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 417.88 M600 415.77 L600 413.65 M600 411.54 L600 409.42 M600 407.31 L600 405.19 M600 403.08 L600 400.96 M600 398.85 L600 396.73 M600 394.62 L600 392.5 M600 390.38 L600 388.27 M600 386.15 L600 384.04 M600 381.92 L600 379.81 M600 377.69 L600 375.58 M600 373.46 L600 371.35 M600 369.23 L600 367.12",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M290 365 L301.92 365 M313.85 365 L325.77 365 M337.69 365 L349.62 365 M361.54 365 L373.46 365 M385.38 365 L397.31 365 M409.23 365 L421.15 365 M433.08 365 L445 365 M456.92 365 L468.85 365 M480.77 365 L492.69 365 M504.62 365 L516.54 365 M528.46 365 L540.38 365 M552.31 365 L564.23 365 M576.15 365 L588.08 365",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M290 365 L294.31 365 L298.61 365 L302.92 365 L307.22 365 L311.53 365 L315.83 365 L320.14 365 L324.44 365 L328.75 365 L333.06 365 L337.36 365 L341.67 365 L345.97 365 L350.28 365 L354.58 365 L358.89 365 L363.19 365 L367.5 365 L371.81 365 L376.11 365 L380.42 365 L384.72 365 L389.03 365 L393.33 365 L397.64 365 L401.94 365 L406.25 365 L410.56 365 L414.86 365 L419.17 365 L423.47 365 L427.78 365 L432.08 365 L436.39 365 L440.69 365 L445 365 L449.31 365 L453.61 365 L457.92 365 L462.22 365 L466.53 365 L470.83 365 L475.14 365 L479.44 365 L483.75 365 L488.06 365 L492.36 365 L496.67 365 L500.97 365 L505.28 365 L509.58 365 L513.89 365 L518.19 365 L522.5 365 L526.81 365 L531.11 365 L535.42 365 L539.72 365 L544.03 365 L548.33 365 L552.64 365 L556.94 365 L561.25 365 L565.56 365 L569.86 365 L574.17 365 L578.47 365 L582.78 365 L587.08 365 L591.39 365 L595.69 365 L600 365 L604.31 365 L608.61 365 L612.92 365 L617.22 365 L621.53 365 L625.83 365 L630.14 365 L634.44 365 L638.75 365 L643.06 365 L647.36 365 L651.67 365 L655.97 365 L660.28 365 L664.58 365 L668.89 365 L673.19 365 L677.5 365 L681.81 365 L686.11 365 L690.42 365 L694.72 365 L699.03 365 L703.33 365 L707.64 365 L711.94 365 L716.25 365 L720.56 365 L724.86 365 L729.17 365 L733.47 365 L737.78 365 L742.08 365 L746.39 365 L750.69 365 L755 365 L759.31 365 L763.61 365 L767.92 365 L772.22 365 L776.53 365 L780.83 365 L785.14 365 L789.44 365 L793.75 365 L798.06 365 L802.36 365 L806.67 365 L810.97 365 L815.28 365 L819.58 365 L823.89 365 L828.19 365 L832.5 365 L836.81 365 L841.11 365 L845.42 365 L849.72 365 L854.03 365 L858.33 365 L862.64 365 L866.94 365 L871.25 365 L875.56 365 L879.86 365 L884.17 365 L888.47 365 L892.78 365 L897.08 365 L901.39 365 L905.69 365 L910 365",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 365,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Local minimum at one",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 22,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M468 556 Q600 550 732 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8038,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     845,
+     1320,
+     1817,
+     2002,
+     2235,
+     2517,
+     2750,
+     3080,
+     3696,
+     3929,
+     4114,
+     4347,
+     4677,
+     4862,
+     5456,
+     5738,
+     6019,
+     6446,
+     6776,
+     7009,
+     7146
+    ],
+    "textHash": "ff7251616379",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Give the sign before and after the critical input in the same sentence as your classification. Name the function whose derivative changes sign.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Give the sign before and after the critical input in the same sentence as your classification.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 16,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "+\\to-:\\max,\\qquad -\\to+:\\min",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8562,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     796,
+     1175,
+     1408,
+     1738,
+     1971,
+     2446,
+     2776,
+     2961,
+     3194,
+     3476,
+     3951,
+     4136,
+     4418,
+     5447,
+     5729,
+     5962,
+     6437,
+     6767,
+     7339,
+     7766
+    ],
+    "textHash": "3518eaf2ae6b",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Zero is a local maximum. Negative four x cubed is positive on the left and negative on the right.",
+    "criteria": [
+     "Zero is a local maximum.",
+     "Negative four x cubed is positive on the left and negative on the right."
+    ]
+   },
+   "say": "Classify zero for negative x to the fourth using derivative signs. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Classify zero for negative x to the fourth using derivative signs. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 5495,
+    "wordStartsMs": [
+     0,
+     475,
+     757,
+     990,
+     1465,
+     1602,
+     1786,
+     2020,
+     2398,
+     2728,
+     3300,
+     3894,
+     4176,
+     4457
+    ],
+    "textHash": "a49e2ea017db",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Zero is a local maximum. Negative four x cubed is positive on the left and negative on the right.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "Zero is a local maximum.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 5,
+      "untilWord": 19,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Negative four x cubed is positive on the left and negative on the right.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6177,
+     "wordStartsMs": [
+      0,
+      282,
+      466,
+      603,
+      933,
+      1624,
+      2099,
+      2380,
+      2517,
+      2847,
+      3032,
+      3507,
+      3692,
+      3925,
+      4206,
+      4440,
+      4915,
+      5100,
+      5333
+     ],
+     "textHash": "d82126cc765e",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "For a continuous function, a change from rising to falling gives a local maximum. Falling to rising gives a local minimum. Check signs on both sides. Can an endpoint beat the hilltop we just found?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "+\\to-:\\max,\\qquad -\\to+:\\min",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 26,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Can an endpoint beat the hilltop we just found?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 12174,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     942,
+     1558,
+     1694,
+     2072,
+     2354,
+     2732,
+     2917,
+     3344,
+     3674,
+     3810,
+     4140,
+     4831,
+     5258,
+     5443,
+     5821,
+     6151,
+     6288,
+     6618,
+     7308,
+     7638,
+     7968,
+     8153,
+     8435,
+     9029,
+     9262,
+     9447,
+     9922,
+     10204,
+     10437,
+     10864,
+     11048,
+     11330
+    ],
+    "textHash": "2c3b3e9ce550",
+    "estimated": true
+   }
+  }
+ ]
+}

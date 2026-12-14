@@ -1,0 +1,1488 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "2-3-estimating-a-derivative",
+ "title": "Estimating a derivative",
+ "topic": "2.3",
+ "unit": 2,
+ "objectives": [
+  {
+   "code": "2.3",
+   "statement": "Height is ten meters at second two and sixteen at second five. Estimate the rate at second three and a half with units."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Estimating a derivative",
+   "say": "How could we estimate the cart velocity if a sensor gave only three readings? Read position at one point nine and two point one seconds. Both readings are equally distant from our target.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "How could we estimate the cart velocity if a sensor gave only three readings?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 14,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "t=1.9,2,2.1,\\quad s=3.61,4,4.41",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 11303,
+    "wordStartsMs": [
+     0,
+     233,
+     563,
+     748,
+     1223,
+     1456,
+     1738,
+     2213,
+     2398,
+     2534,
+     2913,
+     3194,
+     3476,
+     3806,
+     4545,
+     4827,
+     5302,
+     5487,
+     5720,
+     6050,
+     6332,
+     6565,
+     6798,
+     7128,
+     7361,
+     8052,
+     8334,
+     8809,
+     9042,
+     9469,
+     9896,
+     10177,
+     10410
+    ],
+    "textHash": "f42c316e1e4a",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Use a reading just before two and one just after it. The vertical and horizontal guides show the full changes that belong in the quotient.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "t",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "s",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "1.8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2.2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M290 380.4 L294.31 378.75 L298.61 377.09 L302.92 375.44 L307.22 373.78 L311.53 372.12 L315.83 370.45 L320.14 368.79 L324.44 367.12 L328.75 365.45 L333.06 363.77 L337.36 362.1 L341.67 360.42 L345.97 358.73 L350.28 357.05 L354.58 355.36 L358.89 353.67 L363.19 351.98 L367.5 350.29 L371.81 348.59 L376.11 346.89 L380.42 345.19 L384.72 343.48 L389.03 341.78 L393.33 340.07 L397.64 338.35 L401.94 336.64 L406.25 334.92 L410.56 333.2 L414.86 331.48 L419.17 329.75 L423.47 328.03 L427.78 326.3 L432.08 324.56 L436.39 322.83 L440.69 321.09 L445 319.35 L449.31 317.61 L453.61 315.86 L457.92 314.11 L462.22 312.36 L466.53 310.61 L470.83 308.85 L475.14 307.1 L479.44 305.34 L483.75 303.57 L488.06 301.81 L492.36 300.04 L496.67 298.27 L500.97 296.49 L505.28 294.72 L509.58 292.94 L513.89 291.16 L518.19 289.37 L522.5 287.59 L526.81 285.8 L531.11 284.01 L535.42 282.21 L539.72 280.42 L544.03 278.62 L548.33 276.82 L552.64 275.01 L556.94 273.21 L561.25 271.4 L565.56 269.59 L569.86 267.77 L574.17 265.95 L578.47 264.13 L582.78 262.31 L587.08 260.49 L591.39 258.66 L595.69 256.83 L600 255 L604.31 253.17 L608.61 251.33 L612.92 249.49 L617.22 247.65 L621.53 245.8 L625.83 243.95 L630.14 242.1 L634.44 240.25 L638.75 238.4 L643.06 236.54 L647.36 234.68 L651.67 232.82 L655.97 230.95 L660.28 229.08 L664.58 227.21 L668.89 225.34 L673.19 223.47 L677.5 221.59 L681.81 219.71 L686.11 217.82 L690.42 215.94 L694.72 214.05 L699.03 212.16 L703.33 210.27 L707.64 208.37 L711.94 206.47 L716.25 204.57 L720.56 202.67 L724.86 200.76 L729.17 198.85 L733.47 196.94 L737.78 195.03 L742.08 193.11 L746.39 191.19 L750.69 189.27 L755 187.35 L759.31 185.42 L763.61 183.49 L767.92 181.56 L772.22 179.63 L776.53 177.69 L780.83 175.75 L785.14 173.81 L789.44 171.87 L793.75 169.92 L798.06 167.97 L802.36 166.02 L806.67 164.07 L810.97 162.11 L815.28 160.15 L819.58 158.19 L823.89 156.22 L828.19 154.26 L832.5 152.29 L836.81 150.32 L841.11 148.34 L845.42 146.36 L849.72 144.38 L854.03 142.4 L858.33 140.42 L862.64 138.43 L866.94 136.44 L871.25 134.45 L875.56 132.45 L879.86 130.45 L884.17 128.45 L888.47 126.45 L892.78 124.45 L897.08 122.44 L901.39 120.43 L905.69 118.42 L910 116.4",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M445 319.35 L456.92 319.35 M468.85 319.35 L480.77 319.35 M492.69 319.35 L504.62 319.35 M516.54 319.35 L528.46 319.35 M540.38 319.35 L552.31 319.35 M564.23 319.35 L576.15 319.35 M588.08 319.35 L600 319.35 M611.92 319.35 L623.85 319.35 M635.77 319.35 L647.69 319.35 M659.62 319.35 L671.54 319.35 M683.46 319.35 L695.38 319.35 M707.31 319.35 L719.23 319.35 M731.15 319.35 L743.08 319.35",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M755 319.35 L755 314.27 M755 309.2 L755 304.12 M755 299.04 L755 293.97 M755 288.89 L755 283.81 M755 278.73 L755 273.66 M755 268.58 L755 263.5 M755 258.43 L755 253.35 M755 248.27 L755 243.2 M755 238.12 L755 233.04 M755 227.97 L755 222.89 M755 217.81 L755 212.73 M755 207.66 L755 202.58 M755 197.5 L755 192.43",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "line",
+      "x1": 445,
+      "y1": 319.35,
+      "x2": 755,
+      "y2": 187.35,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 445,
+      "y": 319.35,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 187.35,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 255,
+      "color": "green",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "A centered secant",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M487.8 556 Q600 550 712.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8399,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     796,
+     1078,
+     1456,
+     1690,
+     1923,
+     2156,
+     2438,
+     2768,
+     3216,
+     3450,
+     3925,
+     4158,
+     4730,
+     5108,
+     5390,
+     5623,
+     5905,
+     6332,
+     6613,
+     6992,
+     7176,
+     7410
+    ],
+    "textHash": "a12cb56c327a",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Choose nearby readings around the target. A centered secant often gives a good estimate for a smooth function. Divide by the actual interval width.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Choose nearby readings around the target.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 6,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "f'(a)\\approx\\frac{f(a+h)-f(a-h)}{2h}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9010,
+    "wordStartsMs": [
+     0,
+     378,
+     757,
+     1232,
+     1610,
+     1844,
+     2486,
+     2622,
+     3098,
+     3476,
+     3806,
+     4136,
+     4272,
+     4554,
+     5029,
+     5262,
+     5399,
+     5777,
+     6516,
+     6895,
+     7080,
+     7313,
+     7691,
+     8166
+    ],
+    "textHash": "8b60bd6d3d1f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The outer readings span two tenths of a second. Eight tenths of a meter divided by that width gives four meters per second.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "t=1.9,2,2.1,\\quad s=3.61,4,4.41",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 7,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "\\frac{4.41-3.61}{2.1-1.9}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 15,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "4",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 7594,
+    "wordStartsMs": [
+     0,
+     233,
+     563,
+     1038,
+     1320,
+     1553,
+     1932,
+     2116,
+     2253,
+     2895,
+     3225,
+     3604,
+     3788,
+     3925,
+     4255,
+     4682,
+     4866,
+     5148,
+     5478,
+     5808,
+     6090,
+     6468,
+     6701
+    ],
+    "textHash": "fb040527606b",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "All slopes are approximations",
+      "misconception": "Even a symmetric pair samples two different inputs."
+     },
+     {
+      "text": "The interval has positive width"
+     },
+     {
+      "text": "The units disappear",
+      "misconception": "Divide by the actual interval width."
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "Why label a table-based slope an estimate?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Why label a table-based slope an estimate?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2776,
+    "wordStartsMs": [
+     0,
+     233,
+     563,
+     700,
+     1272,
+     1602,
+     1786
+    ],
+    "textHash": "3cdba9200ec8",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The interval has positive width. Choose nearby readings around the target.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 11,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "The interval has positive width",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 4747,
+     "wordStartsMs": [
+      0,
+      233,
+      708,
+      942,
+      1417,
+      2011,
+      2389,
+      2768,
+      3243,
+      3621,
+      3854
+     ],
+     "textHash": "dc572d055ef7",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Even a symmetric pair samples two different inputs. The exact tangent uses a limit. Take a breath and check that step once more.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Even a symmetric pair samples two different inputs. The exact tangent uses a limit.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 8051,
+    "wordStartsMs": [
+     0,
+     282,
+     418,
+     942,
+     1223,
+     1650,
+     1883,
+     2407,
+     3049,
+     3282,
+     3612,
+     4039,
+     4321,
+     4457,
+     5051,
+     5333,
+     5469,
+     5848,
+     6081,
+     6411,
+     6692,
+     6974,
+     7256
+    ],
+    "textHash": "0983e2b957c4",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(6\\)",
+      "misconception": "Six degrees is a temperature change across two minutes. Account for both."
+     },
+     {
+      "text": "\\(21\\)",
+      "misconception": "Twenty-one estimates a temperature. What units should a rate have?"
+     },
+     {
+      "text": "\\(3\\)"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Estimate the temperature rate at minute five in degrees per minute.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "T(4)=18,\\ T(6)=24,\\quad T'(5)\\approx\\,?",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Estimate the temperature rate at minute five in degrees per minute.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4192,
+    "wordStartsMs": [
+     0,
+     475,
+     708,
+     1329,
+     1610,
+     1795,
+     2174,
+     2455,
+     2640,
+     3067,
+     3300
+    ],
+    "textHash": "c12d82a50f2e",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "At five minutes, estimate the temperature change from the surrounding two minutes. The result is three degrees per minute.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "T(4)=18,\\ T(6)=24,\\quad T'(5)\\approx\\,?",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "\\frac{24-18}{6-4}",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 19,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "3",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 16,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 7479,
+     "wordStartsMs": [
+      0,
+      185,
+      466,
+      1034,
+      1509,
+      1742,
+      2363,
+      2741,
+      3023,
+      3256,
+      3876,
+      4110,
+      4800,
+      5034,
+      5412,
+      5597,
+      5927,
+      6354,
+      6587
+     ],
+     "textHash": "a2ac2464c385",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "Only two sensor readings are known. The purple segment estimates the local slope. We have no measurement of the actual tangent in between.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "min",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "°C",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "7",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "21",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "26",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M445 354 L456.92 354 M468.85 354 L480.77 354 M492.69 354 L504.62 354 M516.54 354 L528.46 354 M540.38 354 L552.31 354 M564.23 354 L576.15 354 M588.08 354 L600 354 M611.92 354 L623.85 354 M635.77 354 L647.69 354 M659.62 354 L671.54 354 M683.46 354 L695.38 354 M707.31 354 L719.23 354 M731.15 354 L743.08 354",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M755 354 L755 346.38 M755 338.77 L755 331.15 M755 323.54 L755 315.92 M755 308.31 L755 300.69 M755 293.08 L755 285.46 M755 277.85 L755 270.23 M755 262.62 L755 255 M755 247.38 L755 239.77 M755 232.15 L755 224.54 M755 216.92 L755 209.31 M755 201.69 L755 194.08 M755 186.46 L755 178.85 M755 171.23 L755 163.62",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-1-2",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "line",
+      "x1": 445,
+      "y1": 354,
+      "x2": 755,
+      "y2": 156,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-1-3",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "dot",
+      "x": 445,
+      "y": 354,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-1-4",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 156,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 413.65 M600 407.31 L600 400.96 M600 394.62 L600 388.27 M600 381.92 L600 375.58 M600 369.23 L600 362.88 M600 356.54 L600 350.19 M600 343.85 L600 337.5 M600 331.15 L600 324.81 M600 318.46 L600 312.12 M600 305.77 L600 299.42 M600 293.08 L600 286.73 M600 280.38 L600 274.04 M600 267.69 L600 261.35",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 255,
+      "color": "green",
+      "open": true
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Temperature change over two minutes",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 21,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M369 556 Q600 550 831 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8535,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     893,
+     1368,
+     1602,
+     2196,
+     2429,
+     2807,
+     3234,
+     3758,
+     3991,
+     4321,
+     4915,
+     5100,
+     5381,
+     5566,
+     6186,
+     6371,
+     6604,
+     6983,
+     7410,
+     7594
+    ],
+    "textHash": "379869b00ee7",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Write the two readings you chose and divide by the time separating those specific readings. Attach rate units to the estimate.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Write the two readings you chose and divide by the time separating those specific readings.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 15,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "f'(a)\\approx\\frac{f(a+h)-f(a-h)}{2h}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7660,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     796,
+     1272,
+     1505,
+     1835,
+     2068,
+     2446,
+     2631,
+     2864,
+     3146,
+     3718,
+     4048,
+     4523,
+     5262,
+     5641,
+     5922,
+     6252,
+     6437,
+     6670
+    ],
+    "textHash": "feb75d1159ef",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The estimate is two meters per second. Divide the six meter rise by the full three second span.",
+    "criteria": [
+     "The estimate is two meters per second.",
+     "Divide the six meter rise by the full three second span."
+    ]
+   },
+   "say": "Height is ten meters at second two and sixteen at second five. Estimate the rate at second three and a half with units. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Height is ten meters at second two and sixteen at second five. Estimate the rate at second three and a half with units. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8751,
+    "wordStartsMs": [
+     0,
+     378,
+     563,
+     796,
+     1175,
+     1360,
+     1738,
+     1971,
+     2204,
+     2631,
+     2816,
+     3194,
+     3740,
+     4215,
+     4448,
+     4730,
+     4915,
+     5293,
+     5623,
+     5856,
+     5993,
+     6274,
+     6556,
+     7150,
+     7432,
+     7713
+    ],
+    "textHash": "73453eb8efa9",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The estimate is two meters per second. Divide the six meter rise by the full three second span.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The estimate is two meters per second.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 7,
+      "untilWord": 18,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Divide the six meter rise by the full three second span.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6040,
+     "wordStartsMs": [
+      0,
+      233,
+      708,
+      893,
+      1126,
+      1505,
+      1738,
+      2380,
+      2759,
+      2992,
+      3225,
+      3555,
+      3837,
+      4022,
+      4255,
+      4536,
+      4866,
+      5245
+     ],
+     "textHash": "d1881e75693a",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Choose nearby readings around the target. A centered secant often gives a good estimate for a smooth function. Divide by the actual interval width. Could two secants disagree about the slope even where the graph has no gap?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "f'(a)\\approx\\frac{f(a+h)-f(a-h)}{2h}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 24,
+     "untilWord": 38,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Could two secants disagree about the slope even where the graph has no gap?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 13459,
+    "wordStartsMs": [
+     0,
+     378,
+     757,
+     1232,
+     1610,
+     1844,
+     2486,
+     2622,
+     3098,
+     3476,
+     3806,
+     4136,
+     4272,
+     4554,
+     5029,
+     5262,
+     5399,
+     5777,
+     6516,
+     6895,
+     7080,
+     7313,
+     7691,
+     8166,
+     8760,
+     9090,
+     9324,
+     9750,
+     10226,
+     10556,
+     10789,
+     11119,
+     11400,
+     11730,
+     11964,
+     12294,
+     12527,
+     12712
+    ],
+    "textHash": "a317f0fb6854",
+    "estimated": true
+   }
+  }
+ ]
+}

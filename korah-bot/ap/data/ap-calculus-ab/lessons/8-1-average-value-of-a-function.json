@@ -1,0 +1,1434 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "8-1-average-value-of-a-function",
+ "title": "Average value of a function",
+ "topic": "8.1",
+ "unit": 8,
+ "objectives": [
+  {
+   "code": "8.1",
+   "statement": "Find the average of sine on zero to pi and explain the units."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Average value of a function",
+   "say": "A tank warms unevenly. What constant temperature would give the same total temperature over time? Temperature begins at twenty degrees and rises two degrees per hour. Find the average during the first four hours.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "A tank warms unevenly. What constant temperature would give the same total temperature over time?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 15,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "T=20+2t,\\quad[0,4]",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 12768,
+    "wordStartsMs": [
+     0,
+     136,
+     418,
+     748,
+     1487,
+     1769,
+     2244,
+     2864,
+     3194,
+     3476,
+     3709,
+     3991,
+     4321,
+     4941,
+     5223,
+     5768,
+     6389,
+     6767,
+     6952,
+     7330,
+     7757,
+     7990,
+     8320,
+     8554,
+     8980,
+     9214,
+     9759,
+     10041,
+     10274,
+     10701,
+     11079,
+     11312,
+     11642,
+     11924
+    ],
+    "textHash": "7e4d1a412d24",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Replace the sloped roof by a horizontal one. The little wedge lost on the right exactly fills the extra space on the left. Total area is unchanged.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "hours",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "°C",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "32",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 172.5 L299.69 172.5 L309.38 172.5 L319.06 172.5 L328.75 172.5 L338.44 172.5 L348.13 172.5 L357.81 172.5 L367.5 172.5 L377.19 172.5 L386.88 172.5 L396.56 172.5 L406.25 172.5 L415.94 172.5 L425.63 172.5 L435.31 172.5 L445 172.5 L454.69 172.5 L464.38 172.5 L474.06 172.5 L483.75 172.5 L493.44 172.5 L503.13 172.5 L512.81 172.5 L522.5 172.5 L532.19 172.5 L541.88 172.5 L551.56 172.5 L561.25 172.5 L570.94 172.5 L580.63 172.5 L590.31 172.5 L600 172.5 L609.69 172.5 L619.38 172.5 L629.06 172.5 L638.75 172.5 L648.44 172.5 L658.13 172.5 L667.81 172.5 L677.5 172.5 L687.19 172.5 L696.88 172.5 L706.56 172.5 L716.25 172.5 L725.94 172.5 L735.63 172.5 L745.31 172.5 L755 172.5 L764.69 172.5 L774.38 172.5 L784.06 172.5 L793.75 172.5 L803.44 172.5 L813.13 172.5 L822.81 172.5 L832.5 172.5 L842.19 172.5 L851.88 172.5 L861.56 172.5 L871.25 172.5 L880.94 172.5 L890.63 172.5 L900.31 172.5 L910 172.5 L910 420 L900.31 420 L890.63 420 L880.94 420 L871.25 420 L861.56 420 L851.88 420 L842.19 420 L832.5 420 L822.81 420 L813.13 420 L803.44 420 L793.75 420 L784.06 420 L774.38 420 L764.69 420 L755 420 L745.31 420 L735.63 420 L725.94 420 L716.25 420 L706.56 420 L696.88 420 L687.19 420 L677.5 420 L667.81 420 L658.13 420 L648.44 420 L638.75 420 L629.06 420 L619.38 420 L609.69 420 L600 420 L590.31 420 L580.63 420 L570.94 420 L561.25 420 L551.56 420 L541.88 420 L532.19 420 L522.5 420 L512.81 420 L503.13 420 L493.44 420 L483.75 420 L474.06 420 L464.38 420 L454.69 420 L445 420 L435.31 420 L425.63 420 L415.94 420 L406.25 420 L396.56 420 L386.88 420 L377.19 420 L367.5 420 L357.81 420 L348.13 420 L338.44 420 L328.75 420 L319.06 420 L309.38 420 L299.69 420 L290 420Z",
+      "width": 1.8,
+      "color": "blue",
+      "fill": "blue",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M290 213.75 L294.31 213.18 L298.61 212.6 L302.92 212.03 L307.22 211.46 L311.53 210.89 L315.83 210.31 L320.14 209.74 L324.44 209.17 L328.75 208.59 L333.06 208.02 L337.36 207.45 L341.67 206.88 L345.97 206.3 L350.28 205.73 L354.58 205.16 L358.89 204.58 L363.19 204.01 L367.5 203.44 L371.81 202.86 L376.11 202.29 L380.42 201.72 L384.72 201.15 L389.03 200.57 L393.33 200 L397.64 199.43 L401.94 198.85 L406.25 198.28 L410.56 197.71 L414.86 197.14 L419.17 196.56 L423.47 195.99 L427.78 195.42 L432.08 194.84 L436.39 194.27 L440.69 193.7 L445 193.13 L449.31 192.55 L453.61 191.98 L457.92 191.41 L462.22 190.83 L466.53 190.26 L470.83 189.69 L475.14 189.11 L479.44 188.54 L483.75 187.97 L488.06 187.4 L492.36 186.82 L496.67 186.25 L500.97 185.68 L505.28 185.1 L509.58 184.53 L513.89 183.96 L518.19 183.39 L522.5 182.81 L526.81 182.24 L531.11 181.67 L535.42 181.09 L539.72 180.52 L544.03 179.95 L548.33 179.38 L552.64 178.8 L556.94 178.23 L561.25 177.66 L565.56 177.08 L569.86 176.51 L574.17 175.94 L578.47 175.36 L582.78 174.79 L587.08 174.22 L591.39 173.65 L595.69 173.07 L600 172.5 L604.31 171.93 L608.61 171.35 L612.92 170.78 L617.22 170.21 L621.53 169.64 L625.83 169.06 L630.14 168.49 L634.44 167.92 L638.75 167.34 L643.06 166.77 L647.36 166.2 L651.67 165.63 L655.97 165.05 L660.28 164.48 L664.58 163.91 L668.89 163.33 L673.19 162.76 L677.5 162.19 L681.81 161.61 L686.11 161.04 L690.42 160.47 L694.72 159.9 L699.03 159.32 L703.33 158.75 L707.64 158.18 L711.94 157.6 L716.25 157.03 L720.56 156.46 L724.86 155.89 L729.17 155.31 L733.47 154.74 L737.78 154.17 L742.08 153.59 L746.39 153.02 L750.69 152.45 L755 151.88 L759.31 151.3 L763.61 150.73 L767.92 150.16 L772.22 149.58 L776.53 149.01 L780.83 148.44 L785.14 147.86 L789.44 147.29 L793.75 146.72 L798.06 146.15 L802.36 145.57 L806.67 145 L810.97 144.43 L815.28 143.85 L819.58 143.28 L823.89 142.71 L828.19 142.14 L832.5 141.56 L836.81 140.99 L841.11 140.42 L845.42 139.84 L849.72 139.27 L854.03 138.7 L858.33 138.13 L862.64 137.55 L866.94 136.98 L871.25 136.41 L875.56 135.83 L879.86 135.26 L884.17 134.69 L888.47 134.11 L892.78 133.54 L897.08 132.97 L901.39 132.4 L905.69 131.82 L910 131.25",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M290 172.5 L294.84 172.5 L299.69 172.5 L304.53 172.5 L309.38 172.5 L314.22 172.5 L319.06 172.5 L323.91 172.5 L328.75 172.5 L333.59 172.5 L338.44 172.5 L343.28 172.5 L348.13 172.5 L352.97 172.5 L357.81 172.5 L362.66 172.5 L367.5 172.5 L372.34 172.5 L377.19 172.5 L382.03 172.5 L386.88 172.5 L391.72 172.5 L396.56 172.5 L401.41 172.5 L406.25 172.5 L411.09 172.5 L415.94 172.5 L420.78 172.5 L425.63 172.5 L430.47 172.5 L435.31 172.5 L440.16 172.5 L445 172.5 L449.84 172.5 L454.69 172.5 L459.53 172.5 L464.38 172.5 L469.22 172.5 L474.06 172.5 L478.91 172.5 L483.75 172.5 L488.59 172.5 L493.44 172.5 L498.28 172.5 L503.13 172.5 L507.97 172.5 L512.81 172.5 L517.66 172.5 L522.5 172.5 L527.34 172.5 L532.19 172.5 L537.03 172.5 L541.88 172.5 L546.72 172.5 L551.56 172.5 L556.41 172.5 L561.25 172.5 L566.09 172.5 L570.94 172.5 L575.78 172.5 L580.63 172.5 L585.47 172.5 L590.31 172.5 L595.16 172.5 L600 172.5 L600 172.5 L595.16 173.14 L590.31 173.79 L585.47 174.43 L580.63 175.08 L575.78 175.72 L570.94 176.37 L566.09 177.01 L561.25 177.66 L556.41 178.3 L551.56 178.95 L546.72 179.59 L541.88 180.23 L537.03 180.88 L532.19 181.52 L527.34 182.17 L522.5 182.81 L517.66 183.46 L512.81 184.1 L507.97 184.75 L503.13 185.39 L498.28 186.04 L493.44 186.68 L488.59 187.32 L483.75 187.97 L478.91 188.61 L474.06 189.26 L469.22 189.9 L464.38 190.55 L459.53 191.19 L454.69 191.84 L449.84 192.48 L445 193.13 L440.16 193.77 L435.31 194.41 L430.47 195.06 L425.63 195.7 L420.78 196.35 L415.94 196.99 L411.09 197.64 L406.25 198.28 L401.41 198.93 L396.56 199.57 L391.72 200.21 L386.88 200.86 L382.03 201.5 L377.19 202.15 L372.34 202.79 L367.5 203.44 L362.66 204.08 L357.81 204.73 L352.97 205.37 L348.13 206.02 L343.28 206.66 L338.44 207.3 L333.59 207.95 L328.75 208.59 L323.91 209.24 L319.06 209.88 L314.22 210.53 L309.38 211.17 L304.53 211.82 L299.69 212.46 L294.84 213.11 L290 213.75Z",
+      "width": 1.8,
+      "color": "amber",
+      "fill": "amber",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M600 172.5 L604.84 171.86 L609.69 171.21 L614.53 170.57 L619.38 169.92 L624.22 169.28 L629.06 168.63 L633.91 167.99 L638.75 167.34 L643.59 166.7 L648.44 166.05 L653.28 165.41 L658.13 164.77 L662.97 164.12 L667.81 163.48 L672.66 162.83 L677.5 162.19 L682.34 161.54 L687.19 160.9 L692.03 160.25 L696.88 159.61 L701.72 158.96 L706.56 158.32 L711.41 157.68 L716.25 157.03 L721.09 156.39 L725.94 155.74 L730.78 155.1 L735.63 154.45 L740.47 153.81 L745.31 153.16 L750.16 152.52 L755 151.88 L759.84 151.23 L764.69 150.59 L769.53 149.94 L774.38 149.3 L779.22 148.65 L784.06 148.01 L788.91 147.36 L793.75 146.72 L798.59 146.07 L803.44 145.43 L808.28 144.79 L813.13 144.14 L817.97 143.5 L822.81 142.85 L827.66 142.21 L832.5 141.56 L837.34 140.92 L842.19 140.27 L847.03 139.63 L851.88 138.98 L856.72 138.34 L861.56 137.7 L866.41 137.05 L871.25 136.41 L876.09 135.76 L880.94 135.12 L885.78 134.47 L890.63 133.83 L895.47 133.18 L900.31 132.54 L905.16 131.89 L910 131.25 L910 172.5 L905.16 172.5 L900.31 172.5 L895.47 172.5 L890.63 172.5 L885.78 172.5 L880.94 172.5 L876.09 172.5 L871.25 172.5 L866.41 172.5 L861.56 172.5 L856.72 172.5 L851.88 172.5 L847.03 172.5 L842.19 172.5 L837.34 172.5 L832.5 172.5 L827.66 172.5 L822.81 172.5 L817.97 172.5 L813.13 172.5 L808.28 172.5 L803.44 172.5 L798.59 172.5 L793.75 172.5 L788.91 172.5 L784.06 172.5 L779.22 172.5 L774.38 172.5 L769.53 172.5 L764.69 172.5 L759.84 172.5 L755 172.5 L750.16 172.5 L745.31 172.5 L740.47 172.5 L735.63 172.5 L730.78 172.5 L725.94 172.5 L721.09 172.5 L716.25 172.5 L711.41 172.5 L706.56 172.5 L701.72 172.5 L696.88 172.5 L692.03 172.5 L687.19 172.5 L682.34 172.5 L677.5 172.5 L672.66 172.5 L667.81 172.5 L662.97 172.5 L658.13 172.5 L653.28 172.5 L648.44 172.5 L643.59 172.5 L638.75 172.5 L633.91 172.5 L629.06 172.5 L624.22 172.5 L619.38 172.5 L614.53 172.5 L609.69 172.5 L604.84 172.5 L600 172.5Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-5-0",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 172.5,
+      "x2": 910,
+      "y2": 172.5,
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "A rectangle with the same area",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 25,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M402 556 Q600 550 798 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "layer-5-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9129,
+    "wordStartsMs": [
+     0,
+     427,
+     660,
+     1038,
+     1320,
+     1505,
+     1641,
+     2213,
+     2710,
+     2944,
+     3322,
+     3652,
+     3934,
+     4118,
+     4352,
+     4682,
+     5108,
+     5438,
+     5672,
+     6002,
+     6332,
+     6516,
+     6750,
+     7295,
+     7625,
+     7907,
+     8092
+    ],
+    "textHash": "2d21230dd4c6",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Replace the area under a continuous function by an equal-area rectangle. Divide the signed integral by the full interval width. The resulting average has the original output units.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Replace the area under a continuous function by an equal-area rectangle.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 11,
+     "untilWord": 28,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10718,
+    "wordStartsMs": [
+     0,
+     427,
+     660,
+     942,
+     1272,
+     1408,
+     1980,
+     2455,
+     2640,
+     2825,
+     3348,
+     4136,
+     4514,
+     4748,
+     5126,
+     5601,
+     5786,
+     6019,
+     6301,
+     6776,
+     7370,
+     7603,
+     8127,
+     8554,
+     8787,
+     9020,
+     9495,
+     9874
+    ],
+    "textHash": "56703dcb9c70",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The integral gives ninety-six degree hours. Dividing by four hours gives twenty-four degrees.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 4,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "T=20+2t,\\quad[0,4]",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 4,
+     "untilWord": 8,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "\\frac14[20t+t^2]_0^4",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "24",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 10,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 5649,
+    "wordStartsMs": [
+     0,
+     233,
+     708,
+     1038,
+     1562,
+     1940,
+     2534,
+     3010,
+     3194,
+     3476,
+     3806,
+     4136,
+     4708
+    ],
+    "textHash": "b704e755ea31",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "We use only two outputs",
+      "misconception": "A secant gives a rate."
+     },
+     {
+      "text": "We divide by the final height",
+      "misconception": "The resulting average has the original output units."
+     },
+     {
+      "text": "We average heights over the interval"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "What makes this different from average rate of change?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What makes this different from average rate of change?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3484,
+    "wordStartsMs": [
+     0,
+     282,
+     612,
+     893,
+     1417,
+     1698,
+     2125,
+     2407,
+     2592
+    ],
+    "textHash": "4694514cd860",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "We average heights over the interval. Replace the area under a continuous function by an equal-area rectangle.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "We average heights over the interval",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6678,
+     "wordStartsMs": [
+      0,
+      185,
+      612,
+      1038,
+      1320,
+      1553,
+      2292,
+      2719,
+      2952,
+      3234,
+      3564,
+      3700,
+      4272,
+      4748,
+      4932,
+      5117,
+      5641
+     ],
+     "textHash": "43c03eba3924",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "A secant gives a rate. An equal-area rectangle gives an average height. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A secant gives a rate. An equal-area rectangle gives an average height.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 7497,
+    "wordStartsMs": [
+     0,
+     136,
+     515,
+     845,
+     981,
+     1527,
+     1712,
+     2235,
+     2759,
+     3089,
+     3274,
+     3700,
+     4343,
+     4576,
+     5148,
+     5381,
+     5953,
+     6138,
+     6420,
+     6653
+    ],
+    "textHash": "beb0a43530f4",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(3\\)"
+     },
+     {
+      "text": "\\(9\\)",
+      "misconception": "Nine is the total area. Divide by the interval length for a height."
+     },
+     {
+      "text": "\\(4.5\\)",
+      "misconception": "An endpoint average works for a line. The square function bends, so use its integral."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Find the average height over zero to three.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "\\ f=x^2,\\quad[0,3]",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Find the average height over zero to three.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2912,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     942,
+     1320,
+     1602,
+     1883,
+     2068
+    ],
+    "textHash": "bda03122a84f",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The total area is nine. The average height is three, even though averaging the endpoint heights would give four and a half.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "\\ f=x^2,\\quad[0,3]",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 7,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "\\frac13[x^3/3]_0^3",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 14,
+      "untilWord": 22,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "3",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 19,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 7646,
+     "wordStartsMs": [
+      0,
+      233,
+      563,
+      845,
+      1030,
+      1575,
+      1808,
+      2235,
+      2614,
+      2798,
+      3269,
+      3551,
+      3929,
+      4453,
+      4686,
+      5161,
+      5588,
+      5918,
+      6200,
+      6481,
+      6714,
+      6851
+     ],
+     "textHash": "163cf5990313",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "The horizontal line gives the constant height that balances the shaded area under this parabola. The average of the endpoints would sit too high.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "9",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L299.69 419.92 L309.38 419.68 L319.06 419.27 L328.75 418.71 L338.44 417.99 L348.13 417.1 L357.81 416.05 L367.5 414.84 L377.19 413.47 L386.88 411.94 L396.56 410.25 L406.25 408.4 L415.94 406.38 L425.63 404.21 L435.31 401.87 L445 399.38 L454.69 396.72 L464.38 393.9 L474.06 390.92 L483.75 387.77 L493.44 384.47 L503.13 381.01 L512.81 377.38 L522.5 373.59 L532.19 369.65 L541.88 365.54 L551.56 361.27 L561.25 356.84 L570.94 352.24 L580.63 347.49 L590.31 342.58 L600 337.5 L609.69 332.26 L619.38 326.87 L629.06 321.31 L638.75 315.59 L648.44 309.7 L658.13 303.66 L667.81 297.46 L677.5 291.09 L687.19 284.57 L696.88 277.88 L706.56 271.03 L716.25 264.02 L725.94 256.85 L735.63 249.52 L745.31 242.03 L755 234.38 L764.69 226.56 L774.38 218.58 L784.06 210.45 L793.75 202.15 L803.44 193.69 L813.13 185.07 L822.81 176.29 L832.5 167.34 L842.19 158.24 L851.88 148.97 L861.56 139.55 L871.25 129.96 L880.94 120.21 L890.63 110.3 L900.31 100.23 L910 90 L910 420 L900.31 420 L890.63 420 L880.94 420 L871.25 420 L861.56 420 L851.88 420 L842.19 420 L832.5 420 L822.81 420 L813.13 420 L803.44 420 L793.75 420 L784.06 420 L774.38 420 L764.69 420 L755 420 L745.31 420 L735.63 420 L725.94 420 L716.25 420 L706.56 420 L696.88 420 L687.19 420 L677.5 420 L667.81 420 L658.13 420 L648.44 420 L638.75 420 L629.06 420 L619.38 420 L609.69 420 L600 420 L590.31 420 L580.63 420 L570.94 420 L561.25 420 L551.56 420 L541.88 420 L532.19 420 L522.5 420 L512.81 420 L503.13 420 L493.44 420 L483.75 420 L474.06 420 L464.38 420 L454.69 420 L445 420 L435.31 420 L425.63 420 L415.94 420 L406.25 420 L396.56 420 L386.88 420 L377.19 420 L367.5 420 L357.81 420 L348.13 420 L338.44 420 L328.75 420 L319.06 420 L309.38 420 L299.69 420 L290 420Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 310,
+      "x2": 910,
+      "y2": 310,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 647.96,
+      "y": 310,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Average height three",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 22,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M468 556 Q600 550 732 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8698,
+    "wordStartsMs": [
+     0,
+     233,
+     805,
+     1087,
+     1417,
+     1650,
+     2125,
+     2504,
+     2785,
+     3260,
+     3494,
+     3872,
+     4154,
+     4484,
+     4765,
+     5504,
+     5738,
+     6164,
+     6349,
+     6582,
+     7106,
+     7436,
+     7669,
+     7902
+    ],
+    "textHash": "9aabd897f398",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "State the average value with the original output units. Use the full interval length even if the function crosses zero.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "State the average value with the original output units.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 9,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7281,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     990,
+     1320,
+     1602,
+     1835,
+     2310,
+     2688,
+     3282,
+     3516,
+     3749,
+     4030,
+     4506,
+     4884,
+     5166,
+     5350,
+     5584,
+     6059,
+     6486
+    ],
+    "textHash": "d1c048642b58",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Two over pi in the same units as the function. The sine integral is two and the interval length is pi.",
+    "criteria": [
+     "Two over pi in the same units as the function.",
+     "The sine integral is two and the interval length is pi."
+    ]
+   },
+   "say": "Find the average of sine on zero to pi and explain the units. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Find the average of sine on zero to pi and explain the units. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 5332,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     942,
+     1126,
+     1408,
+     1593,
+     1874,
+     2059,
+     2244,
+     2477,
+     2904,
+     3137,
+     3731,
+     4013,
+     4294
+    ],
+    "textHash": "c1a33120f467",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Two over pi in the same units as the function. The sine integral is two and the interval length is pi.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 10,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "Two over pi in the same units as the function.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 10,
+      "untilWord": 21,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The sine integral is two and the interval length is pi.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6498,
+     "wordStartsMs": [
+      0,
+      233,
+      515,
+      700,
+      884,
+      1118,
+      1399,
+      1729,
+      1914,
+      2147,
+      2886,
+      3120,
+      3401,
+      3876,
+      4061,
+      4294,
+      4528,
+      4761,
+      5236,
+      5614,
+      5799
+     ],
+     "textHash": "0cdd652a4ffc",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Replace the area under a continuous function by an equal-area rectangle. Divide the signed integral by the full interval width. The resulting average has the original output units. If our cart returns to its starting point, did it travel zero meters?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 28,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 28,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "If our cart returns to its starting point, did it travel zero meters?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 14928,
+    "wordStartsMs": [
+     0,
+     427,
+     660,
+     942,
+     1272,
+     1408,
+     1980,
+     2455,
+     2640,
+     2825,
+     3348,
+     4136,
+     4514,
+     4748,
+     5126,
+     5601,
+     5786,
+     6019,
+     6301,
+     6776,
+     7370,
+     7603,
+     8127,
+     8554,
+     8787,
+     9020,
+     9495,
+     9874,
+     10468,
+     10652,
+     10886,
+     11167,
+     11594,
+     11779,
+     12012,
+     12487,
+     12958,
+     13191,
+     13376,
+     13754,
+     14036
+    ],
+    "textHash": "d54fb2c809b3",
+    "estimated": true
+   }
+  }
+ ]
+}

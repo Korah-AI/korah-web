@@ -1,0 +1,1757 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "2-2-defining-the-derivative",
+ "title": "Defining the derivative",
+ "topic": "2.2",
+ "unit": 2,
+ "objectives": [
+  {
+   "code": "2.2",
+   "statement": "Use the definition to find the derivative of three x plus five at any input."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Defining the derivative",
+   "say": "Can we write that tangent calculation once for every starting point? The cart formula can work at any time. Replace two by a and repeat the same subtraction with a small step.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Can we write that tangent calculation once for every starting point?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 11,
+     "untilWord": 32,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "f(x)=x^2,\\quad f'(a)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10682,
+    "wordStartsMs": [
+     0,
+     233,
+     418,
+     748,
+     1030,
+     1456,
+     2077,
+     2358,
+     2592,
+     2922,
+     3397,
+     3991,
+     4224,
+     4506,
+     4932,
+     5166,
+     5447,
+     5632,
+     5865,
+     6411,
+     6838,
+     7071,
+     7256,
+     7392,
+     7625,
+     8004,
+     8237,
+     8518,
+     9139,
+     9420,
+     9557,
+     9887
+    ],
+    "textHash": "1228087f097d",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Hold the point at time two still. Each new secant uses a shorter interval. Notice how their directions converge toward the red tangent.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M600 337.5 L611.92 337.5 M623.85 337.5 L635.77 337.5 M647.69 337.5 L659.62 337.5 M671.54 337.5 L683.46 337.5 M695.38 337.5 L707.31 337.5 M719.23 337.5 L731.15 337.5 M743.08 337.5 L755 337.5 M766.92 337.5 L778.85 337.5 M790.77 337.5 L802.69 337.5 M814.62 337.5 L826.54 337.5 M838.46 337.5 L850.38 337.5 M862.31 337.5 L874.23 337.5 M886.15 337.5 L898.08 337.5",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M910 337.5 L910 327.98 M910 318.46 L910 308.94 M910 299.42 L910 289.9 M910 280.38 L910 270.87 M910 261.35 L910 251.83 M910 242.31 L910 232.79 M910 223.27 L910 213.75 M910 204.23 L910 194.71 M910 185.19 L910 175.67 M910 166.15 L910 156.63 M910 147.12 L910 137.6 M910 128.08 L910 118.56 M910 109.04 L910 99.52",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 337.5,
+      "x2": 910,
+      "y2": 90,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "dot",
+      "x": 910,
+      "y": 90,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-5",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M600 337.5 L605.96 337.5 M611.92 337.5 L617.88 337.5 M623.85 337.5 L629.81 337.5 M635.77 337.5 L641.73 337.5 M647.69 337.5 L653.65 337.5 M659.62 337.5 L665.58 337.5 M671.54 337.5 L677.5 337.5 M683.46 337.5 L689.42 337.5 M695.38 337.5 L701.35 337.5 M707.31 337.5 L713.27 337.5 M719.23 337.5 L725.19 337.5 M731.15 337.5 L737.12 337.5 M743.08 337.5 L749.04 337.5",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-6",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M755 337.5 L755 333.53 M755 329.57 L755 325.6 M755 321.63 L755 317.67 M755 313.7 L755 309.74 M755 305.77 L755 301.8 M755 297.84 L755 293.87 M755 289.9 L755 285.94 M755 281.97 L755 278 M755 274.04 L755 270.07 M755 266.11 L755 262.14 M755 258.17 L755 254.21 M755 250.24 L755 246.27 M755 242.31 L755 238.34",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-7",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 337.5,
+      "x2": 755,
+      "y2": 234.38,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-8",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-9",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 234.38,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-10",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M600 337.5 L602.98 337.5 M605.96 337.5 L608.94 337.5 M611.92 337.5 L614.9 337.5 M617.88 337.5 L620.87 337.5 M623.85 337.5 L626.83 337.5 M629.81 337.5 L632.79 337.5 M635.77 337.5 L638.75 337.5 M641.73 337.5 L644.71 337.5 M647.69 337.5 L650.67 337.5 M653.65 337.5 L656.63 337.5 M659.62 337.5 L662.6 337.5 M665.58 337.5 L668.56 337.5 M671.54 337.5 L674.52 337.5",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-11",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M677.5 337.5 L677.5 335.72 M677.5 333.93 L677.5 332.15 M677.5 330.36 L677.5 328.58 M677.5 326.79 L677.5 325.01 M677.5 323.22 L677.5 321.44 M677.5 319.65 L677.5 317.87 M677.5 316.08 L677.5 314.3 M677.5 312.51 L677.5 310.73 M677.5 308.94 L677.5 307.16 M677.5 305.37 L677.5 303.59 M677.5 301.8 L677.5 300.02 M677.5 298.23 L677.5 296.45 M677.5 294.66 L677.5 292.88",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-12",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 337.5,
+      "x2": 677.5,
+      "y2": 291.09,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-13",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-14",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 677.5,
+      "y": 291.09,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-15",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M600 337.5 L601.49 337.5 M602.98 337.5 L604.47 337.5 M605.96 337.5 L607.45 337.5 M608.94 337.5 L610.43 337.5 M611.92 337.5 L613.41 337.5 M614.9 337.5 L616.39 337.5 M617.88 337.5 L619.38 337.5 M620.87 337.5 L622.36 337.5 M623.85 337.5 L625.34 337.5 M626.83 337.5 L628.32 337.5 M629.81 337.5 L631.3 337.5 M632.79 337.5 L634.28 337.5 M635.77 337.5 L637.26 337.5",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-16",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M638.75 337.5 L638.75 336.66 M638.75 335.81 L638.75 334.97 M638.75 334.13 L638.75 333.29 M638.75 332.44 L638.75 331.6 M638.75 330.76 L638.75 329.91 M638.75 329.07 L638.75 328.23 M638.75 327.39 L638.75 326.54 M638.75 325.7 L638.75 324.86 M638.75 324.01 L638.75 323.17 M638.75 322.33 L638.75 321.49 M638.75 320.64 L638.75 319.8 M638.75 318.96 L638.75 318.11 M638.75 317.27 L638.75 316.43",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-17",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 337.5,
+      "x2": 638.75,
+      "y2": 315.59,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-18",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-19",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 638.75,
+      "y": 315.59,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M445 420 L449.31 417.71 L453.61 415.42 L457.92 413.13 L462.22 410.83 L466.53 408.54 L470.83 406.25 L475.14 403.96 L479.44 401.67 L483.75 399.38 L488.06 397.08 L492.36 394.79 L496.67 392.5 L500.97 390.21 L505.28 387.92 L509.58 385.63 L513.89 383.33 L518.19 381.04 L522.5 378.75 L526.81 376.46 L531.11 374.17 L535.42 371.88 L539.72 369.58 L544.03 367.29 L548.33 365 L552.64 362.71 L556.94 360.42 L561.25 358.13 L565.56 355.83 L569.86 353.54 L574.17 351.25 L578.47 348.96 L582.78 346.67 L587.08 344.38 L591.39 342.08 L595.69 339.79 L600 337.5 L604.31 335.21 L608.61 332.92 L612.92 330.63 L617.22 328.33 L621.53 326.04 L625.83 323.75 L630.14 321.46 L634.44 319.17 L638.75 316.88 L643.06 314.58 L647.36 312.29 L651.67 310 L655.97 307.71 L660.28 305.42 L664.58 303.13 L668.89 300.83 L673.19 298.54 L677.5 296.25 L681.81 293.96 L686.11 291.67 L690.42 289.38 L694.72 287.08 L699.03 284.79 L703.33 282.5 L707.64 280.21 L711.94 277.92 L716.25 275.63 L720.56 273.33 L724.86 271.04 L729.17 268.75 L733.47 266.46 L737.78 264.17 L742.08 261.88 L746.39 259.58 L750.69 257.29 L755 255 L759.31 252.71 L763.61 250.42 L767.92 248.13 L772.22 245.83 L776.53 243.54 L780.83 241.25 L785.14 238.96 L789.44 236.67 L793.75 234.38 L798.06 232.08 L802.36 229.79 L806.67 227.5 L810.97 225.21 L815.28 222.92 L819.58 220.63 L823.89 218.33 L828.19 216.04 L832.5 213.75 L836.81 211.46 L841.11 209.17 L845.42 206.88 L849.72 204.58 L854.03 202.29 L858.33 200 L862.64 197.71 L866.94 195.42 L871.25 193.13 L875.56 190.83 L879.86 188.54 L884.17 186.25 L888.47 183.96 L892.78 181.67 L897.08 179.38 L901.39 177.08 L905.69 174.79 L910 172.5",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "One fixed point  •  shrinking steps",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 21,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M369 556 Q600 550 831 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8390,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     845,
+     1030,
+     1311,
+     1544,
+     2138,
+     2420,
+     2653,
+     3032,
+     3313,
+     3450,
+     3876,
+     4616,
+     4994,
+     5227,
+     5557,
+     6129,
+     6604,
+     6983,
+     7216,
+     7449
+    ],
+    "textHash": "1543afb0c48f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "The derivative at a point is a finite limit of difference quotients. The notations f prime and d y over d x describe the same local rate when y equals f of x.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "The derivative at a point is a finite limit of difference quotients.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 12,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9684,
+    "wordStartsMs": [
+     0,
+     233,
+     805,
+     990,
+     1126,
+     1456,
+     1641,
+     1778,
+     2156,
+     2486,
+     2671,
+     3243,
+     4030,
+     4264,
+     4787,
+     4924,
+     5254,
+     5487,
+     5623,
+     5760,
+     6041,
+     6178,
+     6314,
+     6789,
+     7022,
+     7304,
+     7634,
+     7916,
+     8197,
+     8334,
+     8712,
+     8848,
+     9033
+    ],
+    "textHash": "29daf9848e6f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "Expand the shifted square and subtract the original square. Divide by the nonzero step, then take the limit.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "f(x)=x^2,\\quad f'(a)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 6,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "\\lim_{h\\to0}\\frac{2ah+h^2}h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 12,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "2a",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 15,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 6762,
+    "wordStartsMs": [
+     0,
+     378,
+     612,
+     1038,
+     1417,
+     1650,
+     2125,
+     2358,
+     2834,
+     3476,
+     3854,
+     4039,
+     4272,
+     4699,
+     5122,
+     5403,
+     5685,
+     5918
+    ],
+    "textHash": "b0000b744986",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "After factoring it from the entire numerator"
+     },
+     {
+      "text": "After setting h to zero",
+      "misconception": "Parentheses matter."
+     },
+     {
+      "text": "Only from the first term",
+      "misconception": "The notations f prime and d y over d x describe the same local rate when y equals f of x."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "When can we cancel h?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "When can we cancel h?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 1728,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     700,
+     1078
+    ],
+    "textHash": "5fbe6391dc24",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "After factoring it from the entire numerator. The derivative at a point is a finite limit of difference quotients.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 19,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "After factoring it from the entire numerator",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 7000,
+     "wordStartsMs": [
+      0,
+      330,
+      854,
+      1038,
+      1320,
+      1553,
+      1932,
+      2719,
+      2952,
+      3524,
+      3709,
+      3846,
+      4176,
+      4360,
+      4497,
+      4875,
+      5205,
+      5390,
+      5962
+     ],
+     "textHash": "25581f43e067",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Parentheses matter. Subtract the entire original output before simplifying. If that felt close, look back at the marked step.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Parentheses matter. Subtract the entire original output before simplifying.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 9,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 7840,
+    "wordStartsMs": [
+     0,
+     620,
+     1263,
+     1738,
+     1971,
+     2350,
+     2825,
+     3203,
+     3582,
+     4466,
+     4651,
+     4932,
+     5214,
+     5685,
+     5966,
+     6248,
+     6433,
+     6666,
+     7044
+    ],
+    "textHash": "279643d93ecc",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(3\\)",
+      "misconception": "The target input is three. What slope did the general formula assign to it?"
+     },
+     {
+      "text": "\\(6\\)"
+     },
+     {
+      "text": "\\(9\\)",
+      "misconception": "Nine is the output of the original square function. We want a slope."
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "What slope at three does this limit represent?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "\\lim_{x\\to3}\\frac{x^2-9}{x-3}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "What slope at three does this limit represent?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3057,
+    "wordStartsMs": [
+     0,
+     282,
+     612,
+     796,
+     1126,
+     1408,
+     1690,
+     2020
+    ],
+    "textHash": "2fff2d8419bb",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "This is the same definition with the moving input called x. It gives the slope at three.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "\\lim_{x\\to3}\\frac{x^2-9}{x-3}",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 5,
+      "untilWord": 11,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "\\lim_{x\\to3}(x+3)",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 11,
+      "untilWord": 17,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "6",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 14,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 5662,
+     "wordStartsMs": [
+      0,
+      282,
+      466,
+      700,
+      981,
+      1553,
+      1835,
+      2068,
+      2446,
+      2776,
+      3155,
+      3555,
+      3740,
+      4070,
+      4303,
+      4633,
+      4818
+     ],
+     "textHash": "524ce339a3e0",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "A secant through three and another nearby input gets close to the tangent as its endpoints move together. The slope has a finite limit even at a missing quotient input.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "10",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 418.47 L298.61 416.92 L302.92 415.37 L307.22 413.8 L311.53 412.23 L315.83 410.64 L320.14 409.05 L324.44 407.44 L328.75 405.82 L333.06 404.19 L337.36 402.55 L341.67 400.9 L345.97 399.24 L350.28 397.57 L354.58 395.89 L358.89 394.2 L363.19 392.49 L367.5 390.78 L371.81 389.06 L376.11 387.32 L380.42 385.58 L384.72 383.82 L389.03 382.05 L393.33 380.28 L397.64 378.49 L401.94 376.69 L406.25 374.88 L410.56 373.06 L414.86 371.23 L419.17 369.39 L423.47 367.54 L427.78 365.68 L432.08 363.81 L436.39 361.92 L440.69 360.03 L445 358.13 L449.31 356.21 L453.61 354.28 L457.92 352.35 L462.22 350.4 L466.53 348.44 L470.83 346.48 L475.14 344.5 L479.44 342.51 L483.75 340.51 L488.06 338.5 L492.36 336.48 L496.67 334.44 L500.97 332.4 L505.28 330.35 L509.58 328.29 L513.89 326.21 L518.19 324.13 L522.5 322.03 L526.81 319.93 L531.11 317.81 L535.42 315.68 L539.72 313.54 L544.03 311.4 L548.33 309.24 L552.64 307.07 L556.94 304.89 L561.25 302.7 L565.56 300.49 L569.86 298.28 L574.17 296.06 L578.47 293.83 L582.78 291.58 L587.08 289.33 L591.39 287.06 L595.69 284.79 L600 282.5 L604.31 280.2 L608.61 277.9 L612.92 275.58 L617.22 273.25 L621.53 270.91 L625.83 268.56 L630.14 266.2 L634.44 263.83 L638.75 261.45 L643.06 259.05 L647.36 256.65 L651.67 254.24 L655.97 251.81 L660.28 249.38 L664.58 246.93 L668.89 244.48 L673.19 242.01 L677.5 239.53 L681.81 237.04 L686.11 234.54 L690.42 232.04 L694.72 229.52 L699.03 226.99 L703.33 224.44 L707.64 221.89 L711.94 219.33 L716.25 216.76 L720.56 214.17 L724.86 211.58 L729.17 208.98 L733.47 206.36 L737.78 203.73 L742.08 201.1 L746.39 198.45 L750.69 195.79 L755 193.13 L759.31 190.45 L763.61 187.76 L767.92 185.06 L772.22 182.35 L776.53 179.62 L780.83 176.89 L785.14 174.15 L789.44 171.4 L793.75 168.63 L798.06 165.86 L802.36 163.07 L806.67 160.28 L810.97 157.47 L815.28 154.65 L819.58 151.83 L823.89 148.99 L828.19 146.14 L832.5 143.28 L836.81 140.41 L841.11 137.53 L845.42 134.64 L849.72 131.74 L854.03 128.83 L858.33 125.9 L862.64 122.97 L866.94 120.03 L871.25 117.07 L875.56 114.1 L879.86 111.13 L884.17 108.14 L888.47 105.15 L892.78 102.14 L897.08 99.12 L901.39 96.09 L905.69 93.05 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L301.92 420 M313.85 420 L325.77 420 M337.69 420 L349.62 420 M361.54 420 L373.46 420 M385.38 420 L397.31 420 M409.23 420 L421.15 420 M433.08 420 L445 420 M456.92 420 L468.85 420 M480.77 420 L492.69 420 M504.62 420 L516.54 420 M528.46 420 L540.38 420 M552.31 420 L564.23 420 M576.15 420 L588.08 420",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 414.71 M600 409.42 L600 404.13 M600 398.85 L600 393.56 M600 388.27 L600 382.98 M600 377.69 L600 372.4 M600 367.12 L600 361.83 M600 356.54 L600 351.25 M600 345.96 L600 340.67 M600 335.38 L600 330.1 M600 324.81 L600 319.52 M600 314.23 L600 308.94 M600 303.65 L600 298.37 M600 293.08 L600 287.79",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 420,
+      "x2": 600,
+      "y2": 282.5,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 290,
+      "y": 420,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 282.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M476 344.1 L480.77 344.1 M485.54 344.1 L490.31 344.1 M495.08 344.1 L499.85 344.1 M504.62 344.1 L509.38 344.1 M514.15 344.1 L518.92 344.1 M523.69 344.1 L528.46 344.1 M533.23 344.1 L538 344.1 M542.77 344.1 L547.54 344.1 M552.31 344.1 L557.08 344.1 M561.85 344.1 L566.62 344.1 M571.38 344.1 L576.15 344.1 M580.92 344.1 L585.69 344.1 M590.46 344.1 L595.23 344.1",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M600 344.1 L600 341.73 M600 339.36 L600 336.99 M600 334.62 L600 332.25 M600 329.88 L600 327.52 M600 325.15 L600 322.78 M600 320.41 L600 318.04 M600 315.67 L600 313.3 M600 310.93 L600 308.56 M600 306.19 L600 303.82 M600 301.45 L600 299.08 M600 296.72 L600 294.35 M600 291.98 L600 289.61 M600 287.24 L600 284.87",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-2",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "line",
+      "x1": 476,
+      "y1": 344.1,
+      "x2": 600,
+      "y2": 282.5,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-3-3",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "dot",
+      "x": 476,
+      "y": 344.1,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-4",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 282.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M341.67 420 L345.97 417.71 L350.28 415.42 L354.58 413.13 L358.89 410.83 L363.19 408.54 L367.5 406.25 L371.81 403.96 L376.11 401.67 L380.42 399.38 L384.72 397.08 L389.03 394.79 L393.33 392.5 L397.64 390.21 L401.94 387.92 L406.25 385.63 L410.56 383.33 L414.86 381.04 L419.17 378.75 L423.47 376.46 L427.78 374.17 L432.08 371.88 L436.39 369.58 L440.69 367.29 L445 365 L449.31 362.71 L453.61 360.42 L457.92 358.13 L462.22 355.83 L466.53 353.54 L470.83 351.25 L475.14 348.96 L479.44 346.67 L483.75 344.38 L488.06 342.08 L492.36 339.79 L496.67 337.5 L500.97 335.21 L505.28 332.92 L509.58 330.63 L513.89 328.33 L518.19 326.04 L522.5 323.75 L526.81 321.46 L531.11 319.17 L535.42 316.88 L539.72 314.58 L544.03 312.29 L548.33 310 L552.64 307.71 L556.94 305.42 L561.25 303.13 L565.56 300.83 L569.86 298.54 L574.17 296.25 L578.47 293.96 L582.78 291.67 L587.08 289.38 L591.39 287.08 L595.69 284.79 L600 282.5 L604.31 280.21 L608.61 277.92 L612.92 275.62 L617.22 273.33 L621.53 271.04 L625.83 268.75 L630.14 266.46 L634.44 264.17 L638.75 261.88 L643.06 259.58 L647.36 257.29 L651.67 255 L655.97 252.71 L660.28 250.42 L664.58 248.13 L668.89 245.83 L673.19 243.54 L677.5 241.25 L681.81 238.96 L686.11 236.67 L690.42 234.37 L694.72 232.08 L699.03 229.79 L703.33 227.5 L707.64 225.21 L711.94 222.92 L716.25 220.63 L720.56 218.33 L724.86 216.04 L729.17 213.75 L733.47 211.46 L737.78 209.17 L742.08 206.88 L746.39 204.58 L750.69 202.29 L755 200 L759.31 197.71 L763.61 195.42 L767.92 193.12 L772.22 190.83 L776.53 188.54 L780.83 186.25 L785.14 183.96 L789.44 181.67 L793.75 179.38 L798.06 177.08 L802.36 174.79 L806.67 172.5 L810.97 170.21 L815.28 167.92 L819.58 165.63 L823.89 163.33 L828.19 161.04 L832.5 158.75 L836.81 156.46 L841.11 154.17 L845.42 151.87 L849.72 149.58 L854.03 147.29 L858.33 145 L862.64 142.71 L866.94 140.42 L871.25 138.13 L875.56 135.83 L879.86 133.54 L884.17 131.25 L888.47 128.96 L892.78 126.67 L897.08 124.38 L901.39 122.08 L905.69 119.79 L910 117.5",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 282.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Moving toward three from the left",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 28,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M382.20000000000005 556 Q600 550 817.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 10049,
+    "wordStartsMs": [
+     0,
+     136,
+     515,
+     942,
+     1272,
+     1505,
+     1932,
+     2310,
+     2640,
+     2922,
+     3252,
+     3436,
+     3670,
+     4096,
+     4281,
+     4514,
+     5038,
+     5320,
+     6059,
+     6292,
+     6622,
+     6855,
+     6992,
+     7370,
+     7700,
+     7982,
+     8166,
+     8303,
+     8730,
+     9205
+    ],
+    "textHash": "3ba4a28fc12e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "You can approach a fixed input directly or let a step approach zero. Show how the denominator matches the particular change in input.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "You can approach a fixed input directly or let a step approach zero.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 13,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8078,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     942,
+     1078,
+     1408,
+     1738,
+     2213,
+     2398,
+     2631,
+     2768,
+     3049,
+     3524,
+     4070,
+     4352,
+     4585,
+     4818,
+     5438,
+     5865,
+     6098,
+     6670,
+     7049,
+     7234
+    ],
+    "textHash": "df53bb12ef1f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The derivative is three. The constant cancels and the output change is three times the input change.",
+    "criteria": [
+     "The derivative is three.",
+     "The constant cancels and the output change is three times the input change."
+    ]
+   },
+   "say": "Use the definition to find the derivative of three x plus five at any input. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Use the definition to find the derivative of three x plus five at any input. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 6137,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     1038,
+     1223,
+     1505,
+     1738,
+     2310,
+     2495,
+     2825,
+     2961,
+     3243,
+     3524,
+     3709,
+     3942,
+     4536,
+     4818,
+     5100
+    ],
+    "textHash": "d9267acbd357",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The derivative is three. The constant cancels and the output change is three times the input change.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 4,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The derivative is three.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 4,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The constant cancels and the output change is three times the input change.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6243,
+     "wordStartsMs": [
+      0,
+      233,
+      805,
+      990,
+      1584,
+      1817,
+      2292,
+      2719,
+      2952,
+      3186,
+      3564,
+      3942,
+      4127,
+      4457,
+      4787,
+      5020,
+      5350
+     ],
+     "textHash": "e8a64c459b9d",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "The derivative at a point is a finite limit of difference quotients. The notations f prime and d y over d x describe the same local rate when y equals f of x. How could we estimate the cart velocity if a sensor gave only three readings?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 33,
+     "untilWord": 47,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "How could we estimate the cart velocity if a sensor gave only three readings?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 33,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 14229,
+    "wordStartsMs": [
+     0,
+     233,
+     805,
+     990,
+     1126,
+     1456,
+     1641,
+     1778,
+     2156,
+     2486,
+     2671,
+     3243,
+     4030,
+     4264,
+     4787,
+     4924,
+     5254,
+     5487,
+     5623,
+     5760,
+     6041,
+     6178,
+     6314,
+     6789,
+     7022,
+     7304,
+     7634,
+     7916,
+     8197,
+     8334,
+     8712,
+     8848,
+     9033,
+     9434,
+     9667,
+     9997,
+     10182,
+     10657,
+     10890,
+     11172,
+     11647,
+     11832,
+     11968,
+     12346,
+     12628,
+     12910,
+     13240
+    ],
+    "textHash": "aa9abe734c82",
+    "estimated": true
+   }
+  }
+ ]
+}

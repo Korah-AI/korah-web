@@ -1,0 +1,1434 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "6-2-riemann-sum-estimates",
+ "title": "Riemann sum estimates",
+ "topic": "6.2",
+ "unit": 6,
+ "objectives": [
+  {
+   "code": "6.2",
+   "statement": "Times zero, one and three have rates two, four and five. Compute the left sum with units of liters."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Riemann sum estimates",
+   "say": "What if the tank sensor records rates only once a minute? Split the interval from zero to two into two equal pieces under x squared. Start with the left endpoint of each.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "What if the tank sensor records rates only once a minute?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 11,
+     "untilWord": 32,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "f=x^2,\\ [0,2],\\quad L_2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10440,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     700,
+     981,
+     1360,
+     1786,
+     2116,
+     2398,
+     2680,
+     2816,
+     3458,
+     3788,
+     4022,
+     4497,
+     4778,
+     5060,
+     5245,
+     5478,
+     5760,
+     5993,
+     6323,
+     6701,
+     7031,
+     7168,
+     7858,
+     8188,
+     8470,
+     8703,
+     8985,
+     9460,
+     9645
+    ],
+    "textHash": "db1f85a71c6f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "The left edge sets each height. Notice the first rectangle is flat because its sample is zero. Look at how much of the rising curve remains uncovered.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "2.25",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.84 420 L299.69 420 L304.53 420 L309.38 420 L314.22 420 L319.06 420 L323.91 420 L328.75 420 L333.59 420 L338.44 420 L343.28 420 L348.13 420 L352.97 420 L357.81 420 L362.66 420 L367.5 420 L372.34 420 L377.19 420 L382.03 420 L386.88 420 L391.72 420 L396.56 420 L401.41 420 L406.25 420 L411.09 420 L415.94 420 L420.78 420 L425.63 420 L430.47 420 L435.31 420 L440.16 420 L445 420 L449.84 420 L454.69 420 L459.53 420 L464.38 420 L469.22 420 L474.06 420 L478.91 420 L483.75 420 L488.59 420 L493.44 420 L498.28 420 L503.13 420 L507.97 420 L512.81 420 L517.66 420 L522.5 420 L527.34 420 L532.19 420 L537.03 420 L541.88 420 L546.72 420 L551.56 420 L556.41 420 L561.25 420 L566.09 420 L570.94 420 L575.78 420 L580.63 420 L585.47 420 L590.31 420 L595.16 420 L600 420 L600 420 L595.16 420 L590.31 420 L585.47 420 L580.63 420 L575.78 420 L570.94 420 L566.09 420 L561.25 420 L556.41 420 L551.56 420 L546.72 420 L541.88 420 L537.03 420 L532.19 420 L527.34 420 L522.5 420 L517.66 420 L512.81 420 L507.97 420 L503.13 420 L498.28 420 L493.44 420 L488.59 420 L483.75 420 L478.91 420 L474.06 420 L469.22 420 L464.38 420 L459.53 420 L454.69 420 L449.84 420 L445 420 L440.16 420 L435.31 420 L430.47 420 L425.63 420 L420.78 420 L415.94 420 L411.09 420 L406.25 420 L401.41 420 L396.56 420 L391.72 420 L386.88 420 L382.03 420 L377.19 420 L372.34 420 L367.5 420 L362.66 420 L357.81 420 L352.97 420 L348.13 420 L343.28 420 L338.44 420 L333.59 420 L328.75 420 L323.91 420 L319.06 420 L314.22 420 L309.38 420 L304.53 420 L299.69 420 L294.84 420 L290 420Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M600 346.67 L604.84 346.67 L609.69 346.67 L614.53 346.67 L619.38 346.67 L624.22 346.67 L629.06 346.67 L633.91 346.67 L638.75 346.67 L643.59 346.67 L648.44 346.67 L653.28 346.67 L658.13 346.67 L662.97 346.67 L667.81 346.67 L672.66 346.67 L677.5 346.67 L682.34 346.67 L687.19 346.67 L692.03 346.67 L696.88 346.67 L701.72 346.67 L706.56 346.67 L711.41 346.67 L716.25 346.67 L721.09 346.67 L725.94 346.67 L730.78 346.67 L735.63 346.67 L740.47 346.67 L745.31 346.67 L750.16 346.67 L755 346.67 L759.84 346.67 L764.69 346.67 L769.53 346.67 L774.38 346.67 L779.22 346.67 L784.06 346.67 L788.91 346.67 L793.75 346.67 L798.59 346.67 L803.44 346.67 L808.28 346.67 L813.13 346.67 L817.97 346.67 L822.81 346.67 L827.66 346.67 L832.5 346.67 L837.34 346.67 L842.19 346.67 L847.03 346.67 L851.88 346.67 L856.72 346.67 L861.56 346.67 L866.41 346.67 L871.25 346.67 L876.09 346.67 L880.94 346.67 L885.78 346.67 L890.63 346.67 L895.47 346.67 L900.31 346.67 L905.16 346.67 L910 346.67 L910 420 L905.16 420 L900.31 420 L895.47 420 L890.63 420 L885.78 420 L880.94 420 L876.09 420 L871.25 420 L866.41 420 L861.56 420 L856.72 420 L851.88 420 L847.03 420 L842.19 420 L837.34 420 L832.5 420 L827.66 420 L822.81 420 L817.97 420 L813.13 420 L808.28 420 L803.44 420 L798.59 420 L793.75 420 L788.91 420 L784.06 420 L779.22 420 L774.38 420 L769.53 420 L764.69 420 L759.84 420 L755 420 L750.16 420 L745.31 420 L740.47 420 L735.63 420 L730.78 420 L725.94 420 L721.09 420 L716.25 420 L711.41 420 L706.56 420 L701.72 420 L696.88 420 L692.03 420 L687.19 420 L682.34 420 L677.5 420 L672.66 420 L667.81 420 L662.97 420 L658.13 420 L653.28 420 L648.44 420 L643.59 420 L638.75 420 L633.91 420 L629.06 420 L624.22 420 L619.38 420 L614.53 420 L609.69 420 L604.84 420 L600 420Z",
+      "width": 1.8,
+      "color": "blue",
+      "fill": "blue",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.99 L298.61 419.94 L302.92 419.87 L307.22 419.77 L311.53 419.65 L315.83 419.49 L320.14 419.31 L324.44 419.09 L328.75 418.85 L333.06 418.59 L337.36 418.29 L341.67 417.96 L345.97 417.61 L350.28 417.23 L354.58 416.82 L358.89 416.38 L363.19 415.91 L367.5 415.42 L371.81 414.89 L376.11 414.34 L380.42 413.76 L384.72 413.15 L389.03 412.52 L393.33 411.85 L397.64 411.16 L401.94 410.44 L406.25 409.69 L410.56 408.91 L414.86 408.1 L419.17 407.27 L423.47 406.41 L427.78 405.51 L432.08 404.59 L436.39 403.65 L440.69 402.67 L445 401.67 L449.31 400.63 L453.61 399.57 L457.92 398.48 L462.22 397.37 L466.53 396.22 L470.83 395.05 L475.14 393.84 L479.44 392.61 L483.75 391.35 L488.06 390.07 L492.36 388.75 L496.67 387.41 L500.97 386.04 L505.28 384.63 L509.58 383.21 L513.89 381.75 L518.19 380.26 L522.5 378.75 L526.81 377.21 L531.11 375.64 L535.42 374.04 L539.72 372.41 L544.03 370.76 L548.33 369.07 L552.64 367.36 L556.94 365.62 L561.25 363.85 L565.56 362.06 L569.86 360.23 L574.17 358.38 L578.47 356.5 L582.78 354.59 L587.08 352.65 L591.39 350.68 L595.69 348.69 L600 346.67 L604.31 344.62 L608.61 342.54 L612.92 340.43 L617.22 338.29 L621.53 336.13 L625.83 333.94 L630.14 331.71 L634.44 329.47 L638.75 327.19 L643.06 324.88 L647.36 322.55 L651.67 320.19 L655.97 317.79 L660.28 315.38 L664.58 312.93 L668.89 310.45 L673.19 307.95 L677.5 305.42 L681.81 302.86 L686.11 300.27 L690.42 297.65 L694.72 295.01 L699.03 292.33 L703.33 289.63 L707.64 286.9 L711.94 284.14 L716.25 281.35 L720.56 278.54 L724.86 275.7 L729.17 272.82 L733.47 269.92 L737.78 267 L742.08 264.04 L746.39 261.05 L750.69 258.04 L755 255 L759.31 251.93 L763.61 248.83 L767.92 245.71 L772.22 242.55 L776.53 239.37 L780.83 236.16 L785.14 232.92 L789.44 229.65 L793.75 226.35 L798.06 223.03 L802.36 219.68 L806.67 216.3 L810.97 212.89 L815.28 209.45 L819.58 205.98 L823.89 202.49 L828.19 198.97 L832.5 195.42 L836.81 191.84 L841.11 188.23 L845.42 184.59 L849.72 180.93 L854.03 177.24 L858.33 173.52 L862.64 169.77 L866.94 165.99 L871.25 162.19 L875.56 158.35 L879.86 154.49 L884.17 150.6 L888.47 146.68 L892.78 142.74 L897.08 138.76 L901.39 134.76 L905.69 130.73 L910 126.67",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "dot",
+      "x": 290,
+      "y": 420,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 346.67,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "2 strips  •  left endpoints",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 25,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M421.8 556 Q600 550 778.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9274,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     796,
+     1078,
+     1360,
+     2002,
+     2380,
+     2614,
+     2944,
+     3467,
+     3652,
+     3934,
+     4360,
+     4594,
+     4972,
+     5157,
+     5702,
+     5984,
+     6169,
+     6402,
+     6684,
+     6868,
+     7102,
+     7480,
+     7810,
+     8237
+    ],
+    "textHash": "63fdbe4112dc",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Split the interval into strips. Use each actual width and sample at the requested left endpoint, right endpoint or midpoint. Trapezoids average the two endpoint heights.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Split the interval into strips.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 5,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "\\sum f(x_i^*)\\Delta x_i",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10247,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     1038,
+     1320,
+     1962,
+     2196,
+     2477,
+     2856,
+     3186,
+     3419,
+     3797,
+     3982,
+     4215,
+     4739,
+     5020,
+     5636,
+     5966,
+     6442,
+     6626,
+     7366,
+     7938,
+     8364,
+     8598,
+     8831,
+     9306
+    ],
+    "textHash": "60515aafa6e2",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "Left heights zero and one leave gaps under this rising curve. Right heights one and four give five instead.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "f=x^2,\\ [0,2],\\quad L_2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 6,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "1(0^2)+1(1^2)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 12,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 6661,
+    "wordStartsMs": [
+     0,
+     282,
+     708,
+     990,
+     1223,
+     1456,
+     1786,
+     2068,
+     2398,
+     2680,
+     3058,
+     3652,
+     3982,
+     4409,
+     4642,
+     4875,
+     5157,
+     5438,
+     5720
+    ],
+    "textHash": "511e780681f0",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Right endpoints",
+      "misconception": "Sketch the top edge across each strip."
+     },
+     {
+      "text": "Both always overestimate",
+      "misconception": "Trapezoids average the two endpoint heights."
+     },
+     {
+      "text": "Left endpoints"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "For a strictly increasing rate, which sum underestimates?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "For a strictly increasing rate, which sum underestimates?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3682,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     845,
+     1417,
+     1839,
+     2169,
+     2402
+    ],
+    "textHash": "83ad2e5d7c5f",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Left endpoints. Split the interval into strips.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "Left endpoints",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 3282,
+     "wordStartsMs": [
+      0,
+      282,
+      1069,
+      1399,
+      1632,
+      2108,
+      2389
+     ],
+     "textHash": "b035535f7073",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Sketch the top edge across each strip. On a rising curve its left endpoint has the smallest height. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Sketch the top edge across each strip. On a rising curve its left endpoint has the smallest height.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 9138,
+    "wordStartsMs": [
+     0,
+     378,
+     612,
+     845,
+     1126,
+     1505,
+     1786,
+     2380,
+     2565,
+     2702,
+     3080,
+     3410,
+     3643,
+     3925,
+     4400,
+     4633,
+     4866,
+     5342,
+     5984,
+     6217,
+     6789,
+     7022,
+     7594,
+     7779,
+     8061,
+     8294
+    ],
+    "textHash": "01687780738f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(2.5\\)"
+     },
+     {
+      "text": "\\(3\\)",
+      "misconception": "That is the trapezoidal estimate. Find the midpoint of each input interval instead."
+     },
+     {
+      "text": "\\(5\\)",
+      "misconception": "That uses the right endpoints. Move half a width to the left."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What do two equal midpoint rectangles give?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "f=x^2,\\ [0,2],\\quad M_2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "What do two equal midpoint rectangles give?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2872,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     700,
+     1030,
+     1505,
+     2077
+    ],
+    "textHash": "fb917ef656c6",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Sample halfway across each strip. For comparison, the trapezoid estimate is the average of the left and right sums, or three.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "f=x^2,\\ [0,2],\\quad M_2",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 7,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "1(0.5)^2+1(1.5)^2",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 14,
+      "untilWord": 21,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "2.5",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 18,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 7796,
+     "wordStartsMs": [
+      0,
+      378,
+      805,
+      1184,
+      1465,
+      2059,
+      2292,
+      3005,
+      3238,
+      3762,
+      4237,
+      4422,
+      4655,
+      5082,
+      5267,
+      5500,
+      5782,
+      6015,
+      6345,
+      6767,
+      6952
+     ],
+     "textHash": "81be2a070276",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "The top of each rectangle meets the parabola halfway across its base. This changes the sampled heights while keeping both widths fixed.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "2.25",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 401.67 L294.84 401.67 L299.69 401.67 L304.53 401.67 L309.38 401.67 L314.22 401.67 L319.06 401.67 L323.91 401.67 L328.75 401.67 L333.59 401.67 L338.44 401.67 L343.28 401.67 L348.13 401.67 L352.97 401.67 L357.81 401.67 L362.66 401.67 L367.5 401.67 L372.34 401.67 L377.19 401.67 L382.03 401.67 L386.88 401.67 L391.72 401.67 L396.56 401.67 L401.41 401.67 L406.25 401.67 L411.09 401.67 L415.94 401.67 L420.78 401.67 L425.63 401.67 L430.47 401.67 L435.31 401.67 L440.16 401.67 L445 401.67 L449.84 401.67 L454.69 401.67 L459.53 401.67 L464.38 401.67 L469.22 401.67 L474.06 401.67 L478.91 401.67 L483.75 401.67 L488.59 401.67 L493.44 401.67 L498.28 401.67 L503.13 401.67 L507.97 401.67 L512.81 401.67 L517.66 401.67 L522.5 401.67 L527.34 401.67 L532.19 401.67 L537.03 401.67 L541.88 401.67 L546.72 401.67 L551.56 401.67 L556.41 401.67 L561.25 401.67 L566.09 401.67 L570.94 401.67 L575.78 401.67 L580.63 401.67 L585.47 401.67 L590.31 401.67 L595.16 401.67 L600 401.67 L600 420 L595.16 420 L590.31 420 L585.47 420 L580.63 420 L575.78 420 L570.94 420 L566.09 420 L561.25 420 L556.41 420 L551.56 420 L546.72 420 L541.88 420 L537.03 420 L532.19 420 L527.34 420 L522.5 420 L517.66 420 L512.81 420 L507.97 420 L503.13 420 L498.28 420 L493.44 420 L488.59 420 L483.75 420 L478.91 420 L474.06 420 L469.22 420 L464.38 420 L459.53 420 L454.69 420 L449.84 420 L445 420 L440.16 420 L435.31 420 L430.47 420 L425.63 420 L420.78 420 L415.94 420 L411.09 420 L406.25 420 L401.41 420 L396.56 420 L391.72 420 L386.88 420 L382.03 420 L377.19 420 L372.34 420 L367.5 420 L362.66 420 L357.81 420 L352.97 420 L348.13 420 L343.28 420 L338.44 420 L333.59 420 L328.75 420 L323.91 420 L319.06 420 L314.22 420 L309.38 420 L304.53 420 L299.69 420 L294.84 420 L290 420Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M600 255 L604.84 255 L609.69 255 L614.53 255 L619.38 255 L624.22 255 L629.06 255 L633.91 255 L638.75 255 L643.59 255 L648.44 255 L653.28 255 L658.13 255 L662.97 255 L667.81 255 L672.66 255 L677.5 255 L682.34 255 L687.19 255 L692.03 255 L696.88 255 L701.72 255 L706.56 255 L711.41 255 L716.25 255 L721.09 255 L725.94 255 L730.78 255 L735.63 255 L740.47 255 L745.31 255 L750.16 255 L755 255 L759.84 255 L764.69 255 L769.53 255 L774.38 255 L779.22 255 L784.06 255 L788.91 255 L793.75 255 L798.59 255 L803.44 255 L808.28 255 L813.13 255 L817.97 255 L822.81 255 L827.66 255 L832.5 255 L837.34 255 L842.19 255 L847.03 255 L851.88 255 L856.72 255 L861.56 255 L866.41 255 L871.25 255 L876.09 255 L880.94 255 L885.78 255 L890.63 255 L895.47 255 L900.31 255 L905.16 255 L910 255 L910 420 L905.16 420 L900.31 420 L895.47 420 L890.63 420 L885.78 420 L880.94 420 L876.09 420 L871.25 420 L866.41 420 L861.56 420 L856.72 420 L851.88 420 L847.03 420 L842.19 420 L837.34 420 L832.5 420 L827.66 420 L822.81 420 L817.97 420 L813.13 420 L808.28 420 L803.44 420 L798.59 420 L793.75 420 L788.91 420 L784.06 420 L779.22 420 L774.38 420 L769.53 420 L764.69 420 L759.84 420 L755 420 L750.16 420 L745.31 420 L740.47 420 L735.63 420 L730.78 420 L725.94 420 L721.09 420 L716.25 420 L711.41 420 L706.56 420 L701.72 420 L696.88 420 L692.03 420 L687.19 420 L682.34 420 L677.5 420 L672.66 420 L667.81 420 L662.97 420 L658.13 420 L653.28 420 L648.44 420 L643.59 420 L638.75 420 L633.91 420 L629.06 420 L624.22 420 L619.38 420 L614.53 420 L609.69 420 L604.84 420 L600 420Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.99 L298.61 419.94 L302.92 419.87 L307.22 419.77 L311.53 419.65 L315.83 419.49 L320.14 419.31 L324.44 419.09 L328.75 418.85 L333.06 418.59 L337.36 418.29 L341.67 417.96 L345.97 417.61 L350.28 417.23 L354.58 416.82 L358.89 416.38 L363.19 415.91 L367.5 415.42 L371.81 414.89 L376.11 414.34 L380.42 413.76 L384.72 413.15 L389.03 412.52 L393.33 411.85 L397.64 411.16 L401.94 410.44 L406.25 409.69 L410.56 408.91 L414.86 408.1 L419.17 407.27 L423.47 406.41 L427.78 405.51 L432.08 404.59 L436.39 403.65 L440.69 402.67 L445 401.67 L449.31 400.63 L453.61 399.57 L457.92 398.48 L462.22 397.37 L466.53 396.22 L470.83 395.05 L475.14 393.84 L479.44 392.61 L483.75 391.35 L488.06 390.07 L492.36 388.75 L496.67 387.41 L500.97 386.04 L505.28 384.63 L509.58 383.21 L513.89 381.75 L518.19 380.26 L522.5 378.75 L526.81 377.21 L531.11 375.64 L535.42 374.04 L539.72 372.41 L544.03 370.76 L548.33 369.07 L552.64 367.36 L556.94 365.62 L561.25 363.85 L565.56 362.06 L569.86 360.23 L574.17 358.38 L578.47 356.5 L582.78 354.59 L587.08 352.65 L591.39 350.68 L595.69 348.69 L600 346.67 L604.31 344.62 L608.61 342.54 L612.92 340.43 L617.22 338.29 L621.53 336.13 L625.83 333.94 L630.14 331.71 L634.44 329.47 L638.75 327.19 L643.06 324.88 L647.36 322.55 L651.67 320.19 L655.97 317.79 L660.28 315.38 L664.58 312.93 L668.89 310.45 L673.19 307.95 L677.5 305.42 L681.81 302.86 L686.11 300.27 L690.42 297.65 L694.72 295.01 L699.03 292.33 L703.33 289.63 L707.64 286.9 L711.94 284.14 L716.25 281.35 L720.56 278.54 L724.86 275.7 L729.17 272.82 L733.47 269.92 L737.78 267 L742.08 264.04 L746.39 261.05 L750.69 258.04 L755 255 L759.31 251.93 L763.61 248.83 L767.92 245.71 L772.22 242.55 L776.53 239.37 L780.83 236.16 L785.14 232.92 L789.44 229.65 L793.75 226.35 L798.06 223.03 L802.36 219.68 L806.67 216.3 L810.97 212.89 L815.28 209.45 L819.58 205.98 L823.89 202.49 L828.19 198.97 L832.5 195.42 L836.81 191.84 L841.11 188.23 L845.42 184.59 L849.72 180.93 L854.03 177.24 L858.33 173.52 L862.64 169.77 L866.94 165.99 L871.25 162.19 L875.56 158.35 L879.86 154.49 L884.17 150.6 L888.47 146.68 L892.78 142.74 L897.08 138.76 L901.39 134.76 L905.69 130.73 L910 126.67",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 445,
+      "y": 401.67,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 255,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Two midpoint rectangles",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 20,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M448.20000000000005 556 Q600 550 751.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8135,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     651,
+     933,
+     1456,
+     1786,
+     2020,
+     2495,
+     2922,
+     3300,
+     3533,
+     4079,
+     4360,
+     4787,
+     5020,
+     5447,
+     5874,
+     6204,
+     6631,
+     6912,
+     7291
+    ],
+    "textHash": "baed1fe42353",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Show the width times height for each subinterval. On an uneven table write each width explicitly before combining values.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Show the width times height for each subinterval.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 8,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "\\sum f(x_i^*)\\Delta x_i",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7338,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     845,
+     1175,
+     1553,
+     1786,
+     2068,
+     2952,
+     3137,
+     3322,
+     3700,
+     4030,
+     4360,
+     4642,
+     4972,
+     5544,
+     5922,
+     6446
+    ],
+    "textHash": "7c07a6c912e1",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The estimate is ten liters. Use widths one and two. Twice one plus four times two gives ten.",
+    "criteria": [
+     "The estimate is ten liters.",
+     "Use widths one and two. Twice one plus four times two gives ten."
+    ]
+   },
+   "say": "Times zero, one and three have rates two, four and five. Compute the left sum with units of liters. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Times zero, one and three have rates two, four and five. Compute the left sum with units of liters. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7809,
+    "wordStartsMs": [
+     0,
+     330,
+     752,
+     986,
+     1219,
+     1549,
+     1830,
+     2160,
+     2534,
+     2816,
+     3049,
+     3595,
+     4022,
+     4255,
+     4536,
+     4770,
+     5051,
+     5381,
+     5566,
+     6208,
+     6490,
+     6772
+    ],
+    "textHash": "96c5054b1ac6",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The estimate is ten liters. Use widths one and two. Twice one plus four times two gives ten.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The estimate is ten liters.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 5,
+      "untilWord": 18,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Use widths one and two. Twice one plus four times two gives ten.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6111,
+     "wordStartsMs": [
+      0,
+      233,
+      708,
+      893,
+      1126,
+      1769,
+      2002,
+      2380,
+      2614,
+      2847,
+      3344,
+      3674,
+      3907,
+      4189,
+      4470,
+      4800,
+      5034,
+      5364
+     ],
+     "textHash": "b0e101335275",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Split the interval into strips. Use each actual width and sample at the requested left endpoint, right endpoint or midpoint. Trapezoids average the two endpoint heights. How would you describe those rectangles if their number grew without bound?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "\\sum f(x_i^*)\\Delta x_i",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 26,
+     "untilWord": 38,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "How would you describe those rectangles if their number grew without bound?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 14616,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     1038,
+     1320,
+     1962,
+     2196,
+     2477,
+     2856,
+     3186,
+     3419,
+     3797,
+     3982,
+     4215,
+     4739,
+     5020,
+     5636,
+     5966,
+     6442,
+     6626,
+     7366,
+     7938,
+     8364,
+     8598,
+     8831,
+     9306,
+     9997,
+     10230,
+     10560,
+     10793,
+     11268,
+     11598,
+     12170,
+     12355,
+     12685,
+     13064,
+     13345,
+     13772
+    ],
+    "textHash": "0a8c59c6899e",
+    "estimated": true
+   }
+  }
+ ]
+}

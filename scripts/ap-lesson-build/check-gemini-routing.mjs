@@ -97,11 +97,13 @@ for (const url of ['audio/saved.mp3', 'audio/saved.mp3', 'data:audio/wav;base64,
 assert.deepEqual([local,text,speech],[3,4,2]);
 const biology = 'ap/data/ap-biology/lessons/';
 let graded=0,asked=0;
-for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons){
+for(const courseName of ['ap-biology','ap-calculus-ab']){
+const dir='ap/data/'+courseName+'/lessons/';
+for(const l of JSON.parse(fs.readFileSync(dir+'index.json')).lessons){
   asked++;
   student=asked;
-  const courseInfo={course:'ap-biology',slug:l.slug};
-  const {beats}=JSON.parse(fs.readFileSync(biology+l.slug+'.json'));
+  const courseInfo={course:courseName,slug:l.slug};
+  const {beats}=JSON.parse(fs.readFileSync(dir+l.slug+'.json'));
   const reply=await call({...courseInfo,action:'ask',question:'Can you explain that diagram?',beatIndex:1});
   assert.equal(reply.audio,data);
   for(const beat of beats.filter(b=>b.answer?.mode==='open')){
@@ -111,6 +113,7 @@ for(const l of JSON.parse(fs.readFileSync(biology+'index.json')).lessons){
     assert.equal(v.outcome,'missed');
     graded++;
   }
+}
 }
 assert.deepEqual([text,speech],[4+asked+graded,2+asked+graded]);
 const builder = await scriptVoice(false,false);
@@ -134,5 +137,5 @@ for (const action of ['ask', 'grade_check']) {
   assert.equal(pcm.readUInt32LE(40),pcm.length-44);
   assert.deepEqual(phrases.splice(0),['Why does water stick together?', 'Think about hydrogen bonds.']);
 }
-console.log('AP Biology passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
+console.log('AP Biology and Calculus AB passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
 console.log('Passed: zero Gemini calls on scripts, hints, reveals and replay. One TTS per audible answer or grade. None when muted.');

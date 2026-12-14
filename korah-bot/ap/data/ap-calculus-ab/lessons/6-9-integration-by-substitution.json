@@ -1,0 +1,1577 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "6-9-integration-by-substitution",
+ "title": "Integration by substitution",
+ "topic": "6.9",
+ "unit": 6,
+ "objectives": [
+  {
+   "code": "6.9",
+   "statement": "Integrate x times cosine of x squared and explain the coefficient."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Integration by substitution",
+   "say": "Can we undo a chain rule whose inner derivative is hiding in plain sight? In twice x times cosine of x squared, look for an inner expression whose derivative is already standing beside it.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Can we undo a chain rule whose inner derivative is hiding in plain sight?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 14,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "\\int2x\\cos(x^2)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 11268,
+    "wordStartsMs": [
+     0,
+     233,
+     418,
+     700,
+     836,
+     1166,
+     1448,
+     1778,
+     2108,
+     2680,
+     2864,
+     3243,
+     3428,
+     3758,
+     4352,
+     4536,
+     4866,
+     5003,
+     5333,
+     5711,
+     5896,
+     6032,
+     6600,
+     6882,
+     7115,
+     7300,
+     7630,
+     8202,
+     8532,
+     9104,
+     9288,
+     9715,
+     10190,
+     10569
+    ],
+    "textHash": "c1a29f5df4f7",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Use the green curve to translate each old input into a new one. Zero maps to one and one maps to two. The differential also changes the strip widths.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "u",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "1.1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "2.2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M290 270 L294.31 269.99 L298.61 269.97 L302.92 269.93 L307.22 269.88 L311.53 269.82 L315.83 269.74 L320.14 269.65 L324.44 269.54 L328.75 269.41 L333.06 269.28 L337.36 269.12 L341.67 268.96 L345.97 268.78 L350.28 268.58 L354.58 268.37 L358.89 268.15 L363.19 267.91 L367.5 267.66 L371.81 267.39 L376.11 267.11 L380.42 266.81 L384.72 266.5 L389.03 266.17 L393.33 265.83 L397.64 265.48 L401.94 265.11 L406.25 264.73 L410.56 264.33 L414.86 263.92 L419.17 263.49 L423.47 263.05 L427.78 262.59 L432.08 262.12 L436.39 261.64 L440.69 261.14 L445 260.63 L449.31 260.1 L453.61 259.55 L457.92 259 L462.22 258.43 L466.53 257.84 L470.83 257.24 L475.14 256.62 L479.44 256 L483.75 255.35 L488.06 254.69 L492.36 254.02 L496.67 253.33 L500.97 252.63 L505.28 251.92 L509.58 251.18 L513.89 250.44 L518.19 249.68 L522.5 248.91 L526.81 248.12 L531.11 247.31 L535.42 246.5 L539.72 245.67 L544.03 244.82 L548.33 243.96 L552.64 243.08 L556.94 242.19 L561.25 241.29 L565.56 240.37 L569.86 239.44 L574.17 238.49 L578.47 237.53 L582.78 236.55 L587.08 235.56 L591.39 234.55 L595.69 233.53 L600 232.5 L604.31 231.45 L608.61 230.39 L612.92 229.31 L617.22 228.22 L621.53 227.11 L625.83 225.99 L630.14 224.85 L634.44 223.7 L638.75 222.54 L643.06 221.36 L647.36 220.17 L651.67 218.96 L655.97 217.74 L660.28 216.5 L664.58 215.25 L668.89 213.98 L673.19 212.7 L677.5 211.41 L681.81 210.1 L686.11 208.77 L690.42 207.43 L694.72 206.08 L699.03 204.71 L703.33 203.33 L707.64 201.94 L711.94 200.53 L716.25 199.1 L720.56 197.66 L724.86 196.21 L729.17 194.74 L733.47 193.26 L737.78 191.76 L742.08 190.25 L746.39 188.72 L750.69 187.18 L755 185.63 L759.31 184.06 L763.61 182.47 L767.92 180.87 L772.22 179.26 L776.53 177.63 L780.83 175.99 L785.14 174.33 L789.44 172.66 L793.75 170.98 L798.06 169.28 L802.36 167.56 L806.67 165.83 L810.97 164.09 L815.28 162.33 L819.58 160.56 L823.89 158.77 L828.19 156.97 L832.5 155.16 L836.81 153.33 L841.11 151.48 L845.42 149.62 L849.72 147.75 L854.03 145.86 L858.33 143.96 L862.64 142.04 L866.94 140.11 L871.25 138.16 L875.56 136.2 L879.86 134.23 L884.17 132.24 L888.47 130.24 L892.78 128.22 L897.08 126.18 L901.39 124.14 L905.69 122.08 L910 120",
+      "color": "green",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L290 414.23 M290 408.46 L290 402.69 M290 396.92 L290 391.15 M290 385.38 L290 379.62 M290 373.85 L290 368.08 M290 362.31 L290 356.54 M290 350.77 L290 345 M290 339.23 L290 333.46 M290 327.69 L290 321.92 M290 316.15 L290 310.38 M290 304.62 L290 298.85 M290 293.08 L290 287.31 M290 281.54 L290 275.77",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270 M290 270 L290 270",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "dot",
+      "x": 290,
+      "y": 270,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M445 420 L445 413.87 M445 407.74 L445 401.61 M445 395.48 L445 389.35 M445 383.22 L445 377.09 M445 370.96 L445 364.83 M445 358.7 L445 352.57 M445 346.44 L445 340.31 M445 334.18 L445 328.05 M445 321.92 L445 315.79 M445 309.66 L445 303.53 M445 297.4 L445 291.27 M445 285.14 L445 279.01 M445 272.88 L445 266.75",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M445 260.63 L439.04 260.63 M433.08 260.63 L427.12 260.63 M421.15 260.63 L415.19 260.63 M409.23 260.63 L403.27 260.63 M397.31 260.63 L391.35 260.63 M385.38 260.63 L379.42 260.63 M373.46 260.63 L367.5 260.63 M361.54 260.63 L355.58 260.63 M349.62 260.63 L343.65 260.63 M337.69 260.63 L331.73 260.63 M325.77 260.63 L319.81 260.63 M313.85 260.63 L307.88 260.63 M301.92 260.63 L295.96 260.63",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-5",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "dot",
+      "x": 445,
+      "y": 260.63,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-6",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 412.79 M600 405.58 L600 398.37 M600 391.15 L600 383.94 M600 376.73 L600 369.52 M600 362.31 L600 355.1 M600 347.88 L600 340.67 M600 333.46 L600 326.25 M600 319.04 L600 311.83 M600 304.62 L600 297.4 M600 290.19 L600 282.98 M600 275.77 L600 268.56 M600 261.35 L600 254.13 M600 246.92 L600 239.71",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-7",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M600 232.5 L588.08 232.5 M576.15 232.5 L564.23 232.5 M552.31 232.5 L540.38 232.5 M528.46 232.5 L516.54 232.5 M504.62 232.5 L492.69 232.5 M480.77 232.5 L468.85 232.5 M456.92 232.5 L445 232.5 M433.08 232.5 L421.15 232.5 M409.23 232.5 L397.31 232.5 M385.38 232.5 L373.46 232.5 M361.54 232.5 L349.62 232.5 M337.69 232.5 L325.77 232.5 M313.85 232.5 L301.92 232.5",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-8",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 232.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-9",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M755 420 L755 410.99 M755 401.97 L755 392.96 M755 383.94 L755 374.93 M755 365.91 L755 356.9 M755 347.88 L755 338.87 M755 329.86 L755 320.84 M755 311.83 L755 302.81 M755 293.8 L755 284.78 M755 275.77 L755 266.75 M755 257.74 L755 248.73 M755 239.71 L755 230.7 M755 221.68 L755 212.67 M755 203.65 L755 194.64",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-10",
+     "atWord": 21,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M755 185.63 L737.12 185.63 M719.23 185.63 L701.35 185.63 M683.46 185.63 L665.58 185.63 M647.69 185.63 L629.81 185.63 M611.92 185.63 L594.04 185.63 M576.15 185.63 L558.27 185.63 M540.38 185.63 L522.5 185.63 M504.62 185.63 L486.73 185.63 M468.85 185.63 L450.96 185.63 M433.08 185.63 L415.19 185.63 M397.31 185.63 L379.42 185.63 M361.54 185.63 L343.65 185.63 M325.77 185.63 L307.88 185.63",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-11",
+     "atWord": 21,
+     "untilWord": 26,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 185.63,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-12",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M910 420 L910 408.46 M910 396.92 L910 385.38 M910 373.85 L910 362.31 M910 350.77 L910 339.23 M910 327.69 L910 316.15 M910 304.62 L910 293.08 M910 281.54 L910 270 M910 258.46 L910 246.92 M910 235.38 L910 223.85 M910 212.31 L910 200.77 M910 189.23 L910 177.69 M910 166.15 L910 154.62 M910 143.08 L910 131.54",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-13",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M910 120 L886.15 120 M862.31 120 L838.46 120 M814.62 120 L790.77 120 M766.92 120 L743.08 120 M719.23 120 L695.38 120 M671.54 120 L647.69 120 M623.85 120 L600 120 M576.15 120 L552.31 120 M528.46 120 L504.62 120 M480.77 120 L456.92 120 M433.08 120 L409.23 120 M385.38 120 L361.54 120 M337.69 120 L313.85 120",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-14",
+     "atWord": 23,
+     "untilWord": 28,
+     "el": {
+      "type": "dot",
+      "x": 910,
+      "y": 120,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 24,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "New variable  •  new endpoints",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 27,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M402 556 Q600 550 798 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "layer-2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9305,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     796,
+     1126,
+     1311,
+     1835,
+     2116,
+     2350,
+     2680,
+     2961,
+     3098,
+     3331,
+     3828,
+     4110,
+     4391,
+     4576,
+     4809,
+     5042,
+     5276,
+     5557,
+     5742,
+     6239,
+     6472,
+     7141,
+     7423,
+     7850,
+     8083,
+     8413
+    ],
+    "textHash": "79bfa3860217",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Choose a repeated inner expression as u. Convert its differential and every remaining factor. For a definite integral convert both bounds or return to x before evaluating.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Choose a repeated inner expression as u.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 7,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "u=g(x),\\quad du=g'(x)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10291,
+    "wordStartsMs": [
+     0,
+     378,
+     515,
+     990,
+     1320,
+     1892,
+     2077,
+     2477,
+     2904,
+     3137,
+     3806,
+     4039,
+     4369,
+     4893,
+     5535,
+     5768,
+     5905,
+     6380,
+     6855,
+     7282,
+     7564,
+     7942,
+     8127,
+     8505,
+     8690,
+     8826,
+     9205
+    ],
+    "textHash": "d6bad4038732",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The twice x factor is exactly the derivative of the inside. The new integral is just cosine.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "\\int2x\\cos(x^2)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 5,
+     "untilWord": 11,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "u=x^2,\\quad\\int\\cos u\\,du",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 11,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "\\sin(x^2)+C",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 5856,
+    "wordStartsMs": [
+     0,
+     233,
+     563,
+     700,
+     1078,
+     1263,
+     1690,
+     1923,
+     2495,
+     2680,
+     2913,
+     3555,
+     3788,
+     4022,
+     4497,
+     4682,
+     4963
+    ],
+    "textHash": "8d575096645e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Both endpoint values through the substitution"
+     },
+     {
+      "text": "Only the upper bound",
+      "misconception": "After changing variables, old x bounds no longer name the same inputs in the new integral."
+     },
+     {
+      "text": "The answer must keep x",
+      "misconception": "For a definite integral convert both bounds or return to x before evaluating."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What must change if you evaluate in u?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What must change if you evaluate in u?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2670,
+    "wordStartsMs": [
+     0,
+     282,
+     563,
+     942,
+     1126,
+     1360,
+     1835,
+     2020
+    ],
+    "textHash": "9259560df956",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Both endpoint values through the substitution. Choose a repeated inner expression as u.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 13,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "Both endpoint values through the substitution",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 5455,
+     "wordStartsMs": [
+      0,
+      282,
+      757,
+      1135,
+      1562,
+      1795,
+      2728,
+      3106,
+      3243,
+      3718,
+      4048,
+      4620,
+      4805
+     ],
+     "textHash": "02bdd305ad33",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "After changing variables, old x bounds no longer name the same inputs in the new integral. If that felt close, look back at the marked step.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "After changing variables, old x bounds no longer name the same inputs in the new integral.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 8720,
+    "wordStartsMs": [
+     0,
+     330,
+     805,
+     1470,
+     1703,
+     1839,
+     2218,
+     2402,
+     2781,
+     3062,
+     3296,
+     3577,
+     3956,
+     4140,
+     4374,
+     4607,
+     5346,
+     5531,
+     5812,
+     6094,
+     6565,
+     6846,
+     7128,
+     7313,
+     7546,
+     7924
+    ],
+    "textHash": "462e9ec46123",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(e-1\\)",
+      "misconception": "Those would be the original bounds. Evaluate the new variable at each end."
+     },
+     {
+      "text": "\\(e^2-e\\)"
+     },
+     {
+      "text": "\\(e^2\\)",
+      "misconception": "The lower endpoint contributes an exponential value too. Include it in the subtraction."
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "Evaluate the integral by converting both endpoints.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "\\int_0^1 2x e^{x^2+1}\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Evaluate the integral by converting both endpoints.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3260,
+    "wordStartsMs": [
+     0,
+     475,
+     708,
+     1184,
+     1368,
+     1940,
+     2222
+    ],
+    "textHash": "05dc75e4ad22",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The new endpoints are one and two. Subtract the exponential at the lower bound.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 4,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "\\int_0^1 2x e^{x^2+1}\\,dx",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 4,
+      "untilWord": 9,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "u=x^2+1,\\quad\\int_1^2e^u\\,du",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 9,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "e^2-e",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 11,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 5108,
+     "wordStartsMs": [
+      0,
+      233,
+      466,
+      990,
+      1223,
+      1456,
+      1690,
+      2187,
+      2662,
+      2895,
+      3516,
+      3700,
+      3934,
+      4264
+     ],
+     "textHash": "b75a50a4a22a",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "Now the horizontal axis measures the substituted variable. The shaded area begins at one and ends at two.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M600 307.87 L604.84 306.11 L609.69 304.31 L614.53 302.49 L619.38 300.64 L624.22 298.76 L629.06 296.85 L633.91 294.91 L638.75 292.94 L643.59 290.94 L648.44 288.91 L653.28 286.84 L658.13 284.75 L662.97 282.62 L667.81 280.45 L672.66 278.26 L677.5 276.02 L682.34 273.76 L687.19 271.45 L692.03 269.11 L696.88 266.74 L701.72 264.32 L706.56 261.87 L711.41 259.38 L716.25 256.85 L721.09 254.28 L725.94 251.67 L730.78 249.02 L735.63 246.33 L740.47 243.6 L745.31 240.82 L750.16 238 L755 235.13 L759.84 232.22 L764.69 229.26 L769.53 226.26 L774.38 223.21 L779.22 220.11 L784.06 216.96 L788.91 213.76 L793.75 210.52 L798.59 207.22 L803.44 203.87 L808.28 200.46 L813.13 197 L817.97 193.49 L822.81 189.93 L827.66 186.3 L832.5 182.62 L837.34 178.88 L842.19 175.09 L847.03 171.23 L851.88 167.31 L856.72 163.33 L861.56 159.29 L866.41 155.19 L871.25 151.02 L876.09 146.78 L880.94 142.48 L885.78 138.11 L890.63 133.67 L895.47 129.16 L900.31 124.58 L905.16 119.93 L910 115.2 L910 420 L905.16 420 L900.31 420 L895.47 420 L890.63 420 L885.78 420 L880.94 420 L876.09 420 L871.25 420 L866.41 420 L861.56 420 L856.72 420 L851.88 420 L847.03 420 L842.19 420 L837.34 420 L832.5 420 L827.66 420 L822.81 420 L817.97 420 L813.13 420 L808.28 420 L803.44 420 L798.59 420 L793.75 420 L788.91 420 L784.06 420 L779.22 420 L774.38 420 L769.53 420 L764.69 420 L759.84 420 L755 420 L750.16 420 L745.31 420 L740.47 420 L735.63 420 L730.78 420 L725.94 420 L721.09 420 L716.25 420 L711.41 420 L706.56 420 L701.72 420 L696.88 420 L692.03 420 L687.19 420 L682.34 420 L677.5 420 L672.66 420 L667.81 420 L662.97 420 L658.13 420 L653.28 420 L648.44 420 L643.59 420 L638.75 420 L633.91 420 L629.06 420 L624.22 420 L619.38 420 L614.53 420 L609.69 420 L604.84 420 L600 420Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M600 307.87 L602.15 307.09 L604.31 306.3 L606.46 305.51 L608.61 304.71 L610.76 303.91 L612.92 303.1 L615.07 302.29 L617.22 301.47 L619.38 300.64 L621.53 299.81 L623.68 298.97 L625.83 298.13 L627.99 297.28 L630.14 296.42 L632.29 295.56 L634.44 294.69 L636.6 293.82 L638.75 292.94 L640.9 292.06 L643.06 291.16 L645.21 290.27 L647.36 289.36 L649.51 288.45 L651.67 287.54 L653.82 286.61 L655.97 285.68 L658.13 284.75 L660.28 283.8 L662.43 282.85 L664.58 281.9 L666.74 280.94 L668.89 279.97 L671.04 278.99 L673.19 278.01 L675.35 277.02 L677.5 276.02 L679.65 275.02 L681.81 274.01 L683.96 272.99 L686.11 271.97 L688.26 270.94 L690.42 269.9 L692.57 268.85 L694.72 267.8 L696.88 266.74 L699.03 265.67 L701.18 264.59 L703.33 263.51 L705.49 262.42 L707.64 261.32 L709.79 260.22 L711.94 259.1 L714.1 257.98 L716.25 256.85 L718.4 255.72 L720.56 254.57 L722.71 253.42 L724.86 252.26 L727.01 251.09 L729.17 249.91 L731.32 248.73 L733.47 247.53 L735.63 246.33 L737.78 245.12 L739.93 243.9 L742.08 242.67 L744.24 241.44 L746.39 240.19 L748.54 238.94 L750.69 237.68 L752.85 236.41 L755 235.13 L757.15 233.84 L759.31 232.54 L761.46 231.24 L763.61 229.92 L765.76 228.6 L767.92 227.26 L770.07 225.92 L772.22 224.57 L774.38 223.21 L776.53 221.84 L778.68 220.45 L780.83 219.06 L782.99 217.66 L785.14 216.25 L787.29 214.83 L789.44 213.4 L791.6 211.96 L793.75 210.52 L795.9 209.06 L798.06 207.59 L800.21 206.11 L802.36 204.61 L804.51 203.11 L806.67 201.6 L808.82 200.08 L810.97 198.55 L813.13 197 L815.28 195.45 L817.43 193.89 L819.58 192.31 L821.74 190.72 L823.89 189.13 L826.04 187.52 L828.19 185.9 L830.35 184.27 L832.5 182.62 L834.65 180.97 L836.81 179.3 L838.96 177.63 L841.11 175.94 L843.26 174.24 L845.42 172.52 L847.57 170.8 L849.72 169.06 L851.88 167.31 L854.03 165.55 L856.18 163.78 L858.33 161.99 L860.49 160.2 L862.64 158.39 L864.79 156.56 L866.94 154.73 L869.1 152.88 L871.25 151.02 L873.4 149.14 L875.56 147.25 L877.71 145.35 L879.86 143.44 L882.01 141.51 L884.17 139.57 L886.32 137.62 L888.47 135.65 L890.63 133.67 L892.78 131.67 L894.93 129.66 L897.08 127.64 L899.24 125.6 L901.39 123.55 L903.54 121.49 L905.69 119.41 L907.85 117.31 L910 115.2",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L602.15 420 L604.31 420 L606.46 420 L608.61 420 L610.76 420 L612.92 420 L615.07 420 L617.22 420 L619.38 420 L621.53 420 L623.68 420 L625.83 420 L627.99 420 L630.14 420 L632.29 420 L634.44 420 L636.6 420 L638.75 420 L640.9 420 L643.06 420 L645.21 420 L647.36 420 L649.51 420 L651.67 420 L653.82 420 L655.97 420 L658.13 420 L660.28 420 L662.43 420 L664.58 420 L666.74 420 L668.89 420 L671.04 420 L673.19 420 L675.35 420 L677.5 420 L679.65 420 L681.81 420 L683.96 420 L686.11 420 L688.26 420 L690.42 420 L692.57 420 L694.72 420 L696.88 420 L699.03 420 L701.18 420 L703.33 420 L705.49 420 L707.64 420 L709.79 420 L711.94 420 L714.1 420 L716.25 420 L718.4 420 L720.56 420 L722.71 420 L724.86 420 L727.01 420 L729.17 420 L731.32 420 L733.47 420 L735.63 420 L737.78 420 L739.93 420 L742.08 420 L744.24 420 L746.39 420 L748.54 420 L750.69 420 L752.85 420 L755 420 L757.15 420 L759.31 420 L761.46 420 L763.61 420 L765.76 420 L767.92 420 L770.07 420 L772.22 420 L774.38 420 L776.53 420 L778.68 420 L780.83 420 L782.99 420 L785.14 420 L787.29 420 L789.44 420 L791.6 420 L793.75 420 L795.9 420 L798.06 420 L800.21 420 L802.36 420 L804.51 420 L806.67 420 L808.82 420 L810.97 420 L813.13 420 L815.28 420 L817.43 420 L819.58 420 L821.74 420 L823.89 420 L826.04 420 L828.19 420 L830.35 420 L832.5 420 L834.65 420 L836.81 420 L838.96 420 L841.11 420 L843.26 420 L845.42 420 L847.57 420 L849.72 420 L851.88 420 L854.03 420 L856.18 420 L858.33 420 L860.49 420 L862.64 420 L864.79 420 L866.94 420 L869.1 420 L871.25 420 L873.4 420 L875.56 420 L877.71 420 L879.86 420 L882.01 420 L884.17 420 L886.32 420 L888.47 420 L890.63 420 L892.78 420 L894.93 420 L897.08 420 L899.24 420 L901.39 420 L903.54 420 L905.69 420 L907.85 420 L910 420",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M651.67 420 L651.67 414.91 M651.67 409.81 L651.67 404.72 M651.67 399.62 L651.67 394.53 M651.67 389.43 L651.67 384.34 M651.67 379.24 L651.67 374.15 M651.67 369.05 L651.67 363.96 M651.67 358.86 L651.67 353.77 M651.67 348.67 L651.67 343.58 M651.67 338.48 L651.67 333.39 M651.67 328.29 L651.67 323.2 M651.67 318.1 L651.67 313.01 M651.67 307.91 L651.67 302.82 M651.67 297.72 L651.67 292.63",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 413.98 M703.33 407.96 L703.33 401.94 M703.33 395.92 L703.33 389.91 M703.33 383.89 L703.33 377.87 M703.33 371.85 L703.33 365.83 M703.33 359.81 L703.33 353.79 M703.33 347.77 L703.33 341.76 M703.33 335.74 L703.33 329.72 M703.33 323.7 L703.33 317.68 M703.33 311.66 L703.33 305.64 M703.33 299.62 L703.33 293.61 M703.33 287.59 L703.33 281.57 M703.33 275.55 L703.33 269.53",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-2",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M755 420 L755 412.89 M755 405.78 L755 398.67 M755 391.56 L755 384.45 M755 377.34 L755 370.23 M755 363.12 L755 356.01 M755 348.9 L755 341.79 M755 334.68 L755 327.57 M755 320.45 L755 313.34 M755 306.23 L755 299.12 M755 292.01 L755 284.9 M755 277.79 L755 270.68 M755 263.57 L755 256.46 M755 249.35 L755 242.24",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-3",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M806.67 420 L806.67 411.6 M806.67 403.2 L806.67 394.8 M806.67 386.4 L806.67 378 M806.67 369.6 L806.67 361.2 M806.67 352.8 L806.67 344.4 M806.67 336 L806.67 327.6 M806.67 319.2 L806.67 310.8 M806.67 302.4 L806.67 294 M806.67 285.6 L806.67 277.2 M806.67 268.8 L806.67 260.4 M806.67 252 L806.67 243.6 M806.67 235.2 L806.67 226.8 M806.67 218.4 L806.67 210",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-4",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M858.33 420 L858.33 410.08 M858.33 400.15 L858.33 390.23 M858.33 380.31 L858.33 370.38 M858.33 360.46 L858.33 350.54 M858.33 340.61 L858.33 330.69 M858.33 320.77 L858.33 310.84 M858.33 300.92 L858.33 291 M858.33 281.07 L858.33 271.15 M858.33 261.23 L858.33 251.3 M858.33 241.38 L858.33 231.46 M858.33 221.53 L858.33 211.61 M858.33 201.69 L858.33 191.76 M858.33 181.84 L858.33 171.92",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Integrate the exponential in u",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 16,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M402 556 Q600 550 798 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 6524,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     1038,
+     1320,
+     1795,
+     2028,
+     2649,
+     3388,
+     3621,
+     4000,
+     4281,
+     4660,
+     4844,
+     5078,
+     5311,
+     5592,
+     5777
+    ],
+    "textHash": "e4f21d6c1cb9",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Show the substitution and differential. Before evaluating, check that the bounds and integrand refer to the same variable.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Show the substitution and differential.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 5,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "u=g(x),\\quad du=g'(x)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7440,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     1184,
+     1417,
+     2350,
+     2728,
+     3441,
+     3771,
+     4052,
+     4286,
+     4664,
+     4897,
+     5421,
+     5751,
+     5936,
+     6169,
+     6450
+    ],
+    "textHash": "2f3f6ab30cd7",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "One half sine of x squared plus a constant. The differential of x squared is twice x dx, so compensate with one half.",
+    "criteria": [
+     "One half sine of x squared plus a constant.",
+     "The differential of x squared is twice x dx, so compensate with one half."
+    ]
+   },
+   "say": "Integrate x times cosine of x squared and explain the coefficient. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Integrate x times cosine of x squared and explain the coefficient. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 5495,
+    "wordStartsMs": [
+     0,
+     524,
+     660,
+     990,
+     1368,
+     1553,
+     1690,
+     2116,
+     2350,
+     2776,
+     3010,
+     3894,
+     4176,
+     4457
+    ],
+    "textHash": "452cccac4fa5",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "One half sine of x squared plus a constant. The differential of x squared is twice x dx, so compensate with one half.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 9,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "One half sine of x squared plus a constant.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 9,
+      "untilWord": 23,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The differential of x squared is twice x dx, so compensate with one half.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 7396,
+     "wordStartsMs": [
+      0,
+      233,
+      515,
+      796,
+      981,
+      1118,
+      1544,
+      1826,
+      1962,
+      2702,
+      2935,
+      3604,
+      3788,
+      3925,
+      4352,
+      4536,
+      4866,
+      5003,
+      5328,
+      5513,
+      6085,
+      6367,
+      6600
+     ],
+     "textHash": "121bc0292159",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Choose a repeated inner expression as u. Convert its differential and every remaining factor. For a definite integral convert both bounds or return to x before evaluating. What if the numerator looks too large for a direct substitution?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "u=g(x),\\quad du=g'(x)\\,dx",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 27,
+     "untilWord": 38,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "What if the numerator looks too large for a direct substitution?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 14088,
+    "wordStartsMs": [
+     0,
+     378,
+     515,
+     990,
+     1320,
+     1892,
+     2077,
+     2477,
+     2904,
+     3137,
+     3806,
+     4039,
+     4369,
+     4893,
+     5535,
+     5768,
+     5905,
+     6380,
+     6855,
+     7282,
+     7564,
+     7942,
+     8127,
+     8505,
+     8690,
+     8826,
+     9205,
+     10041,
+     10322,
+     10507,
+     10740,
+     11264,
+     11594,
+     11827,
+     12157,
+     12390,
+     12527,
+     12905
+    ],
+    "textHash": "3002add9b290",
+    "estimated": true
+   }
+  }
+ ]
+}

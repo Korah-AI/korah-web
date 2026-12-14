@@ -47,7 +47,7 @@ if(process.argv.includes('--package')){
    {stdio:'inherit',env:{...process.env,KORAH_CACHE_ONLY:'1'}});
  run('voice.cjs','ap-biology','--force','--cached',...(includeNew?[]:['--batch']));
  run('encouragement.mjs','--force','--cached');
- run('check-voice.mjs',includeNew?'--all-recorded':'--batch');
+ run('check-voice.mjs',includeNew?'--all-recorded':'--batch','--biology-only');
  process.exit(0);
 }
 if(!process.argv.includes('--render'))process.exit();

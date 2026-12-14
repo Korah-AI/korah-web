@@ -50,7 +50,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   $('lpStage').hidden = false;
 
   const beats = lesson.beats;
-  const captionOnly = courseSlug === 'ap-biology' && beats.every(b => !b.audio?.url);
+  const captionOnly = beats.every(b => !b.audio?.url);
   const boardEl = $('lpBoard');
   await prepareBoard(boardEl,lesson);
   const sketch = boardEl.classList.contains('lb-sketch');
@@ -404,7 +404,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     setFollow(true);
     load(i, 'reveal');
     react(praise || outcome==='understood' ? 'Celebrating' : 'Encouraging');
-    if (sound && praise) {
+    if (sound && praise && !captionOnly) {
       pendingReveal = true;
       narrator.speak('', rate, play, play, 0, {}, './data/encouragement/'+praise.key+'.mp3');
       return;

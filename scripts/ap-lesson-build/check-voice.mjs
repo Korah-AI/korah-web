@@ -34,6 +34,7 @@ function verifyClip(dir, audio) {
   savedClips++;
 }
 for (const course of LESSON_COURSES) {
+  if (process.argv.includes('--biology-only') && course !== 'ap-biology') continue;
   const dir = 'ap/data/' + course + '/lessons/';
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json')) {
     const lesson = JSON.parse(fs.readFileSync(dir + file));

@@ -1,0 +1,1521 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "5-1-mean-value-theorem",
+ "title": "Mean value theorem",
+ "topic": "5.1",
+ "unit": 5,
+ "objectives": [
+  {
+   "code": "5.1",
+   "statement": "Can the theorem be used for absolute x on negative one to one? Explain."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Mean value theorem",
+   "say": "On a trip with an average velocity of four, must the cart reach that velocity at some instant? Use x squared from one to three. The endpoint values are one and nine. Is there an interior tangent with that average slope?",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "On a trip with an average velocity of four, must the cart reach that velocity at some instant?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 18,
+     "untilWord": 41,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "f(x)=x^2,\\quad[1,3]",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 13476,
+    "wordStartsMs": [
+     0,
+     185,
+     321,
+     603,
+     884,
+     1069,
+     1496,
+     1971,
+     2156,
+     2578,
+     2860,
+     3093,
+     3375,
+     3705,
+     3986,
+     4462,
+     4646,
+     4928,
+     5619,
+     5852,
+     5988,
+     6415,
+     6697,
+     6930,
+     7115,
+     7709,
+     7942,
+     8417,
+     8796,
+     9029,
+     9262,
+     9495,
+     10041,
+     10226,
+     10556,
+     10740,
+     11216,
+     11642,
+     11924,
+     12206,
+     12632
+    ],
+    "textHash": "c60678d49360",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "First connect the two endpoints. Now slide a parallel line until it just touches the parabola between them. The two slopes agree.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M445 399.38 L456.92 399.38 M468.85 399.38 L480.77 399.38 M492.69 399.38 L504.62 399.38 M516.54 399.38 L528.46 399.38 M540.38 399.38 L552.31 399.38 M564.23 399.38 L576.15 399.38 M588.08 399.38 L600 399.38 M611.92 399.38 L623.85 399.38 M635.77 399.38 L647.69 399.38 M659.62 399.38 L671.54 399.38 M683.46 399.38 L695.38 399.38 M707.31 399.38 L719.23 399.38 M731.15 399.38 L743.08 399.38",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M755 399.38 L755 393.03 M755 386.68 L755 380.34 M755 373.99 L755 367.64 M755 361.3 L755 354.95 M755 348.61 L755 342.26 M755 335.91 L755 329.57 M755 323.22 L755 316.88 M755 310.53 L755 304.18 M755 297.84 L755 291.49 M755 285.14 L755 278.8 M755 272.45 L755 266.11 M755 259.76 L755 253.41 M755 247.07 L755 240.72",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "line",
+      "x1": 445,
+      "y1": 399.38,
+      "x2": 755,
+      "y2": 234.38,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "dot",
+      "x": 445,
+      "y": 399.38,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 234.38,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M445 420 L449.31 417.71 L453.61 415.42 L457.92 413.13 L462.22 410.83 L466.53 408.54 L470.83 406.25 L475.14 403.96 L479.44 401.67 L483.75 399.38 L488.06 397.08 L492.36 394.79 L496.67 392.5 L500.97 390.21 L505.28 387.92 L509.58 385.63 L513.89 383.33 L518.19 381.04 L522.5 378.75 L526.81 376.46 L531.11 374.17 L535.42 371.88 L539.72 369.58 L544.03 367.29 L548.33 365 L552.64 362.71 L556.94 360.42 L561.25 358.13 L565.56 355.83 L569.86 353.54 L574.17 351.25 L578.47 348.96 L582.78 346.67 L587.08 344.38 L591.39 342.08 L595.69 339.79 L600 337.5 L604.31 335.21 L608.61 332.92 L612.92 330.63 L617.22 328.33 L621.53 326.04 L625.83 323.75 L630.14 321.46 L634.44 319.17 L638.75 316.88 L643.06 314.58 L647.36 312.29 L651.67 310 L655.97 307.71 L660.28 305.42 L664.58 303.13 L668.89 300.83 L673.19 298.54 L677.5 296.25 L681.81 293.96 L686.11 291.67 L690.42 289.38 L694.72 287.08 L699.03 284.79 L703.33 282.5 L707.64 280.21 L711.94 277.92 L716.25 275.63 L720.56 273.33 L724.86 271.04 L729.17 268.75 L733.47 266.46 L737.78 264.17 L742.08 261.88 L746.39 259.58 L750.69 257.29 L755 255 L759.31 252.71 L763.61 250.42 L767.92 248.13 L772.22 245.83 L776.53 243.54 L780.83 241.25 L785.14 238.96 L789.44 236.67 L793.75 234.38 L798.06 232.08 L802.36 229.79 L806.67 227.5 L810.97 225.21 L815.28 222.92 L819.58 220.63 L823.89 218.33 L828.19 216.04 L832.5 213.75 L836.81 211.46 L841.11 209.17 L845.42 206.88 L849.72 204.58 L854.03 202.29 L858.33 200 L862.64 197.71 L866.94 195.42 L871.25 193.13 L875.56 190.83 L879.86 188.54 L884.17 186.25 L888.47 183.96 L892.78 181.67 L897.08 179.38 L901.39 177.08 L905.69 174.79 L910 172.5",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Parallel secant and tangent",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 20,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M421.8 556 Q600 550 778.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8060,
+    "wordStartsMs": [
+     0,
+     330,
+     757,
+     990,
+     1223,
+     2011,
+     2244,
+     2574,
+     2710,
+     3186,
+     3467,
+     3797,
+     3982,
+     4264,
+     4690,
+     4924,
+     5399,
+     5826,
+     6371,
+     6604,
+     6838,
+     7216
+    ],
+    "textHash": "0a20343e845d",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "For a function continuous on the closed interval and differentiable on the open interval, some interior tangent is parallel to the endpoint secant. Notice how the notation captures that relationship.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "For a function continuous on the closed interval and differentiable on the open interval, some interior tangent is parallel to the endpoint secant.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 23,
+     "untilWord": 30,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "f'(c)=\\frac{f(b)-f(a)}{b-a},\\quad a<c<b",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 11642,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     845,
+     1417,
+     1602,
+     1835,
+     2213,
+     2688,
+     2922,
+     3687,
+     3872,
+     4105,
+     4387,
+     5003,
+     5284,
+     5760,
+     6186,
+     6371,
+     6846,
+     7031,
+     7264,
+     7740,
+     8382,
+     8760,
+     8994,
+     9227,
+     9702,
+     10177,
+     10459
+    ],
+    "textHash": "be47d95a28ba",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The polynomial meets both hypotheses. The average slope is four, so the tangent at two is parallel to the secant.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "f(x)=x^2,\\quad[1,3]",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "2c=(9-1)/2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 13,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "c=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 7083,
+    "wordStartsMs": [
+     0,
+     233,
+     805,
+     1135,
+     1417,
+     2253,
+     2486,
+     2913,
+     3243,
+     3428,
+     3850,
+     4035,
+     4268,
+     4695,
+     4880,
+     5113,
+     5298,
+     5773,
+     5958,
+     6191
+    ],
+    "textHash": "5e24d3a79e76",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "A zero at each endpoint",
+      "misconception": "Equal heights make the secant horizontal."
+     },
+     {
+      "text": "A constant function",
+      "misconception": "For a function continuous on the closed interval and differentiable on the open interval, some interior tangent is parallel to the endpoint secant."
+     },
+     {
+      "text": "An interior horizontal tangent"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "What does Rolle’s theorem add when the endpoint values agree?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What does Rolle’s theorem add when the endpoint values agree?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3814,
+    "wordStartsMs": [
+     0,
+     282,
+     563,
+     942,
+     1368,
+     1602,
+     1883,
+     2116,
+     2592,
+     2970
+    ],
+    "textHash": "25bebb0b3f93",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "An interior horizontal tangent. For a function continuous on the closed interval and differentiable on the open interval, some interior tangent is parallel to the endpoint secant.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 27,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "An interior horizontal tangent",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 10555,
+     "wordStartsMs": [
+      0,
+      185,
+      660,
+      1232,
+      1923,
+      2156,
+      2292,
+      2768,
+      3340,
+      3524,
+      3758,
+      4136,
+      4611,
+      4844,
+      5610,
+      5795,
+      6028,
+      6310,
+      6926,
+      7207,
+      7682,
+      8109,
+      8294,
+      8769,
+      8954,
+      9187,
+      9662
+     ],
+     "textHash": "a687dbc5420c",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Equal heights make the secant horizontal. The tangent matches its slope somewhere inside. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Equal heights make the secant horizontal. The tangent matches its slope somewhere inside.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 8456,
+    "wordStartsMs": [
+     0,
+     330,
+     757,
+     1038,
+     1272,
+     1650,
+     2486,
+     2719,
+     3146,
+     3573,
+     3806,
+     4136,
+     4660,
+     5302,
+     5535,
+     6107,
+     6340,
+     6912,
+     7097,
+     7379,
+     7612
+    ],
+    "textHash": "7898caf154b0",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(c=\\sqrt3\\)"
+     },
+     {
+      "text": "\\(c=-\\sqrt3\\)",
+      "misconception": "That root solves the algebra but falls outside the interval."
+     },
+     {
+      "text": "\\(c=3\\)",
+      "misconception": "Three is an endpoint. The theorem calls for a strictly interior input."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Which interior input satisfies the mean value theorem?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "f(x)=x^3,\\quad[0,3]",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Which interior input satisfies the mean value theorem?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3444,
+    "wordStartsMs": [
+     0,
+     330,
+     805,
+     1135,
+     1659,
+     1892,
+     2174,
+     2504
+    ],
+    "textHash": "bb18cf4d7e5d",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The average slope is nine. Of the two algebraic solutions, only the positive root lies inside the interval.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "f(x)=x^3,\\quad[0,3]",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "3c^2=9",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 18,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "c=\\sqrt3",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 15,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 6714,
+     "wordStartsMs": [
+      0,
+      233,
+      660,
+      990,
+      1175,
+      1720,
+      1905,
+      2138,
+      2372,
+      2895,
+      3560,
+      3841,
+      4074,
+      4550,
+      4831,
+      5113,
+      5491,
+      5724
+     ],
+     "textHash": "98b8ccad0eee",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "The root inside the interval is positive. Its tangent is parallel to the purple endpoint segment. The negative algebraic root belongs outside this interval.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "13.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "27",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 420 L298.61 420 L302.92 420 L307.22 419.99 L311.53 419.99 L315.83 419.98 L320.14 419.96 L324.44 419.94 L328.75 419.92 L333.06 419.89 L337.36 419.85 L341.67 419.81 L345.97 419.76 L350.28 419.7 L354.58 419.63 L358.89 419.55 L363.19 419.46 L367.5 419.36 L371.81 419.24 L376.11 419.12 L380.42 418.98 L384.72 418.82 L389.03 418.66 L393.33 418.47 L397.64 418.27 L401.94 418.06 L406.25 417.82 L410.56 417.57 L414.86 417.3 L419.17 417.02 L423.47 416.71 L427.78 416.38 L432.08 416.03 L436.39 415.66 L440.69 415.26 L445 414.84 L449.31 414.4 L453.61 413.94 L457.92 413.44 L462.22 412.93 L466.53 412.38 L470.83 411.81 L475.14 411.21 L479.44 410.59 L483.75 409.93 L488.06 409.24 L492.36 408.53 L496.67 407.78 L500.97 407 L505.28 406.19 L509.58 405.34 L513.89 404.46 L518.19 403.55 L522.5 402.6 L526.81 401.61 L531.11 400.59 L535.42 399.53 L539.72 398.44 L544.03 397.3 L548.33 396.13 L552.64 394.91 L556.94 393.66 L561.25 392.37 L565.56 391.03 L569.86 389.65 L574.17 388.23 L578.47 386.76 L582.78 385.25 L587.08 383.69 L591.39 382.09 L595.69 380.44 L600 378.75 L604.31 377.01 L608.61 375.22 L612.92 373.38 L617.22 371.49 L621.53 369.55 L625.83 367.55 L630.14 365.51 L634.44 363.42 L638.75 361.27 L643.06 359.06 L647.36 356.81 L651.67 354.5 L655.97 352.13 L660.28 349.71 L664.58 347.22 L668.89 344.69 L673.19 342.09 L677.5 339.43 L681.81 336.72 L686.11 333.94 L690.42 331.11 L694.72 328.21 L699.03 325.25 L703.33 322.22 L707.64 319.13 L711.94 315.98 L716.25 312.77 L720.56 309.48 L724.86 306.13 L729.17 302.72 L733.47 299.24 L737.78 295.68 L742.08 292.06 L746.39 288.37 L750.69 284.61 L755 280.78 L759.31 276.88 L763.61 272.9 L767.92 268.85 L772.22 264.73 L776.53 260.54 L780.83 256.27 L785.14 251.92 L789.44 247.5 L793.75 243 L798.06 238.42 L802.36 233.76 L806.67 229.03 L810.97 224.21 L815.28 219.32 L819.58 214.34 L823.89 209.29 L828.19 204.15 L832.5 198.93 L836.81 193.62 L841.11 188.23 L845.42 182.76 L849.72 177.2 L854.03 171.55 L858.33 165.82 L862.64 160 L866.94 154.09 L871.25 148.09 L875.56 142 L879.86 135.82 L884.17 129.56 L888.47 123.2 L892.78 116.74 L897.08 110.2 L901.39 103.56 L905.69 96.83 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L313.85 420 M337.69 420 L361.54 420 M385.38 420 L409.23 420 M433.08 420 L456.92 420 M480.77 420 L504.62 420 M528.46 420 L552.31 420 M576.15 420 L600 420 M623.85 420 L647.69 420 M671.54 420 L695.38 420 M719.23 420 L743.08 420 M766.92 420 L790.77 420 M814.62 420 L838.46 420 M862.31 420 L886.15 420",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M910 420 L910 407.31 M910 394.62 L910 381.92 M910 369.23 L910 356.54 M910 343.85 L910 331.15 M910 318.46 L910 305.77 M910 293.08 L910 280.38 M910 267.69 L910 255 M910 242.31 L910 229.62 M910 216.92 L910 204.23 M910 191.54 L910 178.85 M910 166.15 L910 153.46 M910 140.77 L910 128.08 M910 115.38 L910 102.69",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 420,
+      "x2": 910,
+      "y2": 90,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 290,
+      "y": 420,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 910,
+      "y": 90,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M531.11 418.68 L535.42 416.39 L539.72 414.1 L544.03 411.81 L548.33 409.52 L552.64 407.23 L556.94 404.93 L561.25 402.64 L565.56 400.35 L569.86 398.06 L574.17 395.77 L578.47 393.48 L582.78 391.18 L587.08 388.89 L591.39 386.6 L595.69 384.31 L600 382.02 L604.31 379.73 L608.61 377.43 L612.92 375.14 L617.22 372.85 L621.53 370.56 L625.83 368.27 L630.14 365.98 L634.44 363.68 L638.75 361.39 L643.06 359.1 L647.36 356.81 L651.67 354.52 L655.97 352.23 L660.28 349.93 L664.58 347.64 L668.89 345.35 L673.19 343.06 L677.5 340.77 L681.81 338.48 L686.11 336.18 L690.42 333.89 L694.72 331.6 L699.03 329.31 L703.33 327.02 L707.64 324.73 L711.94 322.43 L716.25 320.14 L720.56 317.85 L724.86 315.56 L729.17 313.27 L733.47 310.98 L737.78 308.68 L742.08 306.39 L746.39 304.1 L750.69 301.81 L755 299.52 L759.31 297.23 L763.61 294.93 L767.92 292.64 L772.22 290.35 L776.53 288.06 L780.83 285.77 L785.14 283.48 L789.44 281.18 L793.75 278.89 L798.06 276.6 L802.36 274.31 L806.67 272.02 L810.97 269.73 L815.28 267.43 L819.58 265.14 L823.89 262.85 L828.19 260.56 L832.5 258.27 L836.81 255.98 L841.11 253.68 L845.42 251.39 L849.72 249.1 L854.03 246.81 L858.33 244.52 L862.64 242.23 L866.94 239.93 L871.25 237.64 L875.56 235.35 L879.86 233.06 L884.17 230.77 L888.47 228.48 L892.78 226.18 L897.08 223.89 L901.39 221.6 L905.69 219.31 L910 217.02",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "dot",
+      "x": 647.96,
+      "y": 356.49,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "The theorem uses an interior point",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 22,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M375.6 556 Q600 550 824.4 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9446,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     893,
+     1126,
+     1602,
+     1786,
+     2526,
+     2759,
+     3186,
+     3370,
+     3846,
+     4030,
+     4264,
+     4642,
+     5117,
+     5808,
+     6041,
+     6516,
+     7040,
+     7322,
+     7748,
+     8175,
+     8457
+    ],
+    "textHash": "1cd2627d18d5",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "State continuity on the closed interval and differentiability inside. Solve for the matching derivative, then reject any input outside the open interval.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "State continuity on the closed interval and differentiability inside.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 9,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "f'(c)=\\frac{f(b)-f(a)}{b-a},\\quad a<c<b",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9098,
+    "wordStartsMs": [
+     0,
+     330,
+     902,
+     1087,
+     1320,
+     1698,
+     2174,
+     2407,
+     3318,
+     3960,
+     4290,
+     4523,
+     4756,
+     5232,
+     5944,
+     6226,
+     6604,
+     6838,
+     7168,
+     7594,
+     7828,
+     8109
+    ],
+    "textHash": "4be2fc8bdc7f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "No, the hypotheses fail. There is a corner at the interior point zero, where no derivative exists.",
+    "criteria": [
+     "No, the hypotheses fail.",
+     "There is a corner at the interior point zero, where no derivative exists."
+    ]
+   },
+   "say": "Can the theorem be used for absolute x on negative one to one? Explain. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Can the theorem be used for absolute x on negative one to one? Explain. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 6071,
+    "wordStartsMs": [
+     0,
+     233,
+     466,
+     893,
+     1078,
+     1360,
+     1593,
+     2068,
+     2204,
+     2389,
+     2864,
+     3098,
+     3282,
+     3780,
+     4470,
+     4752,
+     5034
+    ],
+    "textHash": "0c8898057dc5",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "No, the hypotheses fail. There is a corner at the interior point zero, where no derivative exists.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 4,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "No, the hypotheses fail.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 4,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "There is a corner at the interior point zero, where no derivative exists.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 6331,
+     "wordStartsMs": [
+      0,
+      326,
+      559,
+      1131,
+      1676,
+      2006,
+      2191,
+      2328,
+      2706,
+      2891,
+      3124,
+      3599,
+      3929,
+      4352,
+      4682,
+      4866,
+      5438
+     ],
+     "textHash": "c267a52d43e1",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "For a function continuous on the closed interval and differentiable on the open interval, some interior tangent is parallel to the endpoint secant. Does the corner that defeated the mean value theorem also prevent a minimum?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "f'(c)=\\frac{f(b)-f(a)}{b-a},\\quad a<c<b",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 23,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Does the corner that defeated the mean value theorem also prevent a minimum?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 23,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 13089,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     845,
+     1417,
+     1602,
+     1835,
+     2213,
+     2688,
+     2922,
+     3687,
+     3872,
+     4105,
+     4387,
+     5003,
+     5284,
+     5760,
+     6186,
+     6371,
+     6846,
+     7031,
+     7264,
+     7740,
+     8382,
+     8664,
+     8897,
+     9275,
+     9557,
+     10032,
+     10265,
+     10547,
+     10877,
+     11304,
+     11585,
+     12012,
+     12148
+    ],
+    "textHash": "f962c39ce54c",
+    "estimated": true
+   }
+  }
+ ]
+}

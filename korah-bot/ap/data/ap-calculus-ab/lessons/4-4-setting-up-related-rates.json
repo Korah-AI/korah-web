@@ -1,0 +1,1268 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "4-4-setting-up-related-rates",
+ "title": "Setting up related rates",
+ "topic": "4.4",
+ "unit": 4,
+ "objectives": [
+  {
+   "code": "4.4",
+   "statement": "A cone has radius half its water depth. Express volume in terms of depth and give its time derivative."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Setting up related rates",
+   "say": "Does the water level rise at the same rate as the volume in our cylindrical tank? The cylindrical tank has fixed radius two meters. Express its volume using the changing height.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Does the water level rise at the same rate as the volume in our cylindrical tank?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 16,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "V=\\pi r^2h,\\quad r=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 10740,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     845,
+     1175,
+     1456,
+     1641,
+     1874,
+     2156,
+     2438,
+     2622,
+     2856,
+     3234,
+     3419,
+     3652,
+     4272,
+     4818,
+     5051,
+     5672,
+     5953,
+     6186,
+     6516,
+     6895,
+     7128,
+     7770,
+     8197,
+     8430,
+     8809,
+     9139,
+     9372,
+     9847
+    ],
+    "textHash": "ed684e116b33",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "A horizontal slice of the cylinder has the same radius at every height. The highlighted layer shows how a small rise changes the entire volume.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M403 86 C403 27.479999999999997 797 27.479999999999997 797 86 C797 144.52 403 144.52 403 86Z",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 403,
+      "y1": 86,
+      "x2": 403,
+      "y2": 398,
+      "color": "ink",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "line",
+      "x1": 797,
+      "y1": 86,
+      "x2": 797,
+      "y2": 398,
+      "color": "ink",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M403 398 C403 339.48 797 339.48 797 398 C797 456.52 403 456.52 403 398Z",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M403 230 L797 230 L797 398 C797 457 403 457 403 398Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M403 230 C403 171.48 797 171.48 797 230 C797 288.52 403 288.52 403 230Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "pool"
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M403 187 C403 128.48 797 128.48 797 187 C797 245.52 403 245.52 403 187Z",
+      "color": "green",
+      "width": 3,
+      "fill": "green",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 187,
+      "x2": 797,
+      "y2": 187,
+      "color": "red",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 187,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 55,
+      "text": "fixed radius",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "line",
+      "x1": 845,
+      "y1": 230,
+      "x2": 845,
+      "y2": 398,
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "label",
+      "x": 918,
+      "y": 300,
+      "text": "height",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-3-2",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "arrow",
+      "x1": 348,
+      "y1": 253,
+      "x2": 348,
+      "y2": 171,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Fixed radius  •  changing height",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M388.8 556 Q600 550 811.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8641,
+    "wordStartsMs": [
+     0,
+     136,
+     708,
+     1038,
+     1223,
+     1456,
+     1932,
+     2165,
+     2398,
+     2680,
+     3058,
+     3243,
+     3573,
+     4215,
+     4448,
+     5069,
+     5399,
+     5729,
+     5962,
+     6098,
+     6428,
+     6710,
+     7137,
+     7370,
+     7748
+    ],
+    "textHash": "3d3c1971a8c5",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Draw the changing quantities and label the constants. Relate them with geometry. Differentiate with respect to time while the changing quantities are still variables.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Draw the changing quantities and label the constants.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 8,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "\\frac{dV}{dt}=\\frac{dV}{dh}\\frac{dh}{dt}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9930,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     990,
+     1562,
+     1795,
+     2125,
+     2358,
+     3146,
+     3524,
+     3806,
+     4088,
+     4827,
+     5544,
+     5826,
+     6252,
+     6437,
+     6719,
+     7049,
+     7282,
+     7757,
+     8329,
+     8562,
+     8892
+    ],
+    "textHash": "c319234d0a21",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "A cylinder has a fixed radius. Every extra unit of depth adds the same volume, so the rate multiplier is constant.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "V=\\pi r^2h,\\quad r=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 7,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "V=4\\pi h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 14,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "V'=4\\pi h'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 7171,
+    "wordStartsMs": [
+     0,
+     136,
+     612,
+     845,
+     981,
+     1311,
+     1954,
+     2284,
+     2614,
+     2895,
+     3080,
+     3410,
+     3692,
+     3925,
+     4206,
+     4726,
+     4910,
+     5144,
+     5425,
+     5997,
+     6182
+    ],
+    "textHash": "8e7d0c26ddcc",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "After differentiating"
+     },
+     {
+      "text": "Before setting up the relationship",
+      "misconception": "Substituting a changing measurement too early can erase its derivative."
+     },
+     {
+      "text": "Treat it as constant throughout",
+      "misconception": "Differentiate with respect to time while the changing quantities are still variables."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "When should you insert a radius known only at one instant?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "When should you insert a radius known only at one instant?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3757,
+    "wordStartsMs": [
+     0,
+     282,
+     660,
+     893,
+     1272,
+     1408,
+     1786,
+     2116,
+     2398,
+     2583,
+     2816
+    ],
+    "textHash": "0a75f471ddaf",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "After differentiating. Draw the changing quantities and label the constants.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 10,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "After differentiating",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 4804,
+     "wordStartsMs": [
+      0,
+      330,
+      1408,
+      1690,
+      1923,
+      2398,
+      2970,
+      3203,
+      3533,
+      3766
+     ],
+     "textHash": "79f745469f5f",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Substituting a changing measurement too early can erase its derivative. If that felt close, look back at the marked step.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Substituting a changing measurement too early can erase its derivative.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 10,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 7470,
+    "wordStartsMs": [
+     0,
+     669,
+     805,
+     1280,
+     1901,
+     2134,
+     2464,
+     2697,
+     3027,
+     3260,
+     4096,
+     4281,
+     4563,
+     4844,
+     5315,
+     5597,
+     5878,
+     6063,
+     6296,
+     6675
+    ],
+    "textHash": "aa3d2438c087",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(2\\pi r\\)",
+      "misconception": "That rate is with respect to radius. Which factor converts it to time?"
+     },
+     {
+      "text": "\\(2\\pi rr'\\)"
+     },
+     {
+      "text": "\\(\\pi(r')^2\\)",
+      "misconception": "The chain rule uses one copy of the radius rate. The original radius still matters."
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "What is the area rate with respect to time?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "A=\\pi r^2,\\quad r=r(t)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "What is the area rate with respect to time?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2952,
+    "wordStartsMs": [
+     0,
+     282,
+     466,
+     700,
+     981,
+     1263,
+     1544,
+     1971,
+     2156
+    ],
+    "textHash": "e16cf3711d8a",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "A spreading circular puddle changes radius over time. The chain rule brings down the radius rate.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "A=\\pi r^2,\\quad r=r(t)",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 5,
+      "untilWord": 10,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "\\frac{dA}{dt}=\\pi(2r)r'",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 10,
+      "untilWord": 16,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "2\\pi rr'",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 13,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 6058,
+     "wordStartsMs": [
+      0,
+      136,
+      660,
+      1135,
+      1514,
+      1940,
+      2319,
+      2600,
+      3146,
+      3379,
+      3709,
+      3991,
+      4369,
+      4651,
+      4884,
+      5262
+     ],
+     "textHash": "4c538cdc74ab",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "A puddle grows by adding a thin ring around the original circle. The outer edge is longer when the radius is larger, so the same radial change adds more area.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M420 247 C420 7.599999999999994 780 7.599999999999994 780 247 C780 486.4 420 486.4 420 247Z",
+      "color": "green",
+      "width": 3,
+      "fill": "green",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M455 247 C455 54.14999999999998 745 54.14999999999998 745 247 C745 439.85 455 439.85 455 247Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "pool"
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 247,
+      "x2": 745,
+      "y2": 247,
+      "color": "ink",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "line",
+      "x1": 745,
+      "y1": 247,
+      "x2": 780,
+      "y2": 247,
+      "color": "red",
+      "width": 6
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 247,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "arrow",
+      "x1": 851,
+      "y1": 104,
+      "x2": 756,
+      "y2": 167,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "The thin ring is new area",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 28,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M435 556 Q600 550 765 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "layer-2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9657,
+    "wordStartsMs": [
+     0,
+     136,
+     515,
+     845,
+     1030,
+     1408,
+     1544,
+     1826,
+     2108,
+     2486,
+     2719,
+     3194,
+     3837,
+     4070,
+     4400,
+     4682,
+     4866,
+     5245,
+     5526,
+     5760,
+     6138,
+     6323,
+     6842,
+     7027,
+     7260,
+     7542,
+     7920,
+     8298,
+     8580,
+     8862
+    ],
+    "textHash": "f58a9be5703e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Mark constants separately from measurements given at just one moment. A radius can be fixed in one problem and changing in the next.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Mark constants separately from measurements given at just one moment.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 10,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "\\frac{dV}{dt}=\\frac{dV}{dh}\\frac{dh}{dt}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8029,
+    "wordStartsMs": [
+     0,
+     282,
+     805,
+     1377,
+     1659,
+     2328,
+     2658,
+     2842,
+     3124,
+     3357,
+     4000,
+     4136,
+     4514,
+     4748,
+     4932,
+     5262,
+     5447,
+     5680,
+     6107,
+     6340,
+     6816,
+     7000,
+     7234
+    ],
+    "textHash": "e930fb38ce30",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Volume is pi h cubed over twelve and the volume rate is pi h squared times h prime over four. Use similar triangles to replace r by h over two in one third pi r squared h, then apply the chain rule.",
+    "criteria": [
+     "Volume is pi h cubed over twelve and the volume rate is pi h squared times h prime over four.",
+     "Use similar triangles to replace r by h over two in one third pi r squared h, then apply the chain rule."
+    ]
+   },
+   "say": "A cone has radius half its water depth. Express volume in terms of depth and give its time derivative. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "A cone has radius half its water depth. Express volume in terms of depth and give its time derivative. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 7770,
+    "wordStartsMs": [
+     0,
+     136,
+     418,
+     651,
+     1030,
+     1311,
+     1544,
+     1874,
+     2468,
+     2895,
+     3274,
+     3458,
+     3788,
+     3973,
+     4303,
+     4536,
+     4818,
+     5051,
+     5333,
+     6169,
+     6450,
+     6732
+    ],
+    "textHash": "dfa3c5283db5",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Volume is pi h cubed over twelve and the volume rate is pi h squared times h prime over four. Use similar triangles to replace r by h over two in one third pi r squared h, then apply the chain rule.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 20,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "Volume is pi h cubed over twelve and the volume rate is pi h squared times h prime over four.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 20,
+      "untilWord": 42,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Use similar triangles to replace r by h over two in one third pi r squared h, then apply the chain rule.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 12068,
+     "wordStartsMs": [
+      0,
+      378,
+      563,
+      748,
+      884,
+      1214,
+      1496,
+      1874,
+      2108,
+      2341,
+      2719,
+      3001,
+      3186,
+      3370,
+      3507,
+      3934,
+      4264,
+      4400,
+      4730,
+      5012,
+      5557,
+      5790,
+      6217,
+      6741,
+      6926,
+      7352,
+      7489,
+      7674,
+      7810,
+      8092,
+      8325,
+      8510,
+      8743,
+      9073,
+      9258,
+      9394,
+      9821,
+      10098,
+      10380,
+      10710,
+      10943,
+      11273
+     ],
+     "textHash": "5ff97d770e4d",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Draw the changing quantities and label the constants. Relate them with geometry. Differentiate with respect to time while the changing quantities are still variables. A ladder slides away from a wall. Can its top move faster than its foot?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "\\frac{dV}{dt}=\\frac{dV}{dh}\\frac{dh}{dt}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 24,
+     "untilWord": 39,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "A ladder slides away from a wall. Can its top move faster than its foot?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 14488,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     990,
+     1562,
+     1795,
+     2125,
+     2358,
+     3146,
+     3524,
+     3806,
+     4088,
+     4827,
+     5544,
+     5826,
+     6252,
+     6437,
+     6719,
+     7049,
+     7282,
+     7757,
+     8329,
+     8562,
+     8892,
+     9680,
+     9816,
+     10195,
+     10573,
+     10855,
+     11136,
+     11273,
+     11818,
+     12052,
+     12285,
+     12518,
+     12800,
+     13178,
+     13460,
+     13693
+    ],
+    "textHash": "d84e2b719be8",
+    "estimated": true
+   }
+  }
+ ]
+}

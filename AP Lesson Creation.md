@@ -13,7 +13,7 @@ A student should be able to pause on any important drawing, explain what changed
 5. Plan the handoff to the next topic. Record the shared object, numbers, units, conclusion and new question in the continuity log. Write both sides of the transition together.
 6. Check for an existing lesson before creating a file. Edit in place when the objective is the same. Keep the slug and IDs for unchanged beats and questions. Review saved progress explicitly if you change what a check means. Never relabel an old correct answer as mastery of a different skill.
 
-**Current project scope.** AP Biology is the registered course in `LESSON_COURSES` in [lesson-format.js](korah-bot/ap/js/lesson-format.js). Its current unit counts are 7, 10, 5, 6, 5, 8, 12 and 7. These instructions apply across AP subjects. Before enabling another course, confirm its course catalog entry, loader, lesson route, registration, board style, grading prompts and audio behavior. The sketch board is currently selected for Biology in `prepareBoard`. New courses need an explicit integration check. Do not restore retired Calculus AB scripts as templates.
+**Current project scope.** AP Biology and AP Calculus AB are registered in [lesson-format.js](korah-bot/ap/js/lesson-format.js) and use the sketch board. Biology has 7, 10, 5, 6, 5, 8, 12 and 7 lessons per unit. Calculus AB has 16, 10, 6, 7, 12, 11, 7 and 12. See [continuity notes](scripts/ap-lesson-build/LESSON-CONTINUITY.md) for topic numbering. Before enabling another course, confirm its catalog entry, loader, lesson route, registration, board style, grading prompts and audio behavior.
 
 ### Make the neighboring lessons depend on the same evidence
 

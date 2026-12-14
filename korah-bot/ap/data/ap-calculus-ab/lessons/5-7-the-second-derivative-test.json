@@ -1,0 +1,1418 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "5-7-the-second-derivative-test",
+ "title": "The second derivative test",
+ "topic": "5.7",
+ "unit": 5,
+ "objectives": [
+  {
+   "code": "5.7",
+   "statement": "Classify zero for x to the fourth and explain why a second test is needed."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "The second derivative test",
+   "say": "Can curvature classify a horizontal tangent without a full sign chart? Check the critical input one for our cubic. Evaluate the second derivative at the same input.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Can curvature classify a horizontal tangent without a full sign chart?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 11,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "f=x^3-3x,\\quad f'(1)=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9952,
+    "wordStartsMs": [
+     0,
+     233,
+     757,
+     1232,
+     1368,
+     1940,
+     2367,
+     2794,
+     2930,
+     3212,
+     3494,
+     4088,
+     4418,
+     4651,
+     5126,
+     5456,
+     5689,
+     5922,
+     6156,
+     6750,
+     7225,
+     7458,
+     7836,
+     8408,
+     8593,
+     8826,
+     9108
+    ],
+    "textHash": "761655d9cfc4",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "The horizontal tangent on the right lies below its nearby curve. On the left the curve bends underneath the tangent. Curvature tells those cases apart.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 255,
+      "x2": 923,
+      "y2": 255,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 249 L924 255 L911 261 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 239,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-2.15",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2.15",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M290 398.9 L294.31 385.75 L298.61 373.06 L302.92 360.84 L307.22 349.08 L311.53 337.76 L315.83 326.88 L320.14 316.44 L324.44 306.43 L328.75 296.84 L333.06 287.66 L337.36 278.89 L341.67 270.53 L345.97 262.56 L350.28 254.97 L354.58 247.77 L358.89 240.95 L363.19 234.5 L367.5 228.4 L371.81 222.67 L376.11 217.28 L380.42 212.24 L384.72 207.53 L389.03 203.15 L393.33 199.09 L397.64 195.35 L401.94 191.92 L406.25 188.8 L410.56 185.97 L414.86 183.43 L419.17 181.17 L423.47 179.19 L427.78 177.48 L432.08 176.04 L436.39 174.85 L440.69 173.91 L445 173.21 L449.31 172.76 L453.61 172.53 L457.92 172.53 L462.22 172.74 L466.53 173.17 L470.83 173.8 L475.14 174.62 L479.44 175.64 L483.75 176.85 L488.06 178.23 L492.36 179.78 L496.67 181.5 L500.97 183.37 L505.28 185.4 L509.58 187.57 L513.89 189.88 L518.19 192.32 L522.5 194.89 L526.81 197.58 L531.11 200.37 L535.42 203.28 L539.72 206.28 L544.03 209.37 L548.33 212.55 L552.64 215.81 L556.94 219.15 L561.25 222.54 L565.56 226 L569.86 229.51 L574.17 233.07 L578.47 236.66 L582.78 240.29 L587.08 243.94 L591.39 247.62 L595.69 251.31 L600 255 L604.31 258.69 L608.61 262.38 L612.92 266.06 L617.22 269.71 L621.53 273.34 L625.83 276.93 L630.14 280.49 L634.44 284 L638.75 287.46 L643.06 290.85 L647.36 294.19 L651.67 297.45 L655.97 300.63 L660.28 303.72 L664.58 306.72 L668.89 309.63 L673.19 312.42 L677.5 315.11 L681.81 317.68 L686.11 320.12 L690.42 322.43 L694.72 324.6 L699.03 326.63 L703.33 328.5 L707.64 330.22 L711.94 331.77 L716.25 333.15 L720.56 334.36 L724.86 335.38 L729.17 336.2 L733.47 336.83 L737.78 337.26 L742.08 337.47 L746.39 337.47 L750.69 337.24 L755 336.79 L759.31 336.09 L763.61 335.15 L767.92 333.96 L772.22 332.52 L776.53 330.81 L780.83 328.83 L785.14 326.57 L789.44 324.03 L793.75 321.2 L798.06 318.08 L802.36 314.65 L806.67 310.91 L810.97 306.85 L815.28 302.47 L819.58 297.76 L823.89 292.72 L828.19 287.33 L832.5 281.6 L836.81 275.5 L841.11 269.05 L845.42 262.23 L849.72 255.03 L854.03 247.44 L858.33 239.47 L862.64 231.11 L866.94 222.34 L871.25 213.16 L875.56 203.57 L879.86 193.56 L884.17 183.12 L888.47 172.24 L892.78 160.92 L897.08 149.16 L901.39 136.94 L905.69 124.25 L910 111.1",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M657.67 301.86 L660.38 303.79 L663.08 305.69 L665.78 307.54 L668.49 309.36 L671.19 311.14 L673.9 312.87 L676.6 314.56 L679.3 316.2 L682.01 317.79 L684.71 319.34 L687.41 320.83 L690.12 322.27 L692.82 323.66 L695.52 324.99 L698.23 326.26 L700.93 327.48 L703.63 328.63 L706.34 329.72 L709.04 330.74 L711.74 331.71 L714.45 332.6 L717.15 333.42 L719.85 334.17 L722.56 334.85 L725.26 335.46 L727.97 335.99 L730.67 336.45 L733.37 336.82 L736.08 337.12 L738.78 337.33 L741.48 337.46 L744.19 337.5 L746.89 337.46 L749.59 337.32 L752.3 337.1 L755 336.79 L757.7 336.38 L760.41 335.88 L763.11 335.27 L765.81 334.58 L768.52 333.78 L771.22 332.88 L773.92 331.87 L776.63 330.77 L779.33 329.55 L782.03 328.23 L784.74 326.79 L787.44 325.25 L790.15 323.59 L792.85 321.82 L795.55 319.93 L798.26 317.92 L800.96 315.8 L803.66 313.55 L806.37 311.18 L809.07 308.68 L811.77 306.06 L814.48 303.31 L817.18 300.43 L819.88 297.42 L822.59 294.28 L825.29 291 L827.99 287.59 L830.7 284.04 L830.7 337.5 L827.99 337.5 L825.29 337.5 L822.59 337.5 L819.88 337.5 L817.18 337.5 L814.48 337.5 L811.77 337.5 L809.07 337.5 L806.37 337.5 L803.66 337.5 L800.96 337.5 L798.26 337.5 L795.55 337.5 L792.85 337.5 L790.15 337.5 L787.44 337.5 L784.74 337.5 L782.03 337.5 L779.33 337.5 L776.63 337.5 L773.92 337.5 L771.22 337.5 L768.52 337.5 L765.81 337.5 L763.11 337.5 L760.41 337.5 L757.7 337.5 L755 337.5 L752.3 337.5 L749.59 337.5 L746.89 337.5 L744.19 337.5 L741.48 337.5 L738.78 337.5 L736.08 337.5 L733.37 337.5 L730.67 337.5 L727.97 337.5 L725.26 337.5 L722.56 337.5 L719.85 337.5 L717.15 337.5 L714.45 337.5 L711.74 337.5 L709.04 337.5 L706.34 337.5 L703.63 337.5 L700.93 337.5 L698.23 337.5 L695.52 337.5 L692.82 337.5 L690.12 337.5 L687.41 337.5 L684.71 337.5 L682.01 337.5 L679.3 337.5 L676.6 337.5 L673.9 337.5 L671.19 337.5 L668.49 337.5 L665.78 337.5 L663.08 337.5 L660.38 337.5 L657.67 337.5Z",
+      "width": 1.8,
+      "color": "green",
+      "fill": "green",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M369.3 172.5 L372.01 172.5 L374.71 172.5 L377.41 172.5 L380.12 172.5 L382.82 172.5 L385.52 172.5 L388.23 172.5 L390.93 172.5 L393.63 172.5 L396.34 172.5 L399.04 172.5 L401.74 172.5 L404.45 172.5 L407.15 172.5 L409.85 172.5 L412.56 172.5 L415.26 172.5 L417.97 172.5 L420.67 172.5 L423.37 172.5 L426.08 172.5 L428.78 172.5 L431.48 172.5 L434.19 172.5 L436.89 172.5 L439.59 172.5 L442.3 172.5 L445 172.5 L447.7 172.5 L450.41 172.5 L453.11 172.5 L455.81 172.5 L458.52 172.5 L461.22 172.5 L463.92 172.5 L466.63 172.5 L469.33 172.5 L472.03 172.5 L474.74 172.5 L477.44 172.5 L480.15 172.5 L482.85 172.5 L485.55 172.5 L488.26 172.5 L490.96 172.5 L493.66 172.5 L496.37 172.5 L499.07 172.5 L501.77 172.5 L504.48 172.5 L507.18 172.5 L509.88 172.5 L512.59 172.5 L515.29 172.5 L517.99 172.5 L520.7 172.5 L523.4 172.5 L526.1 172.5 L528.81 172.5 L531.51 172.5 L534.22 172.5 L536.92 172.5 L539.62 172.5 L542.33 172.5 L542.33 208.14 L539.62 206.21 L536.92 204.31 L534.22 202.46 L531.51 200.64 L528.81 198.86 L526.1 197.13 L523.4 195.44 L520.7 193.8 L517.99 192.21 L515.29 190.66 L512.59 189.17 L509.88 187.73 L507.18 186.34 L504.48 185.01 L501.77 183.74 L499.07 182.52 L496.37 181.37 L493.66 180.28 L490.96 179.26 L488.26 178.29 L485.55 177.4 L482.85 176.58 L480.15 175.83 L477.44 175.15 L474.74 174.54 L472.03 174.01 L469.33 173.55 L466.63 173.18 L463.92 172.88 L461.22 172.67 L458.52 172.54 L455.81 172.5 L453.11 172.54 L450.41 172.68 L447.7 172.9 L445 173.21 L442.3 173.62 L439.59 174.12 L436.89 174.73 L434.19 175.42 L431.48 176.22 L428.78 177.12 L426.08 178.13 L423.37 179.23 L420.67 180.45 L417.97 181.77 L415.26 183.21 L412.56 184.75 L409.85 186.41 L407.15 188.18 L404.45 190.07 L401.74 192.08 L399.04 194.2 L396.34 196.45 L393.63 198.82 L390.93 201.32 L388.23 203.94 L385.52 206.69 L382.82 209.57 L380.12 212.58 L377.41 215.72 L374.71 219 L372.01 222.41 L369.3 225.96Z",
+      "width": 1.8,
+      "color": "red",
+      "fill": "red",
+      "soft": true
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "line",
+      "x1": 657.67,
+      "y1": 337.5,
+      "x2": 830.7,
+      "y2": 337.5,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "dot",
+      "x": 744.19,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Bending near stationary points",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M402 556 Q600 550 798 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9244,
+    "wordStartsMs": [
+     0,
+     233,
+     805,
+     1232,
+     1417,
+     1650,
+     1980,
+     2262,
+     2592,
+     2825,
+     3203,
+     3797,
+     3982,
+     4215,
+     4497,
+     4730,
+     5060,
+     5390,
+     5962,
+     6195,
+     6886,
+     7410,
+     7740,
+     8070,
+     8400
+    ],
+    "textHash": "2fd0d57e14ba",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "At a stationary point, positive second derivative indicates a local minimum and negative indicates a local maximum. A zero result is inconclusive.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "At a stationary point, positive second derivative indicates a local minimum and negative indicates a local maximum.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "f'(c)=0,\\quad f''(c)>0\\Rightarrow\\min",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8760,
+    "wordStartsMs": [
+     0,
+     185,
+     321,
+     893,
+     1364,
+     1839,
+     2218,
+     2790,
+     3313,
+     3450,
+     3780,
+     4206,
+     4440,
+     4915,
+     5438,
+     5575,
+     5905,
+     6596,
+     6732,
+     7014,
+     7392,
+     7577
+    ],
+    "textHash": "ad1fe4ec753f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "At one the tangent is flat and the graph bends upward. This matches our earlier valley.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "f=x^3-3x,\\quad f'(1)=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "f''(1)=6",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 10,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "\\text{minimum}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 5574,
+    "wordStartsMs": [
+     0,
+     185,
+     418,
+     651,
+     1078,
+     1263,
+     1544,
+     1778,
+     2011,
+     2341,
+     2671,
+     3313,
+     3595,
+     4022,
+     4255,
+     4682
+    ],
+    "textHash": "544d9f4d418f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Declare no extremum",
+      "misconception": "Both x cubed and x to the fourth give zero for this test."
+     },
+     {
+      "text": "Declare a minimum",
+      "misconception": "A zero result is inconclusive."
+     },
+     {
+      "text": "Check first derivative signs"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "If both derivatives vanish, what should you do?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "If both derivatives vanish, what should you do?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 3198,
+    "wordStartsMs": [
+     0,
+     185,
+     466,
+     1087,
+     1606,
+     1888,
+     2266,
+     2499
+    ],
+    "textHash": "f5afaf08efdb",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Check first derivative signs. At a stationary point, positive second derivative indicates a local minimum and negative indicates a local maximum.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 21,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "Check first derivative signs",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 8672,
+     "wordStartsMs": [
+      0,
+      330,
+      660,
+      1232,
+      1826,
+      2011,
+      2147,
+      2719,
+      3190,
+      3665,
+      4044,
+      4616,
+      5139,
+      5276,
+      5606,
+      6032,
+      6266,
+      6741,
+      7264,
+      7401,
+      7731
+     ],
+     "textHash": "bf345bd1a6d8",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Both x cubed and x to the fourth give zero for this test. Their behavior differs. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Both x cubed and x to the fourth give zero for this test. Their behavior differs.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 8188,
+    "wordStartsMs": [
+     0,
+     282,
+     418,
+     748,
+     981,
+     1118,
+     1302,
+     1536,
+     1914,
+     2196,
+     2477,
+     2710,
+     2992,
+     3538,
+     3868,
+     4343,
+     5034,
+     5267,
+     5839,
+     6072,
+     6644,
+     6829,
+     7110,
+     7344
+    ],
+    "textHash": "a84024c309b6",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(\\text{maximum}\\)"
+     },
+     {
+      "text": "\\(\\text{minimum}\\)",
+      "misconception": "A downward bend with a horizontal tangent puts nearby heights lower."
+     },
+     {
+      "text": "\\(\\text{inconclusive}\\)",
+      "misconception": "This second derivative is strictly negative. Inconclusive is reserved for a failed test."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Classify the stationary point at zero using the second derivative.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "g(x)=-x^2,\\quad g'(0)=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Classify the stationary point at zero using the second derivative.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4104,
+    "wordStartsMs": [
+     0,
+     475,
+     708,
+     1280,
+     1610,
+     1795,
+     2077,
+     2407,
+     2640,
+     3018
+    ],
+    "textHash": "146f97d4233f",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The second derivative is negative, so near the flat tangent the curve bends down.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 4,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "g(x)=-x^2,\\quad g'(0)=0",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 4,
+      "untilWord": 9,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "g''(0)=-2",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 9,
+      "untilWord": 14,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "\\text{maximum}",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 11,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 5081,
+     "wordStartsMs": [
+      0,
+      233,
+      612,
+      1184,
+      1368,
+      1984,
+      2169,
+      2451,
+      2684,
+      2966,
+      3392,
+      3626,
+      3956,
+      4286
+     ],
+     "textHash": "e7d754730a8b",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "The graph bends below a flat tangent. The negative second derivative confirms the peak at the origin.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 255,
+      "x2": 923,
+      "y2": 255,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 249 L924 255 L911 261 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 239,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 415.45 L298.61 410.96 L302.92 406.54 L307.22 402.18 L311.53 397.88 L315.83 393.65 L320.14 389.48 L324.44 385.37 L328.75 381.33 L333.06 377.35 L337.36 373.43 L341.67 369.58 L345.97 365.8 L350.28 362.07 L354.58 358.41 L358.89 354.81 L363.19 351.28 L367.5 347.81 L371.81 344.41 L376.11 341.06 L380.42 337.79 L384.72 334.57 L389.03 331.42 L393.33 328.33 L397.64 325.31 L401.94 322.35 L406.25 319.45 L410.56 316.62 L414.86 313.85 L419.17 311.15 L423.47 308.5 L427.78 305.93 L432.08 303.41 L436.39 300.96 L440.69 298.57 L445 296.25 L449.31 293.99 L453.61 291.79 L457.92 289.66 L462.22 287.59 L466.53 285.59 L470.83 283.65 L475.14 281.77 L479.44 279.95 L483.75 278.2 L488.06 276.52 L492.36 274.89 L496.67 273.33 L500.97 271.84 L505.28 270.41 L509.58 269.04 L513.89 267.73 L518.19 266.49 L522.5 265.31 L526.81 264.2 L531.11 263.15 L535.42 262.16 L539.72 261.24 L544.03 260.38 L548.33 259.58 L552.64 258.85 L556.94 258.18 L561.25 257.58 L565.56 257.04 L569.86 256.56 L574.17 256.15 L578.47 255.8 L582.78 255.51 L587.08 255.29 L591.39 255.13 L595.69 255.03 L600 255 L604.31 255.03 L608.61 255.13 L612.92 255.29 L617.22 255.51 L621.53 255.8 L625.83 256.15 L630.14 256.56 L634.44 257.04 L638.75 257.58 L643.06 258.18 L647.36 258.85 L651.67 259.58 L655.97 260.38 L660.28 261.24 L664.58 262.16 L668.89 263.15 L673.19 264.2 L677.5 265.31 L681.81 266.49 L686.11 267.73 L690.42 269.04 L694.72 270.41 L699.03 271.84 L703.33 273.33 L707.64 274.89 L711.94 276.52 L716.25 278.2 L720.56 279.95 L724.86 281.77 L729.17 283.65 L733.47 285.59 L737.78 287.59 L742.08 289.66 L746.39 291.79 L750.69 293.99 L755 296.25 L759.31 298.57 L763.61 300.96 L767.92 303.41 L772.22 305.93 L776.53 308.5 L780.83 311.15 L785.14 313.85 L789.44 316.62 L793.75 319.45 L798.06 322.35 L802.36 325.31 L806.67 328.33 L810.97 331.42 L815.28 334.57 L819.58 337.79 L823.89 341.06 L828.19 344.41 L832.5 347.81 L836.81 351.28 L841.11 354.81 L845.42 358.41 L849.72 362.07 L854.03 365.8 L858.33 369.58 L862.64 373.43 L866.94 377.35 L871.25 381.33 L875.56 385.37 L879.86 389.48 L884.17 393.65 L888.47 397.88 L892.78 402.18 L897.08 406.54 L901.39 410.96 L905.69 415.45 L910 420",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 413.65 M600 407.31 L600 400.96 M600 394.62 L600 388.27 M600 381.92 L600 375.58 M600 369.23 L600 362.88 M600 356.54 L600 350.19 M600 343.85 L600 337.5 M600 331.15 L600 324.81 M600 318.46 L600 312.12 M600 305.77 L600 299.42 M600 293.08 L600 286.73 M600 280.38 L600 274.04 M600 267.69 L600 261.35",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M290 255 L301.92 255 M313.85 255 L325.77 255 M337.69 255 L349.62 255 M361.54 255 L373.46 255 M385.38 255 L397.31 255 M409.23 255 L421.15 255 M433.08 255 L445 255 M456.92 255 L468.85 255 M480.77 255 L492.69 255 M504.62 255 L516.54 255 M528.46 255 L540.38 255 M552.31 255 L564.23 255 M576.15 255 L588.08 255",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M290 255 L294.31 255 L298.61 255 L302.92 255 L307.22 255 L311.53 255 L315.83 255 L320.14 255 L324.44 255 L328.75 255 L333.06 255 L337.36 255 L341.67 255 L345.97 255 L350.28 255 L354.58 255 L358.89 255 L363.19 255 L367.5 255 L371.81 255 L376.11 255 L380.42 255 L384.72 255 L389.03 255 L393.33 255 L397.64 255 L401.94 255 L406.25 255 L410.56 255 L414.86 255 L419.17 255 L423.47 255 L427.78 255 L432.08 255 L436.39 255 L440.69 255 L445 255 L449.31 255 L453.61 255 L457.92 255 L462.22 255 L466.53 255 L470.83 255 L475.14 255 L479.44 255 L483.75 255 L488.06 255 L492.36 255 L496.67 255 L500.97 255 L505.28 255 L509.58 255 L513.89 255 L518.19 255 L522.5 255 L526.81 255 L531.11 255 L535.42 255 L539.72 255 L544.03 255 L548.33 255 L552.64 255 L556.94 255 L561.25 255 L565.56 255 L569.86 255 L574.17 255 L578.47 255 L582.78 255 L587.08 255 L591.39 255 L595.69 255 L600 255 L604.31 255 L608.61 255 L612.92 255 L617.22 255 L621.53 255 L625.83 255 L630.14 255 L634.44 255 L638.75 255 L643.06 255 L647.36 255 L651.67 255 L655.97 255 L660.28 255 L664.58 255 L668.89 255 L673.19 255 L677.5 255 L681.81 255 L686.11 255 L690.42 255 L694.72 255 L699.03 255 L703.33 255 L707.64 255 L711.94 255 L716.25 255 L720.56 255 L724.86 255 L729.17 255 L733.47 255 L737.78 255 L742.08 255 L746.39 255 L750.69 255 L755 255 L759.31 255 L763.61 255 L767.92 255 L772.22 255 L776.53 255 L780.83 255 L785.14 255 L789.44 255 L793.75 255 L798.06 255 L802.36 255 L806.67 255 L810.97 255 L815.28 255 L819.58 255 L823.89 255 L828.19 255 L832.5 255 L836.81 255 L841.11 255 L845.42 255 L849.72 255 L854.03 255 L858.33 255 L862.64 255 L866.94 255 L871.25 255 L875.56 255 L879.86 255 L884.17 255 L888.47 255 L892.78 255 L897.08 255 L901.39 255 L905.69 255 L910 255",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 255,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Maximum at the origin",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 15,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M461.4 556 Q600 550 738.6 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 6291,
+    "wordStartsMs": [
+     0,
+     233,
+     563,
+     893,
+     1223,
+     1360,
+     1641,
+     2332,
+     2565,
+     3040,
+     3419,
+     3991,
+     4466,
+     4699,
+     4981,
+     5166,
+     5399
+    ],
+    "textHash": "ab5b9bb94bf2",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Verify the first derivative vanishes before applying the curvature test. Switch to a sign chart if the second derivative vanishes too.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Verify the first derivative vanishes before applying the curvature test.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 10,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "f'(c)=0,\\quad f''(c)>0\\Rightarrow\\min",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8047,
+    "wordStartsMs": [
+     0,
+     378,
+     612,
+     942,
+     1514,
+     1989,
+     2367,
+     2842,
+     3076,
+     3599,
+     4145,
+     4523,
+     4708,
+     4844,
+     5126,
+     5456,
+     5641,
+     5874,
+     6252,
+     6824,
+     7300
+    ],
+    "textHash": "58692bd6d10c",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "It is a local minimum. The second derivative test gives zero, but four x cubed changes from negative to positive.",
+    "criteria": [
+     "It is a local minimum.",
+     "The second derivative test gives zero, but four x cubed changes from negative to positive."
+    ]
+   },
+   "say": "Classify zero for x to the fourth and explain why a second test is needed. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Classify zero for x to the fourth and explain why a second test is needed. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 6040,
+    "wordStartsMs": [
+     0,
+     475,
+     757,
+     990,
+     1126,
+     1311,
+     1544,
+     1923,
+     2156,
+     2583,
+     2816,
+     2952,
+     3331,
+     3612,
+     3797,
+     4440,
+     4721,
+     5003
+    ],
+    "textHash": "186d69540b0b",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "It is a local minimum. The second derivative test gives zero, but four x cubed changes from negative to positive.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "It is a local minimum.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 5,
+      "untilWord": 20,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The second derivative test gives zero, but four x cubed changes from negative to positive.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 7083,
+     "wordStartsMs": [
+      0,
+      185,
+      370,
+      506,
+      836,
+      1527,
+      1760,
+      2138,
+      2710,
+      2992,
+      3322,
+      3744,
+      3978,
+      4259,
+      4396,
+      4726,
+      5152,
+      5434,
+      5909,
+      6094
+     ],
+     "textHash": "bd60e480d61e",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "At a stationary point, positive second derivative indicates a local minimum and negative indicates a local maximum. A zero result is inconclusive. How can you draw a new curve from the steepness of the original one?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "f'(c)=0,\\quad f''(c)>0\\Rightarrow\\min",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 22,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "How can you draw a new curve from the steepness of the original one?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 12869,
+    "wordStartsMs": [
+     0,
+     185,
+     321,
+     893,
+     1364,
+     1839,
+     2218,
+     2790,
+     3313,
+     3450,
+     3780,
+     4206,
+     4440,
+     4915,
+     5438,
+     5575,
+     5905,
+     6596,
+     6732,
+     7014,
+     7392,
+     7577,
+     8510,
+     8743,
+     8976,
+     9209,
+     9491,
+     9627,
+     9860,
+     10190,
+     10472,
+     10705,
+     11229,
+     11414,
+     11647,
+     12122
+    ],
+    "textHash": "520ac5996fbd",
+    "estimated": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,1470 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "2-1-from-secant-to-tangent",
+ "title": "From secant to tangent",
+ "topic": "2.1",
+ "unit": 2,
+ "objectives": [
+  {
+   "code": "2.1",
+   "statement": "For position t squared, find the average velocity from one to three seconds and explain how it differs from instantaneous velocity."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "From secant to tangent",
+   "say": "Return to our cart at two seconds. Which line shows its velocity at that instant? Use the same cart whose position is time squared. Place the fixed point at time two and move the second point a small step ahead.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Return to our cart at two seconds. Which line shows its velocity at that instant?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 15,
+     "untilWord": 40,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "s=t^2,\\quad t=2,\\ 2+h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 12957,
+    "wordStartsMs": [
+     0,
+     378,
+     563,
+     796,
+     1078,
+     1263,
+     1496,
+     2187,
+     2517,
+     2798,
+     3128,
+     3362,
+     3837,
+     4022,
+     4303,
+     4994,
+     5227,
+     5460,
+     5742,
+     6024,
+     6354,
+     6829,
+     7014,
+     7295,
+     7986,
+     8316,
+     8549,
+     8879,
+     9209,
+     9394,
+     9676,
+     9909,
+     10142,
+     10424,
+     10657,
+     11035,
+     11365,
+     11502,
+     11832,
+     12113
+    ],
+    "textHash": "c10a42e8639f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Compare the chord joining the two cart readings with the red tangent at two. The rise over the shorter run is closer to the local slope.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "t",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "s",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M600 337.5 L605.96 337.5 M611.92 337.5 L617.88 337.5 M623.85 337.5 L629.81 337.5 M635.77 337.5 L641.73 337.5 M647.69 337.5 L653.65 337.5 M659.62 337.5 L665.58 337.5 M671.54 337.5 L677.5 337.5 M683.46 337.5 L689.42 337.5 M695.38 337.5 L701.35 337.5 M707.31 337.5 L713.27 337.5 M719.23 337.5 L725.19 337.5 M731.15 337.5 L737.12 337.5 M743.08 337.5 L749.04 337.5",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M755 337.5 L755 333.53 M755 329.57 L755 325.6 M755 321.63 L755 317.67 M755 313.7 L755 309.74 M755 305.77 L755 301.8 M755 297.84 L755 293.87 M755 289.9 L755 285.94 M755 281.97 L755 278 M755 274.04 L755 270.07 M755 266.11 L755 262.14 M755 258.17 L755 254.21 M755 250.24 L755 246.27 M755 242.31 L755 238.34",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 337.5,
+      "x2": 755,
+      "y2": 234.38,
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 234.38,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M445 420 L449.31 417.71 L453.61 415.42 L457.92 413.13 L462.22 410.83 L466.53 408.54 L470.83 406.25 L475.14 403.96 L479.44 401.67 L483.75 399.38 L488.06 397.08 L492.36 394.79 L496.67 392.5 L500.97 390.21 L505.28 387.92 L509.58 385.63 L513.89 383.33 L518.19 381.04 L522.5 378.75 L526.81 376.46 L531.11 374.17 L535.42 371.88 L539.72 369.58 L544.03 367.29 L548.33 365 L552.64 362.71 L556.94 360.42 L561.25 358.13 L565.56 355.83 L569.86 353.54 L574.17 351.25 L578.47 348.96 L582.78 346.67 L587.08 344.38 L591.39 342.08 L595.69 339.79 L600 337.5 L604.31 335.21 L608.61 332.92 L612.92 330.63 L617.22 328.33 L621.53 326.04 L625.83 323.75 L630.14 321.46 L634.44 319.17 L638.75 316.88 L643.06 314.58 L647.36 312.29 L651.67 310 L655.97 307.71 L660.28 305.42 L664.58 303.13 L668.89 300.83 L673.19 298.54 L677.5 296.25 L681.81 293.96 L686.11 291.67 L690.42 289.38 L694.72 287.08 L699.03 284.79 L703.33 282.5 L707.64 280.21 L711.94 277.92 L716.25 275.63 L720.56 273.33 L724.86 271.04 L729.17 268.75 L733.47 266.46 L737.78 264.17 L742.08 261.88 L746.39 259.58 L750.69 257.29 L755 255 L759.31 252.71 L763.61 250.42 L767.92 248.13 L772.22 245.83 L776.53 243.54 L780.83 241.25 L785.14 238.96 L789.44 236.67 L793.75 234.38 L798.06 232.08 L802.36 229.79 L806.67 227.5 L810.97 225.21 L815.28 222.92 L819.58 220.63 L823.89 218.33 L828.19 216.04 L832.5 213.75 L836.81 211.46 L841.11 209.17 L845.42 206.88 L849.72 204.58 L854.03 202.29 L858.33 200 L862.64 197.71 L866.94 195.42 L871.25 193.13 L875.56 190.83 L879.86 188.54 L884.17 186.25 L888.47 183.96 L892.78 181.67 L897.08 179.38 L901.39 177.08 L905.69 174.79 L910 172.5",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 337.5,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Secant in purple  •  tangent in red",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 24,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M369 556 Q600 550 831 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8342,
+    "wordStartsMs": [
+     0,
+     427,
+     660,
+     990,
+     1417,
+     1650,
+     1883,
+     2165,
+     2640,
+     2922,
+     3155,
+     3388,
+     3815,
+     4000,
+     4497,
+     4730,
+     5012,
+     5293,
+     5526,
+     5953,
+     6186,
+     6371,
+     6750,
+     6934,
+     7168,
+     7498
+    ],
+    "textHash": "6d2a0ad5fb35",
+    "estimated": true
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "A secant joins two distinct points. As the second time approaches the first, the limiting secant slope gives the tangent slope when the limit exists.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "A secant joins two distinct points.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 6,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "m_{\\rm sec}=\\frac{f(b)-f(a)}{b-a}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9024,
+    "wordStartsMs": [
+     0,
+     136,
+     515,
+     845,
+     1078,
+     1553,
+     2196,
+     2380,
+     2614,
+     2992,
+     3274,
+     3846,
+     4079,
+     4550,
+     4783,
+     5258,
+     5636,
+     5966,
+     6296,
+     6530,
+     6956,
+     7286,
+     7568,
+     7801,
+     8131
+    ],
+    "textHash": "3c8025c66313",
+    "estimated": true
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The violet secant rotates as the time gap shrinks. Its slope approaches four meters per second.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "s=t^2,\\quad t=2,\\ 2+h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "\\frac{(2+h)^2-4}{h}=4+h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 10,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "4",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "durationMs": 5961,
+    "wordStartsMs": [
+     0,
+     233,
+     612,
+     990,
+     1417,
+     1602,
+     1835,
+     2116,
+     2350,
+     3040,
+     3274,
+     3604,
+     4176,
+     4457,
+     4836,
+     5069
+    ],
+    "textHash": "4b995a10b26d",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "The fixed point disappears",
+      "misconception": "A position is a height."
+     },
+     {
+      "text": "The axes change units",
+      "misconception": "As the second time approaches the first, the limiting secant slope gives the tangent slope when the limit exists."
+     },
+     {
+      "text": "The second point moves closer"
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "What changes when we shrink the time gap?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What changes when we shrink the time gap?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 2815,
+    "wordStartsMs": [
+     0,
+     282,
+     708,
+     990,
+     1175,
+     1553,
+     1786,
+     2068
+    ],
+    "textHash": "bbb06ed6e52c",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "The second point moves closer. A secant joins two distinct points.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 11,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "The second point moves closer",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 4360,
+     "wordStartsMs": [
+      0,
+      233,
+      612,
+      942,
+      1272,
+      1914,
+      2050,
+      2429,
+      2759,
+      2992,
+      3467
+     ],
+     "textHash": "6a0b47c1724b",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "A position is a height. Velocity compares a change in height with a change in time. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A position is a height. Velocity compares a change in height with a change in time.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "durationMs": 8284,
+    "wordStartsMs": [
+     0,
+     136,
+     612,
+     796,
+     933,
+     1575,
+     2050,
+     2526,
+     2662,
+     3040,
+     3225,
+     3604,
+     3885,
+     4022,
+     4400,
+     4585,
+     5130,
+     5364,
+     5936,
+     6169,
+     6741,
+     6926,
+     7207,
+     7440
+    ],
+    "textHash": "0cfa2c5f8b68",
+    "estimated": true
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(6\\)"
+     },
+     {
+      "text": "\\(9\\)",
+      "misconception": "Nine is the position at time three. Find the local rate instead."
+     },
+     {
+      "text": "\\(3\\)",
+      "misconception": "Three is a time coordinate. Expand the square before taking the limit."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Find the instantaneous velocity at three seconds for the same cart.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "s=t^2,\\quad t=3,\\ 3+h",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Find the instantaneous velocity at three seconds for the same cart.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 4192,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     1232,
+     1707,
+     1892,
+     2222,
+     2649,
+     2882,
+     3115,
+     3397
+    ],
+    "textHash": "31d0c6c6d8c0",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "At three seconds the position is nine meters. The limiting slope is six meters per second.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "s=t^2,\\quad t=3,\\ 3+h",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 5,
+      "untilWord": 10,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "\\frac{9+6h+h^2-9}{h}=6+h",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 10,
+      "untilWord": 16,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "6",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 13,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "durationMs": 5719,
+     "wordStartsMs": [
+      0,
+      185,
+      515,
+      942,
+      1175,
+      1650,
+      1835,
+      2116,
+      2759,
+      2992,
+      3467,
+      3797,
+      3982,
+      4215,
+      4594,
+      4827
+     ],
+     "textHash": "608070712df9",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "Slide the fixed point from two seconds to three. The tangent gets steeper because the cart is gaining velocity.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "12.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "25",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M290 406.8 L294.31 406.06 L298.61 405.29 L302.92 404.51 L307.22 403.7 L311.53 402.88 L315.83 402.03 L320.14 401.17 L324.44 400.28 L328.75 399.38 L333.06 398.45 L337.36 397.5 L341.67 396.53 L345.97 395.55 L350.28 394.54 L354.58 393.51 L358.89 392.46 L363.19 391.39 L367.5 390.3 L371.81 389.19 L376.11 388.06 L380.42 386.91 L384.72 385.74 L389.03 384.55 L393.33 383.33 L397.64 382.1 L401.94 380.85 L406.25 379.58 L410.56 378.28 L414.86 376.97 L419.17 375.63 L423.47 374.28 L427.78 372.9 L432.08 371.51 L436.39 370.09 L440.69 368.66 L445 367.2 L449.31 365.72 L453.61 364.23 L457.92 362.71 L462.22 361.17 L466.53 359.61 L470.83 358.03 L475.14 356.43 L479.44 354.81 L483.75 353.18 L488.06 351.51 L492.36 349.83 L496.67 348.13 L500.97 346.41 L505.28 344.67 L509.58 342.91 L513.89 341.13 L518.19 339.32 L522.5 337.5 L526.81 335.66 L531.11 333.79 L535.42 331.91 L539.72 330 L544.03 328.08 L548.33 326.13 L552.64 324.17 L556.94 322.18 L561.25 320.18 L565.56 318.15 L569.86 316.1 L574.17 314.03 L578.47 311.95 L582.78 309.84 L587.08 307.71 L591.39 305.56 L595.69 303.39 L600 301.2 L604.31 298.99 L608.61 296.76 L612.92 294.51 L617.22 292.24 L621.53 289.95 L625.83 287.63 L630.14 285.3 L634.44 282.95 L638.75 280.58 L643.06 278.18 L647.36 275.77 L651.67 273.33 L655.97 270.88 L660.28 268.4 L664.58 265.91 L668.89 263.39 L673.19 260.86 L677.5 258.3 L681.81 255.72 L686.11 253.13 L690.42 250.51 L694.72 247.87 L699.03 245.21 L703.33 242.53 L707.64 239.83 L711.94 237.11 L716.25 234.38 L720.56 231.61 L724.86 228.83 L729.17 226.03 L733.47 223.21 L737.78 220.37 L742.08 217.51 L746.39 214.63 L750.69 211.72 L755 208.8 L759.31 205.86 L763.61 202.89 L767.92 199.91 L772.22 196.9 L776.53 193.88 L780.83 190.83 L785.14 187.77 L789.44 184.68 L793.75 181.58 L798.06 178.45 L802.36 175.3 L806.67 172.13 L810.97 168.95 L815.28 165.74 L819.58 162.51 L823.89 159.26 L828.19 155.99 L832.5 152.7 L836.81 149.39 L841.11 146.06 L845.42 142.71 L849.72 139.34 L854.03 135.95 L858.33 132.53 L862.64 129.1 L866.94 125.65 L871.25 122.18 L875.56 118.68 L879.86 115.17 L884.17 111.63 L888.47 108.08 L892.78 104.5 L897.08 100.91 L901.39 97.29 L905.69 93.66 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 415.43 M600 410.86 L600 406.29 M600 401.72 L600 397.15 M600 392.58 L600 388.02 M600 383.45 L600 378.88 M600 374.31 L600 369.74 M600 365.17 L600 360.6 M600 356.03 L600 351.46 M600 346.89 L600 342.32 M600 337.75 L600 333.18 M600 328.62 L600 324.05 M600 319.48 L600 314.91 M600 310.34 L600 305.77",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M290 301.2 L301.92 301.2 M313.85 301.2 L325.77 301.2 M337.69 301.2 L349.62 301.2 M361.54 301.2 L373.46 301.2 M385.38 301.2 L397.31 301.2 M409.23 301.2 L421.15 301.2 M433.08 301.2 L445 301.2 M456.92 301.2 L468.85 301.2 M480.77 301.2 L492.69 301.2 M504.62 301.2 L516.54 301.2 M528.46 301.2 L540.38 301.2 M552.31 301.2 L564.23 301.2 M576.15 301.2 L588.08 301.2",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M367.5 420 L371.81 417.8 L376.11 415.6 L380.42 413.4 L384.72 411.2 L389.03 409 L393.33 406.8 L397.64 404.6 L401.94 402.4 L406.25 400.2 L410.56 398 L414.86 395.8 L419.17 393.6 L423.47 391.4 L427.78 389.2 L432.08 387 L436.39 384.8 L440.69 382.6 L445 380.4 L449.31 378.2 L453.61 376 L457.92 373.8 L462.22 371.6 L466.53 369.4 L470.83 367.2 L475.14 365 L479.44 362.8 L483.75 360.6 L488.06 358.4 L492.36 356.2 L496.67 354 L500.97 351.8 L505.28 349.6 L509.58 347.4 L513.89 345.2 L518.19 343 L522.5 340.8 L526.81 338.6 L531.11 336.4 L535.42 334.2 L539.72 332 L544.03 329.8 L548.33 327.6 L552.64 325.4 L556.94 323.2 L561.25 321 L565.56 318.8 L569.86 316.6 L574.17 314.4 L578.47 312.2 L582.78 310 L587.08 307.8 L591.39 305.6 L595.69 303.4 L600 301.2 L604.31 299 L608.61 296.8 L612.92 294.6 L617.22 292.4 L621.53 290.2 L625.83 288 L630.14 285.8 L634.44 283.6 L638.75 281.4 L643.06 279.2 L647.36 277 L651.67 274.8 L655.97 272.6 L660.28 270.4 L664.58 268.2 L668.89 266 L673.19 263.8 L677.5 261.6 L681.81 259.4 L686.11 257.2 L690.42 255 L694.72 252.8 L699.03 250.6 L703.33 248.4 L707.64 246.2 L711.94 244 L716.25 241.8 L720.56 239.6 L724.86 237.4 L729.17 235.2 L733.47 233 L737.78 230.8 L742.08 228.6 L746.39 226.4 L750.69 224.2 L755 222 L759.31 219.8 L763.61 217.6 L767.92 215.4 L772.22 213.2 L776.53 211 L780.83 208.8 L785.14 206.6 L789.44 204.4 L793.75 202.2 L798.06 200 L802.36 197.8 L806.67 195.6 L810.97 193.4 L815.28 191.2 L819.58 189 L823.89 186.8 L828.19 184.6 L832.5 182.4 L836.81 180.2 L841.11 178 L845.42 175.8 L849.72 173.6 L854.03 171.4 L858.33 169.2 L862.64 167 L866.94 164.8 L871.25 162.6 L875.56 160.4 L879.86 158.2 L884.17 156 L888.47 153.8 L892.78 151.6 L897.08 149.4 L901.39 147.2 L905.69 145 L910 142.8",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 301.2,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Velocity at three seconds",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 17,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M435 556 Q600 550 765 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 6854,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     893,
+     1223,
+     1505,
+     1738,
+     2165,
+     2350,
+     2944,
+     3177,
+     3604,
+     3885,
+     4312,
+     4739,
+     4972,
+     5254,
+     5438,
+     5865
+    ],
+    "textHash": "304be60ebceb",
+    "estimated": true
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Keep the difference quotient intact until you show the limiting step. The tangent line and its numerical slope answer different prompts.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Keep the difference quotient intact until you show the limiting step.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 11,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "m_{\\rm sec}=\\frac{f(b)-f(a)}{b-a}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 8144,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     1087,
+     1562,
+     1940,
+     2270,
+     2504,
+     2785,
+     3018,
+     3494,
+     4039,
+     4272,
+     4699,
+     4981,
+     5214,
+     5447,
+     5971,
+     6301,
+     6679,
+     7203
+    ],
+    "textHash": "798b2bfe5e3e",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Average velocity is four meters per second. Eight meters over two seconds uses a whole interval. An instantaneous rate uses a limiting interval.",
+    "criteria": [
+     "Average velocity is four meters per second.",
+     "Eight meters over two seconds uses a whole interval. An instantaneous rate uses a limiting interval."
+    ]
+   },
+   "say": "For position t squared, find the average velocity from one to three seconds and explain how it differs from instantaneous velocity. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "For position t squared, find the average velocity from one to three seconds and explain how it differs from instantaneous velocity. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "durationMs": 9129,
+    "wordStartsMs": [
+     0,
+     233,
+     708,
+     845,
+     1412,
+     1694,
+     1927,
+     2354,
+     2829,
+     3111,
+     3344,
+     3529,
+     3859,
+     4286,
+     4519,
+     4946,
+     5179,
+     5364,
+     5790,
+     6072,
+     6789,
+     7528,
+     7810,
+     8092
+    ],
+    "textHash": "1264317dff49",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Average velocity is four meters per second. Eight meters over two seconds uses a whole interval. An instantaneous rate uses a limiting interval.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "Average velocity is four meters per second.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 7,
+      "untilWord": 23,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Eight meters over two seconds uses a whole interval. An instantaneous rate uses a limiting interval.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 8826,
+     "wordStartsMs": [
+      0,
+      427,
+      902,
+      1087,
+      1368,
+      1747,
+      1980,
+      2622,
+      2952,
+      3331,
+      3612,
+      3846,
+      4272,
+      4554,
+      4690,
+      5020,
+      5760,
+      5944,
+      6662,
+      6943,
+      7225,
+      7361,
+      7836
+     ],
+     "textHash": "531d2cbf0854",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "A secant joins two distinct points. As the second time approaches the first, the limiting secant slope gives the tangent slope when the limit exists. Can we write that tangent calculation once for every starting point?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "m_{\\rm sec}=\\frac{f(b)-f(a)}{b-a}",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 25,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Can we write that tangent calculation once for every starting point?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "durationMs": 13014,
+    "wordStartsMs": [
+     0,
+     136,
+     515,
+     845,
+     1078,
+     1553,
+     2196,
+     2380,
+     2614,
+     2992,
+     3274,
+     3846,
+     4079,
+     4550,
+     4783,
+     5258,
+     5636,
+     5966,
+     6296,
+     6530,
+     6956,
+     7286,
+     7568,
+     7801,
+     8131,
+     8774,
+     9007,
+     9192,
+     9522,
+     9803,
+     10230,
+     10850,
+     11132,
+     11365,
+     11695,
+     12170
+    ],
+    "textHash": "0137230d5875",
+    "estimated": true
+   }
+  }
+ ]
+}
