@@ -27,6 +27,31 @@ http.createServer(async (req,res)=>{
   try {
     if(req.headers.host!==host) return fail(403);
     const url = new URL(req.url,origin);
+    if (url.pathname === '/' && req.method === 'GET') {
+      res.setHeader('Content-Type','text/html; charset=utf-8');
+      return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Korah · Local lessons</title>
+        <style>body{max-width:840px;margin:3em auto;padding:0 20px;font:17px/1.6 system-ui;color:#29203d;background:#fffdf7}a{color:#6034ba;padding:6px 0;display:block}nav{display:flex;gap:24px}details{background:white;border:1px solid #ded7eb;padding:14px;border-radius:14px;margin:12px 0}summary{cursor:pointer;font-weight:600}</style>
+        <nav><a href="/">AP Calculus AB</a><a href="/?bio">AP Biology</a></nav>
+        <h1></h1>Local preview · Progress resets on refresh.
+        <script type=module>
+        const bio=location.search==='?bio',course=bio?'ap-biology':'ap-calculus-ab';
+        document.querySelector('h1').textContent=bio?'AP Biology':'AP Calculus AB';
+        const {lessons}=await (await fetch('/ap/data/'+course+'/lessons/index.json')).json();
+        let group;
+        for(const lesson of lessons){
+          if(group?.dataset.unit!==String(lesson.unit)){
+            group=document.body.appendChild(document.createElement('details'));
+            group.dataset.unit=lesson.unit;
+            group.open=lesson.unit===1;
+            group.appendChild(document.createElement('summary')).textContent='Unit '+lesson.unit;
+          }
+          const link=group.appendChild(document.createElement('a'));
+          link.href='/ap/_lesson-test.html?course='+course+'&lesson='+encodeURIComponent(lesson.slug);
+          link.textContent=lesson.topic+'  '+lesson.title;
+        }
+        </script>`);
+    }
     if(url.pathname==='/api/ap/lesson'){
       if(req.method!=='POST' || req.headers.origin!==origin ||
         !req.headers['content-type']?.startsWith('application/json')) return fail(403);

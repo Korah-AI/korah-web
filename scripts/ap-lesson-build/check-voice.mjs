@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { approvedVersion } from '../korah-voice/scripted.mjs';
 import fs from 'node:fs';
 import { parseSay, LESSON_COURSES } from '../../korah-bot/ap/js/lesson-format.js';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
@@ -77,7 +78,7 @@ for (const course of LESSON_COURSES) {
 }
 assert.ok(parts);
 if(checkAll || process.argv.includes('--unit-1')) assert.equal(versions.size,1,'Expected one consistent voice');
-if(checkAll) assert.match([...versions][0],/^korah-web-/);
+if(checkAll) assert.equal([...versions][0],approvedVersion,'Expected the approved Korah Gemini voice');
 if(process.argv.includes('--migration')) {
   assert.equal([...versions].filter(v=>v.startsWith('korah-web-')).length,1);
   assert.ok(versions.size<=2);

@@ -97,7 +97,7 @@ for (const url of ['audio/saved.mp3', 'audio/saved.mp3', 'data:audio/wav;base64,
 assert.deepEqual([local,text,speech],[3,4,2]);
 const biology = 'ap/data/ap-biology/lessons/';
 let graded=0,asked=0;
-for(const courseName of ['ap-biology','ap-calculus-ab']){
+for(const courseName of ['ap-biology','ap-calculus-ab','ap-chemistry']){
 const dir='ap/data/'+courseName+'/lessons/';
 for(const l of JSON.parse(fs.readFileSync(dir+'index.json')).lessons){
   asked++;
@@ -116,7 +116,8 @@ for(const l of JSON.parse(fs.readFileSync(dir+'index.json')).lessons){
 }
 }
 assert.deepEqual([text,speech],[4+asked+graded,2+asked+graded]);
-const builder = await scriptVoice(false,false);
+await assert.rejects(scriptVoice(false,false), /does not match the approved Korah voice/);
+const builder = await scriptVoice(false,false,'korah-web-3652baec8a56');
 assert.match(builder.version,/^korah-web-[a-f0-9]{12}$/);
 assert.deepEqual(await builder.render('One. Two.'),wav);
 assert.deepEqual([text,speech],[4+asked+graded,3+asked+graded]);

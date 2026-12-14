@@ -28,7 +28,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const course = getCourse(courseSlug);
   const base = `./data/${courseSlug}/lessons/`;
   const [lesson, index] = await Promise.all([
-    fetch(base + lessonSlug + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(base + lessonSlug + '.json', {cache:'no-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null),
     fetch(base + 'index.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   if (!course || !lesson) {
@@ -238,7 +238,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     t = 0;
     renderCaption();
     updateCaption();
-    if (seg.audio.url) audio.src = base + seg.audio.url;
+    if (seg.audio.url) audio.src = base + seg.audio.url + '?v=' + encodeURIComponent(seg.audio.version + '-' + seg.audio.textHash);
     else audio.removeAttribute('src');
     if (beatChanged) {
       furthest = Math.max(furthest, i);
@@ -469,7 +469,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         fb.hidden = false;
         stop();
         if (sound) {
-          const clip = a.options[k].audio?.url;
+          const recording = a.options[k].audio;
+          const clip = recording?.url && recording.url + '?v=' + encodeURIComponent(recording.version + '-' + recording.textHash);
           if (clip || !captionOnly) narrator.speak('', rate, () => {}, () => {}, 0, { beatId: beat.id, option: k }, clip ? base + clip : null);
         }
         addShow(() => {

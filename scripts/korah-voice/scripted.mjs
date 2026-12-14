@@ -4,14 +4,17 @@ import {fileURLToPath} from 'node:url';
 import {synthesizeKorah} from '../../korah-bot/api/_lib/korah-gemini.js';
 import {renderSpeech, voiceVersion} from '../../korah-bot/api/_lib/tutor-voice.js';
 
+// Fingerprint of the approved Theo voice, renamed Korah. Keep the actual ID server-side.
+export const approvedVersion = 'korah-web-742b371c0112';
 // Build-time only. Never expose server configuration in the lesson manifest.
-export async function scriptVoice(local = false, cache = true) {
+export async function scriptVoice(local = false, cache = true, expectedVersion = approvedVersion) {
   if (local) return {version:await voiceVersion(), render:text=>renderSpeech(text,true)};
   const env=fileURLToPath(new URL('../../korah-bot/.env.local',import.meta.url));
   if (existsSync(env)) process.loadEnvFile(env);
   const {GEMINI_API_KEY:key,KORAH_GEMINI_VOICE_ID:voice}=process.env;
   if (!key || !voice) throw Error('Configure the saved Korah Gemini voice before building scripts.');
   const version='korah-web-'+createHash('sha256').update(voice).digest('hex').slice(0,12);
+  if (version !== expectedVersion) throw Error('The configured Gemini voice does not match the approved Korah voice.');
   const dir=new URL('../../.korah-voice/'+version+'/',import.meta.url);
   if(cache)mkdirSync(dir,{recursive:true});
   const file=text=>new URL(createHash('sha256').update(text).digest('hex')+'.wav',dir);
