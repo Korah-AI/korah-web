@@ -14,6 +14,11 @@
 // Output: korah-bot/ap/data/<course>/lessons/<slug>.json and index.json. Narration
 // already voiced by voice.cjs is kept when its text has not changed; anything else
 // gets estimated timing until voice.cjs runs again.
+//
+// Every choice check has four options. A source that writes only three gets its
+// fourth from fourth-options/<course>.json, keyed "<slug>/<beat id>" with
+// [text, misconception]; the correct answer is then placed in a slot chosen from
+// that key so answers spread across A to D.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { parseSay, estimateTiming, validateLesson, segmentsOf, FORMAT_VERSION } = require('../../korah-bot/ap/js/lesson-format.js');
 
@@ -157,8 +162,9 @@ function compileLesson(src, old) {
     if (b.kind === 'check') out.reveal = compilePart(b.reveal, axes, where + '.reveal', oldAudio[b.id + ':reveal']);
     if (b.answer?.mode === 'choice') {
       const prior = old?.beats.find(item => item.id === b.id)?.answer?.options;
-      out.answer = { ...b.answer, options: b.answer.options.map((option, k) => {
-        const audio = prior?.[k]?.audio;
+      out.answer = { ...b.answer, options: b.answer.options.map(option => {
+        // Match by text: options can change position when a fourth is added.
+        const audio = prior?.find(p => p.text === option.text)?.audio;
         return audio?.url && option.misconception && audio.textHash === textHash(choiceSpeech(option))
           ? { ...option, audio } : option;
       }) };
@@ -188,9 +194,31 @@ function loadSource(file) {
   return require(file);
 }
 
+const OPTIONS = 4;
+
+// Adds the reviewed fourth option to three-option checks and moves the answer to a
+// slot derived from the key. Returns new beats; the source module is left untouched.
+function withFourthOptions(src, extras, used) {
+  return src.beats.map(b => {
+    if (b.answer?.mode !== 'choice' || b.answer.options.length >= OPTIONS) return b;
+    const key = `${src.slug}/${b.id}`, extra = extras[key];
+    if (!extra) return b;
+    used.add(key);
+    const { options, answerIndex } = b.answer;
+    const wrong = options.filter((_, k) => k !== answerIndex);
+    wrong.push({ text: extra[0], misconception: extra[1] });
+    const slot = parseInt(textHash(key), 16) % OPTIONS;
+    wrong.splice(slot, 0, options[answerIndex]);
+    return { ...b, answer: { ...b.answer, options: wrong, answerIndex: slot } };
+  });
+}
+
 function compileCourse(course) {
   const dir = path.join(SRC, course), out = path.join(DATA, course, 'lessons');
   const files = fs.readdirSync(dir).filter(f => /\.(cjs|json)$/.test(f)).sort();
+  const extrasFile = path.join(__dirname, 'fourth-options', course + '.json');
+  const extras = fs.existsSync(extrasFile) ? JSON.parse(fs.readFileSync(extrasFile, 'utf8')) : {};
+  const used = new Set();
   fs.mkdirSync(out, { recursive: true });
   const lessons = [], problems = [];
   for (const f of files) {
@@ -198,11 +226,18 @@ function compileCourse(course) {
     const target = path.join(out, src.slug + '.json');
     const old = fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : null;
     let lesson;
-    try { lesson = compileLesson({ course, ...src }, old); } catch (e) { problems.push(`${f}: ${e.message}`); continue; }
+    try { lesson = compileLesson({ course, ...src, beats: withFourthOptions(src, extras, used) }, old); } catch (e) { problems.push(`${f}: ${e.message}`); continue; }
     const errors = validateLesson(lesson);
+    for (const b of lesson.beats) {
+      if (b.answer?.mode === 'choice' && b.answer.options.length !== OPTIONS)
+        errors.push(`${b.id}: a choice check needs ${OPTIONS} options (add one to fourth-options/${course}.json)`);
+    }
     if (errors.length) { problems.push(...errors.map(e => `${f}: ${e}`)); continue; }
     fs.writeFileSync(target, JSON.stringify(lesson, null, 1) + '\n');
     lessons.push(summary(lesson));
+  }
+  for (const key of Object.keys(extras)) {
+    if (!used.has(key)) problems.push(`fourth-options/${course}.json: "${key}" matches no three-option check`);
   }
   lessons.sort((a, b) => a.unit - b.unit || a.topic.localeCompare(b.topic, undefined, { numeric: true }));
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ formatVersion: FORMAT_VERSION, course, lessons }, null, 2) + '\n');

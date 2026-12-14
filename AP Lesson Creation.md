@@ -254,7 +254,7 @@ Show **4–9 displayed words per phrase**, preferably breaking at punctuation. A
 
 ## 8. Build assessments that teach
 
-**Multiple choice.** Give each question one defensible answer and two to four plausible alternatives. The format accepts three to five options. `answerIndex` is zero-based in source order. The UI may rearrange choices. Refer to the reasoning in an option rather than its letter. Every incorrect option must have its own `misconception`. Explain the mistaken assumption and point to a useful clue without giving away the whole answer on the first attempt.
+**Multiple choice.** Give each question one defensible answer and three plausible alternatives, four options in all; `compile.cjs` fails on any other count. Course builders that write three options take the fourth from `scripts/ap-lesson-build/fourth-options/<course>.json`, keyed `"<slug>/<beat id>"` with `[text, misconception]`, and the compiler then spreads the correct answer across A to D. `answerIndex` is zero-based in source order. The UI may rearrange choices. Refer to the reasoning in an option rather than its letter. Every incorrect option must have its own `misconception`. Explain the mistaken assumption and point to a useful clue without giving away the whole answer on the first attempt.
 
 ```js
 const conceptCheck = {

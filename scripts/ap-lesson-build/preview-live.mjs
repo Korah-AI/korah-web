@@ -17,7 +17,8 @@ if (tutor) {
   process.env.KORAH_GEMINI_VOICE_ID = id;
   process.env.KORAH_REPLY_ENGINE = 'gemini';
 }
-const host = '127.0.0.1:8093';
+const port = Number(process.env.KORAH_PREVIEW_PORT) || 8093;
+const host = '127.0.0.1:' + port;
 const origin = 'http://' + host;
 const types = {html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',
   woff2:'font/woff2',woff:'font/woff',ttf:'font/ttf',png:'image/png',svg:'image/svg+xml',
@@ -32,11 +33,12 @@ http.createServer(async (req,res)=>{
       return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Korah · Local lessons</title>
         <style>body{max-width:840px;margin:3em auto;padding:0 20px;font:17px/1.6 system-ui;color:#29203d;background:#fffdf7}a{color:#6034ba;padding:6px 0;display:block}nav{display:flex;gap:24px}details{background:white;border:1px solid #ded7eb;padding:14px;border-radius:14px;margin:12px 0}summary{cursor:pointer;font-weight:600}</style>
-        <nav><a href="/">AP Calculus AB</a><a href="/?bio">AP Biology</a></nav>
+        <nav><a href="/">AP Calculus AB</a><a href="/?bio">AP Biology</a><a href="/?chem">AP Chemistry</a></nav>
         <h1></h1>Local preview · Progress resets on refresh.
         <script type=module>
-        const bio=location.search==='?bio',course=bio?'ap-biology':'ap-calculus-ab';
-        document.querySelector('h1').textContent=bio?'AP Biology':'AP Calculus AB';
+        const courses={'':['ap-calculus-ab','AP Calculus AB'],'?bio':['ap-biology','AP Biology'],'?chem':['ap-chemistry','AP Chemistry']};
+        const [course,name]=courses[location.search]||courses[''];
+        document.querySelector('h1').textContent=name;
         const {lessons}=await (await fetch('/ap/data/'+course+'/lessons/index.json')).json();
         let group;
         for(const lesson of lessons){
@@ -83,4 +85,4 @@ http.createServer(async (req,res)=>{
     if(req.method==='HEAD') return res.end();
     createReadStream(file,{start,end}).on('error',()=>res.destroy()).pipe(res);
   } catch {fail(404)}
-}).listen(8093,'127.0.0.1');
+}).listen(port,'127.0.0.1');
