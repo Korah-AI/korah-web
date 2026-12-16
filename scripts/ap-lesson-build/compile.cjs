@@ -138,8 +138,14 @@ function compilePart(src, axes, where, oldAudio) {
     used.add(m.id);
     if (m.at >= words.length) throw new Error(`${where}: [[${m.id}]] comes after the last word`);
     const untilWord = Math.min(words.length, m.at + (m.span || DEFAULT_SPAN));
-    return { id: m.id, atWord: m.at, untilWord, el: compileElement(shift(defs[m.id], src.dx), axes, `${where} ${m.id}`) };
-  });
+    // A single narration marker can draw a layered specimen in pen order.
+    const layers = [defs[m.id]].flat(Infinity);
+    return layers.map((layer,i)=>({
+      id: i ? m.id+'-detail-'+i : m.id,
+      atWord: m.at + Math.floor(i*(untilWord-m.at-1)/layers.length),
+      untilWord, el: compileElement(shift(layer, src.dx), axes, `${where} ${m.id}`)
+    }));
+  }).flat().sort((a,b)=>a.atWord-b.atWord);
   for (const id of Object.keys(defs)) if (!used.has(id)) throw new Error(`${where}: element "${id}" is never drawn`);
   const cues = markers.filter(m => m.point).map(m => ({ atWord: Math.min(m.at, words.length - 1), point: m.id }));
   const hash = textHash(words.join(' '));

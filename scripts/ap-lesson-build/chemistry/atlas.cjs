@@ -8,8 +8,14 @@ function mol(sym,x,y,k=1,a=0){
  const group=[atom(head,0,0,r)];
  const bond=(s,b,l=32,rad=13)=>{
    const X=l*Math.cos(b),Z=l*Math.sin(b);
-   group.unshift(ink('M0 0 L'+X+' '+Z,7));
-   group.push(atom(s,X,Z,rad));
+   const order=sym==='N₂'?3:['CO₂','O₂'].includes(sym)?2:1;
+   // Expose the bond between the spheres, including each line of a multiple bond.
+   const length=Math.max(l,r+rad+9),dx=Math.cos(b),dy=Math.sin(b);
+   for(let i=0;i<order;i++){
+     const offset=5*(i-(order-1)/2);
+     group.unshift(ink('M'+(-dy*offset)+' '+(dx*offset)+' L'+(length*dx-dy*offset)+' '+(length*dy+dx*offset),order===1?4:2.6));
+   }
+   group.push(atom(s,length*dx,length*dy,rad));
  };
  if(/^(O₂|N₂|H₂|Cl₂|I₂)$/.test(sym))bond(head,a,1.95*r,r);
  if(['H₂O','H₃O⁺','OH⁻'].includes(sym)){
@@ -27,7 +33,7 @@ function glass(y=96,paint='pool'){
  return [shadow(),fill('M38 30 L233 30 L232 208 Q230 231 145 231 Q59 231 58 210 L58 54 Z','paper'),
  fill(`M62 ${y} Q143 ${y-19} 228 ${y} L228 207 Q227 226 145 226 Q65 226 62 207 Z`,paint,1.6),
  disk(145,y,83,10,paint,1.6),disk(145,30,90,13,'paper'),
- ink('M69 54 L73 181 M80 89 L82 122',2,M),seq(6,i=>ink('M207 '+(62+23*i)+' L231 '+(62+23*i),1.8))];
+ ink('M69 54 L73 181 M80 89 L82 122',2,M),seq(5,i=>ink('M218 '+(73+23*i)+' L231 '+(73+23*i),1.3)),seq(6,i=>ink('M207 '+(62+23*i)+' L231 '+(62+23*i),1.8))];
 }
 function flask(y=151,paint='pool'){
  return [shadow(),fill('M123 31 L122 79 L49 202 Q32 231 150 231 Q269 231 252 202 L179 79 L178 31 Z','paper'),

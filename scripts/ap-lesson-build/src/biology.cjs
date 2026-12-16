@@ -41,7 +41,13 @@ module.exports = function lesson(d) {
   };
   const graph={
     heading:note('Practice data • '+measure,32),
-    base:line(190,405,1010,405,{color:'muted'}),
+    base:[line(190,400,1010,400,{color:'ink'}),line(190,400,190,148,{color:'ink'}),
+      ...[0,1,2,3,4].flatMap(i=>{
+        const y=400-60*i;
+        return [line(178,y,190,y,{color:'ink',width:2}),
+          note(String(+((Math.max(l,r)*i/4).toPrecision(4))),y-15,'muted',20,119,108),
+          ...(i?[require('./helpers.cjs').path(Array.from({length:40},(_,j)=>'M'+(195+j*20)+' '+y+' L'+(206+j*20)+' '+y).join(' '),{color:'muted',width:1})]:[])];
+      })],
     left:note(left,435,'blue',26,390,390),first:bar(390,l,'blue'),
     one:note(l,100,'blue',28,390,240),
     right:note(right,435,'teal',26,810,390),second:bar(810,r,'teal'),

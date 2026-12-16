@@ -27,9 +27,10 @@ const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const course = getCourse(courseSlug);
   const base = `./data/${courseSlug}/lessons/`;
+  const praiseVersions = {};
   const [lesson, index] = await Promise.all([
     fetch(base + lessonSlug + '.json', {cache:'no-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null),
-    fetch(base + 'index.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(base + 'index.json', {cache:'no-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   if (!course || !lesson) {
     $('lpTitle').textContent = 'Lesson not found';
@@ -37,6 +38,10 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   }
 
   // ── Page frame ────────────────────────────────────────────────────────────
+  if (lesson.beats.some(b => b.audio?.url)) {
+    fetch('./data/encouragement/versions.json', {cache:'no-cache'})
+      .then(r => r.ok ? r.json() : {}).then(v => Object.assign(praiseVersions, v)).catch(() => {});
+  }
   const tone = TONES[course.tone] || 'blue';
   const page = document.querySelector('.ap-page');
   page.style.setProperty('--acc', `var(--tone-${tone})`);
@@ -406,7 +411,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     react(praise || outcome==='understood' ? 'Celebrating' : 'Encouraging');
     if (sound && praise && !captionOnly) {
       pendingReveal = true;
-      narrator.speak('', rate, play, play, 0, {}, './data/encouragement/'+praise.key+'.mp3');
+      const revision = praiseVersions[praise.key] || beat.audio?.version || '1';
+      narrator.speak('', rate, play, play, 0, {}, './data/encouragement/'+praise.key+'.mp3?v='+encodeURIComponent(revision));
       return;
     }
     readReply(feedback, play, audioData);

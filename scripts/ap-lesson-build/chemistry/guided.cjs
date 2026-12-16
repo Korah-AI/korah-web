@@ -51,3 +51,5 @@ Object.assign(guided,require('./tour-4.cjs'));
 Object.assign(guided,require('./tour-5.cjs'));
 Object.assign(guided,require('./tour-6.cjs'));
 Object.assign(guided,require('./tour-7.cjs'));
+Object.assign(guided,require('./tour-8.cjs'));
+Object.assign(guided,require('./tour-9.cjs'));

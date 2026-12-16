@@ -106,17 +106,7 @@ module.exports = {
         [[co:12]][[cg:12]]A chloroplast also has two membranes, and inside are stacks of flattened sacs called thylakoids.
         [[cl:16]][[cgl:16]]The light reactions of photosynthesis happen on the thylakoid membranes. The fluid around them, the stroma, is where sugars are built.
         [[both:20]]Both organelles have their own DNA and their own ribosomes, a clue that they were once free living bacteria.`,
-      draw: {
-        mo: ellipse(300, 200, 190, 100, { color: 'amber' }),
-        mc: path('M140 200 L170 140 L200 260 L230 140 L260 260 L290 140 L320 260 L350 140 L380 260 L410 140 L440 200', { color: 'amber', width: 3 }),
-        ml: label(300, 320, 'mitochondrion', { color: 'amber', size: 26, anchor: 'middle' }),
-        mcl: label(300, 365, 'folded cristae: ATP made here', { color: 'muted', size: 22, anchor: 'middle' }),
-        co: ellipse(880, 200, 190, 100, { color: 'green' }),
-        cg: path('M795 180 L835 180 M795 200 L835 200 M795 220 L835 220 M875 170 L915 170 M875 190 L915 190 M875 210 L915 210 M875 230 L915 230 M955 180 L995 180 M955 200 L995 200 M955 220 L995 220', { color: 'green', width: 12 }),
-        cl: label(880, 320, 'chloroplast', { color: 'green', size: 26, anchor: 'middle' }),
-        cgl: label(880, 365, 'thylakoid stacks: light reactions', { color: 'muted', size: 22, anchor: 'middle' }),
-        both: text(600, 440, 'Both: double membrane, own DNA and ribosomes', { anchor: 'middle', color: 'blue', weight: 700, w: 1000 }),
-      },
+      draw: require('../atlas/cutaway.cjs'),
     },
     {
       id: 'example-fit', kind: 'teach', role: 'example', title: 'Example: structure fits function',

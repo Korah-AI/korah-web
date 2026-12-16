@@ -45,6 +45,6 @@ module.exports={
 '2.10':s(bacteria,
  f('Engulfment','Trace the two arms of the host membrane wrapping around a smaller bacterial cell.',p('M224 49 C78 -65 -82 198 123 204 Q249 203 251 135 C172 204 71 43 224 49Z',B,B),nucleus(81,133),at(bacteria,126,37,.52)),
  f('Retention','The bacterium persists inside the host. Both partners can benefit from exchanging resources.',cell(140,110,105),nucleus(91,108),at(bacteria,113,56,.5),ar(92,62,158,69),ar(176,150,98,157)),
- f('Mitochondrion','Look inside the folded inner membrane. The small DNA loop is one clue to this organelle’s history.',mito,p(oval(57,100,12,18),P),ar(42,24,56,71)))
+ f('Mitochondrion','Look inside the folded inner membrane. The small DNA loop is one clue to this organelle’s history.',mito,ar(42,24,45,111)))
 };
 

@@ -15,14 +15,19 @@ const plain=line=>line.slice(line.lastIndexOf(']]')+2);
 const batch=JSON.parse(fs.readFileSync(new URL('./recording-batch.json',import.meta.url)));
 const includeNew=process.argv.includes('--include-new');
 const jobs=new Map();
+const readyEdits=new Set();
 for(const {slug,topic} of read('index.json').lessons){
  if(!includeNew && !batch.includes(slug))continue;
  const lesson=read(slug+'.json');
+ const changes=[];
  for(const {from,to} of pending[slug]||[]){
    const beat=lesson.beats.find(b=>b.say.includes(plain(from)));
    if(!beat)throw Error('Review pending narration in '+slug);
    beat.say=beat.say.replace(plain(from),plain(to));
+   changes.push({beat,from});
  }
+ // Evaluate the final text after all edits to the same beat have been applied.
+ for(const {beat,from} of changes)if(v.cached(parseSay(beat.say).spoken))readyEdits.add(from);
  for(const seg of segmentsOf(lesson))jobs.set(parseSay(seg.say).spoken,topic+' '+seg.key);
  for(const beat of lesson.beats)if(beat.answer?.mode==='choice'){
   for(const o of beat.answer.options)if(o.misconception)jobs.set(choiceSpeech(o),topic+' '+beat.id+' hint');
@@ -31,23 +36,29 @@ for(const {slug,topic} of read('index.json').lessons){
 }
 const queue=[...jobs].filter(([t])=>!v.cached(t));
 console.log(jobs.size,'unique Biology clips,',queue.length,'pending');
-if(process.argv.includes('--package')){
- if(queue.length)throw Error('Finish speech generation before changing published scripts');
+const partial=process.argv.includes('--apply-ready');
+if(partial||process.argv.includes('--package')){
+ if(queue.length&&!partial)throw Error('Finish speech generation before changing published scripts');
  for(const [slug,edits] of Object.entries(pending)){
+   if(!includeNew&&!batch.includes(slug))continue;
+   const ready=edits.filter(e=>readyEdits.has(e.from));
+   if(!ready.length)continue;
    const file=new URL('./src/ap-biology/'+slug+'.cjs',import.meta.url);
    let source=fs.readFileSync(file,'utf8');
-   for(const {from,to} of edits){
+   for(const {from,to} of ready){
      if(!source.includes(from))throw Error('Review pending script '+slug);
      source=source.replace(from,to);
    }
    fs.writeFileSync(file,source);
+   pending[slug]=edits.filter(e=>!ready.includes(e));
+   if(!pending[slug].length)delete pending[slug];
  }
- fs.writeFileSync(pendingFile,'{}\n');
+ fs.writeFileSync(pendingFile,JSON.stringify(pending,null,2)+'\n');
  const run=(file,...args)=>execFileSync(process.execPath,[fileURLToPath(new URL(file,import.meta.url)),...args],
    {stdio:'inherit',env:{...process.env,KORAH_CACHE_ONLY:'1'}});
  run('voice.cjs','ap-biology','--force','--cached',...(includeNew?[]:['--batch']));
  run('encouragement.mjs','--force','--cached');
- run('check-voice.mjs',includeNew?'--all-recorded':'--batch','--biology-only');
+ run('check-voice.mjs',queue.length?'--migration':includeNew?'--all-recorded':'--batch','--biology-only');
  process.exit(0);
 }
 if(!process.argv.includes('--render'))process.exit();

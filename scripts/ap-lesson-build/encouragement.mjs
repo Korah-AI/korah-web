@@ -1,5 +1,6 @@
 // Generate once and reuse. Keep positive feedback separate from answer reveals.
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {Mp3Encoder} from '@breezystack/lamejs';
 import {scriptVoice} from '../korah-voice/scripted.mjs';
 import {acknowledgement} from '../../korah-bot/ap/js/lesson-encouragement.js';
@@ -25,3 +26,10 @@ for(const {key,text} of clips){
   fs.writeFileSync(dest,Buffer.concat(parts));
   console.log(key,(pcm.length/24000).toFixed(1));
 }
+// Keep each feedback URL tied to its own recording during partial migrations.
+const revisions={};
+for(const {key} of clips){
+  const file=new URL(key+'.mp3',folder);
+  if(fs.existsSync(file))revisions[key]=createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,12);
+}
+fs.writeFileSync(new URL('versions.json',folder),JSON.stringify(revisions,null,2)+'\n');

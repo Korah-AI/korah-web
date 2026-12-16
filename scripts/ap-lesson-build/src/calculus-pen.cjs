@@ -14,6 +14,8 @@ function graph(x0,x1,y0,y1,xname='x',yname='y'){
  const base=[p(seq(9,i=>'M'+(290+i*77.5)+' 90 L'+(290+i*77.5)+' 420').join(' ')+
    seq(7,i=>'M290 '+(90+55*i)+' L910 '+(90+55*i)).join(' '),M,null,.55)];
  const ox=X(Math.max(x0,Math.min(0,x1))),oy=Y(Math.max(y0,Math.min(0,y1)));
+ base.push(p(seq(17,i=>{const x=290+38.75*i,h=i%2?3:6;return 'M'+x+' '+(oy-h)+' L'+x+' '+(oy+h)}).join(' ')+
+   seq(13,i=>{const y=90+i*27.5,h=i%2?3:6;return 'M'+(ox-h)+' '+y+' L'+(ox+h)+' '+y}).join(' '),I,null,1.7));
  base.push(edge(284,oy,923,oy,I),edge(ox,426,ox,75,I),
    p('M911 '+(oy-6)+' L924 '+oy+' L911 '+(oy+6)+' M'+(ox-6)+' 88 L'+ox+' 74 L'+(ox+6)+' 88',I),
    txt(978,oy-16,xname,V),txt(ox,25,yname,V));

@@ -138,5 +138,5 @@ for (const action of ['ask', 'grade_check']) {
   assert.equal(pcm.readUInt32LE(40),pcm.length-44);
   assert.deepEqual(phrases.splice(0),['Why does water stick together?', 'Think about hydrogen bonds.']);
 }
-console.log('AP Biology and Calculus AB passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
+console.log('AP Biology, Calculus AB and Chemistry passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
 console.log('Passed: zero Gemini calls on scripts, hints, reveals and replay. One TTS per audible answer or grade. None when muted.');

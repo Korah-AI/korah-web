@@ -62,14 +62,14 @@ function titration(weak){
    return (lo+hi)/2;
  }
  const X=v=>282+16*v,Y=n=>398-22*n;
- const grid=[p('M282 74 L282 398 L944 398',I),t(237,49,'pH',B,25),t(788,446,'NaOH added (mL)',I,20),
+ const grid=[p('M282 74 L282 398 L944 398',I),t(323,45,'pH',B,25),t(788,446,'NaOH added (mL)',I,20),
  [0,7,14].map(n=>[t(238,Y(n)-12,String(n),M),stroke(278,Y(n),935,Y(n),M,1)]),
  [0,12.5,25,37.5].map(v=>[stroke(X(v),398,X(v),405),t(X(v),409,''+v,M,18)])];
  const volumes=[...seq(250,i=>i/10),...seq(161,i=>24.92+i/1000),...seq(150,i=>25.1+i/10)];
  const curve=p(volumes.map((v,i)=>(i?'L':'M')+X(v)+' '+Y(ph(v))).join(' '),B,null,4);
  const point=(v,c)=>[stroke(X(v),397,X(v),Y(ph(v)),c,1.5),o(X(v),Y(ph(v)),6,6,c,c)];
  return scene(weak?'Halfway to equivalence, pH is close to pKa':'Equal moles of strong acid and base at 25 mL',
- grid,[curve,point(12.5,Ycolor),t(467,weak?226:303,'pH '+ph(12.5).toFixed(2),Ycolor,21)],
+ grid,[curve,point(12.5,Ycolor),t(467,weak?257:303,'pH '+ph(12.5).toFixed(2),Ycolor,21)],
  [t(824,weak?216:265,'pH '+ph(25).toFixed(2),G,22),point(25,G),t(449,115,weak?'acetic acid':'HCl',B,25)]);
 }
 const Ycolor='amber';
@@ -84,7 +84,7 @@ function cells(melt){
  [p('M335 151 L335 93 L864 93 L864 151 M564 80 L588 93 L564 106',I),t(596,48,'electrons',I),
  p('M446 289 L446 193 Q446 174 465 174 L735 174 Q754 174 754 193 L754 289 L726 289 L726 202 L474 202 L474 289 Z',I,'fern'),t(600,130,'salt bridge',G)]],
  melt?[t(600,302,'molten NaCl',I,24),t(420,323,'Cl−',P,25),t(785,323,'Na+',G,25),seq(3,j=>[o(386+j*18,238-24*j,9,9,G,G),o(401+j*18,230-24*j,9,9,G,G)]),seq(4,j=>o(838,260+j*23,9,9,Y,Y))]:
- [t(418,319,'Zn²⁺',P,25),t(782,319,'Cu²⁺',B,25),seq(4,j=>o(841,257+j*22,8,8,R,R)),dots([[287,287],[387,276],[300,345]],6,Y,Y)] );
+ [t(418,319,'Zn²⁺',P,25),t(782,319,'Cu²⁺',B,25),seq(4,j=>o(841,257+j*22,8,8,R,R)),dots([[287,287],[387,276],[300,345],[282,321]],6,Y,Y)] );
 }
 module.exports={
  '2.7':shapes,'3.8':()=>[hydration(false),hydration(true)],
@@ -101,3 +101,5 @@ Object.assign(module.exports,require('../chemistry/kinetics.cjs'));
 Object.assign(module.exports,require('../chemistry/heat.cjs'));
 Object.assign(module.exports,require('../chemistry/equilibrium.cjs'));
 Object.assign(module.exports,require('../chemistry/closeups.cjs'));
+Object.assign(module.exports,require('../chemistry/acids.cjs'));
+Object.assign(module.exports,require('../chemistry/energy.cjs'));

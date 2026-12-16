@@ -10,7 +10,7 @@ const ink=(id,s)=>'[['+id+':'+nwords(s)+']]'+s;
 const card=(s,id='question')=>({say:ink(id,s),draw:{[id]:note(s)}});
 const mathText=s=>'\\('+s+'\\)';
 const parts=s=>s.split(/(?<=[.?!]) +/);
-function sketch(view) {
+function sketch(view,rule) {
   const words=view.words.split(' '), draw={}, starts=words.map(()=>[]);
   const end=words.length-5;
   view.layers.forEach((layer,i)=>layer.forEach((el,k)=>{
@@ -22,6 +22,8 @@ function sketch(view) {
   const focus='layer-'+(view.layers.length-1)+'-0';
   starts[end].push('[[>'+focus+']]','[[label:3]]');
   starts[end+3].push('[[underline:2]]');
+  draw.relationship=eq(rule,588,rule.length>65?24:29);
+  starts[end+1].push('[[relationship:4]]');
   draw.label=note(view.caption,505,'teal',27);
   const w=Math.min(380,view.caption.length*6.6);
   draw.underline=path('M'+(600-w)+' 556 Q600 550 '+(600+w)+' 556',{color:'teal',width:3});
@@ -56,7 +58,7 @@ module.exports=d=>{
   const [lead,...rest]=parts(d.concept);
   teach('opening','hook',d.title,{say:ink('hook',d.hook)+' '+ink('model',d.start),
     draw:{hook:note(d.hook,38),model:formula(d.worked[0],216)}});
-  teach('visual','idea','Follow the drawing',{...sketch(scene),dx:d.topic==='4.1'?-65:0});
+  teach('visual','idea','Follow the drawing',{...sketch(scene,d.rule),dx:d.topic==='4.1'?-65:0});
   teach('principle','idea','The key idea',{
     say:ink('idea',lead)+' '+ink('rule',rest.join(' ')||'Notice how the notation captures that relationship.'),
     draw:{idea:note(lead,42),rule:formula(d.rule,218)}});
@@ -72,7 +74,7 @@ module.exports=d=>{
     [result,...alternatives].map(mathText),
     d.hints,(slot+1)%3,
     derivation(d.practice,d.second)));
-  teach('second','example','See the second case',sketch(comparisons[d.topic]));
+  teach('second','example','See the second case',sketch(comparisons[d.topic],d.rule));
   const [tip,...explain]=parts(d.tip);
   teach('exam','exam-tip','Make your reasoning visible',{
     say:ink('tip',tip)+' '+ink('rule',explain.join(' ')||'Point to the part of your work that justifies this step.'),

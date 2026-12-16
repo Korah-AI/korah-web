@@ -24,7 +24,7 @@ function page(id, description, item = description) {
 function named(id, role, title, part) {
   return {id, role, title, kind: 'teach', ...part};
 }
-function sketch(view, stages) {
+function sketch(view, stages, sample) {
   const draw = {};
   const talk = stages.map((line, i) => {
     const spoken = sentence(line);
@@ -55,10 +55,11 @@ function sketch(view, stages) {
   draw.caption = note(view.caption, 494, 'teal', 26);
   const half = Math.min(295, Math.max(62, view.caption.length * 6.4));
   draw.underline = h.path('M' + (600 - half) + ' 547 Q600 540 ' + (600 + half) + ' 546', {color: 'teal', width: 3});
+  draw.given = board(sample.equation[0],580,'blue');
   const tail = talk.pop().split(' ');
   const last = Math.max(1,tail.length-4);
   tail[0]='[[caption:'+Math.min(last,6)+']]' + tail[0];
-  tail[last]='[[>'+key+']][[underline:'+Math.min(4,tail.length-last)+']]' + tail[last];
+  tail[last]='[[given:4]][[>'+key+']][[underline:'+Math.min(4,tail.length-last)+']]' + tail[last];
   talk.push(tail.join(' '));
   return {say: talk.join(' '), draw};
 }
@@ -93,7 +94,7 @@ function makeLesson(d, adjacent) {
   const ask = sentence(d.open.question) + ' Give one piece of evidence for your claim.';
   const beats = [
     named('open', 'hook', 'Start with a question', page('hook', d.hook)),
-    named('model', 'idea', first.label, sketch(chosen[0], guided[d.topic][0])),
+    named('model', 'idea', first.label, sketch(chosen[0], guided[d.topic][0],first)),
     named('principle', 'idea', 'Name the rule', {
       say: marker('claim', sentence(d.claim)) + ' ' + marker('reason', sentence(d.why)),
       draw: {claim: board(d.rule, 54, 'blue'), reason: note(d.why, 232, 'ink', 27)},
@@ -104,7 +105,7 @@ function makeLesson(d, adjacent) {
       draw: {answer: board(first.options[0][0], 53, 'teal'),test:note(first.check,210,'ink',27)},
     }),
     named('watch', 'mistake', 'Check the assumption', page('pitfall', sentence(d.trap))),
-    named('compare', 'idea', second.label, sketch(chosen[1], guided[d.topic][1])),
+    named('compare', 'idea', second.label, sketch(chosen[1], guided[d.topic][1],second)),
     check('check-two', second, (num + unit + 1) % 3, worked(second)),
     named('second', 'example', 'Check the second case', {
       say: marker('result', sentence(second.feedback)) + ' [[>verify]]' + marker('verify', sentence(second.check)),
@@ -122,6 +123,20 @@ function makeLesson(d, adjacent) {
       draw: {summary: board(d.rule, 48, 'blue'), connection: note(adjacent, 220, 'teal', 28)},
     }),
   ];
+  if(d.topic==='8.4'){
+    beats.splice(3,0,named('excess','example','What if the acid runs out?',worked({
+      steps:[
+        'Before we count the buffer particles, try an extreme case. Mix ten milliliters of point one molar hydrochloric acid with twenty milliliters of point one molar sodium hydroxide.',
+        'We have one millimole of acid and two of base. They react one for one. Cross out a millimole on each side. What is left?',
+        'One millimole of hydroxide remains in thirty milliliters. That gives about zero point zero three three molar hydroxide. At twenty five degrees Celsius, the pH is about twelve point five two. A basic result makes sense because the base was in excess.'
+      ],
+      equation:[
+        '$n_{\\rm H^+}=1.0\\,\\mathrm{mmol},\\quad n_{\\rm OH^-}=2.0\\,\\mathrm{mmol}$',
+        '$\\mathrm{H^++OH^-\\to H_2O}\\qquad 2.0-1.0=1.0\\,\\mathrm{mmol}$',
+        '$[\\mathrm{OH^-}]=\\frac{1.0}{30.0}\\,\\mathrm M\\quad \\mathrm{pH}\\approx12.52$'
+      ]
+    })));
+  }
   return {unit, topic: d.topic, title: d.title, slug: d.slug, objectives: [{code: d.topic, statement: d.objective}], beats};
 }
 

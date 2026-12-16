@@ -28,6 +28,7 @@ function series(fields,caption){
  const a=Math.min(...xs),b=Math.max(...xs),lo=Math.min(0,...ys),hi=Math.max(0,...ys);
  const X=x=>round(290+620*(x-a)/(b-a||1)),Y=y=>round(384-263*(y-lo)/(hi-lo||1));
  const frame=[line(290,103,290,384),line(290,384,935,384),label(457,45,yn,'teal',22),label(600,444,xn,'blue',21)];
+ frame.unshift(h.path(Array.from({length:9},(_,i)=>'M'+(290+77.5*i)+' 121 L'+(290+77.5*i)+' 384').join(' ')+Array.from({length:5},(_,i)=>'M290 '+(121+i*65.75)+' L910 '+(121+i*65.75)).join(' '),{color:'muted',width:.6}));
  const end=all[Number(target??all.length-1)];
  for(const v of new Set([lo,hi,0,end[1]])){
   if(v!==end[1]&&Math.abs(Y(v)-Y(end[1]))<25)continue;

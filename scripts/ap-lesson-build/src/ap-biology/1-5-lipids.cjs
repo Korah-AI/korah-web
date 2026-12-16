@@ -247,7 +247,7 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: lipids repel water', dx: 130,
-      say: `[[m0:12]]People often say lipids repel water, as if something pushes the water away.
+      say: `[[m0:12]]Does oil actually push water away?
         [[m1:18]]It's a natural way to put it, since oil and water really do separate. But nothing is actually repelling anything.
         [[m2:18]]Water molecules are strongly attracted to each other through hydrogen bonds. Nonpolar molecules can't join in, so they get squeezed out together.
         [[m3:14]]So the better explanation is about water's attraction to itself, the same cohesion from lesson one point one.`,
@@ -283,7 +283,7 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 264,
-      say: `[[x0:14]]Lipid questions on the exam often ask you to predict what a change would do. Build the chain of reasoning one link at a time.
+      say: `[[x0:14]]Stuck on a prediction? Sketch two fatty acid tails. Then change just one thing.
         [[x1:14]]Change in double bonds, then the shape of the tails, then how tightly they pack.
         [[x2:12]]Then the result: solid or liquid, stiff or fluid.
         [[x3:12]]Then what that means for the organism.

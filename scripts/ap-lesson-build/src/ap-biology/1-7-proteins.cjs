@@ -253,7 +253,7 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: peptide bonds hold the shape', dx: 150,
-      say: `[[m0:12]]A common mistake is saying that peptide bonds hold a protein in its folded shape.
+      say: `[[m0:12]]Are peptide bonds what keep a protein folded into its particular shape?
         [[m1:16]]It sounds reasonable, since peptide bonds are the protein's main bonds. But they only make the chain, the primary structure.
         [[m2:20]]The folded shape is held by hydrogen bonds, hydrophobic interactions, ionic interactions and disulfide bridges, mostly between R groups.
         [[m3:12]]So say which interactions you mean when you explain a shape.`,
@@ -291,7 +291,7 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 213,
-      say: `[[x0:14]]Protein prediction questions follow one chain of reasoning. Use every link.
+      say: `[[x0:14]]If a protein question feels overwhelming, start small. Follow just one change.
         [[x1:12]]Which amino acid changed, and how its R group's property changed.
         [[x2:10]]Which interactions that breaks or creates.
         [[x3:8]]How the shape changes.

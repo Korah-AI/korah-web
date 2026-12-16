@@ -3,7 +3,7 @@ const enzyme=p('M98 64 L119 107 L161 107 L182 64 C272 57 263 204 143 192 C26 211
 const sugar=p('M100 16 L182 16 L160 58 L121 58Z',Y,'honey');
 const bound=[enzyme,at(sugar,0,46)];
 const sun=[o(45,45,19,19,Y,'honey'),seq(10,i=>{let a=i*.628;return p(`M${45+26*Math.cos(a)} ${45+26*Math.sin(a)} L${45+38*Math.cos(a)} ${45+38*Math.sin(a)}`,Y)})];
-const chl=[o(140,110,128,80,G),p(oval(140,110,120,72),G),seq(3,i=>seq(5,j=>o(78+i*62,139-13*j,27,10,G,'pool')))];
+const {chloroplast:chl}=require('./organelles.cjs');
 const rotor=[membrane(26),p('M124 58 L156 58 L156 160 L124 160Z',P,P),o(140,173,44,24,P,'blush'),ar(140,24,140,146),dots([[29,54],[87,22],[185,35],[239,17],[257,53]],6,R)];
 const receptor=[membrane(23),p('M99 29 L140 60 L181 29 L156 77 L156 159 L181 193 L140 177 L99 193 L124 159 L124 77Z',P,P)];
 const ligand=p('M114 25 L140 49 L166 25 Q140 -3 114 25Z',Y,'honey');

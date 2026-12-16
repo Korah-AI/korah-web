@@ -247,8 +247,8 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: which bonds hold what?', dx: 130,
-      say: `[[m0:14]]Here's a mix-up that costs points: saying hydrogen bonds hold each strand together.
-        [[m1:16]]It's easy to blur, because both kinds of bond are in DNA. But they do different jobs.
+      say: `[[m0:14]]Which bonds hold one strand together, and which ones connect the two strands?
+        [[m1:16]]It's easy to mix them up. Both are in DNA. But they do different jobs.
         [[m2:16]]Along each strand, covalent bonds link sugar to phosphate. That backbone is strong.
         [[m3:20]]Between the two strands, hydrogen bonds hold the base pairs. They're weak one at a time, which is exactly why the strands can be pulled apart and copied.`,
       draw: {
@@ -290,7 +290,7 @@ module.exports = {
     },
     {
       id: 'exam-tip', kind: 'teach', role: 'exam-tip', title: 'AP exam tip', dx: 150,
-      say: `[[x0:12]]Nucleic acid questions reward careful labelling. Always mark the five prime and three prime ends.
+      say: `[[x0:12]]Before you write a single base, mark the five prime and three prime ends.
         [[x1:12]]Paired strands are complementary and antiparallel. Check both, every time.
         [[x2:10]]Watch for T versus U. That tells you DNA or RNA.
         [[x3:18]]And in double-stranded DNA, pairing means A equals T and G equals C. That's what lets you work out base percentages.`,

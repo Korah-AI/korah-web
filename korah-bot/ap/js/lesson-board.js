@@ -170,6 +170,25 @@ function build(e, layer, question) {
     wash.setAttribute('fill',paints[e.paint] || pastel || colorVar(color));
     wash.setAttribute('fill-opacity',paints[e.paint] || pastel ? 1 : .15);
     g.insertBefore(wash,shape);
+    // Keep the same animated clip as the ink wash. Physical models get
+    // directional light. Quantitative regions use constant-density hatching.
+    if (Math.min(box.width,box.height)>12 && e.paint!=='paper') {
+      const id='detail-'+(++washId);
+      const model=paints[e.paint] || pastel;
+      const defs=el('defs',{},g);
+      if(model) {
+        const grad=el('linearGradient',{id,x1:'20%',y1:'0%',x2:'68%',y2:'100%'},defs);
+        for(const [offset,c,a] of [[0,'white',.55],[.25,'white',.09],[.63,'white',0],[.91,'#36235d',.17],[1,'#36235d',.06]])
+          el('stop',{offset,'stop-color':c,'stop-opacity':a},grad);
+      } else {
+        const pat=el('pattern',{id,width:13,height:13,patternUnits:'userSpaceOnUse'},defs);
+        el('path',{d:'M-1 14 L14 -1',stroke:colorVar(color),'stroke-width':1.45,opacity:.28},pat);
+      }
+      const detail=wash.cloneNode(false);
+      detail.setAttribute('fill','url(#'+id+')');
+      detail.setAttribute('fill-opacity',1);
+      g.insertBefore(detail,shape);
+    }
     washes.push({brush,width:box.width+2});
   }
   let previous;
@@ -226,7 +245,7 @@ export function createBoard(root, pause) {
     copy.querySelector('.lb-pointer')?.remove();
     // The diagram is a snapshot. Give the cloned fill masks private IDs.
     for(const clip of copy.querySelectorAll('clipPath')) {
-      copy.querySelector('[clip-path="url(#'+clip.id+')"]')?.setAttribute('clip-path','url(#zoom-'+clip.id+')');
+      for(const node of copy.querySelectorAll('[clip-path="url(#'+clip.id+')"]')) node.setAttribute('clip-path','url(#zoom-'+clip.id+')');
       clip.id='zoom-'+clip.id;
     }
     viewport.append(copy);

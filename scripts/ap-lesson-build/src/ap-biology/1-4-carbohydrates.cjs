@@ -183,8 +183,8 @@ module.exports = {
     },
     {
       id: 'mistake', kind: 'teach', role: 'mistake', title: 'Common mistake: carbohydrates are just fuel', dx: 160,
-      say: `[[m0:12]]A common belief is that carbohydrates are only there for energy.
-        [[m1:16]]It's easy to think, because sugar and starch really are fuel. But cellulose is a carbohydrate too, and its job is structure.
+      say: `[[m0:12]]When you hear carbohydrate, do you immediately think of energy?
+        [[m1:16]]That makes sense. Sugar and starch really are fuel. But cellulose is a carbohydrate too, and its job is structure.
         [[m2:16]]In fact, cellulose is the most abundant organic molecule on Earth. Every plant cell wall is built from it.
         [[m3:12]]So when you describe a carbohydrate, say whether its job is storage or structure.`,
       draw: {
@@ -251,7 +251,7 @@ module.exports = {
     },
     {
       id: 'recap', kind: 'teach', role: 'recap', title: 'Recap, and why water beads on a leaf', dx: 205,
-      say: `[[s1:14]]Monosaccharides like glucose are the monomers. Polysaccharides are the polymers.
+      say: `[[s1:14]]Start with one glucose molecule. That's a monosaccharide. Link many together and you have a polysaccharide.
         [[s2:14]]A polysaccharide can be linear or branched, and its shape decides its job.
         [[s3:18]]Starch and glycogen store glucose. Glycogen's many branches release it fast. Cellulose's straight, bonded chains build strong walls.
         [[s4:20]]Here's the next question. Rain beads up on top of a duckweed frond instead of soaking in. And the runner stores far more energy as fat than as glycogen.
