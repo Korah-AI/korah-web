@@ -2,10 +2,10 @@
 //
 // The dataset is built ahead of time by scripts/sync-scorecard.js from the U.S.
 // Department of Education College Scorecard API and committed as
-// data/colleges.js, so this route never calls an external API at request time
+// _data/colleges.js, so this route never calls an external API at request time
 // and needs no API key. Rerun the script when a new Scorecard year lands.
 
-import dataset from "./data/colleges.js";
+import dataset from "./_data/colleges.js";
 
 export const config = {
   maxDuration: 60,
