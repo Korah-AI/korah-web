@@ -79,4 +79,19 @@ Future ideas (not in this PR)
 - Let students add their own study sessions to the calendar (e.g. "SAT reading, 2–3pm"), like Google Calendar.
 - Links from calendar tasks straight to the matching assignments or practice ( if the assignments are in the korah website itself)
 
+## How the new calendar works (after this PR)
+
+All changes are in korah-bot/sat/study-plan.html.
+
+- SAT_TEST_DATES (top of the script): the official test dates. Update this list each season from College Board. Past dates hide themselves.
+- calendarView(): builds the calendar.
+  - allWeeks: every week (Mon–Sun) from this week (or the first task) through test week, with each day's tasks and state.
+  - allMonths: groups those weeks by month. A week that crosses two months shows in both.
+  - dayState(): decides if a day is test, today, done, missed, past, or upcoming.
+  - countdownText, doneCount, progressPct: power the header.
+- Month view: one card per week (open/close). Week view: one week at a time with arrows.
+- Day cards appear in both views, so a change to one copy must be made to the other too.
+- Checking a task still calls window.KorahStudyPlan.updateSession() from study-plan.js, which wasn't changed.
+
+Future idea found while researching: when a test date passes, OnePrep and Aniko let students pick a new date and keep their progress. Korah currently makes you delete the plan. Doing this would need a change to how plans are saved, so it's not in this PR.
 
