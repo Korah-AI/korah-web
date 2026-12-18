@@ -343,7 +343,8 @@
             </template>
           </div>
 
-          <div class="rush-hint" x-show="!canProceed()" x-cloak>Pick a date to continue.</div>
+          <div class="rush-hint" x-show="!officialDates.length" x-cloak>No upcoming test dates yet, check back soon.</div>
+          <div class="rush-hint" x-show="officialDates.length && !canProceed()" x-cloak>Pick a date to continue.</div>
           <div class="rush-btn-row">
             <button class="rush-btn" @click="nextStep()" :disabled="!canProceed()">Continue</button>
             <button class="rush-btn is-ghost" type="button" @click="prevStep()">Back</button>
@@ -385,8 +386,19 @@
     <!-- STATE: HAS PLAN (CALENDAR) -->
     <template x-if="$store.studyPlan.planState === 'hasPlan'">
       <div x-data="calendarView($store.studyPlan.planData)" class="sp-calendar">
+        <!-- Test date has passed: offer a new plan instead of an empty calendar -->
+        <template x-if="testPassed">
+          <div class="spc-card">
+            <h4 class="spc-card-title">Your test date has passed</h4>
+            <button type="button" class="spc-delete-btn" @click="confirmReset()">
+              <span class="material-icons-round">add</span>
+              <span>Make a new plan</span>
+            </button>
+          </div>
+        </template>
+
         <!-- Header -->
-        <div class="spc-header">
+        <div class="spc-header" x-show="!testPassed">
           <span class="spc-header-icon material-icons-round">event_note</span>
           <div class="spc-header-text">
             <div class="spc-eyebrow">Your Study Plan</div>
@@ -399,13 +411,13 @@
         </div>
 
         <!-- Feedback banner -->
-        <div class="spc-feedback tone-cyan">
+        <div class="spc-feedback tone-cyan" x-show="!testPassed">
           <span class="material-icons-round">lightbulb</span>
           <div x-text="$store.studyPlan.planData.feedback?.headline"></div>
         </div>
 
         <!-- Weekly view -->
-        <template x-if="viewMode === 'week'">
+        <template x-if="!testPassed && viewMode === 'week'">
           <template x-for="(week, wi) in weeks" :key="week.label">
             <div class="spc-card" :class="toneAt(wi)">
               <h4 class="spc-card-title" x-text="week.label"></h4>
@@ -432,7 +444,7 @@
         </template>
 
         <!-- Monthly view -->
-        <template x-if="viewMode === 'month'">
+        <template x-if="!testPassed && viewMode === 'month'">
           <template x-for="(month, mi) in months" :key="month.key">
             <div class="spc-card" :class="toneAt(mi)">
               <h4 class="spc-card-title" x-text="month.label"></h4>
@@ -456,7 +468,7 @@
           </template>
         </template>
 
-        <div class="spc-reset-row">
+        <div class="spc-reset-row" x-show="!testPassed">
           <button type="button" class="spc-delete-btn" @click="confirmReset()">
             <span class="material-icons-round">delete</span>
             <span>Delete plan</span>
@@ -472,6 +484,13 @@
 
 <!-- Alpine components -->
 <script>
+  // Official SAT test dates, as "yyyy-MM-dd". Update this list each season
+  // from the College Board website (satsuite.collegeboard.org/sat/dates-deadlines).
+  // Past dates hide themselves, so old ones can stay until the next update.
+  const SAT_TEST_DATES = [
+    "2027-03-06", "2027-05-01", "2027-06-05"
+  ];
+
   // Wizard component
   function wizard() {
     return {
@@ -565,10 +584,9 @@
         { key: "fri", label: "Fri", tone: "tone-teal" }, { key: "sat", label: "Sat", tone: "tone-blue" },
         { key: "sun", label: "Sun", tone: "tone-pink" }
       ],
-      officialDates: [
-        "2026-09-12", "2026-10-03", "2026-11-07", "2026-12-05",
-        "2027-03-06", "2027-05-01", "2027-06-05"
-      ],
+      // Only dates after today. localDay() is midnight of that day, so a test
+      // today is already behind the current time and drops out.
+      get officialDates() { return SAT_TEST_DATES.filter(d => localDay(d) > new Date()); },
       get todayISO() { return new Date().toISOString().split('T')[0]; },
 
       canProceed() {
@@ -578,7 +596,7 @@
           const allKeys = [...this.mathDomains, ...this.rwDomains].map(d => d.key);
           return allKeys.every(k => this.intake.confidenceRatings[k] >= 1 && this.intake.confidenceRatings[k] <= 3);
         }
-        if (this.step === 3) return !!this.intake.testDate && new Date(this.intake.testDate) > new Date();
+        if (this.step === 3) return !!this.intake.testDate && localDay(this.intake.testDate) > new Date();
         if (this.step === 4) return this.intake.studyDays.length >= 2 && this.intake.hoursPerWeek >= 2;
         return false;
       },
@@ -740,11 +758,14 @@
   // Calendar view component
   function calendarView(plan) {
     const today = new Date();
-    const testDate = new Date(plan.testDate);
+    const testDate = localDay(plan.testDate);
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
     return {
       planData: plan,
       viewMode: 'month',
+      // Test day itself still counts as upcoming; the day after, it has passed.
+      testPassed: testDate < todayStart,
       // Color blocking, same system as the wizard: tones cycle by index where
       // they only need to differ, and carry meaning where one exists.
       tones: ["tone-red", "tone-orange", "tone-amber", "tone-green", "tone-teal", "tone-blue", "tone-pink"],
@@ -761,7 +782,7 @@
           const weekSessions = (plan.sessions || []).filter(s => {
             const d = localDay(s.date);
             return d >= weekStart && d < new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000);
-          }).sort((a,b) => new Date(a.date) - new Date(b.date));
+          }).sort((a,b) => localDay(a.date) - localDay(b.date));
           if (weekSessions.length > 0) {
             out.push({
               weekStart,
@@ -783,7 +804,7 @@
           const monthEnd = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
           const days = [];
           let d = new Date(monthStart);
-          d.setDate(d.getDate() - d.getDay() + 1); // Monday
+          d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // Monday, even when the 1st is a Sunday
           for (let i = 0; i < 42; i++) {
             const sessions = (plan.sessions || []).filter(s => s.date === localDayString(d));
             days.push({
