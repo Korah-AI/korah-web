@@ -21,11 +21,16 @@ async function toMp3(pcm, rate) {
   return Buffer.concat(chunks);
 }
 
-async function voiceLesson(course, slug, part, force, {version,render,cached}) {
+function atomicWrite(file, data) {
+  const tmp = file + '.' + process.pid + '.tmp';
+  fs.writeFileSync(tmp, data);
+  fs.renameSync(tmp, file);
+}
+
+async function voiceLesson(course, slug, part, force, {version,render,cached}, cacheOnly=process.argv.includes('--cached')) {
   const dir = path.join(DATA, course, 'lessons'), file = path.join(dir, slug + '.json');
   const lesson = JSON.parse(fs.readFileSync(file, 'utf8'));
   const audioDir = path.join(dir, 'audio', slug);
-  fs.mkdirSync(audioDir, { recursive: true });
   let made = 0;
   const clips = segmentsOf(lesson).map(seg => ({
     key: seg.key, target: seg.part === 'main' ? seg.beat : seg.beat.reveal,
@@ -42,20 +47,21 @@ async function voiceLesson(course, slug, part, force, {version,render,cached}) {
   if (part && !clips.some(c => c.key === part)) throw new Error('Unknown part ' + part);
   for (const seg of clips) {
     if (part && part !== seg.key) continue;
-    if (process.argv.includes('--cached') && !cached?.(seg.spoken)) continue;
+    if (cacheOnly && !cached?.(seg.spoken)) continue;
     const { target, spoken } = seg, words = spoken.split(' '), hash = textHash(spoken);
     const name = seg.key.replace(':', '-') + '.mp3', rel = `audio/${slug}/${name}`;
 
     const current=target.audio?.voice===VOICE && target.audio.url===rel &&
       target.audio.textHash===hash && fs.existsSync(path.join(audioDir,name));
-    if (current && (!force || (process.argv.includes('--cached') && target.audio.version===version))) continue;
+    if (current && (!force || (cacheOnly && target.audio.version===version))) continue;
     process.stdout.write(`  ${slug} ${seg.key} (${words.length} words)... `);
     const wav = await render(spoken);
     const rate = 24000, pcm = new Int16Array(wav.buffer, wav.byteOffset + 44, (wav.length - 44) / 2);
     const timing = alignSpeech(words, pcm, rate);
-    fs.writeFileSync(path.join(audioDir, name), await toMp3(pcm, rate));
+    fs.mkdirSync(audioDir, { recursive: true });
+    atomicWrite(path.join(audioDir, name), await toMp3(pcm, rate));
     target.audio = { url: rel, ...timing, textHash: hash, voice: VOICE, version };
-    fs.writeFileSync(file, JSON.stringify(lesson, null, 1) + '\n');
+    atomicWrite(file, JSON.stringify(lesson, null, 1) + '\n');
     made++;
     console.log(`${(timing.durationMs / 1000).toFixed(1)}s`);
   }
@@ -80,4 +86,5 @@ async function main() {
   console.log(`${course}: voiced ${made} part(s)`);
 }
 
-main().catch(e => { console.error(e.message); process.exit(1); });
+module.exports = {voiceLesson, toMp3, atomicWrite};
+if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

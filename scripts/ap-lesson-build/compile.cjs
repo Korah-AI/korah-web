@@ -263,4 +263,4 @@ if (require.main === module) {
   process.exit(failed ? 1 : 0);
 }
 
-module.exports = { compileLesson, compileCourse, textHash };
+module.exports = { compileLesson, compileCourse, textHash, summary };

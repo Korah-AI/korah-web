@@ -1,5 +1,27 @@
 import { spokenText } from './lesson-speech.js';
 
+// Main narration and reveals can arrive independently during a course render.
+export function narrationMode(beats) {
+  const parts = beats.flatMap(b => b.reveal ? [b, b.reveal] : [b]);
+  const count = parts.filter(p => p.audio?.url).length;
+  return !count ? 'Captions' : count === parts.length ? 'Tutor narration' : 'Partial narration';
+}
+
+export function recordingUrl(base, clip) {
+  if (!clip?.url) return null;
+  // Replacing Gemini with Guided Soft changes the voice even for identical text.
+  return base + clip.url + '?v=' + encodeURIComponent(clip.version + '-' + clip.textHash);
+}
+
+// A tab opened during a replacement may have older word timings. Keep the
+// drawing clock proportional and let the media end before advancing.
+export function recordingTime(audio, durationMs) {
+  if (audio.ended) return durationMs;
+  const seconds = Number.isFinite(audio.duration) && audio.duration > 0
+    ? audio.duration : durationMs / 1000;
+  return Math.min(durationMs - 1, audio.currentTime / seconds * durationMs);
+}
+
 // Generated feedback stays in this tab. Scripted requests send only the
 // segment identifier so that the server can reuse the canonical recording.
 export function createNarrator(course, slug) {

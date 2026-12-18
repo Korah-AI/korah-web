@@ -95,13 +95,15 @@ async function lessonVoice(text) {
 
 // Shared by the explicit MP3 builder and the two eligible live reply actions.
 // Never invoke this from the playback or missing-clip endpoint.
-export async function synthesizeKorah(text, key, voice, scripted=false) {
+export async function synthesizeKorah(text, key, voice, scripted=false, grouped=false) {
   if (!voice || !key || !text.trim() || text.length > 1150) throw Error('Invalid Korah speech request');
   const interaction = await post('/interactions', key, {
     model, store: false,
     input: [{ type: 'user_input', content: [{
       type: 'text', text,
-      annotations: [{ type: 'speech_metadata', style: delivery }],
+      annotations: [{ type: 'speech_metadata', style: scripted && grouped
+        ? delivery+' Each paragraph is a separate recording. Finish each naturally, leave two seconds of silence between paragraphs, then begin fresh in the same voice. Do not add words.'
+        : delivery }],
     }] }],
     response_format: { type: 'audio' },
     generation_config: { speech_config: [{ voice }] },

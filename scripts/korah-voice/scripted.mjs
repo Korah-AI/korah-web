@@ -1,5 +1,6 @@
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {split} from './groups.mjs';
 import {fileURLToPath} from 'node:url';
 import {synthesizeKorah} from '../../korah-bot/api/_lib/korah-gemini.js';
 import {renderSpeech, voiceVersion} from '../../korah-bot/api/_lib/tutor-voice.js';
@@ -18,10 +19,24 @@ export async function scriptVoice(local = false, cache = true, expectedVersion =
   const dir=new URL('../../.korah-voice/'+version+'/',import.meta.url);
   if(cache)mkdirSync(dir,{recursive:true});
   const file=text=>new URL(createHash('sha256').update(text).digest('hex')+'.wav',dir);
-  return {version, cached:text=>existsSync(file(text)), async render(text) {
-    if (cache && existsSync(file(text))) return readFileSync(file(text));
+  async function generate(text,grouped=false) {
     if (process.env.KORAH_CACHE_ONLY==='1') throw Error('Missing staged Korah script');
-    const wav=await synthesizeKorah(text,key,voice,true);
+    const wav=await synthesizeKorah(text,key,voice,true,grouped);
+    return validate(wav);
+  }
+  return {version, cached:text=>existsSync(file(text)), async renderGroup(texts,preview=false) {
+    if(!cache || texts.length<2 || texts.length>4 || texts.some(t=>existsSync(file(t)))) throw Error('Expected 2–4 uncached scripts');
+    const clips=split(await generate(texts.join('\n\n'),true),texts);
+    if(!clips || preview)return clips;
+    clips.forEach((clip,i)=>writeFileSync(file(texts[i]),clip,{mode:0o600,flag:'wx'}));
+    return clips;
+  }, async render(text) {
+    if (cache && existsSync(file(text))) return readFileSync(file(text));
+    const pcm=await generate(text);
+    if(cache)writeFileSync(file(text),pcm,{mode:0o600});
+    return pcm;
+  }};
+  function validate(wav) {
     const size=wav.readUInt32LE(40);
     if (wav.readUInt16LE(20)!==1 || wav.readUInt16LE(22)!==1 ||
         wav.readUInt32LE(24)!==24000 || wav.readUInt16LE(34)!==16 ||
@@ -29,7 +44,6 @@ export async function scriptVoice(local = false, cache = true, expectedVersion =
       throw Error('Expected 24 kHz mono PCM16 from Korah');
     const pcm=wav.subarray(0,44+size);
     pcm.writeUInt32LE(pcm.length-8,4);
-    if(cache)writeFileSync(file(text),pcm,{mode:0o600});
     return pcm;
-  }};
+  }
 }

@@ -1,4 +1,5 @@
 import {scriptVoice} from '../korah-voice/scripted.mjs';
+import {plan} from '../korah-voice/groups.mjs';
 import {parseSay,segmentsOf} from '../../korah-bot/ap/js/lesson-format.js';
 import {choiceSpeech} from '../../korah-bot/ap/js/lesson-speech.js';
 import {acknowledgement} from '../../korah-bot/ap/js/lesson-encouragement.js';
@@ -61,24 +62,45 @@ if(partial||process.argv.includes('--package')){
  run('check-voice.mjs',queue.length?'--migration':includeNew?'--all-recorded':'--batch','--biology-only');
  process.exit(0);
 }
+const grouped=process.argv.includes('--group-short');
+const requests=grouped?plan(queue):queue.map(item=>[item]);
+if(grouped)console.log(requests.length,'planned requests;',requests.filter(g=>g.length>1).length,'groups');
+if(process.argv.includes('--preview-group')){
+ const group=requests.find(g=>g.length>1);
+ if(!group)throw Error('No eligible group. Use --group-short with missing scripts.');
+ const texts=group.map(([s])=>s),clips=await v.renderGroup(texts,true);
+ if(!clips)throw Error('Uncertain split; no audio installed');
+ const folder=fs.mkdtempSync(fileURLToPath(new URL('../../.korah-voice/pilot-',import.meta.url)));
+ clips.forEach((wav,i)=>fs.writeFileSync(folder+'/'+i+'.wav',wav));
+ fs.writeFileSync(folder+'/scripts.json',JSON.stringify(texts,null,2));
+ console.log(folder);
+ process.exit();
+}
 if(!process.argv.includes('--render'))process.exit();
 let done=0,stop=false,errors=0,next=0,retries=0;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function worker(){
- while(!stop && queue.length){
+ while(!stop && requests.length){
  while(next>Date.now()) await wait(next-Date.now());
- if(stop||!queue.length)return;
+ if(stop||!requests.length)return;
  next=Date.now()+6800;
- const [text,label]=queue.shift();
+ const group=requests.shift(),[text,label]=group[0];
  try{
-  await v.render(text);
+  if(group.length===1)await v.render(text);
+  else if(!await v.renderGroup(group.map(([s])=>s))){
+    requests.unshift(...group.map(item=>[item]));
+    console.log('Uncertain split, retry individually',label);
+    retries=0;
+    continue;
+  }
   retries=0;
-  if(++done%5===0)console.log(done,label);
+  done+=group.length;
+  if(done%5<group.length)console.log(done,label);
  }catch(e){
   console.error(label,e.message,e.quotaType,e.quota,e.retryDelay);
   if(/HTTP 429/.test(e.message) && !/day/i.test(e.quota||'') && !['daily','billing'].includes(e.quotaType) && retries++<3){
     next=Date.now()+Math.max(15000,(parseFloat(e.retryDelay)||30*2**(retries-1))*1000+2500);
-    queue.unshift([text,label]);
+    requests.unshift(group);
     continue;
   }
   if(++errors>=3||/HTTP (401|403|429)/.test(e.message))stop=true;
@@ -86,5 +108,5 @@ async function worker(){
  }
 }
 await Promise.all(Array.from({length:2},worker));
-console.log(done,'saved',errors,'errors',queue.length,'remaining');
+console.log(done,'saved',errors,'errors',queue.length-done,'remaining');
 if(errors)process.exitCode=1;

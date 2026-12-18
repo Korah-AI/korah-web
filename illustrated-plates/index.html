@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Korah · Illustration atlas</title>
+<style>body{background:#f4f1ea;color:#231943;margin:20px auto;max-width:1750px;font:16px system-ui}nav{position:sticky;top:0;display:flex;gap:12px;padding:16px;flex-wrap:wrap;align-items:center;background:#fffdf7}select,a,button{font:inherit;color:#56339b;border:1px solid #ddd6ed;background:white;border-radius:9px;padding:8px}img{width:100%}body.zoom img{width:auto}small{margin-left:auto}</style>
+<nav><strong>KORAH &nbsp; / &nbsp; Illustration atlas</strong><select aria-label="Course" id="course"><option value="ap-biology">AP Biology</option><option value="ap-calculus-ab">AP Calculus AB</option><option value="ap-chemistry">AP Chemistry</option></select><select aria-label="Unit" id="unit"></select><button onclick="document.body.classList.toggle('zoom')">Fit / full size</button><a id="file">Open plate</a><small>25 units · 548 scenes</small></nav><img id="plate" alt="Lesson illustrations">
+<script>
+function show(){file.href=plate.src=course.value+unit.value+'.png';scrollTo(0,0)}
+course.onchange=()=>{unit.replaceChildren(new Option('Overview',''));for(let i=1;i<=(course.selectedIndex===2?9:8);i++)unit.add(new Option('Unit '+i,'-unit-'+i));show()};unit.onchange=show;course.onchange()
+</script>

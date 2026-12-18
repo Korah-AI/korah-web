@@ -50,7 +50,7 @@ function measure(svg, id, b) {
   }
   for (const t of b.g.querySelectorAll('text')) if(!t.closest('.lb-writing')) texts.push({ b: t.getBBox(), tick: true });
   for (const s of b.g.querySelectorAll('line, path, rect, ellipse, polygon')) {
-    if (typeof s.getTotalLength !== 'function' || s.closest('foreignObject,clipPath,.lb-writing')) continue; // KaTeX draws roots and arrows as inline SVG
+    if (typeof s.getTotalLength !== 'function' || s.closest('foreignObject,clipPath,defs,.lb-writing')) continue; // KaTeX draws roots and arrows as inline SVG
     const len = s.getTotalLength();
     for (let d = 0; d <= len; d += 4) { const q = s.getPointAtLength(d); points.push([q.x, q.y]); }
   }

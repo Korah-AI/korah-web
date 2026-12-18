@@ -5,7 +5,7 @@
 // Recordings, Korah speech or a caption clock drive the drawing. Choice checks are graded here;
 // open checks and questions go to /api/ap/lesson.
 import { prepareBoard, createBoard, createPad, renderRich } from './lesson-board.js';
-import { createNarrator } from './lesson-voice.js';
+import { createNarrator, narrationMode, recordingUrl, recordingTime } from './lesson-voice.js';
 import { captions } from './lesson-captions.js';
 import { parseSay } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
@@ -38,7 +38,9 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   }
 
   // ── Page frame ────────────────────────────────────────────────────────────
-  if (lesson.beats.some(b => b.audio?.url)) {
+  const mode = narrationMode(lesson.beats);
+  const captionOnly = mode === 'Captions';
+  if (!captionOnly) {
     fetch('./data/encouragement/versions.json', {cache:'no-cache'})
       .then(r => r.ok ? r.json() : {}).then(v => Object.assign(praiseVersions, v)).catch(() => {});
   }
@@ -55,7 +57,6 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   $('lpStage').hidden = false;
 
   const beats = lesson.beats;
-  const captionOnly = beats.every(b => !b.audio?.url);
   const boardEl = $('lpBoard');
   await prepareBoard(boardEl,lesson);
   const sketch = boardEl.classList.contains('lb-sketch');
@@ -243,7 +244,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     t = 0;
     renderCaption();
     updateCaption();
-    if (seg.audio.url) audio.src = base + seg.audio.url + '?v=' + encodeURIComponent(seg.audio.version + '-' + seg.audio.textHash);
+    const source = recordingUrl(base, seg.audio);
+    if (source) audio.src = source;
     else audio.removeAttribute('src');
     if (beatChanged) {
       furthest = Math.max(furthest, i);
@@ -261,7 +263,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   const onDraw = g => bringIntoView(g);
   function tick() {
     if (speaking) t = Math.min(cur.dur - 1, narrator.progress() * cur.dur);
-    else t = voiced() ? audio.currentTime * 1000 : (performance.now() - clockStart) * rate;
+    else t = voiced() ? recordingTime(audio, cur.dur) : (performance.now() - clockStart) * rate;
     $('lpPlay').classList.toggle('is-loading', Boolean(speaking && narrator.loading()));
     cur.handle.update(t, cur.starts, cur.dur, onDraw);
     updateCaption();
@@ -476,8 +478,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
         stop();
         if (sound) {
           const recording = a.options[k].audio;
-          const clip = recording?.url && recording.url + '?v=' + encodeURIComponent(recording.version + '-' + recording.textHash);
-          if (clip || !captionOnly) narrator.speak('', rate, () => {}, () => {}, 0, { beatId: beat.id, option: k }, clip ? base + clip : null);
+          const clip = recordingUrl(base, recording);
+          if (clip || !captionOnly) narrator.speak('', rate, () => {}, () => {}, 0, { beatId: beat.id, option: k }, clip);
         }
         addShow(() => {
           markRight();
@@ -676,7 +678,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   load(resumeAt);
   $('lpStartLabel').textContent = resumeAt > 0 ? `Resume at "${beats[resumeAt].title}"` : 'Start lesson';
   $('lpStartOver').hidden = resumeAt === 0;
-  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min · ${captionOnly?'Captions':'Tutor narration'}`;
+  $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min · ${mode}`;
   function begin() { $('lpStart').hidden = true; play(); }
   $('lpStartBtn').addEventListener('click', begin);
   $('lpStartOver').addEventListener('click', () => { $('lpStart').hidden = true; setFollow(true); load(0, 'main', true); });

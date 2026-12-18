@@ -71,7 +71,7 @@ def phrases(text):
 
 
 class Korah:
-    def __init__(self):
+    def __init__(self, *, match_reference=None, delivery_reference=None):
         from tokenizers import Tokenizer
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 4
@@ -88,7 +88,7 @@ class Korah:
         self.tokenizer = Tokenizer.from_file(str(HOME / "tokenizer.json"))
         profiles = (HOME / "calm-lesson.wav", HOME / "korah-designed.wav", HOME / "ref.wav")
         default = next((profile for profile in profiles if profile.is_file()), profiles[-1])
-        ref = Path(os.getenv("KORAH_REFERENCE", default))
+        ref = Path(match_reference or os.getenv("KORAH_REFERENCE", default))
         x, rate = sf.read(ref, dtype="float32")
         if rate != RATE or x.ndim != 1 or not 5*RATE <= len(x) <= 20*RATE:
             raise ValueError("Provide a 5–20 second mono 24 kHz reference")
@@ -102,9 +102,17 @@ class Korah:
             self.lm = load("language_model_quantized")
         self.decoder = load("conditional_decoder", self.cuda)
         self.version = VERSION + "-" + hashlib.sha256(x.tobytes()).hexdigest()[:12]
+        self.target = None
+        if match_reference is not None:
+            from voice_match import profile
+            guide, rate = sf.read(delivery_reference,dtype="float32") if delivery_reference else (x,RATE)
+            if rate != RATE:
+                raise ValueError("Expected a 24 kHz delivery reference")
+            self.target = profile(guide)
+            self.version += "-match2-" + hashlib.sha256(guide.tobytes()).hexdigest()[:12]
         print("Korah ready", self.lm.get_providers(), flush=True)
 
-    def synthesize(self, text):
+    def synthesize(self, text, *, sampler=None, processor=master):
         ids = np.array([self.tokenizer.encode(text).ids], dtype=np.int64)
         def embed(values):
             return self.embed.run(None, {"input_ids": values})[0]
@@ -137,7 +145,7 @@ class Korah:
                 logits, *kv = self.lm.run(None, {**feed, **past})
             scores = logits[0, -1]
             scores[tokens] = np.where(scores[tokens] < 0, scores[tokens]*1.2, scores[tokens]/1.2)
-            token = int(np.argmax(scores))
+            token = int(np.argmax(scores) if sampler is None else sampler(scores, tokens))
             if token == 6562:
                 break
             tokens.append(token)
@@ -151,7 +159,7 @@ class Korah:
         samples = self.decoder.run(None, dict(speech_tokens=speech, speaker_embeddings=self.spk,
                                               speaker_features=self.features))[0].flatten()
         if os.getenv("KORAH_TIMING"): print("done",time.perf_counter(), flush=True)
-        return master(samples)
+        return processor(samples)
 
     def render_phrase(self, phrase):
         # Repetitive transcripts can loop, particularly strings of decimals.
@@ -171,7 +179,25 @@ class Korah:
             return np.concatenate([self.render_phrase(" ".join(words[:cut])),
                                    np.zeros(3600), self.render_phrase(" ".join(words[cut:]))])
 
+    def audition(self, text):
+        """Offline matched delivery. Retain the normal engine path unless opted in."""
+        import re
+        from voice_match import match_voice
+        if self.target is None:
+            raise ValueError("Supply match_reference for a calibrated audition")
+        takes = []
+        for sentence in re.split(r'(?<=[.?!])\s+(?=[A-Z])',text.strip()):
+            for phrase in phrases(sentence):
+                if takes:
+                    takes.append(np.zeros(10800))
+                takes.append(self.render_phrase(phrase))
+        return match_voice(np.concatenate(takes),self.target)
+
     def wav(self, text):
+        if self.target is not None:
+            buf = io.BytesIO()
+            sf.write(buf, self.audition(text), RATE, format="WAV", subtype="PCM_16")
+            return buf.getvalue()
         pieces = []
         for phrase in phrases(text):
             if pieces:
@@ -183,6 +209,16 @@ class Korah:
 
 
 if __name__ == "__main__":
-    Path(sys.argv[1]).write_bytes(Korah().wav(sys.argv[2]))
+    import argparse
+    parser = argparse.ArgumentParser(description="Render one offline Korah audition")
+    parser.add_argument("output",type=Path)
+    parser.add_argument("text")
+    parser.add_argument("--match-reference",type=Path,help="5–20 second speaker sample")
+    parser.add_argument("--delivery-reference",type=Path,help="Optional 24 kHz mono pacing and tone guide")
+    args=parser.parse_args()
+    if args.delivery_reference and not args.match_reference:
+        parser.error("--delivery-reference requires --match-reference")
+    model=Korah(match_reference=args.match_reference,delivery_reference=args.delivery_reference)
+    args.output.write_bytes(model.wav(args.text))
 
 
