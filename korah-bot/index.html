@@ -381,6 +381,17 @@
     .ln-tut { grid-template-columns: 1fr; }
   }
 
+  /* ══ FEATURE SPLIT ═════════════════════════════════════════════════════
+     Demo on one side, heading, short lead, bullets and a button on the other. */
+  .ln-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .ln-split.rev > :first-child { order: 2; }
+  .ln-split-demo { min-width: 0; }
+  .ln-split .ln-tut-list li { font-size: 1.0625rem; color: var(--ln-tx2); }
+  @media (max-width: 52rem) {
+    .ln-split { grid-template-columns: 1fr; }
+    .ln-split.rev > :first-child { order: 0; }
+  }
+
   .ln-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
   .ln-chip {
     padding: 0.3125rem 0.625rem;
@@ -585,6 +596,88 @@
     .ln-hero-copy .ln-lead { margin-left: auto; margin-right: auto; }
     .ln-hero-copy .ln-actions { justify-content: center; }
     .ln-hero-stats { justify-content: center; text-align: center; }
+  }
+
+  /* ══ GLASS HERO ══════════════════════════════════════════════════════════
+     The mascot lands in a liquid-glass tile in the middle of the hero and the
+     glass lets go. Then the mascot glides into the right column while the
+     headline comes in on the left, and the glass forms back round it and
+     floats. Engine: landing/hero-glass.js. The intro states only apply once
+     that script adds .gl-intro, so without it the hero renders complete. */
+  .gl-h1 { font-size: clamp(2.75rem, 6.6vw, 5rem); }
+  .gl-line { display: block; }
+  .gl-word { display: inline-block; white-space: nowrap; }
+  .gl-ch, .gl-pulse { display: inline-block; }
+  .gl-pulse { color: var(--ln-rot-3); }
+
+  /* Copy and glass sit as one centred pair, without the old grid's nudge
+     right. .gl-col is the size of the glass tile itself, and is capped by the
+     viewport height so the pair fits under the nav. The stage canvas is 1.75
+     times that, centred over it and taken out of the layout, so its clear
+     margin (dots, ripple, shadow) neither pushes the hero taller nor takes
+     pointer events off the copy. */
+  .ln-hero-grid.gl-grid {
+    grid-template-columns: minmax(0, 36rem) auto; justify-content: center;
+    gap: clamp(3rem, 7vw, 7rem); max-width: 78rem; transform: none;
+  }
+  .gl-col {
+    position: relative; aspect-ratio: 1;
+    width: max(16rem, min(32vw, 26rem, calc(100svh - var(--nav-h) - 12rem)));
+  }
+  .gl-stage {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 175%; aspect-ratio: 1; pointer-events: none;
+  }
+  /* Only the glide out to the column animates; the shift to the centre is instant. */
+  .gl-revealed .gl-stage { transition: transform 1.3s cubic-bezier(.22,1,.36,1); }
+  .gl-float { position: absolute; inset: 0; }
+  .gl-float canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .gl-fallback { position: absolute; inset: 0; margin: auto; width: 38%; image-rendering: pixelated; }
+
+  /* Intro: the stage sits at the hero's centre and the copy waits for the cue. */
+  .gl-intro:not(.gl-revealed) .gl-stage { transform: translateX(var(--gl-dx, 0px)) scale(1.08); }
+  .gl-intro:not(.gl-revealed) .ln-hero-copy { pointer-events: none; }
+  .gl-intro .gl-ch, .gl-intro .gl-pulse,
+  .gl-intro .ln-hero-copy .ln-lead, .gl-intro .ln-hero-copy .ln-actions, .gl-intro .ln-hero-stats { opacity: 0; }
+
+  /* "Achieve your" refracts in letter by letter, the way the glass let go of
+     the mascot. "Dream" and "Score" then each land on a double beat. */
+  .gl-revealed .gl-ch {
+    animation: gl-refract 1.2s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: calc(0.25s + var(--i) * 38ms);
+  }
+  .gl-revealed .gl-pulse {
+    animation: gl-pulse 1.25s cubic-bezier(.3,.7,.3,1) both;
+    animation-delay: calc(0.85s + var(--d) * 0.42s);
+  }
+  .gl-revealed .ln-hero-copy .ln-lead    { animation: gl-fade .8s ease 1.75s both; }
+  .gl-revealed .ln-hero-copy .ln-actions { animation: gl-fade .8s ease 1.9s both; }
+  .gl-revealed .ln-hero-stats            { animation: gl-fade .8s ease 2.05s both; }
+
+  @keyframes gl-refract {
+    0% {
+      opacity: 0; filter: blur(12px); transform: scale(1.18);
+      text-shadow: -0.12em 0 0 color-mix(in srgb, var(--ln-rot-5) 60%, transparent),
+                    0.12em 0 0 color-mix(in srgb, var(--ln-rot-1) 60%, transparent);
+    }
+    45%  { opacity: 1; }
+    100% { opacity: 1; filter: none; transform: none; text-shadow: none; }
+  }
+  @keyframes gl-pulse {
+    0%   { opacity: 0; transform: scale(0.88); filter: blur(8px); }
+    40%  { opacity: 1; transform: scale(1.08); filter: none; }
+    58%  { transform: scale(0.97); }
+    76%  { transform: scale(1.03); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes gl-fade {
+    from { opacity: 0; filter: blur(6px); }
+    to   { opacity: 1; filter: none; }
+  }
+
+  @media (max-width: 56.25rem) {
+    .ln-hero-grid.gl-grid { grid-template-columns: minmax(0, 1fr); }
+    .gl-col { order: -1; justify-self: center; width: min(62vw, 17rem); }
   }
 
   /* ══ UNIVERSITY MARQUEE ═════════════════════════════════════════
@@ -1042,14 +1135,17 @@ window.addEventListener('DOMContentLoaded', function () {
 
 <!-- ═══ HERO ═══ -->
 <section id="home" class="ln-hero">
+  <!-- Replaced by the glass mascot on the right. The wave shader ran behind
+       the hero copy; its script below now finds no canvas and returns.
   <canvas id="design-shader-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 86%,transparent 100%);"></canvas>
+  -->
 
   <!-- Replaced by the shader above. This was login.html's dot-matrix grid.
   <canvas id="heroDots" class="ln-hero-dots" aria-hidden="true"></canvas>
   <div class="ln-hero-vignette" aria-hidden="true"></div>
   -->
 
-  <div class="ln-hero-grid hero-grid">
+  <div class="ln-hero-grid hero-grid gl-grid">
 
     <!-- Replaced by the plain column below. The hero copy used to sit in a
          double-bordered translucent card floating over the shader.
@@ -1079,6 +1175,8 @@ window.addEventListener('DOMContentLoaded', function () {
              Whitespace between the variants is dropped by the grid container.
              Each slot ends its line, so the dead width a short phrase leaves is
              trailing space nobody can see. -->
+        <!-- Replaced by the glass hero headline below. The rotating script
+             finds no #rotRole and returns.
         <h1 class="ln-h1">
           <span class="ln-rot-line">Your
             <span class="ln-rot-slot" id="rotRole">
@@ -1104,6 +1202,11 @@ window.addEventListener('DOMContentLoaded', function () {
               <span class="ln-rot" aria-hidden="true">starts here.</span>
             </span>
           </span>
+        </h1>
+        -->
+        <h1 class="ln-h1 gl-h1" aria-label="Achieve your Dream Score">
+          <span class="gl-line gl-split" aria-hidden="true">Achieve your</span>
+          <span class="gl-line" aria-hidden="true"><span class="gl-pulse" style="--d:0;">Dream</span> <span class="gl-pulse" style="--d:1;">Score</span></span>
         </h1>
 
         <p class="ln-lead">
@@ -1188,6 +1291,10 @@ window.addEventListener('DOMContentLoaded', function () {
 
     </div>
 
+    <!-- Replaced by the glass mascot below. The phone markup holds comments of
+         its own, so it is kept inert in a <template> rather than a comment.
+         The tilt script finds no #phoneTilt and returns. -->
+    <template>
     <!-- 3D iPhone: right of the hero copy -->
     <div class="phone-stage">
       <div class="phone-glow"></div>
@@ -1254,6 +1361,14 @@ window.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
     </div>
+    </template>
+
+    <!-- Glass mascot: right of the hero copy. landing/hero-glass.js draws into it. -->
+    <div class="gl-col">
+      <div class="gl-stage" id="glStage" role="img" aria-label="Korah mascot">
+        <div class="gl-float"></div>
+      </div>
+    </div>
 
   </div>
 
@@ -1274,6 +1389,8 @@ window.addEventListener('DOMContentLoaded', function () {
     <span class="material-icons-round" aria-hidden="true">keyboard_arrow_down</span>
   </a>
 </section>
+
+<script defer src="landing/hero-glass.js"></script>
 
 <script>
   /* ── Scroll cue: its own tween rather than the anchor's native smooth jump,
@@ -1432,38 +1549,6 @@ window.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 
-<!-- ═══ MISSION AND NUMBERS ═══ -->
-<section id="mission" class="ln-section">
-  <div class="ln-wrap reveal">
-
-    <div class="ln-eyebrow">
-      <span>Our mission</span>
-    </div>
-
-    <div class="ln-feature-head">
-      <h2 class="ln-h2">Quality test prep should be free</h2>
-      <p class="ln-lead">
-        Our goal at Korah AI is to bridge the gap between quality test prep and the underserved communities that raised us.
-      </p>
-    </div>
-
-    <div class="ln-stats">
-      <div class="ln-card ln-stat">
-        <b>100k+</b>
-        <span>Students reached across our social media, where we break down real SAT and AP problems.</span>
-      </div>
-      <div class="ln-card ln-stat">
-        <b>400+</b>
-        <span>Students studying in the app from across the United States and around the world.</span>
-      </div>
-      <div class="ln-card ln-stat">
-        <b>Our team</b>
-        <span>About a dozen developers, tutors, and content creators building Korah from all around the country.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══ HOW IT WORKS ═══ (temporarily hidden)
 <section class="ln-section">
   <div class="ln-wrap reveal">
@@ -1577,7 +1662,7 @@ window.addEventListener('DOMContentLoaded', function () {
 -->
 
 <!-- ═══ DESMOS TUTORING ═══ -->
-<section id="sat" class="ln-section ln-alt">
+<section id="sat" class="ln-section">
   <div class="ln-wrap reveal">
 
     <div class="ln-eyebrow">
@@ -1585,6 +1670,25 @@ window.addEventListener('DOMContentLoaded', function () {
       <span>Desmos tutor</span>
     </div>
 
+    <div class="ln-split">
+      <div class="ln-split-demo">
+        <video class="ln-card-video" autoplay muted loop playsinline preload="auto">
+          <source src="videos/desmos-chat-v2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h2 class="ln-h2">Boost your math score</h2>
+        <p class="ln-lead" style="margin-top:1rem;">Desmos solves many SAT math problems faster than working them by hand. Korah teaches the method, for free.</p>
+        <ul class="ln-tut-list">
+          <li>Korah updates the graph for you</li>
+          <li>Learn every kind of regression</li>
+          <li>The calculator shortcuts top scorers use</li>
+          <li>Every step explained in plain English</li>
+        </ul>
+        <a href="sat/math-chat.html" class="ln-btn ln-btn-primary">Open Desmos chat</a>
+      </div>
+    </div>
+    <!-- Replaced by the .ln-split below (desmos).
     <div class="ln-feature-head">
       <h2 class="ln-h2">Boost your math score</h2>
       <p class="ln-lead">
@@ -1593,7 +1697,7 @@ window.addEventListener('DOMContentLoaded', function () {
       <a href="sat/math-chat.html" class="ln-btn ln-btn-primary">Open Desmos chat</a>
     </div>
 
-    <!-- Replaced by the .kd-desmos bento below, the same demo math-chat.html's
+    <!~~ Replaced by the .kd-desmos bento below, the same demo math-chat.html's
          intro runs. The old block was a screenshot in a fake browser window.
     <div class="feature-section reveal w-full">
       <div class="mock-side">
@@ -1621,12 +1725,12 @@ window.addEventListener('DOMContentLoaded', function () {
         </a>
       </div>
     </div>
-    -->
+    ~~>
 
     <div class="ln-bento">
 
       <div class="ln-card">
-        <!-- Replaced by the desmos-chat screen recording below.
+        <!~~ Replaced by the desmos-chat screen recording below.
         <div class="kdemo kd-desmos" aria-hidden="true">
           <div class="kd-desmos-side kd-paper">
             <div class="kd-rail">
@@ -1672,12 +1776,12 @@ window.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
         </div>
-        -->
-        <!-- Replaced by the desmos-chat-v2 recording below.
+        ~~>
+        <!~~ Replaced by the desmos-chat-v2 recording below.
         <video class="ln-card-video" autoplay muted loop playsinline preload="auto">
           <source src="videos/desmos-chat.mp4" type="video/mp4">
         </video>
-        -->
+        ~~>
         <video class="ln-card-video" autoplay muted loop playsinline preload="auto">
           <source src="videos/desmos-chat-v2.mp4" type="video/mp4">
         </video>
@@ -1736,11 +1840,12 @@ window.addEventListener('DOMContentLoaded', function () {
 
       </div>
     </div>
+    -->
   </div>
 </section>
 
 <!-- ═══ QUESTION BANK ═══ -->
-<section id="chat" class="ln-section">
+<section id="chat" class="ln-section ln-alt">
   <div class="ln-wrap reveal">
 
     <div class="ln-eyebrow">
@@ -1748,6 +1853,25 @@ window.addEventListener('DOMContentLoaded', function () {
       <span>Question bank</span>
     </div>
 
+    <div class="ln-split rev">
+      <div class="ln-split-demo">
+        <video class="ln-card-video" autoplay muted loop playsinline preload="auto">
+          <source src="videos/question-bank.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h2 class="ln-h2">3,500+ SAT questions, all tracked</h2>
+        <p class="ln-lead" style="margin-top:1rem;">Free practice in Math and Reading &amp; Writing, built to feel like test day.</p>
+        <ul class="ln-tut-list">
+          <li>Filter by domain, skill and difficulty</li>
+          <li>Free practice, question rush, tailored practice and mistake review</li>
+          <li>Accuracy, timing and weak spots tracked for you</li>
+          <li>Check your progress on the home page</li>
+        </ul>
+        <a href="sat/index.html" class="ln-btn ln-btn-primary">Open the question bank</a>
+      </div>
+    </div>
+    <!-- Replaced by the .ln-split below (question bank).
     <div class="ln-feature-head">
       <h2 class="ln-h2">3,500 problem questionbank, all tracked</h2>
       <p class="ln-lead">
@@ -1757,7 +1881,7 @@ window.addEventListener('DOMContentLoaded', function () {
       <a href="sat/index.html" class="ln-btn ln-btn-primary">Open the question bank</a>
     </div>
 
-    <!-- Replaced by the .kd-qb bento below.
+    <!~~ Replaced by the .kd-qb bento below.
     <div class="feature-section relative z-10 reveal w-full">
       <div class="mock-side">
         <div class="mock-browser">
@@ -1784,12 +1908,12 @@ window.addEventListener('DOMContentLoaded', function () {
         </a>
       </div>
     </div>
-    -->
+    ~~>
 
     <div class="ln-bento">
 
       <div class="ln-card">
-        <!-- Replaced by videos/question-bank.mp4
+        <!~~ Replaced by videos/question-bank.mp4
         <div class="kdemo kd-qb" aria-hidden="true">
           <div class="kd-qb-top">
             <span class="kd-timer">03:25</span>
@@ -1821,7 +1945,7 @@ window.addEventListener('DOMContentLoaded', function () {
             <span class="kd-qb-check">Check Answer</span>
           </div>
         </div>
-        -->
+        ~~>
         <video class="ln-card-video" autoplay muted loop playsinline preload="auto">
           <source src="videos/question-bank.mp4" type="video/mp4">
         </video>
@@ -1875,11 +1999,12 @@ window.addEventListener('DOMContentLoaded', function () {
 
       </div>
     </div>
+    -->
   </div>
 </section>
 
 <!-- ═══ COLLEGE ESSAY EDITOR ═══ -->
-<section id="essays" class="ln-section ln-alt">
+<section id="essays" class="ln-section">
   <span id="progress" aria-hidden="true" style="position:absolute;"></span>
   <div class="ln-wrap reveal">
 
@@ -1888,6 +2013,68 @@ window.addEventListener('DOMContentLoaded', function () {
       <span>Essay editor</span>
     </div>
 
+    <div class="ln-split">
+      <div class="ln-split-demo">
+        <div class="ln-card">
+        <div class="kdemo lnd-essay" aria-hidden="true">
+          <div class="lnd-main">
+            <div class="lnd-head">
+              <span class="lnd-title">Untitled Essay</span>
+              <span class="lnd-btn">Change prompt</span>
+            </div>
+            <div class="lnd-prompt">
+              <b>Common App Prompt 3</b>
+              <span>Reflect on a time when you questioned or challenged a belief or idea. What prompted your thinking? What was the outcome?</span>
+            </div>
+            <div class="lnd-doc kd-paper">
+              <p class="lnd-text">
+                <span class="lnd-mark is-w">The first time I rebuilt the carburetor I did it wrong, and the
+                second time too.</span> <span class="lnd-mark is-d">Gasoline pooled
+                under the bench and the garage smelled like a gas station for a week.</span>
+                My dad kept saying a machine is only a set of
+                decisions someone made before you. <span class="lnd-mark is-r">I learned a lot
+                about persistence that summer.</span>
+              </p>
+              <p class="lnd-text">
+                <span class="lnd-mark is-v">By the fourth attempt, my hands knew the order of the
+                parts before my head did.</span> I started to wonder what else I had
+                been taking on faith, and whether the things I called talent were
+                really just repetition I had not counted yet.
+              </p>
+            </div>
+            <div class="lnd-words">507 words</div>
+          </div>
+          <div class="lnd-side">
+            <p class="lnd-h">Scores</p>
+            <div class="lnd-avg"><b>6.7</b>Average</div>
+            <div class="lnd-score">Writing<span class="lnd-bar"><i style="--v:70%;--c:#8b5cf6"></i></span>7</div>
+            <div class="lnd-score">Detail<span class="lnd-bar"><i style="--v:60%;--c:#3b82f6"></i></span>6</div>
+            <div class="lnd-score">Voice<span class="lnd-bar"><i style="--v:80%;--c:#e879f9"></i></span>8</div>
+            <div class="lnd-score">Reflection<span class="lnd-bar"><i style="--v:80%;--c:#f59e0b"></i></span>8</div>
+            <div class="lnd-score">Curiosity<span class="lnd-bar"><i style="--v:50%;--c:#22c55e"></i></span>5</div>
+            <div class="lnd-score">Contribution<span class="lnd-bar"><i style="--v:60%;--c:#ef4444"></i></span>6</div>
+            <div class="lnd-recs">
+              <p class="lnd-h">Recommendations</p>
+              <div class="lnd-rec" style="--c:#8b5cf6"><b>Writing</b><em>"The first time I rebuilt the carburetor I did it wrong, and the second time too."</em>Consider varying sentence length to improve flow.</div>
+              <div class="lnd-rec" style="--c:#f59e0b"><b>Reflection</b><em>"I learned a lot about persistence that summer."</em>Show the lesson instead of naming it.</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="ln-h2">Write a stronger personal statement</h2>
+        <p class="ln-lead" style="margin-top:1rem;">Draft in the editor and get feedback on the exact passages that need work.</p>
+        <ul class="ln-tut-list">
+          <li>Comments pinned to the passage they are about</li>
+          <li>Scores for voice, reflection, detail and more</li>
+          <li>Resolve or reject feedback as you revise</li>
+          <li>Theme analysis of your essay</li>
+        </ul>
+        <a href="college-prep/index.html" class="ln-btn ln-btn-primary">Open the essay editor</a>
+      </div>
+    </div>
+    <!-- Replaced by the .ln-split below (essay).
     <div class="ln-feature-head">
       <h2 class="ln-h2">Write a stronger personal statement</h2>
       <p class="ln-lead">
@@ -1898,7 +2085,7 @@ window.addEventListener('DOMContentLoaded', function () {
       <a href="college-prep/index.html" class="ln-btn ln-btn-primary">Open the essay editor</a>
     </div>
 
-    <!-- Replaced by the .lnd-essay demo bento below.
+    <!~~ Replaced by the .lnd-essay demo bento below.
     <div class="feature-section reverse reveal w-full">
       <div class="mock-side">
         <div class="mock-browser">
@@ -1925,7 +2112,7 @@ window.addEventListener('DOMContentLoaded', function () {
         </a>
       </div>
     </div>
-    -->
+    ~~>
 
     <div class="ln-bento">
 
@@ -2006,11 +2193,12 @@ window.addEventListener('DOMContentLoaded', function () {
 
       </div>
     </div>
+    -->
   </div>
 </section>
 
 <!-- ═══ FREE ONLINE TUTORING ═══ -->
-<section id="tutoring" class="ln-section">
+<section id="tutoring" class="ln-section ln-alt">
   <div class="ln-wrap reveal">
 
     <div class="ln-eyebrow">
@@ -2030,33 +2218,8 @@ window.addEventListener('DOMContentLoaded', function () {
     </div>
     -->
 
-    <div class="ln-tut">
-      <div>
-        <h2 class="ln-h2">One-on-one, with someone who scored 1500+</h2>
-        <p class="ln-lead" style="margin-top:1rem;">
-          Private tutoring is expensive and out of reach for many families. Our
-          student tutors work with students who want to improve and can't afford
-          help. Weekly sessions, a plan built around your weak spots, and no
-          payment at any point.
-        </p>
-        <ul class="ln-tut-list">
-          <li>
-            <!-- <img src="logo-images/newlogo11.png" class="ln-mascot" alt=""> -->
-            <span><b>Taught by 1500+ scorers</b><span class="t">We'll match you with a student tutor who got a 750+ on the section you're struggling with.</span></span>
-          </li>
-          <li>
-            <!-- <img src="logo-images/newlogo3.png" class="ln-mascot" alt=""> -->
-            <span><b>Weekly sessions</b><span class="t">Get one-on-one advice and practice once a week, getting the support you need to succeed </span></span>
-          </li>
-          <li>
-            <!-- <img src="logo-images/newlogo2.png" class="ln-mascot" alt=""> -->
-            <span><b>100% free</b><span class="t">There's no payment at any point. We ask a few questions about your goals and situation to match you with a tutor.</span></span>
-          </li>
-        </ul>
-        <a href="https://forms.gle/uaKH3mMsM48a1oVm9" target="_blank" rel="noopener" class="ln-btn ln-btn-primary">Book a session</a>
-      </div>
-
-      <div>
+    <div class="ln-split rev">
+      <div class="ln-split-demo">
         <div class="ln-tut-phone">
           <div class="ln-tut-screen">
             <!-- Replaced by the parabola-b video below.
@@ -2072,7 +2235,63 @@ window.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="ln-tut-cap">A Korah tutor walking through a hard SAT problem.</p>
       </div>
+      <div>
+        <h2 class="ln-h2">One-on-one, with someone who scored 1500+</h2>
+        <p class="ln-lead" style="margin-top:1rem;">Private tutoring is expensive. Our student tutors work with students who want to improve and can't afford help.</p>
+        <ul class="ln-tut-list">
+          <li>Tutors who scored 750+ on your weak section</li>
+          <li>Weekly one-on-one sessions</li>
+          <li>A plan built around your weak spots</li>
+          <li>100% free, no payment at any point</li>
+        </ul>
+        <a href="https://forms.gle/uaKH3mMsM48a1oVm9" target="_blank" rel="noopener" class="ln-btn ln-btn-primary">Book a session</a>
+      </div>
     </div>
+    <!-- Replaced by the .ln-split above (tutoring).
+    <div class="ln-tut">
+      <div>
+        <h2 class="ln-h2">One-on-one, with someone who scored 1500+</h2>
+        <p class="ln-lead" style="margin-top:1rem;">
+          Private tutoring is expensive and out of reach for many families. Our
+          student tutors work with students who want to improve and can't afford
+          help. Weekly sessions, a plan built around your weak spots, and no
+          payment at any point.
+        </p>
+        <ul class="ln-tut-list">
+          <li>
+            <!~~ <img src="logo-images/newlogo11.png" class="ln-mascot" alt=""> ~~>
+            <span><b>Taught by 1500+ scorers</b><span class="t">We'll match you with a student tutor who got a 750+ on the section you're struggling with.</span></span>
+          </li>
+          <li>
+            <!~~ <img src="logo-images/newlogo3.png" class="ln-mascot" alt=""> ~~>
+            <span><b>Weekly sessions</b><span class="t">Get one-on-one advice and practice once a week, getting the support you need to succeed </span></span>
+          </li>
+          <li>
+            <!~~ <img src="logo-images/newlogo2.png" class="ln-mascot" alt=""> ~~>
+            <span><b>100% free</b><span class="t">There's no payment at any point. We ask a few questions about your goals and situation to match you with a tutor.</span></span>
+          </li>
+        </ul>
+        <a href="https://forms.gle/uaKH3mMsM48a1oVm9" target="_blank" rel="noopener" class="ln-btn ln-btn-primary">Book a session</a>
+      </div>
+
+      <div>
+        <div class="ln-tut-phone">
+          <div class="ln-tut-screen">
+            <!~~ Replaced by the parabola-b video below.
+            <video controls playsinline preload="metadata" poster="logo-images/tutor-video-poster.jpg">
+              <source src="videos/tutor-hard-sat-problem.mp4" type="video/mp4">
+            </video>
+            <p class="ln-tut-ph">Tutor video goes here</p>
+            ~~>
+            <video autoplay muted loop playsinline preload="auto">
+              <source src="videos/parabola-b.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <p class="ln-tut-cap">A Korah tutor walking through a hard SAT problem.</p>
+      </div>
+    </div>
+    -->
 
     <!-- Replaced by the .ln-facts row below.
     <div class="feature-section reverse reveal w-full">
@@ -2126,7 +2345,7 @@ window.addEventListener('DOMContentLoaded', function () {
 </section>
 
 <!-- ═══ AP EXAM PREP ═══ -->
-<section id="ap" class="ln-section ln-alt">
+<section id="ap" class="ln-section">
   <div class="ln-wrap reveal">
 
     <div class="ln-eyebrow">
@@ -2134,6 +2353,25 @@ window.addEventListener('DOMContentLoaded', function () {
       <span>AP exam prep</span>
     </div>
 
+    <div class="ln-split">
+      <div class="ln-split-demo">
+        <video class="ln-card-video" autoplay muted loop playsinline preload="auto">
+          <source src="videos/ap-question-bank.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h2 class="ln-h2">Free response questions, automatically graded</h2>
+        <p class="ln-lead" style="margin-top:1rem;">Practice AP exams the way they are scored, with feedback on every answer.</p>
+        <ul class="ln-tut-list">
+          <li>Timed FRQs, answered by hand or typed</li>
+          <li>Point-by-point feedback against the rubric</li>
+          <li>Question bank by unit, with full explanations</li>
+          <li>Full multiple choice mock exams</li>
+        </ul>
+        <a href="ap/index.html" class="ln-btn ln-btn-primary">Open AP practice</a>
+      </div>
+    </div>
+    <!-- Replaced by the .ln-split below (AP).
     <div class="ln-feature-head">
       <h2 class="ln-h2">Free response questions, automatically graded</h2>
       <p class="ln-lead">
@@ -2184,6 +2422,7 @@ window.addEventListener('DOMContentLoaded', function () {
       </div>
 
     </div>
+    -->
   </div>
 </section>
 
@@ -2234,6 +2473,38 @@ window.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 -->
+
+<!-- ═══ MISSION AND NUMBERS ═══ -->
+<section id="mission" class="ln-section ln-alt">
+  <div class="ln-wrap reveal">
+
+    <div class="ln-eyebrow">
+      <span>Our mission</span>
+    </div>
+
+    <div class="ln-feature-head">
+      <h2 class="ln-h2">Quality test prep should be free</h2>
+      <p class="ln-lead">
+        Our goal at Korah AI is to bridge the gap between quality test prep and the underserved communities that raised us.
+      </p>
+    </div>
+
+    <div class="ln-stats">
+      <div class="ln-card ln-stat">
+        <b>100k+</b>
+        <span>Students reached across our social media, where we break down real SAT and AP problems.</span>
+      </div>
+      <div class="ln-card ln-stat">
+        <b>400+</b>
+        <span>Students studying in the app from across the United States and around the world.</span>
+      </div>
+      <div class="ln-card ln-stat">
+        <b>Our team</b>
+        <span>About a dozen developers, tutors, and content creators building Korah from all around the country.</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ═══ FINAL CTA ═══ -->
 <section class="ln-section">
