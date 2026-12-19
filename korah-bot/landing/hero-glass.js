@@ -226,6 +226,17 @@ uniform vec2 uTiltA;      // the tile's rotation about x and y, radians (the sid
 uniform vec2 uLift;       // the tile's float offset from the centre, plate units
 uniform float uDots;      // strength of the dot grid behind the glass (0 = none)
 
+uniform vec3 uTint;       // colour of the glass itself
+uniform float uTintAmt;   // 0 = clear glass
+
+uniform float uWaveOn;    // 1 while the hero's line waves are running behind this canvas
+uniform float uWaveTime;  // the wave shader's own uniforms, read off it every frame
+uniform vec3 uWaveScale;  // xScale, yScale, distortion
+uniform vec2 uWaveRes;    // the wave canvas's resolution uniform (CSS px, as it passes it)
+uniform float uWaveK;     // this canvas's device px → the wave canvas's device px
+uniform vec2 uWaveB;
+uniform float uWaveH;     // the wave canvas's height, its device px
+
 float px;
 vec2 gSlant;              // how far a sight line drifts per unit of depth, in the tilted tile's frame
 
@@ -264,6 +275,29 @@ vec3 backdrop(vec2 q, vec3 base) {
   float fade = 1.0 - smoothstep(0.4 * edge, 0.97 * edge, length(q));
   vec3 ink = mix(vec3(1.0), vec3(0.0), uLightScene);
   return mix(base, ink, dotA * fade * uDots * mix(0.22, 0.14, uLightScene));
+}
+
+// The hero's line waves, recomputed at screen point q from the page's own wave shader so the glass
+// can bend them, with that canvas's top and bottom fade. Premultiplied, as the page composites them.
+vec4 waveAt(vec2 q) {
+  vec2 fc = uWaveK * (uCenter + q / px) + uWaveB;
+  vec2 p = (fc * 2.0 - uWaveRes) / min(uWaveRes.x, uWaveRes.y);
+  float d = length(p) * uWaveScale.z;
+  float r = 0.05 / abs(p.y + sin((p.x * (1.0 + d) + uWaveTime) * uWaveScale.x) * uWaveScale.y);
+  float g = 0.05 / abs(p.y + sin((p.x + uWaveTime) * uWaveScale.x) * uWaveScale.y);
+  float b = 0.05 / abs(p.y + sin((p.x * (1.0 - d) + uWaveTime) * uWaveScale.x) * uWaveScale.y);
+  float a = clamp(max(max(r, g), b) * 1.8, 0.0, 1.0);
+  float t = 1.0 - fc.y / uWaveH;
+  float m = clamp(t / 0.14, 0.0, 1.0) * clamp((1.0 - t) / 0.14, 0.0, 1.0);
+  return vec4(min(vec3(r, g, b), vec3(1.0)), a) * m;
+}
+
+// What the glass looks through at q: the dot grid and, when they run, the waves over it.
+vec3 behindGlass(vec2 q, vec3 base) {
+  vec3 c = backdrop(q, base);
+  if (uWaveOn < 0.5) return c;
+  vec4 w = waveAt(q);
+  return w.rgb + (1.0 - w.a) * c;
 }
 
 vec2 rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
@@ -417,7 +451,7 @@ void main() {
       sp += gSlant * uSlab * 0.6 * (1.0 + 0.08 * c) * uOptics;
       vec4 l = logoAt(sp, rblur + 0.12 * streak + uFaceDisp * 0.5 * max(c, 0.0) * faceOnly, foot);
       vec3 w = spectrum(lam);
-      acc += mix(backdrop(ps + sp - p, back), l.rgb, l.a) * w;
+      acc += mix(behindGlass(ps + sp - p, back), l.rgb, l.a) * w;
       wsum += w;
     }
     vec3 trans = acc / wsum;
@@ -430,6 +464,7 @@ void main() {
     float glassAmt = pow(1.0 - uDissolve, 1.5);
     float lit = uSpec * glassAmt;
     vec3 rimCol = mix(vec3(0.80, 0.87, 0.97), vec3(1.0), uLightGlass);
+    rimCol = mix(rimCol, uTint, 0.5 * uTintAmt); // the rim light catches the tint too
 
     float sc = uPlateScale;
     float tLum = dot(trans, vec3(0.2126, 0.7152, 0.0722));
@@ -456,6 +491,16 @@ void main() {
     vec3 darkGlass = trans * (1.0 - 0.25 * fres) + (rim + vec3(spc)) * lit;
     darkGlass = mix(darkGlass, rimCol, uDrop * 0.4 * uSpec * (1.0 - smoothstep(0.0, 0.1 * uPlateScale, s)));
     vec3 glass = mix(darkGlass, lightGlass, uLightGlass);
+
+    // Tinted glass, stronger where the glass is thick at the rim. It recolours rather than darkens:
+    // on a dark page what passes through keeps its brightness but takes the tint's hue and the body
+    // gives off a little coloured light; on a light page it is filtered through a pale tint.
+    float tintK = uTintAmt * glassAmt * (0.65 + 0.35 * (1.0 - x));
+    vec3 Y = vec3(0.2126, 0.7152, 0.0722);
+    vec3 hued = uTint * (dot(glass, Y) / max(dot(uTint, Y), 1e-3));
+    vec3 darkTint = mix(glass, hued, 0.5 * tintK) + uTint * 0.14 * tintK;
+    vec3 lightTint = glass * mix(vec3(1.0), uTint, 0.45 * tintK);
+    glass = clamp(mix(darkTint, lightTint, uLightGlass), 0.0, 1.0);
 
     float sweepD = dot(p / uPlateScale, normalize(vec2(0.8, 0.6))) - uSweep;
     float sheen = uSheen * glassAmt * exp(-sweepD * sweepD / 0.03) * (0.55 + 0.45 * (1.0 - x));
@@ -552,6 +597,10 @@ function createRenderer(canvas) {
     gl.uniform2fv(U.uLogoOff, fr.uLogoOff);
     gl.uniform2fv(U.uTiltA, fr.uTiltA);
     gl.uniform2fv(U.uLift, fr.uLift);
+    gl.uniform3fv(U.uWaveScale, fr.uWaveScale);
+    gl.uniform3fv(U.uTint, fr.uTint);
+    gl.uniform2fv(U.uWaveRes, fr.uWaveRes);
+    gl.uniform2fv(U.uWaveB, fr.uWaveB);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -684,6 +733,15 @@ function frameAt(T, P) {
     uLift: [0, 0],
     // The dots belong to the glass: they come and go with it, out while the mascot stands bare.
     uDots: (P.dots || 0) * smooth(0, 1, plateAlpha),
+    uTint: hexToRgb(P.tint || "#ffffff"),
+    uTintAmt: P.tint ? 1 : 0,
+    uWaveOn: 0,
+    uWaveTime: 0,
+    uWaveScale: [1, 0.5, 0.05],
+    uWaveRes: [1, 1],
+    uWaveK: 1,
+    uWaveB: [0, 0],
+    uWaveH: 1,
   };
 }
 
@@ -706,7 +764,9 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 function currentSettings() {
   const bg = getComputedStyle(root).getPropertyValue("--ln-bg").trim() || "#000";
   const base = luminance(hexToRgb(bg)) > 0.5 ? LIGHT : DARK;
-  return { ...base, ...OWN, background: bg };
+  // Tint the glass with the same violet as "Dream Score" in the headline.
+  const tint = getComputedStyle(root).getPropertyValue("--ln-rot-3").trim();
+  return { ...base, ...OWN, background: bg, tint };
 }
 let P = currentSettings();
 
@@ -813,6 +873,22 @@ function draw() {
     fr.uLightAng += 1.2 * ay - 0.6 * ax;
     fr.uSweep = mix(fr.uSweep, -0.3 + 2.2 * ay - 1.2 * ax, k);
     fr.uShadow = mix(fr.uShadow, 0.8 * P.shadow, k);
+  }
+  // The page's wave shader, if it is running: map this canvas's pixels onto its canvas so the
+  // waves drawn inside the glass line up with the real ones around it.
+  const wave = window.__heroWave;
+  if (wave) {
+    const r = canvas.getBoundingClientRect();
+    const wr = wave.canvas.getBoundingClientRect();
+    const wd = window.devicePixelRatio || 1; // the wave renderer's own pixel ratio
+    const u = wave.uniforms;
+    fr.uWaveOn = 1;
+    fr.uWaveTime = u.time.value;
+    fr.uWaveScale = [u.xScale.value, u.yScale.value, u.distortion.value];
+    fr.uWaveRes = u.resolution.value;
+    fr.uWaveK = (wd * r.width) / w;
+    fr.uWaveB = [wd * (r.left - wr.left), wd * (wr.bottom - r.bottom)];
+    fr.uWaveH = wd * wr.height;
   }
   renderer.render(fr, w, h, tile * dpr);
 }

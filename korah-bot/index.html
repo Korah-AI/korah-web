@@ -643,18 +643,18 @@
   /* "Achieve your" refracts in letter by letter, the way the glass let go of
      the mascot. "Dream" and "Score" then each land on a double beat. */
   .gl-revealed .gl-ch {
-    animation: gl-refract 1.2s cubic-bezier(.22,1,.36,1) both;
-    animation-delay: calc(0.25s + var(--i) * 38ms);
+    animation: gl-refract 1.6s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: calc(1s + var(--i) * 70ms);
   }
   .gl-revealed .gl-pulse {
-    animation: gl-pulse 1.25s cubic-bezier(.3,.7,.3,1) both;
-    animation-delay: calc(0.85s + var(--d) * 0.42s);
+    animation: gl-pulse 1.5s cubic-bezier(.3,.7,.3,1) both;
+    animation-delay: calc(2.2s + var(--d) * 0.6s);
   }
-  .gl-revealed .ln-hero-copy .ln-lead    { animation: gl-fade .8s ease 1.75s both; }
-  .gl-revealed .ln-hero-copy .ln-actions { animation: gl-fade .8s ease 1.9s both; }
-  .gl-revealed .ln-hero-stats            { animation: gl-fade .8s ease 2.05s both; }
+  .gl-revealed .ln-hero-copy .ln-lead    { animation: gl-fade .8s ease 3.5s both; }
+  .gl-revealed .ln-hero-copy .ln-actions { animation: gl-fade .8s ease 3.7s both; }
+  .gl-revealed .ln-hero-stats            { animation: gl-fade .8s ease 3.9s both; }
   .gl-intro .ln-scroll-cue { opacity: 0; pointer-events: none; }
-  .gl-revealed .ln-scroll-cue { pointer-events: auto; animation: gl-fade .8s ease 2.9s both; }
+  .gl-revealed .ln-scroll-cue { pointer-events: auto; animation: gl-fade .8s ease 4.9s both; }
 
   @keyframes gl-refract {
     0% {
@@ -1137,10 +1137,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
 <!-- ═══ HERO ═══ -->
 <section id="home" class="ln-hero">
-  <!-- Replaced by the glass mascot on the right. The wave shader ran behind
-       the hero copy; its script below now finds no canvas and returns.
   <canvas id="design-shader-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 86%,transparent 100%);"></canvas>
-  -->
 
   <!-- Replaced by the shader above. This was login.html's dot-matrix grid.
   <canvas id="heroDots" class="ln-hero-dots" aria-hidden="true"></canvas>
@@ -1508,6 +1505,9 @@ window.addEventListener('DOMContentLoaded', function () {
     });
 
     scene.add(new THREE.Mesh(geo, mat));
+
+    // landing/hero-glass.js redraws these waves inside the glass so it can bend them.
+    window.__heroWave = { canvas: canvas, uniforms: uniforms };
 
     function loop() {
       uniforms.time.value += 0.01;
