@@ -15,9 +15,10 @@ This is a new feature, so there is no bug or root cause. It needs to:
 
 1. **Audit sources.** A spreadsheet of at least 15 sources. For each: URL, format (PDF, HTML, JSON, interactive), sections covered (English, Math, Reading, Science), rough question count, terms of use copied from the site with a link to that page, and how scrapable it is (static HTML, needs JS, scanned PDF, text PDF). Each source is marked `ok to use`, `needs review`, or `no`. The starting sources are the official ACT free forms, Erross/ACT-Exam-Practice, and Samkarya/online-exam-questions.
 2. **Scrape.** One Python script per source, using the tool that fits its format: requests with BeautifulSoup for static HTML, pdfplumber for text PDFs, Playwright for pages that need JavaScript, and OCR for scanned PDFs. Shared helper code lives in one base file (`base.py`).
-3. **Store.** Every question follows one schema: `id`, `section`, `category`, `topic`, `difficulty`, `set_id` (links to a `passages` entry, so a shared passage is stored once), `stem`, `options`, `correct` (stored as the answer text so options can be shuffled), `explanation`, `source` (name and URL), `license_status`, and `image` paths for figures and tables.
-4. **Reword.** Every question is reworded before it is saved to `data/`.
-5. **Validate.** `validate.py` checks that every JSON file is valid and matches the schema.
+3. **Store.** Every question follows one schema: `id`, `section`, `category`, `topic`, `difficulty`, `modeling` (Math only), `set_id` (links to a `passages` entry, so a shared passage is stored once), `stem`, `options`, `correct` (stored as the answer text so options can be shuffled), `explanation`, `source` (name and URL), `license_status`, and `image` paths for figures and tables.
+4. **Remove duplicates.** When the same question appears in more than one source, one copy is kept.
+5. **Reword.** Every question is reworded before it is saved to `data/`.
+6. **Validate.** `validate.py` checks that every JSON file is valid and matches the schema.
 
 Location: a new `korah-bot/act/` directory inside `korah-web`. Final data goes to `korah-bot/act/data/<section>/*.json`. Downloaded originals go in a gitignored `raw/` folder, since the repo is public and the originals are copyrighted.
 
@@ -41,13 +42,5 @@ New files and folders only. Nothing existing is modified.
 - At least 100 validated, reworded questions cover all 4 sections.
 - No unreworded copyrighted text and no raw downloaded files are committed.
 - Only questions from sources marked `yes` are saved and published. Sources marked `no` or `undecided` are not published.
+- Duplicate questions across sources are removed, keeping one copy.
 - A short write-up covers what was hard: scanned PDFs, tables, images, and passages.
-
-## 5. Open questions
-
-These are questions I need answers to before moving forward. Please reply to each.
-
-- **Rewording standard:** What counts as "unrecognizable"? Proposed approach: change the subject, verbs, situation, and numbers while keeping the question type, skill tested, and difficulty. How close is too close?
-- **Rewording at scale:** An agent rewords the questions, and the volume is too large to read every one closely. How should reworded questions be verified (for example, spot checks or cross-referencing against the originals)?
-- **Category definition:** Is `category` a broad grouping between `section` and `topic` (for example, section: math, category: geometry, topic: trigonometry)? Which categories and topics should each section use, and is there an official ACT breakdown to follow?
-- **Figures, tables, and scanned PDFs:** Are figures and tables from scanned PDFs allowed to be kept as part of the questions?

@@ -10,9 +10,10 @@ Build a pipeline that collects ACT practice questions from approved online sourc
 1. **Audit** sources and record their use rules.
 2. **Download** originals from approved sources to `raw/` (gitignored).
 3. **Extract** questions with one scraper per source.
-4. **Reword** each question.
-5. **Save** to `data/<section>/*.json`.
-6. **Validate** every file with `validate.py`.
+4. **Remove duplicates.** When the same question appears in more than one source, one copy is kept.
+5. **Reword** each question.
+6. **Save** to `data/<section>/*.json`.
+7. **Validate** every file with `validate.py`.
 
 Only reworded questions are committed. Raw downloads and unreworded text are never committed.
 
@@ -63,7 +64,7 @@ korah-bot/act/
 
 **Starting sources:**
 - Official ACT free forms: https://www.act.org/freetestprep (terms: https://www.act.org/content/act/en/terms-of-use.html)
-- https://github.com/Erross/ACT-Exam-Practice (no license listed)
+- https://github.com/Erross/ACT-Exam-Practice (MIT license declared in `package.json`)
 - https://github.com/Samkarya/online-exam-questions (non-commercial license; check for ACT files)
 
 **Candidate sources to audit (format and sections are as listed on each site and are verified during the audit):**
@@ -157,11 +158,12 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | string | Unique across all files |
+| `id` | string | Unique across all files. Starts with a source prefix, for example `erross-E-L1-Q1`, so IDs cannot collide when sources are combined and each question shows where it came from |
 | `section` | string | `english`, `math`, `reading`, or `science` |
-| `category` | string | Taken from the source's own labels where available; otherwise assigned by AI cross-referencing similar questions, then reviewed by hand. Allowed values listed in `SCHEMA.md` |
-| `topic` | string | Same method as `category` |
-| `difficulty` | string | `easy`, `medium`, or `hard`. Taken from the source's own label. Where a source has none, a separate JSON file records labels assigned by AI cross-referencing similar questions, then reviewed by hand |
+| `category` | string | ACT's reporting category, using ACT's full name (for example "Production of Writing" or "Key Ideas and Details"). Allowed values listed in `SCHEMA.md` |
+| `topic` | string or null | ACT's topic name where ACT defines one for the category (for example "Algebra" or "Punctuation"); null where it does not. Allowed values listed in `SCHEMA.md` |
+| `difficulty` | string | `easy`, `medium`, or `hard`. Taken from the source's own label. Where a source has none, a separate JSON file records labels assigned using ACT's published College and Career Readiness Standards as the rubric, then reviewed by hand |
+| `modeling` | boolean | Math only. `true` if the question is a Modeling question in ACT's breakdown, `false` if not. Omitted for the other sections |
 | `set_id` | string or null | Links a question to an entry in `passages`; null for standalone questions |
 | `stem` | string | The reworded question text |
 | `options` | array of strings | Answer choices |
@@ -173,13 +175,14 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 
 `SCHEMA.md` documents every field, its type, and its allowed values. The category and topic lists are defined there before extraction begins, so the site's filters have a fixed vocabulary.
 
+**Tables:** During extraction and rewording, each table is kept as structured data (caption, columns, and rows) in a `tables` map in the staging file, keyed by `set_id`. After rewording, each table is rendered as an SVG file in `data/images/`, and the SVG path is listed in the `image` field of every question in that set. Rendering after rewording keeps the table consistent with any reworded numbers.
+
 ## 6. Part 4: Rewording
 
 - An agent rewords every question stem, option set, passage, and explanation before it is saved. The output is cross-referenced against the original.
-- Rewording changes the subject, verbs, and situation, and uses different numbers where applicable. The type of material, the skill tested, and the difficulty level stay the same.
+- Every question is reworded at least somewhat. The wording of its stem, options, passage, and explanation differs from the original.
+- Rewording can change the subject, verbs, and situation, and use different numbers where applicable. The type of material, the skill tested, and the difficulty level stay the same.
 - Rewording must not change the correct answer. For math and science, numbers and data are re-solved after rewording.
-- A reworded question is unrecognizable as the original: someone who has seen the original would see a similar kind of question, not the same question in the same situation.
-- The exact rewording standard is confirmed with Oscar before the first batch is saved.
 
 ## 7. Validation
 
@@ -187,7 +190,8 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 - Valid JSON
 - All required fields present, with correct types
 - `section` matches the folder, and matches an allowed value
-- `difficulty` is `easy`, `medium`, or `hard`; `category` and `topic` are from their allowed lists
+- `difficulty` is `easy`, `medium`, or `hard`; `category` is from its allowed list; `topic` is from its allowed list or null
+- `modeling`, where present, is `true` or `false`
 - `id` is unique across all files
 - `correct` matches exactly one entry in `options`
 - Every non-null `set_id` exists in `passages`
@@ -201,7 +205,7 @@ It exits with a failure code and prints each error, so it can be run before ever
 - Questions that share a passage or data set (stored once, linked by `set_id`)
 - Tables and figures, including those only available as images
 - Answer keys on a separate page or file from the questions
-- Duplicate questions across sources (all duplicates are kept; none are removed unless the mentor requires it)
+- Duplicate questions across sources (one copy is kept; the rest are removed)
 - Multi-column PDF layouts and page-break splits
 - Scanned PDFs where OCR output has errors
 - Questions with answer choices that are letters, numbers, or expressions
