@@ -98,8 +98,14 @@ Run from the repository root.
 ```sh
 node scripts/validate-sat-dataset.mjs november-2026
 node scripts/validate-sat-dataset.mjs november-2026 --source-dir /path/to/pdfs
+node scripts/validate-sat-dataset.mjs november-2026 --source-dir /path/to/pdfs --sources-only
 ```
 
-The second command also checks source-file hashes. The validator exits with
+The second command also checks source-file hashes. The third checks that the
+original PDFs can be read and match their recorded hashes without extracting
+content or requiring publication approval. The app reads the normalized JSON
+files in `korah-bot/api/_lib/sat-datasets/`, not the PDFs in Downloads. PDF
+verification alone does not make the collection available to the player.
+The validator exits with
 status 1 when permission, review, files or question checks are incomplete.
 Run the application tests from `korah-bot` with `node tests/run.js`.
