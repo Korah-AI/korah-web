@@ -9,11 +9,12 @@ Build a pipeline that collects ACT practice questions from approved online sourc
 
 1. **Audit** sources and record their use rules.
 2. **Download** originals from approved sources to `raw/` (gitignored).
-3. **Extract** questions with one scraper per source.
+3. **Extract** questions with one scraper per source. Extracted questions are saved to `raw/<source>/` (gitignored) until every later step is done.
 4. **Remove duplicates.** When the same question appears in more than one source, one copy is kept.
-5. **Reword** each question.
-6. **Save** to `data/<section>/*.json`.
-7. **Validate** every file with `validate.py`.
+5. **Label** each question with a difficulty (where the source has none) and, for English, an ACT topic.
+6. **Reword** each question.
+7. **Save** to `data/<section>/*.json`.
+8. **Validate** every file with `validate.py`.
 
 Only reworded questions are committed. Raw downloads and unreworded text are never committed.
 
@@ -110,11 +111,11 @@ korah-bot/act/
 **Shared code in `base.py`:**
 - Question ID generation
 - Schema field construction with defaults
-- Writing JSON to the correct `data/<section>/` file
+- Writing JSON to the correct section file
 - Saving image files and returning their paths
 - Logging and error handling
 
-Each scraper imports from `base.py` and contains only the extraction logic for its source. `base.py` is written first and tested against one source. Remaining scrapers are adapted from it for each source's format.
+Each scraper imports from `base.py` and contains only the extraction logic for its source. `base.py` is tested against the Erross scraper, and remaining scrapers are adapted from it for each source's format.
 
 **Tool selection by format:**
 
@@ -141,7 +142,7 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 
 ## 5. Part 3: Schema and Storage
 
-**File format:** Each JSON file contains one object with two keys: `passages` and `questions`. `questions` is an array of question objects. `passages` maps each `set_id` to its passage text, so a passage shared by several questions is stored once. This is a deliberate design choice: each passage appears a single time, and questions reference it by `set_id`, which avoids duplicated text and keeps files smaller.
+**File format:** Each JSON file in `data/` contains one object with three keys: `passages`, `set_info` and `questions`. Staging files in `raw/<source>/` also carry a fourth key, `tables`, described under Tables below. `questions` is an array of question objects. `set_info` maps each `set_id` to the details a source gives about that set (for example `title`, `genre`, `length`, `format`, `domain`, `writing_type`, and `engineering_design`), so the details are kept even where the site does not use them. A key is left out when the source has no value for it. `passages` maps each `set_id` to its passage text, so a passage shared by several questions is stored once. This is a deliberate design choice: each passage appears a single time, and questions reference it by `set_id`, which avoids duplicated text and keeps files smaller.
 
 ```json
 {
@@ -162,16 +163,18 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 | `section` | string | `english`, `math`, `reading`, or `science` |
 | `category` | string | ACT's reporting category, using ACT's full name (for example "Production of Writing" or "Key Ideas and Details"). Allowed values listed in `SCHEMA.md` |
 | `topic` | string or null | ACT's topic name where ACT defines one for the category (for example "Algebra" or "Punctuation"); null where it does not. Allowed values listed in `SCHEMA.md` |
-| `difficulty` | string | `easy`, `medium`, or `hard`. Taken from the source's own label. Where a source has none, a separate JSON file records labels assigned using ACT's published College and Career Readiness Standards as the rubric, then reviewed by hand |
+| `difficulty` | string | `easy`, `medium`, or `hard`. Taken from the source's own label. Where a source has none, a separate JSON file records labels assigned using ACT's published College and Career Readiness Standards as the rubric, then reviewed by hand. Null in staging files until labels are added. Every question in `data/` has a value |
 | `modeling` | boolean | Math only. `true` if the question is a Modeling question in ACT's breakdown, `false` if not. Omitted for the other sections |
 | `set_id` | string or null | Links a question to an entry in `passages`; null for standalone questions |
 | `stem` | string | The reworded question text |
 | `options` | array of strings | Answer choices |
 | `correct` | string | The text of the correct option, not a letter, so options can be shuffled. Must exactly match one entry in `options` |
-| `explanation` | string | Reworded explanation |
+| `explanation` | string or null | Reworded explanation; null if the source has none |
 | `source` | object | `{ "name": …, "url": … }` |
 | `license_status` | string | `yes`, `no`, or `undecided`. Copied from the audit's `status`: `ok to use` is `yes`, `needs review` is `undecided`, and `no` is `no`. Only `yes` questions are saved to `data/` and published |
 | `image` | array of strings | Paths under `data/images/` for figures and tables; empty if none |
+| `variant_group` | string | Optional. Math only. The source's label for questions built on the same template. Omitted when the source has none |
+| `background_knowledge` | boolean | Optional. Science only. `true` if the source marks the question as needing outside knowledge. Omitted when the source has no value |
 
 `SCHEMA.md` documents every field, its type, and its allowed values. The category and topic lists are defined there before extraction begins, so the site's filters have a fixed vocabulary.
 

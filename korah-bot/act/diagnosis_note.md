@@ -17,8 +17,9 @@ This is a new feature, so there is no bug or root cause. It needs to:
 2. **Scrape.** One Python script per source, using the tool that fits its format: requests with BeautifulSoup for static HTML, pdfplumber for text PDFs, Playwright for pages that need JavaScript, and OCR for scanned PDFs. Shared helper code lives in one base file (`base.py`).
 3. **Store.** Every question follows one schema: `id`, `section`, `category`, `topic`, `difficulty`, `modeling` (Math only), `set_id` (links to a `passages` entry, so a shared passage is stored once), `stem`, `options`, `correct` (stored as the answer text so options can be shuffled), `explanation`, `source` (name and URL), `license_status`, and `image` paths for figures and tables.
 4. **Remove duplicates.** When the same question appears in more than one source, one copy is kept.
-5. **Reword.** Every question is reworded before it is saved to `data/`.
-6. **Validate.** `validate.py` checks that every JSON file is valid and matches the schema.
+5. **Label.** Each question gets a difficulty (where the source has none) and, for English, an ACT topic.
+6. **Reword.** Every question is reworded before it is saved to `data/`.
+7. **Validate.** `validate.py` checks that every JSON file is valid and matches the schema.
 
 Location: a new `korah-bot/act/` directory inside `korah-web`. Final data goes to `korah-bot/act/data/<section>/*.json`. Downloaded originals go in a gitignored `raw/` folder, since the repo is public and the originals are copyrighted.
 
