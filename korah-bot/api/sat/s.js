@@ -3,6 +3,9 @@ import {
   ALL_DOMAIN_CODES,
   fetchQuestionList,
 } from "../_lib/collegeboard.js";
+import {
+  datasetStats, loadDataset, respondDatasetError, selectDatasetFromQuery,
+} from "../_lib/sat-datasets.js";
 
 export const config = {
   maxDuration: 60,
@@ -12,6 +15,23 @@ export const config = {
 // the response headers below.
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 let cache = null;
+
+function statsPayload(stats) {
+  return {
+    success: true,
+    data: {
+      stats,
+      totalQuestions: stats.totalQuestions,
+      domainBreakdown: stats.domainBreakdown,
+      domainBreakdownByDifficulty: stats.domainBreakdownByDifficulty,
+      difficultyBreakdown: stats.difficultyBreakdown,
+      skillBreakdown: stats.skillBreakdown,
+      skillBreakdownByDifficulty: stats.skillBreakdownByDifficulty,
+      assessmentInfo: stats.assessmentInfo,
+    },
+    message: "Question bank stats fetched successfully",
+  };
+}
 
 function makeBucket() {
   return { total: 0, E: 0, M: 0, H: 0 };
@@ -80,7 +100,8 @@ async function computeStats(assessmentKey) {
   return stats;
 }
 
-export default async function handler(req, res) {
+export function createQuestionStatsHandler({ load = loadDataset } = {}) {
+return async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -89,6 +110,17 @@ export default async function handler(req, res) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  try {
+    const name = selectDatasetFromQuery(req.query);
+    if (name) {
+      const collection = await load(name);
+      res.setHeader("Cache-Control", "public, s-maxage=3600");
+      return res.status(200).json(statsPayload(datasetStats(collection.questions, name)));
+    }
+  } catch (error) {
+    return respondDatasetError(res, error);
   }
 
   const assessmentKey = String(req.query?.assessment || "SAT").toUpperCase();
@@ -108,20 +140,7 @@ export default async function handler(req, res) {
 
   try {
     const stats = await computeStats(assessmentKey);
-    const payload = {
-      success: true,
-      data: {
-        stats,
-        totalQuestions: stats.totalQuestions,
-        domainBreakdown: stats.domainBreakdown,
-        domainBreakdownByDifficulty: stats.domainBreakdownByDifficulty,
-        difficultyBreakdown: stats.difficultyBreakdown,
-        skillBreakdown: stats.skillBreakdown,
-        skillBreakdownByDifficulty: stats.skillBreakdownByDifficulty,
-        assessmentInfo: stats.assessmentInfo,
-      },
-      message: "Question bank stats fetched successfully",
-    };
+    const payload = statsPayload(stats);
     cache = { key: cacheKey, builtAt: now, payload };
     res.setHeader("Cache-Control", "public, s-maxage=3600");
     res.setHeader("CDN-Cache-Control", "public, s-maxage=60");
@@ -138,4 +157,7 @@ export default async function handler(req, res) {
     }
     return res.status(502).json(body);
   }
+};
 }
+
+export default createQuestionStatsHandler();
