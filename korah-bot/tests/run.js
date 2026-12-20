@@ -5,3 +5,4 @@ import './assessment-content.test.js';
 import './sat-remix.test.js';
 import './sat-remix-cache.test.js';
 import './seo-desmos.test.js';
+import './sat-datasets.test.js';
