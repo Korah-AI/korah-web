@@ -55,3 +55,26 @@ The validator checks counts, IDs, classifications, source inventory, page
 references, content fields, answers and local figures. It cannot establish
 visual accuracy or rights by itself. The independent review remains
 necessary. The API returns 503 until all checks pass.
+
+## Local PDF review drafts
+
+For permitted local conversion, install PyMuPDF in a Python environment and run
+from the repository root.
+
+```sh
+python -m pip install pymupdf
+python scripts/extract-sat-pdf-drafts.py --source-dir /path/to/pdfs --output-dir /path/to/private/drafts
+```
+
+The tool checks the source hashes and creates one draft JSON per PDF.
+Each draft contains ID-matched answers, source skill names and catalog codes,
+page references, raw text and rendered page images. Reading and Writing
+explanations are captured as raw text. The Math PDF provides an answer key,
+so its explanations remain null.
+
+These are review drafts, not player-ready question files. PDF text can omit
+equations or reorder choices. Use the embedded page images for review and
+prepare normalized stems, choices, figures and any missing explanations
+before independent verification. Keep drafts outside the public repository.
+The conversion does not establish permission to process or publish the source
+material. Preserve attribution and obtain the required permission before release.
