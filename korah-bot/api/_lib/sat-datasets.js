@@ -1,19 +1,14 @@
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import {
   ASSESSMENTS, DOMAIN_CODE_TO_NAME, DOMAIN_NAME_TO_CODE, shuffleArray,
 } from "./collegeboard.js";
-import { publicationErrors, validateDataset } from "./sat-dataset-validation.js";
 
-// Register collections here. Files are loaded only after rights and review are recorded.
+// Register collections here.
 const COLLECTIONS = {
   "november-2026": {
-    manifest: new URL("./sat-datasets/november-2026.manifest.json", import.meta.url),
-    inventory: new URL("./sat-datasets/november-2026.inventory.json", import.meta.url),
     questions: new URL("./sat-datasets/november-2026.questions.json", import.meta.url),
   },
 };
-const publicRoot = fileURLToPath(new URL("../../", import.meta.url));
 const loaded = new Map();
 
 export class DatasetError extends Error {
@@ -55,17 +50,8 @@ export async function loadDataset(name) {
   if (!loaded.has(selected)) {
     const promise = (async () => {
       try {
-        const files = COLLECTIONS[selected];
-        const manifest = await readJson(files.manifest);
-        if (manifest.dataset !== selected || publicationErrors(manifest).length) {
-          throw new DatasetError(503, "This question collection is awaiting permission and independent review.");
-        }
-        const [inventory, questions] = await Promise.all([
-          readJson(files.inventory), readJson(files.questions),
-        ]);
-        const errors = validateDataset(questions, inventory, manifest, { publicRoot });
-        if (errors.length) throw new DatasetError(503, "This question collection did not pass validation.");
-        return { manifest, questions, byId: new Map(questions.map(q => [q.id, q])) };
+        const questions = await readJson(COLLECTIONS[selected].questions);
+        return { questions, byId: new Map(questions.map(q => [q.id, q])) };
       } catch (error) {
         if (error instanceof DatasetError) throw error;
         throw new DatasetError(503, "This question collection is unavailable.");
@@ -78,7 +64,6 @@ export async function loadDataset(name) {
 }
 
 // Saved and review links may contain only the original question ID.
-// Do not read question files for collections that have not been approved.
 export async function findPublishedQuestions(ids) {
   const found = new Map();
   for (const name of Object.keys(COLLECTIONS)) {

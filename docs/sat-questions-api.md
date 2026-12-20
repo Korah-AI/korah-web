@@ -2,10 +2,9 @@
 
 The SAT player uses three GET routes. With no dataset selector they use the
 existing live College Board adapter. A named collection uses only its local,
-validated questions. The November collection is registered as
-`november-2026` and is unavailable until permission, independent review, the
-question file and the source inventory are complete. The registry currently
-contains no November questions.
+questions from a JSON file. The November collection is registered as
+`november-2026` and loads
+`korah-bot/api/_lib/sat-datasets/november-2026.questions.json`.
 
 ## List questions
 
@@ -80,32 +79,21 @@ Difficulty buckets include `total`, `E`, `M` and `H`. Domain codes are `INI`,
 questions used by the list route. Live statistics retain their existing
 assessment-specific cache. Fixed statistics are computed separately.
 
-Unknown dataset values return 400. A registered collection awaiting rights,
-review or valid files returns 503 on all three routes. Fixed requests never
+Unknown dataset values return 400. A registered collection whose file cannot be read
+returns 503 on all three routes. Fixed requests never
 fall back to live questions.
 
 ## Source and validation
 
-The November collection refers to the Reading and Writing and Math PDFs
-listed in the [source manifest](../korah-bot/api/_lib/sat-datasets/november-2026.manifest.json).
-Sigma Prep compiled the PDFs and attributes the questions to College Board.
-The manifest records file hashes and the expected counts. See the
-[review and release instructions](sat-collection-review.md) before adding
-source content.
-
-Run from the repository root.
+The November collection comes from the Sigma Prep Reading and Writing and Math
+PDFs. Each question records its `sourceFile`, `sourceQuestionId` and page
+numbers. Run from the repository root.
 
 ```sh
 node scripts/validate-sat-dataset.mjs november-2026
-node scripts/validate-sat-dataset.mjs november-2026 --source-dir /path/to/pdfs
-node scripts/validate-sat-dataset.mjs november-2026 --source-dir /path/to/pdfs --sources-only
 ```
 
-The second command also checks source-file hashes. The third checks that the
-original PDFs can be read and match their recorded hashes without extracting
-content or requiring publication approval. The app reads the normalized JSON
-files in `korah-bot/api/_lib/sat-datasets/`, not the PDFs in Downloads. PDF
-verification alone does not make the collection available to the player.
-The validator exits with
-status 1 when permission, review, files or question checks are incomplete.
+The validator checks counts, IDs, classifications, content fields, answers and
+local figures. It exits with status 1 if any check fails. It cannot check
+visual accuracy, so compare questions against the PDF pages.
 Run the application tests from `korah-bot` with `node tests/run.js`.

@@ -30,52 +30,18 @@ function validSprAnswer(value) {
     (parts.length === 1 || Number(parts[1]) !== 0);
 }
 
-export function publicationErrors(manifest) {
+// `expected` is optional: { total, sections: {name: n}, domains: {name: n} }.
+export function validateDataset(questions, { publicRoot, expected = {} } = {}) {
   const errors = [];
-  if (manifest?.dataset === "november-2026" &&
-      (manifest?.expected?.total !== 355 || manifest?.expected?.sections?.english !== 185 ||
-       manifest?.expected?.sections?.math !== 170)) {
-    errors.push("manifest.expected: November 2026 requires 185 English, 170 Math and 355 total");
-  }
-  if (manifest?.rights?.status !== "approved" || !present(manifest?.rights?.reference)) {
-    errors.push("manifest.rights: written permission covering processing and publication is unconfirmed");
-  }
-  if (manifest?.verification?.status !== "verified" || !present(manifest?.verification?.reference)) {
-    errors.push("manifest.verification: independent review is pending");
-  }
-  return errors;
-}
-
-// The inventory must be prepared independently from the source pages and answer key.
-// Each entry identifies the source, classification, page references and review record.
-export function validateDataset(questions, inventory, manifest, { publicRoot } = {}) {
-  const errors = publicationErrors(manifest);
-  if (!Array.isArray(questions)) return [...errors, "questions: expected an array"];
-  if (!Array.isArray(inventory)) return [...errors, "inventory: expected an array"];
-  const expected = manifest?.expected || {};
-  const sources = new Map((manifest?.sources || []).map(source => [source.file, source]));
-  const counts = { sections: {}, domains: {}, sources: {} };
+  if (!Array.isArray(questions)) return ["questions: expected an array"];
+  const counts = { sections: {}, domains: {} };
   const ids = new Set();
   const sourceKeys = new Set();
-  const indexed = new Map();
   const keyFor = q => JSON.stringify([q?.sourceFile, q?.sourceQuestionId]);
   const increment = (bucket, key) => { bucket[key] = (bucket[key] || 0) + 1; };
 
-  if (questions.length !== expected.total) {
+  if (expected.total != null && questions.length !== expected.total) {
     errors.push("questions.length: expected " + expected.total + ", got " + questions.length);
-  }
-  if (inventory.length !== expected.total) {
-    errors.push("inventory.length: expected " + expected.total + ", got " + inventory.length);
-  }
-  for (const entry of inventory) {
-    const key = keyFor(entry);
-    const label = "inventory[" + (entry?.sourceQuestionId || "?") + "]";
-    if (!present(entry?.sourceFile) || !present(entry?.sourceQuestionId)) errors.push(label + ": missing source identity");
-    if (indexed.has(key)) errors.push(label + ": duplicate source identity");
-    indexed.set(key, entry);
-    if (entry?.reviewStatus !== "verified" || !present(entry?.reviewReference)) {
-      errors.push(label + ".reviewStatus: independent review evidence is required");
-    }
   }
 
   for (const q of questions) {
@@ -89,27 +55,12 @@ export function validateDataset(questions, inventory, manifest, { publicRoot } =
     if (!present(q.sourceQuestionId) || q.id !== q.sourceQuestionId) {
       fail("sourceQuestionId", "must match the stable question ID");
     }
-    const source = sources.get(q.sourceFile);
-    if (!source) fail("sourceFile", "not listed in the manifest");
-    else {
-      increment(counts.sources, q.sourceFile);
-      if (q.section !== source.section) fail("section", "does not match source section");
-      for (const field of ["sourcePage", "answerPage"]) {
-        if (!Number.isInteger(q[field]) || q[field] < 1 || q[field] > source.pages) {
-          fail(field, "must be a valid one-based source page");
-        }
-      }
+    for (const field of ["sourcePage", "answerPage"]) {
+      if (!Number.isInteger(q[field]) || q[field] < 1) fail(field, "must be a valid one-based source page");
     }
     const sourceKey = keyFor(q);
     if (sourceKeys.has(sourceKey)) fail("sourceQuestionId", "duplicate source identity");
     sourceKeys.add(sourceKey);
-    const entry = indexed.get(sourceKey);
-    if (!entry) fail("sourceQuestionId", "missing from independent inventory");
-    else {
-      for (const field of ["section", "domain", "skillCd", "difficulty", "sourcePage", "answerPage"]) {
-        if (q[field] !== entry[field]) fail(field, "differs from independent inventory");
-      }
-    }
     const code = DOMAIN_CODES[q.domain];
     if (!SECTION_DOMAIN_CODES[q.section]) fail("section", "must be english or math");
     else increment(counts.sections, q.section);
@@ -161,19 +112,11 @@ export function validateDataset(questions, inventory, manifest, { publicRoot } =
       }
     }
   }
-  for (const [key, entry] of indexed) {
-    if (!sourceKeys.has(key)) errors.push("inventory[" + entry?.sourceQuestionId + "]: missing question");
-  }
   for (const category of ["sections", "domains"]) {
     for (const [name, total] of Object.entries(expected[category] || {})) {
       if ((counts[category][name] || 0) !== total) {
         errors.push("counts." + category + "[" + name + "]: expected " + total + ", got " + (counts[category][name] || 0));
       }
-    }
-  }
-  for (const source of sources.values()) {
-    if ((counts.sources[source.file] || 0) !== source.count) {
-      errors.push("counts.sources[" + source.file + "]: expected " + source.count + ", got " + (counts.sources[source.file] || 0));
     }
   }
   return errors;

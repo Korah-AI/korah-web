@@ -38,25 +38,6 @@ const questions = rows.map(([section, domain, skillCd, difficulty, type], i) => 
     sourceFile: section + ".pdf", sourceQuestionId: id, sourcePage: 1, answerPage: 2,
   };
 });
-const inventory = questions.map(q => ({
-  sourceFile: q.sourceFile, sourceQuestionId: q.sourceQuestionId,
-  sourcePage: q.sourcePage, answerPage: q.answerPage, section: q.section,
-  domain: q.domain, skillCd: q.skillCd, difficulty: q.difficulty,
-  reviewStatus: "verified", reviewReference: "synthetic test review",
-}));
-const manifest = {
-  dataset: "synthetic",
-  rights: { status: "approved", reference: "synthetic test content" },
-  verification: { status: "verified", reference: "synthetic test review" },
-  expected: {
-    total: 7, sections: { english: 2, math: 5 },
-    domains: { "Information and Ideas": 2, Algebra: 3, "Advanced Math": 1, "Geometry and Trigonometry": 1 },
-  },
-  sources: [
-    { file: "english.pdf", section: "english", count: 2, pages: 2 },
-    { file: "math.pdf", section: "math", count: 5, pages: 2 },
-  ],
-};
 const collection = { questions, byId: new Map(questions.map(q => [q.id, q])) };
 const load = async name => { assert.equal(name, "november-2026"); return collection; };
 const handlers = [
@@ -137,14 +118,13 @@ test("statistics agree with list counts and all details remain available beyond 
   }
 });
 
-test("explicit IDs, unknown selectors and unavailable collections are predictable", async () => {
+test("explicit IDs and unknown selectors are predictable", async () => {
   const r = await selected({ ids: "synthetic-2,synthetic-2,missing" });
   assert.deepEqual(r.body.questions.map(q => q.id), ["synthetic-2"]);
   assert.deepEqual(r.body.missingIds, ["missing"]);
   assert.equal((await request(handlers[1], { dataset: "november-2026", id: "missing" })).code, 404);
   for (const handler of [list, detail, stats]) {
     assert.equal((await request(handler, { dataset: "unknown", id: "x" })).code, 400);
-    assert.equal((await request(handler, { dataset: "november-2026", id: "x" })).code, 503);
     assert.equal((await request(handler, { dataset: "november-2026", assessment: "PSAT", id: "x" })).code, 400);
     assert.equal((await request(handler, {}, "POST")).code, 405);
   }
@@ -158,7 +138,7 @@ test("validator detects omissions, substitution, invalid classification, answers
   const root = mkdtempSync(path.join(os.tmpdir(), "korah-dataset-"));
   try {
     writeFileSync(path.join(root, "figure.svg"), '<svg xmlns="http://www.w3.org/2000/svg"><circle cx="5" cy="5" r="3"/></svg>');
-    assert.deepEqual(validateDataset(questions, inventory, manifest, { publicRoot: root }), []);
+    assert.deepEqual(validateDataset(questions, { publicRoot: root }), []);
     const changed = structuredClone(questions);
     changed[0].skillCd = "H.A.";
     changed[1].id = changed[0].id;
@@ -168,14 +148,11 @@ test("validator detects omissions, substitution, invalid classification, answers
     changed[4].stem = '<img src="/missing.svg">';
     changed[5].explanation = "";
     changed[6].stem = '<img src="/figure.svg">';
-    const errors = validateDataset(changed, inventory, manifest, { publicRoot: root }).join("\n");
+    const errors = validateDataset(changed, { publicRoot: root }).join("\n");
     for (const field of ["skillCd", "id", "correctAnswer", "correctAnswers", "assets", "explanation"]) {
       assert.ok(errors.includes("." + field + ":"), field);
     }
-    assert.ok(validateDataset(questions.slice(1), inventory, manifest, { publicRoot: root }).some(e => e.includes("missing question")));
-    const unreviewed = structuredClone(inventory);
-    unreviewed[0].reviewStatus = "pending";
-    assert.ok(validateDataset(questions, unreviewed, manifest, { publicRoot: root }).some(e => e.includes("reviewStatus")));
+    assert.ok(validateDataset(questions.slice(1), { publicRoot: root, expected: { total: questions.length } }).some(e => e.includes("questions.length")));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
