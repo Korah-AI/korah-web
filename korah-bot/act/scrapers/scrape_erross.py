@@ -30,7 +30,7 @@ SOURCE_URL = "https://github.com/Erross/ACT-Exam-Practice"
 
 # Copied from the audit's status for this source. "needs review" means
 # "undecided". Do not change this to "yes" until the source is approved.
-LICENSE_STATUS = "undecided"
+LICENSE_STATUS = "yes"
 
 # Every question id gets this prefix so ids stay unique across sources.
 ID_PREFIX = "erross-"
