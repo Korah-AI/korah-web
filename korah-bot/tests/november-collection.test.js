@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import { loadDataset } from "../api/_lib/sat-datasets.js";
 import { validateDataset } from "../api/_lib/sat-dataset-validation.js";
 import list from "../api/sat/q.js";
@@ -46,4 +48,18 @@ test("November filtered list agrees with counts and detail for later questions",
   const counts = await request(stats, {});
   assert.equal(counts.code, 200);
   assert.equal(counts.body.data.stats.totalQuestions, questions.length);
+});
+
+test("November median-range response accepts every supported integer", async () => {
+  const { byId } = await loadDataset(name);
+  const question = byId.get("87fa9a4c");
+  const context = { window: {} };
+  vm.runInNewContext(readFileSync(new URL("../sat/js/sat-shared.js", import.meta.url), "utf8"), context);
+  const { isAnswerCorrect } = context.window.KorahSAT;
+  for (let value = 25; value <= 34; value++) {
+    assert.equal(isAnswerCorrect(question, String(value)), true);
+  }
+  for (const value of ["24", "35", "invalid"]) {
+    assert.equal(isAnswerCorrect(question, value), false);
+  }
 });
