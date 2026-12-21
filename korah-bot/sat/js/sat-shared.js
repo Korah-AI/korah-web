@@ -141,6 +141,7 @@
     const sinceRaw = (params.get("since") || "").trim();
     const since = sinceRaw !== "" && Number.isFinite(Number(sinceRaw))
       ? Number(sinceRaw) : null;
+    const dataset = (params.get("dataset") || "").trim() || null;
 
     // Handle explicit question IDs
     const questionIdsRaw = params.get("questionIds") || params.get("ids");
@@ -160,6 +161,7 @@
       assessment,
       limit: effectiveLimit,
       since,
+      dataset,
       questionIds,
       random,
       mode,
@@ -203,6 +205,7 @@
     if (state.since !== null && state.since !== undefined && Number.isFinite(Number(state.since))) {
       params.set("since", String(state.since));
     }
+    if (state.dataset) params.set("dataset", state.dataset);
     if (state.random) {
       params.set("random", "1");
     }
