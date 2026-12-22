@@ -11,6 +11,14 @@ just read them as text. The steps are:
 3. Reshape that JSON into our format and save one file per section in
    raw/erross/.
 
+Besides the questions, each English, Reading and Science file has a set_info
+key with the details Erross gives about each passage set (title, genre and so
+on). Math questions keep Erross's variantGroup as variant_group, and Science
+questions keep backgroundKnowledge as background_knowledge where Erross has it.
+
+Code shared with other scrapers (ids, the source object, folders, writing
+files, error messages) lives in base.py, next to this file.
+
 Usage (from korah-bot/act/):  python3 scrapers/scrape_erross.py
 Needs Python 3 and Node 22 or newer. Standard library only.
 """
@@ -19,6 +27,8 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+
+import base
 
 # ---------------------------------------------------------------------------
 # Settings
@@ -32,12 +42,12 @@ SOURCE_URL = "https://github.com/Erross/ACT-Exam-Practice"
 # "undecided". Do not change this to "yes" until the source is approved.
 LICENSE_STATUS = "yes"
 
-# Every question id gets this prefix so ids stay unique across sources.
-ID_PREFIX = "erross-"
+# Short name for this source. It is the prefix of every question id
+# ("erross-E-L1-Q1") and the name of the output folder (raw/erross/).
+SOURCE_SLUG = "erross"
 
-# Folders, worked out from where this file sits (korah-bot/act/scrapers/).
-ACT_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_DIR = ACT_DIR / "raw" / "erross"
+# Folders. The output folder comes from base.py so every source uses raw/<source>/.
+OUTPUT_DIR = base.raw_folder(SOURCE_SLUG)
 REPO_DIR = OUTPUT_DIR / "repo"
 EXPORT_FILE = OUTPUT_DIR / "export.json"
 EXPORT_SCRIPT = Path(__file__).resolve().parent / "erross_export.mjs"
@@ -76,6 +86,31 @@ CATEGORY_MAP = {
     },
 }
 
+# For each passage section: (Erross's set field, our set_info key), in the order
+# they are written. Erross uses camelCase; we use snake_case like our other keys.
+# Math has no passage sets, so it has no set_info.
+SET_INFO_FIELDS = {
+    "english": [
+        ("title", "title"),
+        ("length", "length"),
+        ("genre", "genre"),
+        ("writingType", "writing_type"),
+        ("domain", "domain"),
+    ],
+    "reading": [
+        ("title", "title"),
+        ("genre", "genre"),
+        ("format", "format"),
+        ("length", "length"),
+    ],
+    "science": [
+        ("title", "title"),
+        ("format", "format"),
+        ("domain", "domain"),
+        ("engineeringDesign", "engineering_design"),
+    ],
+}
+
 # Expected totals, from the source audit. Used by the checks at the end.
 EXPECTED_COUNTS = {"english": 150, "math": 140, "reading": 117, "science": 137}
 EXPECTED_TABLE_SETS = 9
@@ -88,10 +123,10 @@ EXPECTED_TABLE_SETS = 9
 def clone_repo():
     """Clone the Erross repo, unless a copy is already on disk."""
     if REPO_DIR.exists():
-        print(f"Repo already at {REPO_DIR}, not cloning again.")
+        base.log(f"Repo already at {REPO_DIR}, not cloning again.")
         return
     REPO_DIR.parent.mkdir(parents=True, exist_ok=True)
-    print(f"Cloning {REPO_URL} ...")
+    base.log(f"Cloning {REPO_URL} ...")
     subprocess.run(
         ["git", "clone", "--depth", "1", REPO_URL, str(REPO_DIR)],
         check=True,
@@ -123,8 +158,8 @@ def map_category(section, code):
     """
     section_map = CATEGORY_MAP[section]
     if code not in section_map:
-        sys.exit(f"ERROR: unknown {section} category code {code!r}. "
-                 f"Add it to CATEGORY_MAP before running again.")
+        base.stop(f"unknown {section} category code {code!r}. "
+                  f"Add it to CATEGORY_MAP before running again.")
     return section_map[code]
 
 
@@ -140,7 +175,7 @@ def convert_question(section, question, set_id):
     category, topic = map_category(section, question["category"])
 
     result = {
-        "id": ID_PREFIX + question["id"],
+        "id": base.question_id(SOURCE_SLUG, question["id"]),
         "section": section,
         "category": category,
         "topic": topic,
@@ -150,6 +185,9 @@ def convert_question(section, question, set_id):
     if section == "math":
         result["difficulty"] = question["difficulty"]
         result["modeling"] = question["modeling"]
+        # Erross gives every Math question a variantGroup: questions in the
+        # same group test the same skill with different numbers.
+        result["variant_group"] = question["variantGroup"]
     else:
         result["difficulty"] = None
 
@@ -158,9 +196,14 @@ def convert_question(section, question, set_id):
     result["options"] = list(question["choices"])
     result["correct"] = correct_text(question)
     result["explanation"] = question.get("rationale")
-    result["source"] = {"name": SOURCE_NAME, "url": SOURCE_URL}
+    result["source"] = base.source_object(SOURCE_NAME, SOURCE_URL)
     result["license_status"] = LICENSE_STATUS
     result["image"] = []
+
+    # Only some Science questions say whether outside knowledge is needed.
+    # Leave the key out when Erross does not say, rather than guessing.
+    if section == "science" and "backgroundKnowledge" in question:
+        result["background_knowledge"] = question["backgroundKnowledge"]
     return result
 
 
@@ -191,13 +234,27 @@ def passage_tables(passage):
         }]
     if supplement["type"] == "tables":
         return supplement["tables"]
-    sys.exit(f"ERROR: unknown supplement type {supplement['type']!r} "
-             f"in {passage['id']}.")
+    base.stop(f"unknown supplement type {supplement['type']!r} "
+              f"in {passage['id']}.")
+
+
+def set_info(section, passage):
+    """Return the details Erross gives about one passage set, with our key names.
+
+    A field Erross leaves out (or sets to null) is left out here too.
+    """
+    info = {}
+    for erross_key, our_key in SET_INFO_FIELDS[section]:
+        value = passage.get(erross_key)
+        if value is None:
+            continue
+        info[our_key] = value
+    return info
 
 
 def convert_passage_section(section, passages):
     """Convert English, Reading or Science, where questions come in passage sets."""
-    output = {"passages": {}, "tables": {}, "questions": []}
+    output = {"passages": {}, "tables": {}, "set_info": {}, "questions": []}
     for passage in passages:
         set_id = passage["id"]
         output["passages"][set_id] = passage_text(passage)
@@ -205,6 +262,8 @@ def convert_passage_section(section, passages):
         tables = passage_tables(passage)
         if tables:
             output["tables"][set_id] = tables
+
+        output["set_info"][set_id] = set_info(section, passage)
 
         for question in passage["questions"]:
             output["questions"].append(convert_question(section, question, set_id))
@@ -232,11 +291,7 @@ def convert_all(exported):
 def save_sections(converted):
     """Write raw/erross/<section>.json for each section."""
     for section in SECTIONS:
-        path = OUTPUT_DIR / f"{section}.json"
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(converted[section], f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        print(f"Wrote {path}")
+        base.write_section_file(OUTPUT_DIR, section, converted[section])
 
 
 # ---------------------------------------------------------------------------
