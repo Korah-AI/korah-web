@@ -1,6 +1,8 @@
-"""Save a reworded batch to data/, with its labels merged in.
+"""Redraw a reworded batch's table SVGs, then save the batch to data/.
 
-For each section it reads raw/reworded/<source>/<section>.json and
+First it runs render_tables.py, so the SVGs in data/images/ are always drawn
+from the current table data and there is no separate step to forget. Then,
+for each section, it reads raw/reworded/<source>/<section>.json and
 labels/<source>.json, and writes data/<section>/<source>.json with exactly
 three keys: passages, set_info and questions.
 
@@ -10,7 +12,6 @@ On the way in, each question gets:
     fields are the evidence behind a label, so they stay in the labels file.
     Math already has difficulty and topic from its source, so it keeps them.
   - image: the paths of its set's table SVGs, data/images/<file>.svg.
-    Run render_tables.py first so those files exist.
 Everything else is copied exactly as it is in the reworded file. The tables
 key is left out: tables now live in data/images/ as SVGs.
 
@@ -24,9 +25,9 @@ import json
 import sys
 from pathlib import Path
 
-# render_tables.py sits in the same folder. Using its image_name keeps the
-# file names here and the files it writes from ever drifting apart.
-from render_tables import image_name
+# render_tables.py sits in the same folder. Using its render_source and
+# image_name keeps the SVGs and the paths written here from drifting apart.
+from render_tables import image_name, render_source
 
 # korah-bot/act/, worked out from where this file sits (scripts/build/).
 ACT_FOLDER = Path(__file__).resolve().parents[2]
@@ -57,9 +58,10 @@ def image_paths_by_set(source, tables_by_set):
         paths = []
         for number in range(1, len(tables) + 1):
             relative_path = f"data/images/{image_name(source, set_id, number)}"
+            # main() draws every SVG first, so a missing file means the
+            # renderer and this script disagree about a name.
             if not (ACT_FOLDER / relative_path).exists():
-                stop(f"{relative_path} does not exist. Run "
-                     f"python3 scripts/build/render_tables.py {source} first.")
+                stop(f"{relative_path} was not drawn by render_tables.py.")
             paths.append(relative_path)
         paths_by_set[set_id] = paths
     return paths_by_set
@@ -127,6 +129,12 @@ def main():
     if len(sys.argv) != 2:
         sys.exit("usage: python3 scripts/build/save_batch.py <source>")
     source = sys.argv[1]
+
+    # Draw the tables first, every time, so data/images/ always matches the
+    # table data the questions are saved from.
+    for path in render_source(source):
+        print(f"Wrote {path}")
+
     labels = load_json(ACT_FOLDER / "labels" / f"{source}.json")["labels"]
 
     # Build every section before writing any, so an error in one section

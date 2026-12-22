@@ -7,10 +7,14 @@ shows tables as images, so this script draws each one as an SVG file:
     data/images/<source>-<set_id>-table-<n>.svg     (n starts at 1)
 
 Each SVG has the caption, a header row with the column names, and the data
-rows, with borders around every cell. It uses dark text on a white
+rows, with borders around every cell. The table is centered under the
+caption. Columns of numbers are centered; columns of word labels are
+left-aligned, and each header lines up the same way as its column. It uses dark text on a white
 background and a common system font, and it is sized to fit its text.
 
-Run it from korah-bot/act/:
+save_batch.py runs this script every time it saves a batch, so the SVGs are
+always redrawn from the current table data. It can also be run by itself
+from korah-bot/act/:
     python3 scripts/build/render_tables.py erross
 
 Standard library only.
@@ -158,15 +162,43 @@ def svg_text_lines(lines, x, top, font_size, anchor, bold=False):
     return elements
 
 
-def cell_text_x(left, width, column):
-    """Return where a cell's text starts and how it is aligned.
+def is_number(value):
+    """True if a cell holds a number, such as 34, 352,000, 0.5 or 0°."""
+    # Thousands commas and a trailing unit sign are part of how the number is
+    # written, not words, so they are removed before testing.
+    cleaned = value.replace(",", "").strip()
+    for unit in ("°", "%"):
+        if cleaned.endswith(unit):
+            cleaned = cleaned[:-1]
+    try:
+        float(cleaned)
+    except ValueError:
+        return False
+    return True
 
-    The first column holds row labels, so it is left-aligned. The other
-    columns hold numbers, which are easier to compare when centered.
+
+def numeric_columns(rows):
+    """Return one True/False per column: True when every value in it is a number."""
+    column_count = len(rows[0])
+    result = []
+    for column in range(column_count):
+        all_numbers = True
+        for row in rows:
+            if not is_number(row[column]):
+                all_numbers = False
+        result.append(all_numbers)
+    return result
+
+
+def cell_text_x(left, width, centered):
+    """Return where a cell's text is anchored and how it is aligned.
+
+    Numbers are easier to compare when centered in their column. Word labels
+    read better left-aligned, the way text normally starts.
     """
-    if column == 0:
-        return left + CELL_PADDING_X, "start"
-    return round(left + width / 2, 1), "middle"
+    if centered:
+        return round(left + width / 2, 1), "middle"
+    return left + CELL_PADDING_X, "start"
 
 
 def render_table(table):
@@ -183,6 +215,8 @@ def render_table(table):
 
     widths = column_widths(header_lines, row_lines)
     table_width = sum(widths)
+    # The header uses the same alignment as its column, so both line up.
+    centered_columns = numeric_columns(table["rows"])
 
     # The caption may use the table's full width, so it only wraps when it
     # would make the picture wider than the table needs to be.
@@ -201,7 +235,9 @@ def render_table(table):
         caption_width = max(caption_width, text_width(line, CAPTION_FONT_SIZE, bold=True))
     content_width = max(table_width, round(caption_width))
 
-    table_left = OUTER_MARGIN
+    # When the caption is wider than the table, split the extra width evenly
+    # on both sides so the table sits centered under the caption.
+    table_left = OUTER_MARGIN + (content_width - table_width) / 2
     table_top = OUTER_MARGIN + caption_height + CAPTION_GAP
     table_height = header_height + sum(row_heights)
     total_width = content_width + 2 * OUTER_MARGIN
@@ -219,10 +255,11 @@ def render_table(table):
     parts.extend(svg_text_lines(caption_lines, OUTER_MARGIN, OUTER_MARGIN, CAPTION_FONT_SIZE, "start", bold=True))
 
     # Header row first, then each data row below it.
-    parts.extend(row_elements(header_lines, widths, table_left, table_top, header_height, bold=True))
+    parts.extend(row_elements(header_lines, widths, centered_columns, table_left, table_top,
+                              header_height, bold=True))
     row_top = table_top + header_height
     for cells, height in zip(row_lines, row_heights):
-        parts.extend(row_elements(cells, widths, table_left, row_top, height))
+        parts.extend(row_elements(cells, widths, centered_columns, table_left, row_top, height))
         row_top += height
 
     parts.extend(border_lines(table_left, table_top, widths, header_height, row_heights))
@@ -230,14 +267,14 @@ def render_table(table):
     return "\n".join(parts) + "\n"
 
 
-def row_elements(cell_lines, widths, table_left, row_top, height, bold=False):
+def row_elements(cell_lines, widths, centered_columns, table_left, row_top, height, bold=False):
     """Return the SVG text for one row, each cell centered vertically in the row."""
     elements = []
     left = table_left
     for column, lines in enumerate(cell_lines):
         text_height = text_block_height(len(lines), CELL_FONT_SIZE)
         top = row_top + (height - text_height) / 2
-        x, anchor = cell_text_x(left, widths[column], column)
+        x, anchor = cell_text_x(left, widths[column], centered_columns[column])
         elements.extend(svg_text_lines(lines, x, top, CELL_FONT_SIZE, anchor, bold))
         left += widths[column]
     return elements
