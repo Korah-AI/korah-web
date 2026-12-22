@@ -29,10 +29,15 @@ korah-bot/act/
 ├── validate.py            checks every JSON file against the schema
 ├── sources/
 │   └── source_audit.csv   the source list with use rules
+├── scripts/
+│   ├── checks/            reusable checks (for example check_rewording.py)
+│   └── readability/       passage readability measures
 ├── scrapers/
 │   ├── base.py            shared helpers used by every scraper
 │   └── scrape_<source>.py one extraction script per source
 ├── raw/                   downloaded originals (gitignored)
+├── labels/
+│   └── <source>.json      labels and their evidence, by question ID
 ├── data/
 │   ├── english/           final reworded questions (*.json)
 │   ├── math/
@@ -52,9 +57,11 @@ korah-bot/act/
 | `spec.md`, `diagnosis_note.md` | Record what was planned and why; attached to the PR for review |
 | `validate.py` | Enforces the schema across every file so bad data is caught before commit |
 | `sources/` | Keeps the audit separate from question data, so provenance and license status are reviewable on their own |
+| `scripts/` | Holds reusable tools that are not scrapers, grouped by purpose, so each step can be rerun for future sources and batches |
 | `scrapers/base.py` | Holds code shared by all scrapers so it is written and fixed once |
 | `scrapers/scrape_<source>.py` | One file per source, so each can be tested, reviewed, and committed independently |
 | `raw/` | Holds downloaded originals during extraction. Gitignored because the repo is public and the originals are third-party copyrighted material |
+| `labels/` | Holds labels added after extraction, keyed by question ID, with the evidence behind each one. Kept outside `raw/` so the labels are committed, reviewable, and not overwritten when a scraper reruns. Only `difficulty` and `topic` are merged into the questions when they are saved to `data/` |
 | `data/<section>/` | Final output, split by section so the site can load or filter one section at a time |
 | `data/images/` | Keeps figure and table files out of the JSON, referenced by path |
 | `docs/writeup.md` | The write-up deliverable covering what was hard |
@@ -163,7 +170,7 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 | `section` | string | `english`, `math`, `reading`, or `science` |
 | `category` | string | ACT's reporting category, using ACT's full name (for example "Production of Writing" or "Key Ideas and Details"). Allowed values listed in `SCHEMA.md` |
 | `topic` | string or null | ACT's topic name where ACT defines one for the category (for example "Algebra" or "Punctuation"); null where it does not. Allowed values listed in `SCHEMA.md` |
-| `difficulty` | string | `easy`, `medium`, or `hard`. Taken from the source's own label. Where a source has none, a separate JSON file records labels assigned using ACT's published College and Career Readiness Standards as the rubric, then reviewed by hand. Null in staging files until labels are added. Every question in `data/` has a value |
+| `difficulty` | string | `easy`, `medium`, or `hard`. Taken from the source's own label. Where a source has none, the label is recorded in `labels/<source>.json` and assigned using ACT's published College and Career Readiness Standards score ranges as the rubric: 13–19 is `easy`, 20–27 is `medium`, and 28–36 is `hard`. A sample of English labels was reviewed by hand. These labels are a starting point: difficulty is recalibrated from student response data, so it reflects how a wide range of students actually perform. Null in staging files until labels are added. Every question in `data/` has a value |
 | `modeling` | boolean | Math only. `true` if the question is a Modeling question in ACT's breakdown, `false` if not. Omitted for the other sections |
 | `set_id` | string or null | Links a question to an entry in `passages`; null for standalone questions |
 | `stem` | string | The reworded question text |
@@ -177,6 +184,13 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 | `background_knowledge` | boolean | Optional. Science only. `true` if the source marks the question as needing outside knowledge. Omitted when the source has no value |
 
 `SCHEMA.md` documents every field, its type, and its allowed values. The category and topic lists are defined there before extraction begins, so the site's filters have a fixed vocabulary.
+
+**Labels file:** `labels/<source>.json` holds the labels for questions whose source has no difficulty or topic. It contains no source text.
+
+| Key | Contents |
+|---|---|
+| `labels` | Maps each question ID to `difficulty`, `topic`, `score_range` (the ACT score range used), and `standard` (the code of the ACT standard the label is based on). Optional per question: `outside_knowledge_rule` for Science questions that need outside knowledge, recording which labeling rule applied; `category_review` for questions whose source category may be wrong, recording an `alternative` category and a `reason` until the category is confirmed |
+| `passage_complexity` | Maps each Reading `set_id` to its ACT text complexity rating, the ratings from two independent raters, who made the final decision, and the passage's readability measures (grade level, average sentence length, percentage of difficult words, word count). Reading difficulty depends on these ratings |
 
 **Tables:** During extraction and rewording, each table is kept as structured data (caption, columns, and rows) in a `tables` map in the staging file, keyed by `set_id`. After rewording, each table is rendered as an SVG file in `data/images/`, and the SVG path is listed in the `image` field of every question in that set. Rendering after rewording keeps the table consistent with any reworded numbers.
 
