@@ -190,7 +190,9 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 
 | Key | Contents |
 |---|---|
-| `labels` | Maps each question ID to `difficulty`, `topic`, `score_range` (the ACT score range used), and `standard` (the code of the ACT standard the label is based on). Optional per question: `outside_knowledge_rule` for Science questions that need outside knowledge, recording which labeling rule applied; `category_review` for questions whose source category may be wrong, recording an `alternative` category and a `reason` until the category is confirmed |
+| `source` | The source name, for example `erross` |
+| `rubric` | A one-line summary of the labeling rubric, including the score-range-to-difficulty mapping |
+| `labels` | Maps each question ID to `difficulty`, `topic`, `score_range` (the ACT score range used), and `standard` (the code of the ACT standard the label is based on). Optional per question: `outside_knowledge_rule` for Science questions that need outside knowledge, recording which labeling rule applied; `category_review` for questions whose source category may be wrong, recording an `alternative` category (or null when no other category in that section fits) and a `reason`, until the category is confirmed with a mentor |
 | `passage_complexity` | Maps each Reading `set_id` to its ACT text complexity rating, the ratings from two independent raters, who made the final decision, and the passage's readability measures (grade level, average sentence length, percentage of difficult words, word count). Reading difficulty depends on these ratings |
 
 **Tables:** During extraction and rewording, each table is kept as structured data (caption, columns, and rows) in a `tables` map in the staging file, keyed by `set_id`. After rewording, each table is rendered as an SVG file in `data/images/`, and the SVG path is listed in the `image` field of every question in that set. Rendering after rewording keeps the table consistent with any reworded numbers.
