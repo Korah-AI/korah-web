@@ -31,7 +31,8 @@ korah-bot/act/
 │   └── source_audit.csv   the source list with use rules
 ├── scripts/
 │   ├── checks/            reusable checks (for example check_rewording.py)
-│   └── readability/       passage readability measures
+│   ├── readability/       passage readability measures
+│   └── build/             table SVGs and saving batches to data/
 ├── scrapers/
 │   ├── base.py            shared helpers used by every scraper
 │   └── scrape_<source>.py one extraction script per source
@@ -39,7 +40,7 @@ korah-bot/act/
 ├── labels/
 │   └── <source>.json      labels and their evidence, by question ID
 ├── data/
-│   ├── english/           final reworded questions (*.json)
+│   ├── english/           final reworded questions, one file per source (<source>.json)
 │   ├── math/
 │   ├── reading/
 │   ├── science/
@@ -199,6 +200,7 @@ The best tool for each format is confirmed by testing before the scrapers are bu
 - An agent rewords every question stem, option set, passage, and explanation before it is saved. The output is cross-referenced against the original.
 - Every question is reworded at least somewhat. The wording of its stem, options, passage, and explanation differs from the original.
 - Rewording can change the subject, verbs, and situation, and use different numbers where applicable. The type of material, the skill tested, and the difficulty level stay the same.
+- Reworded passages stay within the source passage's length.
 - Rewording must not change the correct answer. For math and science, numbers and data are re-solved after rewording.
 
 ## 7. Validation
