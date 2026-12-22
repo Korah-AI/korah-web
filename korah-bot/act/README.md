@@ -16,17 +16,19 @@ Run every command from `korah-bot/act/`.
 |---|---|---|
 | 1. Scrape a source | `python3 scrapers/scrape_erross.py` (clones the source repo on the first run, then exports and reshapes it) | `raw/erross/<section>.json` |
 | 2. Label difficulty and topic | Done by an agent, then reviewed by a person. See `spec.md` section 5, "Labels file" | `labels/erross.json` |
-| 3. Reword a batch | Done by an agent, then reviewed by a person. See `spec.md` section 6 | `raw/reworded/erross/<section>.json`, with the batch list in `batch.json` |
-| 4. Check the rewording | `python3 scripts/checks/check_rewording.py erross` | Printed report: counts, unchanged fields, answers, copied text, tables |
-| 5. Measure Reading readability | `python3 scripts/readability/passage_readability.py raw/reworded/erross/reading.json` | Printed table of grade level, sentence length, difficult words and word count |
-| 6. Save the batch | `python3 scripts/build/save_batch.py erross` (redraws the table SVGs first, then merges the labels, in one step) | `data/<section>/erross.json` and `data/images/*.svg` |
+| 3. Reword a batch | Done by an agent, then reviewed by a person. See `spec.md` section 6 | `raw/reworded/erross/batch_NN/<section>.json`, with the batch list in `batch.json` |
+| 4. Check the rewording | `python3 scripts/checks/check_rewording.py erross batch_NN` (checks one batch) | Printed report: counts, unchanged fields, answers, copied text, tables |
+| 5. Measure Reading readability | `python3 scripts/readability/passage_readability.py raw/reworded/erross/batch_NN/reading.json` | Printed table of grade level, sentence length, difficult words and word count |
+| 6. Save the batches | `python3 scripts/build/save_batch.py erross` (combines every batch, redraws the table SVGs, then merges the labels, in one step) | `data/<section>/erross.json` and `data/images/*.svg` |
 | 7. Validate | `python3 validate.py` | Each error on its own line, then a summary like `104 questions checked, 0 errors`. Exits with code 1 if there are errors |
+
+Each round of rewording goes in its own folder, `raw/reworded/<source>/batch_NN/` (`batch_01`, `batch_02`, ...), so a new batch adds to the earlier ones instead of replacing them. `save_batch.py` combines every batch folder in number order into one `data/` file per section, and stops if a question ID is in two batches.
 
 Run `validate.py` before every commit. If a file's top-level keys are wrong, the validator skips that file's questions until the keys are fixed, so rerun it after fixing them.
 
 ## What's not in git
 
-`raw/` is gitignored. It holds the downloaded originals and the reworded batch, and the repo is public while the originals are third-party copyrighted material. On a fresh clone, `raw/` is empty: `validate.py` still checks `data/` and `labels/`, and skips its stale-table check with a note.
+`raw/` is gitignored. It holds the downloaded originals and the reworded batches, and the repo is public while the originals are third-party copyrighted material. On a fresh clone, `raw/` is empty: `validate.py` still checks `data/` and `labels/`, and skips its stale-table check with a note.
 
 ## Adding a new source
 

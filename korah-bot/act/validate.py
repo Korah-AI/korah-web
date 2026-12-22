@@ -9,7 +9,7 @@ Run it from korah-bot/act/:
     python3 validate.py            checks this folder's data/ and labels/
     python3 validate.py <folder>   checks another folder laid out the same way
                                    (<folder>/data/, <folder>/labels/, and
-                                   optionally <folder>/raw/reworded/)
+                                   optionally <folder>/raw/reworded/<source>/batch_NN/)
 
 Standard library only.
 """
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ACT_FOLDER / "scripts" / "build"))
 # Importing a module normally saves a compiled copy in __pycache__/. This
 # script is run before every commit, so it skips that to leave no clutter.
 sys.dont_write_bytecode = True
-from render_tables import image_name, render_table  # noqa: E402
+from render_tables import batch_folders, image_name, render_table  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Allowed values (must match SCHEMA.md exactly)
@@ -294,8 +294,10 @@ def check_data_file(section, path, folder, seen_ids, errors):
 def check_stale_tables(folder, errors, notes):
     """Redraw every staging table in memory and compare it with its SVG in data/images/.
 
-    An SVG that differs was drawn from older table data. raw/ is not in git,
-    so on a fresh clone this check is skipped with a note instead of failing.
+    Tables are read from every batch_NN/ folder of every source in
+    raw/reworded/. An SVG that differs was drawn from older table data.
+    raw/ is not in git, so on a fresh clone this check is skipped with a
+    note instead of failing.
     """
     reworded_folder = folder / "raw" / "reworded"
     if not reworded_folder.is_dir():
@@ -304,18 +306,26 @@ def check_stale_tables(folder, errors, notes):
     for source_folder in sorted(reworded_folder.iterdir()):
         if not source_folder.is_dir():
             continue
-        for section in SECTIONS:
-            staging_path = source_folder / f"{section}.json"
-            if not staging_path.is_file():
-                continue
-            staging_label = str(staging_path.relative_to(folder))
-            staging = load_json_file(staging_path, staging_label, errors)
-            if staging is None:
-                continue
-            for set_id, tables in staging.get("tables", {}).items():
-                for number, table in enumerate(tables, start=1):
-                    svg_path = folder / "data" / "images" / image_name(source_folder.name, set_id, number)
-                    check_one_svg(svg_path, table, folder, errors)
+        # batch_folders() is the same function save_batch.py uses, so both
+        # agree on which folders count as batches.
+        for batch_folder in batch_folders(source_folder):
+            check_batch_tables(batch_folder, source_folder.name, folder, errors)
+
+
+def check_batch_tables(batch_folder, source, folder, errors):
+    """Check the SVG of every table in one batch_NN/ folder."""
+    for section in SECTIONS:
+        staging_path = batch_folder / f"{section}.json"
+        if not staging_path.is_file():
+            continue
+        staging_label = str(staging_path.relative_to(folder))
+        staging = load_json_file(staging_path, staging_label, errors)
+        if staging is None:
+            continue
+        for set_id, tables in staging.get("tables", {}).items():
+            for number, table in enumerate(tables, start=1):
+                svg_path = folder / "data" / "images" / image_name(source, set_id, number)
+                check_one_svg(svg_path, table, folder, errors)
 
 
 def check_one_svg(svg_path, table, folder, errors):

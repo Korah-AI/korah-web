@@ -1,7 +1,8 @@
-"""Draw every table in a reworded batch as an SVG image in data/images/.
+"""Draw every table in the reworded batches as an SVG image in data/images/.
 
 During rewording, tables are kept as plain data (a caption, column names and
-rows) in the "tables" map of raw/reworded/<source>/<section>.json. The site
+rows) in the "tables" map of raw/reworded/<source>/batch_NN/<section>.json.
+It draws the tables of every batch_NN/ folder, in number order. The site
 shows tables as images, so this script draws each one as an SVG file:
 
     data/images/<source>-<set_id>-table-<n>.svg     (n starts at 1)
@@ -21,6 +22,7 @@ Standard library only.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -320,24 +322,37 @@ def image_name(source, set_id, number):
     return f"{source}-{set_id}-table-{number}.svg"
 
 
+def batch_folders(source_folder):
+    """List the batch_NN/ folders inside raw/reworded/<source>/, in number order."""
+    folders = []
+    for folder in sorted(source_folder.iterdir()):
+        # Only folders named exactly batch_ plus two digits count, so the
+        # scratch/ folder and loose files next to the batches are skipped.
+        # Two digits also make name order the same as number order.
+        if folder.is_dir() and re.fullmatch(r"batch_\d\d", folder.name):
+            folders.append(folder)
+    return folders
+
+
 def render_source(source):
-    """Draw every table in raw/reworded/<source>/ and return the paths written."""
-    reworded_folder = ACT_FOLDER / "raw" / "reworded" / source
+    """Draw every table in every batch of raw/reworded/<source>/ and return the paths written."""
+    source_folder = ACT_FOLDER / "raw" / "reworded" / source
     IMAGES_FOLDER.mkdir(parents=True, exist_ok=True)
     written = []
-    for section in SECTIONS:
-        path = reworded_folder / f"{section}.json"
-        if not path.exists():
-            continue
-        tables_by_set = load_json(path)["tables"]
-        for set_id, tables in tables_by_set.items():
-            # A set can have more than one table, numbered in the order stored.
-            for number, table in enumerate(tables, start=1):
-                output = IMAGES_FOLDER / image_name(source, set_id, number)
-                # newline="\n" keeps the bytes the same on every computer.
-                with open(output, "w", encoding="utf-8", newline="\n") as file:
-                    file.write(render_table(table))
-                written.append(output)
+    for batch_folder in batch_folders(source_folder):
+        for section in SECTIONS:
+            path = batch_folder / f"{section}.json"
+            if not path.exists():
+                continue
+            tables_by_set = load_json(path)["tables"]
+            for set_id, tables in tables_by_set.items():
+                # A set can have more than one table, numbered in the order stored.
+                for number, table in enumerate(tables, start=1):
+                    output = IMAGES_FOLDER / image_name(source, set_id, number)
+                    # newline="\n" keeps the bytes the same on every computer.
+                    with open(output, "w", encoding="utf-8", newline="\n") as file:
+                        file.write(render_table(table))
+                    written.append(output)
     return written
 
 

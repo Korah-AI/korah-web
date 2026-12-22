@@ -16,9 +16,9 @@ One file per section and source, for example `data/reading/erross.json`. Each fi
 
 Files are written with a 2-space indent and characters like é kept as they are, and they end with a newline.
 
-## 2. Staging files: `raw/<source>/` and `raw/reworded/<source>/`
+## 2. Staging files: `raw/<source>/` and `raw/reworded/<source>/batch_NN/`
 
-Staging files (scraper output, and the reworded batch) have the same three keys plus a fourth, `tables`:
+Staging files (scraper output, and each reworded batch) have the same three keys plus a fourth, `tables`:
 
 | Key | Type | Holds |
 |---|---|---|
@@ -31,6 +31,8 @@ Each table:
 | `caption` | string | The table's title |
 | `columns` | array of strings | Column names, left to right |
 | `rows` | array of arrays of strings | One array per row, one string per column. Numbers are stored as text exactly as displayed, for example `"352,000"` or `"0°"` |
+
+Reworded questions are kept in one folder per batch, `raw/reworded/<source>/batch_NN/` (two digits: `batch_01`, `batch_02`, ...), each with its own section files and a `batch.json` listing its sets and standalone Math questions. `data/<section>/<source>.json` combines every batch in number order. A question ID may appear in only one batch.
 
 `tables` never goes into `data/`. Each table is drawn as an SVG (section 7) and linked from the questions' `image` field. In staging files `difficulty` (and English, Reading and Science `topic`) may be null until labels are added. Math has no `set_info` key in staging files.
 
@@ -179,4 +181,4 @@ Only `difficulty` and `topic` are copied into `data/`. Every other field stays h
 | Example | `data/images/erross-S-DR-SOLAR-table-1.svg` |
 | In `image` | Written relative to `korah-bot/act/`, starting with `data/images/` |
 
-Every question in a set lists all of that set's table SVGs. SVGs are redrawn from the staging table data every time `scripts/build/save_batch.py` runs.
+Every question in a set lists all of that set's table SVGs. SVGs are redrawn from the table data in every batch folder each time `scripts/build/save_batch.py` runs.

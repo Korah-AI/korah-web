@@ -1,10 +1,17 @@
-"""Redraw a reworded batch's table SVGs, then save the batch to data/.
+"""Combine every reworded batch, redraw the table SVGs, and save to data/.
 
-First it runs render_tables.py, so the SVGs in data/images/ are always drawn
-from the current table data and there is no separate step to forget. Then,
-for each section, it reads raw/reworded/<source>/<section>.json and
-labels/<source>.json, and writes data/<section>/<source>.json with exactly
-three keys: passages, set_info and questions.
+Each round of rewording is kept in its own folder,
+raw/reworded/<source>/batch_NN/, so a new batch adds to the earlier ones
+instead of replacing them. This script reads every batch_NN/ folder in
+number order and combines them, section by section. A question ID that
+appears in two batches is an error, and the script stops before writing
+anything.
+
+Then it runs render_tables.py, so the SVGs in data/images/ are always drawn
+from the current table data and there is no separate step to forget.
+Finally, for each section, it merges labels/<source>.json into the combined
+questions and writes data/<section>/<source>.json with exactly three keys:
+passages, set_info and questions.
 
 On the way in, each question gets:
   - difficulty and topic from the labels file (English, Reading and Science).
@@ -27,7 +34,7 @@ from pathlib import Path
 
 # render_tables.py sits in the same folder. Using its render_source and
 # image_name keeps the SVGs and the paths written here from drifting apart.
-from render_tables import image_name, render_source
+from render_tables import batch_folders, image_name, render_source
 
 # korah-bot/act/, worked out from where this file sits (scripts/build/).
 ACT_FOLDER = Path(__file__).resolve().parents[2]
@@ -97,9 +104,53 @@ def build_question(section, question, labels, paths_by_set):
     return result
 
 
-def build_section(source, section, labels):
-    """Build the contents of data/<section>/<source>.json for one section."""
-    reworded = load_json(ACT_FOLDER / "raw" / "reworded" / source / f"{section}.json")
+def empty_section():
+    """Return an empty section to add batches into, with the four staging keys."""
+    return {"passages": {}, "set_info": {}, "tables": {}, "questions": []}
+
+
+def add_batch_section(combined, batch_section):
+    """Add one batch's section file to the combined section, keeping batch order."""
+    combined["passages"].update(batch_section["passages"])
+    # Math staging files have no set_info key, so it may be missing.
+    combined["set_info"].update(batch_section.get("set_info", {}))
+    combined["tables"].update(batch_section["tables"])
+    combined["questions"].extend(batch_section["questions"])
+
+
+def combine_batches(source):
+    """Read every batch_NN/ folder in order and combine them into one staging file per section.
+
+    Stops if a question ID appears in two batches, naming both.
+    """
+    folders = batch_folders(ACT_FOLDER / "raw" / "reworded" / source)
+    if not folders:
+        stop(f"no batch_NN/ folders in raw/reworded/{source}/.")
+
+    combined = {}
+    for section in SECTIONS:
+        combined[section] = empty_section()
+
+    # Question ID -> the batch it was first seen in, to name both batches
+    # when a duplicate turns up.
+    batch_of_question = {}
+    for folder in folders:
+        for section in SECTIONS:
+            path = folder / f"{section}.json"
+            if not path.exists():
+                continue
+            batch_section = load_json(path)
+            for question in batch_section["questions"]:
+                question_id = question["id"]
+                if question_id in batch_of_question:
+                    stop(f"{question_id} is in both {batch_of_question[question_id]} and {folder.name}.")
+                batch_of_question[question_id] = folder.name
+            add_batch_section(combined[section], batch_section)
+    return combined
+
+
+def build_section(source, section, reworded, labels):
+    """Build the contents of data/<section>/<source>.json from one combined section."""
     paths_by_set = image_paths_by_set(source, reworded["tables"])
 
     questions = []
@@ -110,7 +161,7 @@ def build_section(source, section, labels):
     # so every data/ file has the same three keys.
     return {
         "passages": reworded["passages"],
-        "set_info": reworded.get("set_info", {}),
+        "set_info": reworded["set_info"],
         "questions": questions,
     }
 
@@ -130,7 +181,11 @@ def main():
         sys.exit("usage: python3 scripts/build/save_batch.py <source>")
     source = sys.argv[1]
 
-    # Draw the tables first, every time, so data/images/ always matches the
+    # Combine the batches before drawing or writing anything, so a duplicate
+    # question ID stops the script with data/ untouched.
+    combined = combine_batches(source)
+
+    # Draw the tables, every time, so data/images/ always matches the
     # table data the questions are saved from.
     for path in render_source(source):
         print(f"Wrote {path}")
@@ -141,7 +196,7 @@ def main():
     # does not leave data/ with only some sections updated.
     built = {}
     for section in SECTIONS:
-        built[section] = build_section(source, section, labels)
+        built[section] = build_section(source, section, combined[section], labels)
 
     for section in SECTIONS:
         path = ACT_FOLDER / "data" / section / f"{source}.json"

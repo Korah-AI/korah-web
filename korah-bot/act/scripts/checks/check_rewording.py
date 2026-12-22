@@ -10,10 +10,11 @@ Runs five checks and prints a report:
   5. Tables: every table was reworded, and the numbers in each answer and explanation
      can be found in the table or passage.
 
-It reads the originals from raw/<source>/ and the reworded batch from raw/reworded/<source>/.
+It reads the originals from raw/<source>/ and one reworded batch from
+raw/reworded/<source>/<batch>/, so each round is checked on its own.
 
-Run it from korah-bot/act/:
-    python3 scripts/checks/check_rewording.py erross
+Run it from korah-bot/act/ with the source and the batch folder's name:
+    python3 scripts/checks/check_rewording.py erross batch_01
 """
 
 import difflib
@@ -332,13 +333,17 @@ def report_result(label, problems):
 
 
 def main():
-    """Run all five checks for the source named on the command line."""
-    if len(sys.argv) != 2:
-        print("usage: python3 scripts/checks/check_rewording.py <source>")
+    """Run all five checks for the source and batch named on the command line."""
+    if len(sys.argv) != 3:
+        print("usage: python3 scripts/checks/check_rewording.py <source> <batch>")
         sys.exit(1)
     source = sys.argv[1]
+    batch_name = sys.argv[2]
     original_folder = ACT_ROOT / "raw" / source
-    reworded_folder = ACT_ROOT / "raw" / "reworded" / source
+    reworded_folder = ACT_ROOT / "raw" / "reworded" / source / batch_name
+    if not reworded_folder.is_dir():
+        print(f"no batch folder at {reworded_folder}")
+        sys.exit(1)
 
     batch = load_json(reworded_folder / "batch.json")
     original_sections = load_sections(original_folder)
