@@ -2,6 +2,7 @@
 // "#<course-slug>". Courses, banks, and progress come from mcq-bank.js (see
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
+import { loadApClasses, saveApClasses } from './ap-classes-store.js';
 
 const EXAM_START = new Date(2027, 4, 3);
 const COURSE_ICONS = { 'ap-calculus-ab': 'calculate', 'ap-us-history': 'history_edu', 'ap-physics-1': 'speed', 'ap-biology': 'biotech', 'ap-physics-c-mechanics': 'bolt', 'ap-physics-2': 'waves', 'ap-psychology': 'psychology', 'ap-precalculus': 'functions', 'ap-chemistry': 'science', 'ap-environmental-science': 'eco', 'ap-us-government': 'account_balance' };
@@ -43,15 +44,175 @@ function renderHub() {
   $('hubName').textContent = localStorage.getItem('korah_first_name') || 'guest';
   $('hubExamDate').textContent = EXAM_START.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   renderJump();
-  $('hubCourses').innerHTML = COURSES.map(c => `
+}
+
+// ── My classes ──
+// The student's picks and setup answers (ap-classes-store.js). Picked courses
+// show under "My classes", the rest under "All other classes".
+const QUESTIONS = [
+  { key: 'feel', label: 'How do you feel about this class?', options: ['Lost', 'Getting there', 'Confident'] },
+  { key: 'how', label: 'What helps you learn it best?', options: ['Reading notes', 'Flashcards', 'Practice questions', 'A mix'] },
+  { key: 'goal', label: 'What score do you want?', options: ['3', '4', '5'] },
+];
+const classesDialog = $('classesDialog');
+let saved = null;       // last saved choices; null until loaded
+let draft = null;       // the open popup: { editing, step: 'pick' | 'ask', index, courses, answers, hint, done }
+let autoOpened = false;
+
+const isAnswered = a => !!a && QUESTIONS.every(q => a[q.key]);
+// Only fully answered classes that are still picked get saved.
+const answeredOnly = (courses, answers) => Object.fromEntries(courses.filter(s => isAnswered(answers[s])).map(s => [s, answers[s]]));
+
+const courseCard = c => `
     <a class="ap-hub-course tone-${c.tone}" href="#${c.slug}">
       <div class="ap-hub-course-top">
         <span class="material-icons-round ap-hub-course-icon">${COURSE_ICONS[c.slug]}</span>
         <div class="ap-hub-course-name">${c.name}</div>
       </div>
       <span class="ap-hub-course-open">Open <span class="material-icons-round">chevron_right</span></span>
-    </a>`).join('');
+    </a>`;
+function renderCourses() {
+  const mine = saved.courses.map(getCourse).filter(Boolean);
+  const others = COURSES.filter(c => !mine.includes(c));
+  $('hubMine').innerHTML = mine.length ? mine.map(courseCard).join('') : `
+    <div class="ap-cls-empty">
+      <p>You haven't picked any classes yet.</p>
+      <button class="ap-cls-btn" type="button" data-open-classes>Choose classes</button>
+    </div>`;
+  $('hubOthers').innerHTML = others.map(courseCard).join('');
+  $('hubOthersWrap').hidden = !others.length;
 }
+
+// opener: the button that opened the popup, focused again when it closes.
+function openClasses(opener = null) {
+  if (!saved || classesDialog.open) return;
+  const courses = saved.courses.filter(s => getCourse(s));
+  // Editing starts from the saved picks and answers; Cancel throws the draft away.
+  draft = { editing: saved.seen, step: 'pick', index: 0, courses, answers: structuredClone(saved.answers), hint: '', done: false, opener };
+  renderClasses();
+  classesDialog.showModal();
+}
+
+// Opens by itself once, the first time, and only on the hub (not on a #course link).
+// Waits for page-transitions.js to fade the page in, so it never sits on a blank page.
+function maybeAutoOpen() {
+  if (autoOpened || !saved || saved.seen || getCourse(location.hash.slice(1))) return;
+  autoOpened = true;
+  const html = document.documentElement;
+  const open = () => { if (!getCourse(location.hash.slice(1))) openClasses(); else autoOpened = false; };
+  if (html.classList.contains('korah-page-ready')) return open();
+  const watch = new MutationObserver(() => {
+    if (!html.classList.contains('korah-page-ready')) return;
+    watch.disconnect();
+    open();
+  });
+  watch.observe(html, { attributes: true, attributeFilter: ['class'] });
+}
+
+function renderClasses() {
+  const d = draft, asking = d.step === 'ask';
+  const steps = 1 + Math.max(1, d.courses.length), at = asking ? d.index + 1 : 0;
+  const dots = Array.from({ length: steps }, (_, i) => `<i class="${i === at ? 'is-on' : i < at ? 'is-done' : ''}"></i>`).join('');
+  let head, body, actions;
+  if (!asking) {
+    head = `<h2 id="clsTitle" tabindex="-1">Which AP classes are you taking?</h2><p class="ap-cls-sub">Pick all of them. You can change this later.</p>`;
+    body = `<div class="ap-cls-grid">${COURSES.map(c => {
+      const on = d.courses.includes(c.slug);
+      return `<button class="ap-cls-tile tone-${c.tone}${on ? ' is-on' : ''}" type="button" data-pick="${c.slug}" aria-pressed="${on}">
+        <span class="material-icons-round" aria-hidden="true">${on ? 'check_circle' : COURSE_ICONS[c.slug]}</span><span class="ap-cls-tile-name">${c.name}</span>
+      </button>`;
+    }).join('')}</div>`;
+    actions = `<button class="ap-cls-btn ghost" type="button" data-act="close">${d.editing ? 'Cancel' : 'Skip for now'}</button>
+      <button class="ap-cls-btn" type="button" data-act="continue">Continue</button>`;
+  } else {
+    const slug = d.courses[d.index], a = d.answers[slug] || {}, last = d.index === d.courses.length - 1;
+    head = `<p class="ap-cls-count">Class ${d.index + 1} of ${d.courses.length}</p>
+      <h2 id="clsTitle" tabindex="-1">${getCourse(slug).name}</h2><p class="ap-cls-sub">Three quick questions so we know how to help you.</p>`;
+    body = QUESTIONS.map((q, i) => `
+      <div class="ap-cls-q" role="group" aria-labelledby="clsQ${i}">
+        <h3 id="clsQ${i}">${q.label}</h3>
+        <div class="ap-cls-chips">${q.options.map(o => `<button class="ap-cls-chip${a[q.key] === o ? ' is-on' : ''}" type="button" data-answer="${q.key}" data-value="${o}" aria-pressed="${a[q.key] === o}">${o}</button>`).join('')}</div>
+      </div>`).join('');
+    actions = `<button class="ap-cls-btn ghost" type="button" data-act="back">Back</button>
+      <button class="ap-cls-btn" type="button" data-act="next">${!last ? 'Next class' : d.editing ? 'Save' : 'Go to my AP hub'}</button>`;
+  }
+  classesDialog.innerHTML = `
+    <div class="ap-cls-top">
+      <div class="ap-cls-dots" aria-hidden="true">${dots}</div>
+      <button class="ap-cls-x" type="button" data-act="close" aria-label="Close"><span class="material-icons-round" aria-hidden="true">close</span></button>
+    </div>
+    <div class="ap-cls-body">
+      ${head}
+      ${body}
+      ${d.hint ? `<p class="ap-cls-hint" role="alert">${d.hint}</p>` : ''}
+    </div>
+    <div class="ap-cls-actions">${actions}</div>`;
+}
+
+// Redraw, then put keyboard focus back on the control that was pressed (or the new step's title).
+function redraw(focus) {
+  renderClasses();
+  classesDialog.querySelector(focus)?.focus({ preventScroll: true });
+}
+
+classesDialog.addEventListener('click', e => {
+  const d = draft;
+  if (!d) return;
+  const pick = e.target.closest('[data-pick]'), chip = e.target.closest('[data-answer]'), act = e.target.closest('[data-act]')?.dataset.act;
+  if (pick) {
+    const slug = pick.dataset.pick;
+    d.courses = d.courses.includes(slug) ? d.courses.filter(s => s !== slug) : [...d.courses, slug];
+    d.hint = '';
+    return redraw(`[data-pick="${slug}"]`);
+  }
+  if (chip) {
+    const slug = d.courses[d.index], { answer, value } = chip.dataset;
+    d.answers[slug] = { ...d.answers[slug], [answer]: value };
+    d.hint = '';
+    return redraw(`[data-answer="${answer}"][data-value="${value}"]`);
+  }
+  if (act === 'close') return classesDialog.close();
+  if (act === 'continue') {
+    if (!d.courses.length) { d.hint = 'Pick at least one class, or skip for now.'; return redraw('[data-act="continue"]'); }
+    Object.assign(d, { step: 'ask', index: 0, hint: '' });
+    return redraw('#clsTitle');
+  }
+  if (act === 'back') {
+    d.hint = '';
+    if (d.index > 0) d.index--; else d.step = 'pick';
+    return redraw('#clsTitle');
+  }
+  if (act === 'next') {
+    if (!isAnswered(d.answers[d.courses[d.index]])) { d.hint = 'Answer all three questions to keep going.'; return redraw('[data-act="next"]'); }
+    if (d.index < d.courses.length - 1) { d.index++; d.hint = ''; return redraw('#clsTitle'); }
+    d.done = true;
+    classesDialog.close();  // the close handler saves
+  }
+});
+
+// Fires for Esc, the close button, Cancel / Skip for now, leaving for a course, and the finished flow.
+// Editing: anything but finishing keeps the old choices. First time: the popup
+// counts as seen, and classes confirmed with Continue are kept even if the
+// questions were not finished.
+classesDialog.addEventListener('close', () => {
+  const d = draft;
+  draft = null;
+  classesDialog.innerHTML = '';
+  // Safari does not focus a clicked button, and "Choose classes" is gone once classes are saved,
+  // so focus goes back by hand: to the opener if it is still there, else to Edit classes.
+  const refocus = () => { if (d?.opener && !d.routedAway) (d.opener.isConnected ? d.opener : $('hubEditClasses')).focus(); };
+  if (!d) return;
+  if (d.routedAway) { if (!d.editing) autoOpened = false; return; }  // first time, left for a course: open again on the hub
+  if (d.done) {
+    saveApClasses({ courses: d.courses, answers: answeredOnly(d.courses, d.answers) }).then(data => { saved = data; renderCourses(); refocus(); });
+    return;
+  }
+  if (d.editing) return refocus();
+  const courses = d.step === 'ask' ? d.courses : [];
+  saveApClasses({ courses, answers: answeredOnly(courses, d.answers) }).then(data => { saved = data; renderCourses(); refocus(); });
+});
+$('hubEditClasses').addEventListener('click', e => openClasses(e.currentTarget));
+$('hubMine').addEventListener('click', e => { const btn = e.target.closest('[data-open-classes]'); if (btn) openClasses(btn); });
 
 // Two shortcut pills at a time. After JUMP_MS they fade out, then two courses
 // that are not on screen replace them. The last pair is remembered so a reload starts on others.
@@ -235,8 +396,9 @@ function route() {
   const isCourse = !!getCourse(slug);
   const show = $(isCourse ? 'courseView' : 'hubView');
   const hide = $(isCourse ? 'hubView' : 'courseView');
-  if (isCourse) openCourse(slug);
-  else { state.course = null; state.units = []; renderPill(); }
+  // Back/forward to a course while the popup is open closes it without counting as a skip.
+  if (isCourse) { openCourse(slug); if (classesDialog.open) { draft.routedAway = true; classesDialog.close(); } }
+  else { state.course = null; state.units = []; renderPill(); maybeAutoOpen(); }
   hide.hidden = true;
   show.hidden = false;
   show.classList.remove('is-entering');
@@ -324,3 +486,4 @@ renderHub();
 tickCountdown();
 setInterval(tickCountdown, 1000);
 route();
+loadApClasses().then(data => { saved = data; renderCourses(); maybeAutoOpen(); });
