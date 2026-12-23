@@ -185,6 +185,7 @@
           -->
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Saved Questions</div><div class="ap-hub-stat-value" id="hubSaved">0</div><a class="ap-hub-stat-action ghost" id="hubSavedBtn" href="./mcq-player.html?mode=saved" hidden>Practice Saved</a><span class="ap-hub-stat-watermark material-icons-round">bookmark</span></div>
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Recent Errors</div><div class="ap-hub-stat-value" id="hubErrors">0</div><a class="ap-hub-stat-action danger" id="hubErrorsBtn" href="./mcq-player.html?mode=errors" hidden>Practice Errors</a><span class="ap-hub-stat-watermark material-icons-round">error_outline</span></div>
+          <div class="ap-hub-stat"><div class="ap-hub-stat-label">Sets Learned</div><div class="ap-hub-stat-value" id="hubLearned">0</div><span class="ap-hub-stat-watermark material-icons-round">school</span></div>
         </section>
 
         <!-- Replaced by "My classes" and "All other classes", filled by ap-home.js from the saved picks.
@@ -254,7 +255,15 @@
           </p>
         </section>
         -->
-        <section class="ap-hub-panel">
+        <!-- Tabs: Questions is the picker below; the others are drawn into #learnPanel by ap-learn.js -->
+        <div class="ap-tabs" id="courseTabs" role="tablist" aria-label="Study options">
+          <button class="ap-tab" type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="questionsPanel"><span class="material-icons-round" aria-hidden="true">quiz</span>Questions</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-guides" data-tab="guides" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">menu_book</span>Study guides</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-make" data-tab="make" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">add_circle</span>Make your own</button>
+        </div>
+        <section class="ap-hub-panel" id="learnPanel" role="tabpanel" hidden></section>
+        <section class="ap-hub-panel" id="questionsPanel" role="tabpanel" aria-labelledby="tab-questions">
           <div class="sat-session-bar">
             <div class="sat-limit-dd" id="limitDropdown">
               <button id="limitToggle" class="sat-filters-toggle t-btn" type="button" aria-expanded="false" aria-label="Set question limit">

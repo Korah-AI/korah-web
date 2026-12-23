@@ -4,8 +4,9 @@ Entry: the AP hub, `/ap/home.html` (sidebar AP tab and Home). Pick a course tile
 
 The feature follows the SAT question bank and reuses its styles (`sat/css/sat.css`):
 
-- **Hub** (`ap/home.html`, `ap/js/ap-home.js`): one tile per course in "My AP
-  subjects". A tile opens `home.html#<course-slug>`, the unit picker with a question limit, filters, "Practice all units", a
+- **Hub** (`ap/home.html`, `ap/js/ap-home.js`): one tile per course, split into "My classes" and
+  "All other classes". A tile opens `home.html#<course-slug>`. Its other tabs (`#<course-slug>/guides`, `/flashcards`,
+  `/make`) are drawn by `ap/js/ap-learn.js`. The Questions tab is the unit picker with a question limit, filters, "Practice all units", a
   Progress and Accuracy column per unit, and the bottom selection pill with
   Randomize and Start. Filters are Calculator (Calculus and Precalculus), Question type
   (Physics only), Completed, and Result. `ap/mcqs.html` and `ap/js/mcq.js` are the

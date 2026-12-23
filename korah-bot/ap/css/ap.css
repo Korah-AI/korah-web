@@ -873,11 +873,12 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 .ap-hub-section-head { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.875rem; font-size: 0.875rem; font-weight: 700; color: var(--tx); }
 .ap-hub-section-head .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
 
-.ap-hub-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+.ap-hub-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
 .ap-hub-stat { min-height: 7.375rem; padding: 1.125rem 1.25rem; border-radius: 1rem; }
 .ap-hub-stat:nth-child(2) { --acc-fill: var(--fill-green); }
 .ap-hub-stat:nth-child(3) { --acc-fill: var(--fill-pink); }
 .ap-hub-stat:nth-child(4) { --acc-fill: var(--fill-orange); }
+.ap-hub-stat:nth-child(5) { --acc-fill: var(--fill-teal); }
 .ap-hub-stat:hover { transform: scale(1.02); box-shadow: var(--lift); }
 .ap-hub-stat-label { font-size: 1rem; font-weight: 600; }
 .ap-hub-stat-value { margin-top: 0.375rem; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -979,11 +980,18 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
     .ap-mcq-head, .ap-mcq-row { grid-template-columns: 1.5rem minmax(0, 1fr) 4.5rem; }
     .ap-mcq-head span:nth-child(2), .ap-mcq-progress { display: none; }
 }
+/* Five stat cards: three then two when the row gets tight. */
+@media (max-width: 80rem) and (min-width: 55.01rem) {
+    .ap-hub-stats { grid-template-columns: repeat(6, 1fr); }
+    .ap-hub-stat { grid-column: span 2; }
+    .ap-hub-stat:nth-child(n+4) { grid-column: span 3; }
+}
 .ap-hub-empty { margin: 0; padding: 0.4rem 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--tx2); }
 
 @media (max-width: 55rem) {
     .ap-hub-top { grid-template-columns: 1fr; }
     .ap-hub-stats { grid-template-columns: repeat(2, 1fr); }
+    .ap-hub-stat:nth-child(5) { grid-column: 1 / -1; }
     .ap-hub-courses { grid-template-columns: 1fr; }
 }
 @media (max-width: 32.5rem) { .ap-hub-stats { grid-template-columns: 1fr; } }
@@ -1085,6 +1093,76 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
     .ap-cls-dialog[open] { animation: none; }
     .ap-cls-btn, .ap-cls-tile, .ap-cls-chip, .ap-cls-x { transition: none; }
 }
+
+/* ── Course page tabs, and the Learn tabs drawn by ap-learn.js. Buttons, chips
+      and hints reuse the .ap-cls-* styles above. ── */
+.ap-hub-panel[hidden] { display: none; }
+.ap-tabs { display: flex; gap: 0.25rem; max-width: 52rem; margin: 0 auto 1.25rem; overflow-x: auto; border-bottom: 0.0625rem solid var(--bd); }
+.ap-tab {
+    flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 1rem;
+    border: 0; border-bottom: 0.1875rem solid transparent; background: transparent; color: var(--tx2);
+    font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: color .18s ease, border-color .18s ease;
+}
+.ap-tab .material-icons-round { font-size: 1.25rem; }
+.ap-tab:hover { color: var(--tx); }
+.ap-tab.is-on { color: var(--tone-blue); border-bottom-color: var(--fill-blue); }
+.ap-tab:focus-visible, #learnPanel :focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: -0.1875rem; }
+#learnPanel h2:focus-visible { outline: none; }
+
+.ap-learn-unit { flex-direction: row; align-items: center; gap: 1rem; min-height: 2.75rem; }
+.ap-learn-unit .ap-hub-unit-title { flex: 1; min-width: 0; font-size: 1rem; }
+.ap-learn-count { flex: none; font-size: 0.875rem; color: var(--tx2); }
+.ap-learn-caret { flex: none; font-size: 1.25rem; }
+.ap-learn-unit-body { display: grid; justify-items: start; gap: 0.75rem; padding: 0 0.25rem 1.25rem; }
+.ap-learn-note { margin: 0; font-size: 0.875rem; color: var(--tx2); }
+.ap-learn-set { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; width: 100%; padding: 0.5rem 0.5rem 0.5rem 0.875rem; border: 0.0625rem solid var(--bd); border-radius: 0.75rem; background: var(--sf2); }
+.ap-learn-set-name { flex: 1 1 10rem; min-width: 0; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--tx); font: inherit; font-size: 0.9375rem; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+button.ap-learn-set-name { cursor: pointer; }
+.ap-learn-set-name .material-icons-round { color: var(--tone-blue); }
+.ap-learn-set-name small { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
+.ap-learn-set .ap-cls-x .material-icons-round { font-size: 1.25rem; }
+.ap-cls-btn.danger { background: #b91c1c; border-color: #b91c1c; }
+.ap-cls-btn.success { background: #15803d; border-color: #15803d; }
+
+.ap-learn-form { padding: 0.375rem 0; }
+#learnPanel h3 { margin: 0 0 0.625rem; font-size: 1rem; font-weight: 700; }
+.ap-learn-input { display: block; width: 100%; padding: 0.75rem 0.875rem; border: 0.0625rem solid var(--bd); border-radius: 0.5rem; background: var(--sf2); color: var(--tx); font: inherit; font-size: 1rem; }
+textarea.ap-learn-input { margin: 0.75rem 0 0.5rem; resize: vertical; }
+.ap-learn-drop { position: relative; display: grid; justify-items: center; gap: 0.25rem; padding: 1.5rem 1rem; border: 0.125rem dashed var(--bd); border-radius: 0.75rem; text-align: center; font-size: 0.9375rem; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.ap-learn-drop:hover, .ap-learn-drop.is-over { background: var(--cu); border-color: var(--tone-blue); }
+.ap-learn-drop:focus-within { outline: 0.1875rem solid var(--tone-blue); }
+.ap-learn-drop > * { pointer-events: none; }
+.ap-learn-drop .material-icons-round { font-size: 1.75rem; color: var(--tone-blue); }
+.ap-learn-drop small { font-size: 0.8125rem; color: var(--tx2); }
+.ap-learn-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ap-learn-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
+.ap-learn-mine { display: grid; gap: 0.625rem; padding-top: 1.25rem; border-top: 0.0625rem solid var(--bd); }
+#learnPanel .ap-learn-mine h3 { margin: 0; }
+
+.ap-learn-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.ap-learn-head h2 { flex: 1 1 12rem; min-width: 0; margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.ap-learn-progress { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; color: var(--tx2); }
+.ap-learn-progress .sat-progress-track { flex: 1; }
+.ap-learn-card {
+    display: grid; align-content: space-between; justify-items: center; gap: 1rem; width: 100%; min-height: 18rem; padding: 1.5rem;
+    border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf2); color: var(--tx); font: inherit; text-align: center; cursor: pointer;
+    animation: apFade .2s ease;
+}
+.ap-learn-card span { max-width: 100%; font-size: 1.5rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.ap-learn-card.is-flipped span { font-size: 1.25rem; font-weight: 500; }
+.ap-learn-card small { font-size: 0.875rem; color: var(--tx2); }
+.ap-learn-rate { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.ap-learn-score { display: flex; flex-wrap: wrap; gap: 1rem 3rem; padding: 1.5rem; border-radius: 1rem; background: var(--fill-blue); color: #fff; font-weight: 600; }
+.ap-learn-score b { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.ap-learn-missed { display: grid; gap: 0.125rem; padding: 0.75rem 0.875rem; border-radius: 0.75rem; background: var(--sf2); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.ap-learn-missed span { color: var(--tx2); }
+.ap-learn-timed { grid-template-columns: minmax(0, 1fr) auto 6.5rem; align-items: center; gap: 0.75rem; }
+.ap-learn-timed span:last-child { text-align: right; }
+.ap-learn-ask { display: grid; gap: 0.75rem; text-align: center; }
+#learnPanel .ap-learn-ask h3 { margin: 0; }
+.ap-learn-guide { font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+#learnPanel .ap-learn-guide h3 { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; }
+.ap-learn-guide p { margin: 0 0 0.75rem; }
 
 /* ═══ body.ap-flat: restyle the sat.css components these pages still use ═════
    The pages keep the .sat-grey body class (sat.css hangs checkboxes, filter

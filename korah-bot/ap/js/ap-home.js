@@ -1,8 +1,9 @@
 // AP hub: course tiles at "#", and the MCQ unit picker for a course at
-// "#<course-slug>". Courses, banks, and progress come from mcq-bank.js (see
+// "#<course-slug>", with Learn tabs at "#<course-slug>/<tab>" (ap-learn.js). Courses, banks, and progress come from mcq-bank.js (see
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
 import { loadApClasses, saveApClasses } from './ap-classes-store.js';
+import { showLearn, setsLearned } from './ap-learn.js';
 
 const EXAM_START = new Date(2027, 4, 3);
 const COURSE_ICONS = { 'ap-calculus-ab': 'calculate', 'ap-us-history': 'history_edu', 'ap-physics-1': 'speed', 'ap-biology': 'biotech', 'ap-physics-c-mechanics': 'bolt', 'ap-physics-2': 'waves', 'ap-psychology': 'psychology', 'ap-precalculus': 'functions', 'ap-chemistry': 'science', 'ap-environmental-science': 'eco', 'ap-us-government': 'account_balance' };
@@ -32,6 +33,14 @@ const state = { course: null, units: [], calculator: '', kind: '', completed: 'a
 const limitInput = $('limitInput'), limitDropdown = $('limitDropdown'), limitToggle = $('limitToggle'), limitToggleLabel = $('limitToggleLabel');
 const filtersToggle = $('filtersToggle'), filtersBadge = $('filtersBadge'), filterRow = $('filterRow');
 const hubPill = $('hubPill'), hubPillCount = $('hubPillCount'), hubPillRandomize = $('hubPillRandomize');
+
+// "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means Questions.
+const TABS = ['questions', 'guides', 'flashcards', 'make'];
+let tab = 'questions';
+function readHash() {
+  const [slug, name] = location.hash.slice(1).split('/');
+  return { slug, tab: TABS.includes(name) ? name : 'questions' };
+}
 
 const activeFilters = () => FILTERS.filter(f => (!f.calculatorOnly || getCourse(state.course)?.hasCalculator) && (!f.kindsOnly || getCourse(state.course)?.hasKinds));
 const accClass = pct => (pct >= 60 ? 'is-good' : pct >= 35 ? 'is-mid' : 'is-low');
@@ -96,10 +105,10 @@ function openClasses(opener = null) {
 // Opens by itself once, the first time, and only on the hub (not on a #course link).
 // Waits for page-transitions.js to fade the page in, so it never sits on a blank page.
 function maybeAutoOpen() {
-  if (autoOpened || !saved || saved.seen || getCourse(location.hash.slice(1))) return;
+  if (autoOpened || !saved || saved.seen || getCourse(readHash().slug)) return;
   autoOpened = true;
   const html = document.documentElement;
-  const open = () => { if (!getCourse(location.hash.slice(1))) openClasses(); else autoOpened = false; };
+  const open = () => { if (!getCourse(readHash().slug)) openClasses(); else autoOpened = false; };
   if (html.classList.contains('korah-page-ready')) return open();
   const watch = new MutationObserver(() => {
     if (!html.classList.contains('korah-page-ready')) return;
@@ -334,7 +343,7 @@ function renderUnits() {
 }
 function renderPill() {
   const course = getCourse(state.course), n = state.units.length;
-  if (course && n > 0) {
+  if (course && n > 0 && tab === 'questions') {
     const count = matching(course.slug, state.units).length;
     hubPill.removeAttribute('hidden');
     hubPillCount.textContent = `${n} ${course.noun}${n === 1 ? '' : 's'} selected · ${count} question${count === 1 ? '' : 's'}`;
@@ -389,18 +398,50 @@ function ensureBank(slug) {
   return loading[slug] ||= loadBank(slug).then(bank => { banks[slug] = bank; }).catch(error => { console.error('[AP MCQ]', slug, error); banks[slug] = null; });
 }
 
+// ── Tabs ──
+function showTab(name) {
+  tab = name;
+  $('courseTabs').querySelectorAll('.ap-tab').forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on);
+    b.tabIndex = on ? 0 : -1;
+    if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  $('questionsPanel').hidden = name !== 'questions';
+  $('learnPanel').hidden = name === 'questions';
+  $('learnPanel').setAttribute('aria-labelledby', `tab-${name}`);
+  if (name !== 'questions') showLearn(getCourse(state.course), name);
+  renderPill();
+}
+// Replaces the hash without a hashchange, so the picked units stay and Back returns to the hub.
+function goTab(name) {
+  history.replaceState(null, '', `#${state.course}${name === 'questions' ? '' : `/${name}`}`);
+  showTab(name);
+}
+$('courseTabs').addEventListener('click', e => { const b = e.target.closest('.ap-tab'); if (b) goTab(b.dataset.tab); });
+$('courseTabs').addEventListener('keydown', e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  goTab(TABS[(TABS.indexOf(tab) + step + TABS.length) % TABS.length]);
+  $(`tab-${tab}`).focus();
+});
+window.addEventListener('korahApTab', e => goTab(e.detail));
+
 // Swap views immediately and let the incoming one rise in. The bank loads
 // behind it (see openCourse), so nothing waits.
 function route() {
-  const slug = window.location.hash.slice(1);
+  const { slug, tab: hashTab } = readHash();
   const isCourse = !!getCourse(slug);
   const show = $(isCourse ? 'courseView' : 'hubView');
   const hide = $(isCourse ? 'hubView' : 'courseView');
   // Back/forward to a course while the popup is open closes it without counting as a skip.
   if (isCourse) { openCourse(slug); if (classesDialog.open) { draft.routedAway = true; classesDialog.close(); } }
-  else { state.course = null; state.units = []; renderPill(); maybeAutoOpen(); }
+  else { state.course = null; state.units = []; renderPill(); maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
   hide.hidden = true;
   show.hidden = false;
+  if (isCourse) showTab(hashTab);
   show.classList.remove('is-entering');
   void show.offsetWidth;
   show.classList.add('is-entering');
