@@ -4,6 +4,7 @@
 // the footer question navigator. Questions come from this course's own JSON bank,
 // or, for ?mode=saved|errors, from every course's bank.
 import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
+import { formatTime } from './ap-time.js';
 
 const $ = id => document.getElementById(id);
 const playerSplit = $('playerSplit'), passagePanel = $('passagePanel'), questionParagraph = $('questionParagraph');
@@ -15,7 +16,9 @@ const calculatorChip = $('calculatorChip'), calculatorChipLabel = $('calculatorC
 
 const KEYS = ['A', 'B', 'C', 'D'];
 const session = parseSession(location.search), course = session && getCourse(session.course);
-const state = { index: 0, answers: {}, checked: {}, flagged: {}, eliminated: {}, explain: false };
+const resultsBtn = $('resultsBtn'), resultsDialog = $('resultsDialog');
+// times: question id -> seconds spent on it before Check, across every visit
+const state = { index: 0, times: {}, answers: {}, checked: {}, flagged: {}, eliminated: {}, explain: false };
 const banks = {}; // slug -> loaded bank; saved/errors sessions span several courses
 let questions = [], loadState = 'loading';
 
@@ -56,7 +59,7 @@ function showMessage(title, body, actions) {
   answerChoices.innerHTML = actions;
   feedbackPanel.className = 'sat-feedback-panel is-hidden';
   calculatorChip.classList.add('is-hidden');
-  for (const b of [inlineReviewBtn, prevQuestionBtn, nextQuestionBtn, checkAnswerBtn, showExplanationBtn]) b.disabled = true;
+  for (const b of [inlineReviewBtn, prevQuestionBtn, nextQuestionBtn, checkAnswerBtn, showExplanationBtn, resultsBtn]) b.disabled = true;
   counterText.textContent = 'Question — of —';
 }
 
@@ -122,7 +125,8 @@ function render() {
   prevQuestionBtn.disabled = false;
   prevQuestionBtn.style.display = state.index === 0 ? 'none' : '';
   nextQuestionBtn.disabled = false;
-  nextQuestionBtn.innerHTML = state.index === questions.length - 1 ? 'Back to Bank' : 'Next<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 6px;"><polyline points="9 18 15 12 9 6"/></svg>';
+  resultsBtn.disabled = !hasResults();
+  nextQuestionBtn.innerHTML = state.index === questions.length - 1 ? (hasResults() ? 'See results' : 'Back to Bank') : 'Next<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 6px;"><polyline points="9 18 15 12 9 6"/></svg>';
   counterText.textContent = `Question ${state.index + 1} of ${questions.length}`;
   typeset(questionParagraph, questionStem, answerChoices, feedbackPanel);
   nav.refresh();
@@ -146,10 +150,48 @@ const stopwatch = (() => {
   const display = $('playerTimer'), pauseIcon = $('pauseIcon'), playIcon = $('playIcon');
   let seconds = 0, running = true;
   const paint = () => { display.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; };
-  setInterval(() => { if (running && loadState === 'ready' && !document.hidden) { seconds++; paint(); } }, 1000);
+  setInterval(() => {
+    if (!running || loadState !== 'ready' || document.hidden || resultsDialog.open) return;
+    seconds++; paint();
+    const q = questions[state.index];
+    if (q && !state.checked[q.id]) state.times[q.id] = (state.times[q.id] || 0) + 1;
+  }, 1000);
   $('pauseStopwatchBtn').addEventListener('click', () => { running = !running; pauseIcon.classList.toggle('is-hidden', !running); playIcon.classList.toggle('is-hidden', running); });
   return { reset() { seconds = 0; paint(); }, get seconds() { return seconds; } };
 })();
+
+// ── Results: score and time for the questions checked in this session ──
+const hasResults = () => Object.keys(state.checked).length > 0;
+function openResults() {
+  const rows = questions.map((q, i) => ({ q, i, seconds: state.times[q.id] || 0, correct: state.answers[q.id] === q.answer })).filter(r => state.checked[r.q.id]);
+  if (!rows.length) return;
+  const correct = rows.filter(r => r.correct).length, total = rows.reduce((sum, r) => sum + r.seconds, 0);
+  const average = list => formatTime(list.reduce((sum, r) => sum + r.seconds, 0) / list.length);
+  const left = questions.length - rows.length;
+  const notes = [];
+  if (correct && correct < rows.length) notes.push(`You spent about ${average(rows.filter(r => r.correct))} on questions you got right and ${average(rows.filter(r => !r.correct))} on ones you missed.`);
+  if (left) notes.push(`${left} not answered yet.`);
+  const stat = (value, label) => `<div><b>${value}</b>${label}</div>`;
+  resultsDialog.innerHTML = `
+    <h2 id="resultsTitle" tabindex="-1" autofocus>Your results</h2>
+    <div class="ap-res-score">${stat(`${Math.round(correct / rows.length * 100)}%`, 'correct')}${stat(`${correct}/${rows.length}`, 'questions')}${stat(formatTime(total), 'time spent')}${stat(formatTime(total / rows.length), 'per question')}</div>
+    ${notes.length ? `<p class="ap-res-note">${notes.join(' ')}</p>` : ''}
+    <h3>Time on each question</h3>
+    <div class="ap-res-list">${rows.map(r => `<button type="button" data-result="${r.i}">
+      <span class="material-icons-round ${r.correct ? 'is-right' : 'is-wrong'}" aria-hidden="true">${r.correct ? 'check_circle' : 'cancel'}</span>
+      <span><b>Question ${r.i + 1}</b><small>${r.correct ? 'Correct' : 'Missed'} · ${escape(r.q.skill)}</small></span>
+      <span>${formatTime(r.seconds)}</span></button>`).join('')}</div>
+    <div class="ap-res-actions"><button class="sat-button sat-button-ghost" type="button" data-result="close">${left ? 'Keep practicing' : 'Review questions'}</button><button class="sat-button sat-button-primary" type="button" data-result="leave">Back to Bank</button></div>`;
+  resultsDialog.showModal();
+}
+resultsBtn.addEventListener('click', openResults);
+resultsDialog.addEventListener('click', e => {
+  const target = e.target.closest('[data-result]')?.dataset.result;
+  if (!target) return;
+  resultsDialog.close();
+  if (target === 'leave') leave();
+  else if (target !== 'close') goTo(Number(target));
+});
 
 // ── Footer question navigator ──
 const nav = (() => {
@@ -246,9 +288,13 @@ inlineReviewBtn.addEventListener('click', () => {
 });
 showExplanationBtn.addEventListener('click', () => { if (questions[state.index]) { state.explain = !state.explain; render(); } });
 prevQuestionBtn.addEventListener('click', () => goTo(state.index - 1));
-nextQuestionBtn.addEventListener('click', () => (state.index === questions.length - 1 ? leave() : goTo(state.index + 1)));
+nextQuestionBtn.addEventListener('click', () => {
+  if (state.index < questions.length - 1) goTo(state.index + 1);
+  else if (hasResults()) openResults();
+  else leave();
+});
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea, [contenteditable]') || e.altKey || e.ctrlKey || e.metaKey || loadState !== 'ready') return;
+  if (e.target.closest('input, textarea, [contenteditable]') || e.altKey || e.ctrlKey || e.metaKey || loadState !== 'ready' || resultsDialog.open) return;
   if (e.key === 'ArrowRight' && state.index < questions.length - 1) goTo(state.index + 1);
   if (e.key === 'ArrowLeft') goTo(state.index - 1);
 });

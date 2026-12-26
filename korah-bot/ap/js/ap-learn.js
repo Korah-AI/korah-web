@@ -1,0 +1,288 @@
+// The Learn tabs on the AP course page: Study guides, Flashcards and Make your
+// own. ap-home.js owns the tab bar and calls showLearn(course, tab).
+// Frontend only: nothing here calls an API. Sets are saved by ap-sets-store.js.
+import { unitLabel } from './mcq-bank.js';
+import { loadApSets, saveApSets } from './ap-sets-store.js';
+import { formatTime } from './ap-time.js';
+
+const TYPES = {
+  cards: { tab: 'flashcards', name: 'Flashcards', one: 'flashcard set', icon: 'style' },
+  guide: { tab: 'guides', name: 'Study guide', one: 'study guide', icon: 'menu_book' },
+};
+const MAX_FILE = 500000; // bytes
+
+const panel = document.getElementById('learnPanel');
+const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const icon = name => `<span class="material-icons-round" aria-hidden="true">${name}</span>`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+let sets = [];
+let course = null, tab = '';
+let open = new Set();   // expanded unit numbers
+let form = null;        // the Make your own form: { id, type, unit, title, text, hint }
+let asking = '';        // id of the set waiting for a delete confirmation
+let focusNext = '';      // what to focus once the next tab is drawn
+let study = null;       // the open set: { set, cards, queue, flipped, done, ms, since }, see startStudy()
+const ready = loadApSets().then(list => { sets = list; });
+
+// For the "Sets Learned" card on the hub.
+export const setsLearned = () => ready.then(() => sets.filter(s => s.learned).length);
+
+const blankForm = (type = 'cards', unit = 0) => ({ id: '', type, unit, title: '', text: '', hint: '' });
+const shortUnit = unit => unit ? `${course.noun[0].toUpperCase()}${course.noun.slice(1)} ${unit + (course.unitOffset || 0)}` : `All ${course.noun}s`;
+
+// ── Turning a student's text into cards or sections ──
+// One card per line: a term, then a tab, " - ", ": " or a comma, then the definition.
+export function parseCards(text) {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const cards = lines.map(line => {
+    const quoted = line.match(/^"((?:[^"]|"")*)"\s*,\s*(.+)$/);
+    if (quoted) return { front: quoted[1].replace(/""/g, '"').trim(), back: quoted[2].replace(/^"(.*)"$/, '$1').replace(/""/g, '"').trim() };
+    const cut = line.match(/\t/) || line.match(/\s[-–—]\s|:\s|,/);
+    return cut ? { front: line.slice(0, cut.index).trim(), back: line.slice(cut.index + cut[0].length).trim() } : null;
+  }).filter(c => c && c.front && c.back);
+  return { cards, skipped: lines.length - cards.length };
+}
+// A line that starts with # begins a new section.
+export function parseGuide(text) {
+  const sections = [];
+  text.split(/\r?\n/).forEach(line => {
+    const heading = line.match(/^#+\s+(.+)/);
+    if (heading) sections.push({ title: heading[1].trim(), body: [] });
+    else if (line.trim()) {
+      if (!sections.length) sections.push({ title: '', body: [] });
+      sections.at(-1).body.push(line.trim());
+    }
+  });
+  return sections;
+}
+const countLabel = s => s.type === 'cards' ? plural(parseCards(s.text).cards.length, 'card') : plural(parseGuide(s.text).length, 'section');
+
+// ── Study guides and Flashcards: one template, only the words change ──
+function setRow(s) {
+  if (asking === s.id) return `
+    <div class="ap-learn-set" role="group" aria-label="Delete ${esc(s.title)}">
+      <span class="ap-learn-set-name">Delete "${esc(s.title)}"? You can't undo this.</span>
+      <button class="ap-cls-btn ghost" type="button" data-do="keep" data-id="${esc(s.id)}">Keep</button>
+      <button class="ap-cls-btn danger" type="button" data-do="delete" data-id="${esc(s.id)}">Delete</button>
+    </div>`;
+  return `
+    <div class="ap-learn-set">
+      <button class="ap-learn-set-name" type="button" data-do="study" data-id="${esc(s.id)}">${icon(TYPES[s.type].icon)}<span>${esc(s.title)}<small>${countLabel(s)}${s.seconds ? ` · ${formatTime(s.seconds)} studied` : ''}${s.learned ? ' · Learned' : ''}</small></span></button>
+      <button class="ap-cls-x" type="button" data-do="edit" data-id="${esc(s.id)}" aria-label="Edit ${esc(s.title)}">${icon('edit')}</button>
+      <button class="ap-cls-x" type="button" data-do="ask" data-id="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">${icon('delete')}</button>
+    </div>`;
+}
+function unitsView(type) {
+  const T = TYPES[type];
+  const mine = sets.filter(s => s.course === course.slug && s.type === type);
+  // Korah's own guides and decks will join the student's sets here once the content exists.
+  const row = unit => {
+    const items = mine.filter(s => s.unit === unit), on = open.has(unit);
+    return `<div class="ap-hub-unit${on ? ' is-open' : ''}">
+      <div class="ap-hub-unit-row"><button class="ap-hub-unit-main ap-learn-unit" type="button" data-do="unit" data-id="${unit}" aria-expanded="${on}">
+        <span class="ap-hub-unit-title">${unit ? unitLabel(course, unit) : `All ${course.noun}s`}</span>
+        <span class="ap-learn-count">${items.length ? plural(items.length, 'set') : 'None yet'}</span>
+        <span class="material-icons-round ap-hub-unit-caret ap-learn-caret" aria-hidden="true">expand_more</span>
+      </button></div>
+      ${on ? `<div class="ap-learn-unit-body">
+        ${items.map(setRow).join('') || `<p class="ap-learn-note">No ${T.one}s for this ${unit ? course.noun : 'class'} yet.</p>`}
+        <button class="ap-cls-btn ghost" type="button" data-do="new" data-id="${type}|${unit}">${icon('add')}Make a ${T.one}</button>
+      </div>` : ''}
+    </div>`;
+  };
+  return `<div>${course.units.map((_, i) => row(i + 1)).join('')}${mine.some(s => !s.unit) ? row(0) : ''}</div>`;
+}
+
+// ── Make your own ──
+const chips = (key, options) => options.map(([value, label]) => {
+  const on = form[key] === value;
+  return `<button class="ap-cls-chip${on ? ' is-on' : ''}" type="button" data-do="set" data-id="${key}|${value}" aria-pressed="${on}">${label}</button>`;
+}).join('');
+function textStatus() {
+  if (!form.text.trim()) return form.type === 'cards' ? 'One card per line, like: mitosis - cell division that makes two identical cells' : 'Start a line with # to begin a new section.';
+  if (form.type === 'guide') return `${plural(parseGuide(form.text).length, 'section')} found.`;
+  const { cards, skipped } = parseCards(form.text);
+  return `${plural(cards.length, 'card')} found.${skipped ? ` ${plural(skipped, 'line')} skipped: put a dash, colon or comma between the term and the definition.` : ''}`;
+}
+function makeView() {
+  const mine = sets.filter(s => s.course === course.slug);
+  return `<form id="learnForm" class="ap-learn-form" novalidate>
+      <div class="ap-cls-q" role="group" aria-label="What do you want to make?"><h3>What do you want to make?</h3><div class="ap-cls-chips">${chips('type', Object.entries(TYPES).map(([k, t]) => [k, t.name]))}</div></div>
+      <div class="ap-cls-q"><h3><label for="learnTitle">Title</label></h3><input class="ap-learn-input" id="learnTitle" type="text" maxlength="80" autocomplete="off" placeholder="Unit 1 review" value="${esc(form.title)}"></div>
+      <div class="ap-cls-q" role="group" aria-label="What is it for?"><h3>What is it for?</h3><div class="ap-cls-chips">${chips('unit', [0, ...course.units.map((_, i) => i + 1)].map(u => [u, shortUnit(u)]))}</div></div>
+      <div class="ap-cls-q"><h3><label for="learnText">Your notes</label></h3>
+        <label class="ap-learn-drop" id="learnDrop">${icon('upload_file')}<span><b>Upload a file</b> or drop it here</span><small>Text files: .txt, .md or .csv</small><input id="learnFile" type="file" accept=".txt,.md,.csv,.tsv"></label>
+        <textarea class="ap-learn-input" id="learnText" rows="8" placeholder="Or type or paste your notes here" aria-describedby="learnStatus">${esc(form.text)}</textarea>
+        <p class="ap-learn-note" id="learnStatus" aria-live="polite">${esc(textStatus())}</p>
+      </div>
+      ${form.hint ? `<p class="ap-cls-hint" role="alert">${esc(form.hint)}</p>` : ''}
+      <div class="ap-learn-actions">${form.id ? '<button class="ap-cls-btn ghost" type="button" data-do="cancel">Cancel</button>' : ''}<button class="ap-cls-btn" type="submit" data-do="submit">${form.id ? 'Save changes' : 'Create'}</button></div>
+    </form>
+    <div class="ap-learn-mine"><h3>Made by you</h3>${mine.map(setRow).join('') || '<p class="ap-learn-note">Your flashcards and study guides for this class will show up here.</p>'}</div>`;
+}
+
+// ── Studying a set ──
+// Cards wait in a queue. "I know it" takes a card out; "Not yet" sends it to the
+// back, so it keeps coming around until the student knows it.
+function startStudy(set, cards = []) {
+  study = { set, cards: cards.map(({ front, back }) => ({ front, back, ms: 0, tries: 0, known: false })), flipped: false, done: false, ms: 0, since: Date.now() };
+  study.queue = [...study.cards];
+}
+// Adds the time since the last call to the set, and to the card on screen.
+function clock() {
+  if (!study || study.done) return;
+  const now = Date.now(), ms = study.since ? now - study.since : 0;
+  study.ms += ms;
+  if (study.queue[0]) study.queue[0].ms += ms;
+  study.since = document.hidden ? 0 : now;  // time in another browser tab does not count
+}
+document.addEventListener('visibilitychange', clock);
+
+async function endStudy() {
+  clock();
+  const s = study, learned = s.cards.every(c => c.known);  // true for guides, which have no cards
+  s.done = true;
+  render('#learnStudyTitle');
+  await commit(sets.map(x => x.id === s.set.id ? { ...x, seconds: Math.round((x.seconds || 0) + s.ms / 1000), learned: learned && !s.partial ? Date.now() : x.learned || 0 } : x), () => {});
+}
+
+const stat = (value, label) => `<div><b>${value}</b>${label}</div>`;
+function resultsView() {
+  const { set, cards, ms } = study;
+  if (set.type === 'guide') return `<div class="ap-learn-score">${stat(formatTime(ms / 1000), 'time spent')}${stat(parseGuide(set.text).length, 'sections read')}</div>
+    <div class="ap-learn-actions"><button class="ap-cls-btn ghost" type="button" data-do="restart">Read again</button><button class="ap-cls-btn" type="button" data-do="exit">Done</button></div>`;
+  const seen = cards.filter(c => c.tries), known = cards.filter(c => c.known), tricky = cards.filter(c => c.tries > 1 || (c.tries && !c.known));
+  const note = c => !c.known ? 'Not yet' : c.tries === 1 ? 'First try' : `${c.tries} tries`;
+  return `<div class="ap-learn-score">${stat(`${known.length}/${cards.length}`, 'cards known')}${stat(formatTime(ms / 1000), 'time spent')}${stat(formatTime(ms / 1000 / Math.max(1, seen.length)), 'per card')}${stat(seen.filter(c => c.known && c.tries === 1).length, 'known first try')}</div>
+    <div class="ap-learn-mine"><h3>Time on each card</h3>${[...seen].sort((a, b) => b.ms - a.ms).map(c => `<div class="ap-learn-missed ap-learn-timed"><b>${esc(c.front)}</b><span>${note(c)}</span><span>${formatTime(c.ms / 1000)}</span></div>`).join('')}</div>
+    <div class="ap-learn-actions"><button class="ap-cls-btn ghost" type="button" data-do="restart">Start over</button>${tricky.length ? '<button class="ap-cls-btn ghost" type="button" data-do="tricky">Practice tricky cards</button>' : ''}<button class="ap-cls-btn" type="button" data-do="exit">Done</button></div>`;
+}
+function studyView() {
+  const { set, cards, queue, flipped, done } = study;
+  const head = `<div class="ap-learn-head"><button class="ap-cls-btn ghost" type="button" data-do="exit">${icon('arrow_back')}Back</button><h2 id="learnStudyTitle" tabindex="-1">${done ? 'Your results: ' : ''}${esc(set.title)}</h2></div>`;
+  if (done) return head + resultsView();
+  if (set.type === 'guide') return `${head}<article class="ap-learn-guide">${parseGuide(set.text).map(s => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.body.map(p => `<p>${esc(p)}</p>`).join('')}`).join('')}</article>
+    <div class="ap-learn-actions"><button class="ap-cls-btn success" type="button" data-do="finish">${icon('check')}I finished this guide</button></div>`;
+  const card = queue[0], known = cards.length - queue.length;
+  return `${head}
+    <div class="ap-learn-progress"><div class="sat-progress-track"><span class="sat-progress-fill" style="width:${known / cards.length * 100}%"></span></div><span>${known} of ${cards.length} known</span></div>
+    <button class="ap-learn-card${flipped ? ' is-flipped' : ''}" type="button" data-do="flip" aria-live="polite"><small>${flipped ? 'Definition' : 'Term'}${card.tries ? ' · Back again' : ''}</small><span>${esc(flipped ? card.back : card.front)}</span><small>${flipped ? 'Tap to see the term' : 'Tap to see the definition'}</small></button>
+    <div class="ap-learn-ask" role="group" aria-labelledby="learnAsk"><h3 id="learnAsk">Do you know this one?</h3>
+      <div class="ap-learn-rate"><button class="ap-cls-btn danger" type="button" data-do="rate" data-id="0">Not yet</button><button class="ap-cls-btn success" type="button" data-do="rate" data-id="1">I know it</button></div>
+      <p class="ap-learn-note">Cards you don't know yet will come back around.</p></div>
+    ${cards.some(c => c.tries) ? '<div class="ap-learn-actions"><button class="ap-cls-btn ghost" type="button" data-do="finish">Stop and see results</button></div>' : ''}`;
+}
+
+// ── Rendering and events ──
+function render(focus) {
+  panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
+  if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });
+}
+export async function showLearn(nextCourse, nextTab) {
+  if (course !== nextCourse) { open = new Set([1]); form = blankForm(); }
+  course = nextCourse; tab = nextTab; study = null; asking = '';
+  if (form.id) form = blankForm();  // leaving an edit drops it
+  await ready;
+  if (course !== nextCourse || tab !== nextTab) return;
+  render(focusNext);
+  focusNext = '';
+}
+const goTab = name => window.dispatchEvent(new CustomEvent('korahApTab', { detail: name }));
+
+async function commit(next, onSaved) {
+  if (!await saveApSets(next)) return false;
+  sets = next;
+  onSaved();
+  return true;
+}
+async function submit() {
+  const type = form.type, title = form.title.trim();
+  form.hint = !title ? 'Give it a title.' : !form.text.trim() ? 'Add your notes or upload a file.'
+    : type === 'cards' && !parseCards(form.text).cards.length ? 'No cards found. Put each card on its own line, like: term - definition'
+    : type === 'guide' && !parseGuide(form.text).length ? 'Add some notes first.' : '';
+  if (form.hint) return render(!title ? '#learnTitle' : '#learnText');
+  // Changing the notes makes the set new again; a new title or unit does not.
+  const old = sets.find(s => s.id === form.id);
+  const learned = old && old.type === type && old.text === form.text ? old.learned || 0 : 0;
+  const seconds = old?.seconds || 0;
+  const set = { id: form.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, course: course.slug, unit: form.unit, type, title, text: form.text, learned, seconds, updatedAt: Date.now() };
+  const next = form.id ? sets.map(s => s.id === set.id ? set : s) : [set, ...sets];
+  const ok = await commit(next, () => {
+    form = blankForm(type);
+    open.add(set.unit);
+    focusNext = `[data-do="study"][data-id="${set.id}"]`;
+    goTab(TYPES[type].tab);
+  });
+  if (!ok) { form.hint = "Your browser couldn't save this. Delete an old set and try again."; render('[data-do="submit"]'); }
+}
+
+const ACTIONS = {
+  unit(id) { const u = Number(id); open.has(u) ? open.delete(u) : open.add(u); asking = ''; render(`[data-do="unit"][data-id="${id}"]`); },
+  new(id) { const [type, unit] = id.split('|'); form = { ...blankForm(type, Number(unit)), text: form.text, title: form.title }; focusNext = '#learnTitle'; goTab('make'); },
+  set(id) { const [key, value] = id.split('|'); form[key] = key === 'unit' ? Number(value) : value; form.hint = ''; render(`[data-do="set"][data-id="${id}"]`); },
+  edit(id) { const s = sets.find(x => x.id === id); focusNext = '#learnTitle'; goTab('make'); form = { id, type: s.type, unit: s.unit, title: s.title, text: s.text, hint: '' }; panel.scrollIntoView(); },
+  cancel() { form = blankForm(); render('#learnTitle'); },
+  ask(id) { asking = id; render(`[data-do="keep"]`); },
+  keep(id) { asking = ''; render(`[data-do="ask"][data-id="${id}"]`); },
+  delete(id) { asking = ''; if (form.id === id) form = blankForm(); commit(sets.filter(s => s.id !== id), () => render('button')); },
+  study(id) { const s = sets.find(x => x.id === id); startStudy(s, s.type === 'cards' ? parseCards(s.text).cards : []); render('#learnStudyTitle'); },
+  exit() { const { id } = study.set; study = null; render(`[data-do="study"][data-id="${id}"]`); },
+  flip() { study.flipped = !study.flipped; render('[data-do="flip"]'); },
+  rate(id) {
+    clock();
+    const card = study.queue.shift();
+    card.tries++;
+    card.known = id === '1';
+    if (!card.known) study.queue.push(card);
+    study.flipped = false;
+    if (!study.queue.length) return endStudy();
+    render('[data-do="flip"]');
+  },
+  finish: endStudy,
+  restart() { ACTIONS.study(study.set.id); },
+  // Only some of the cards, so finishing them does not mark the whole set as learned.
+  tricky() {
+    const wholeSetKnown = study.cards.every(c => c.known) && !study.partial;
+    startStudy(study.set, study.cards.filter(c => c.tries > 1 || (c.tries && !c.known)));
+    study.partial = !wholeSetKnown;
+    render('[data-do="flip"]');
+  },
+};
+panel.addEventListener('click', e => {
+  const btn = e.target.closest('[data-do]');
+  if (btn && btn.dataset.do !== 'submit') ACTIONS[btn.dataset.do](btn.dataset.id);
+});
+panel.addEventListener('submit', e => { e.preventDefault(); submit(); });
+panel.addEventListener('input', e => {
+  if (e.target.id === 'learnTitle') form.title = e.target.value;
+  if (e.target.id === 'learnText') { form.text = e.target.value; panel.querySelector('#learnStatus').textContent = textStatus(); }
+});
+
+// Uploading fills the notes box, so students can check the text before they create the set.
+async function readFile(file) {
+  if (!file) return;
+  const target = form;
+  let text = '', hint = '';
+  if (!/\.(txt|md|csv|tsv)$/i.test(file.name)) hint = "That file type doesn't work yet. Copy the text out of it and paste it in the box.";
+  else if (file.size > MAX_FILE) hint = 'That file is too big. Use one under 500 KB.';
+  else {
+    try { text = await file.text(); } catch { hint = "Couldn't read that file. Try again or paste the text."; }
+    if (!hint && !text.trim()) hint = 'That file is empty.';
+  }
+  if (form !== target || !panel.querySelector('#learnForm')) return;  // left the form while it was loading
+  form.hint = hint;
+  if (!hint) {
+    form.text = form.text.trim() ? `${form.text.trimEnd()}\n${text}` : text;
+    if (!form.title.trim()) form.title = file.name.replace(/\.[^.]+$/, '').slice(0, 80);
+  }
+  render('#learnText');
+}
+panel.addEventListener('change', e => { if (e.target.id === 'learnFile') readFile(e.target.files[0]); });
+['dragover', 'dragleave', 'drop'].forEach(type => panel.addEventListener(type, e => {
+  const drop = e.target.closest('#learnDrop');
+  if (!drop) return;
+  e.preventDefault();
+  drop.classList.toggle('is-over', type === 'dragover');
+  if (type === 'drop') readFile(e.dataTransfer.files[0]);
+}));
