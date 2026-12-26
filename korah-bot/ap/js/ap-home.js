@@ -2,7 +2,7 @@
 // "#<course-slug>". Courses, banks, and progress come from mcq-bank.js (see
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
-import { LESSON_COURSES } from './lesson-format.js';
+import { LESSON_COURSES, LESSON_PILOTS } from './lesson-format.js';
 
 const EXAM_START = new Date(2027, 4, 3);
 const COURSE_ICONS = { 'ap-calculus-ab': 'calculate', 'ap-us-history': 'history_edu', 'ap-physics-1': 'speed', 'ap-biology': 'biotech', 'ap-physics-c-mechanics': 'bolt', 'ap-physics-2': 'waves', 'ap-psychology': 'psychology', 'ap-precalculus': 'functions', 'ap-chemistry': 'science', 'ap-environmental-science': 'eco', 'ap-us-government': 'account_balance' };
@@ -310,7 +310,7 @@ function openChooser(tile) {
   $('modeMcq').href = `./mcqs.html?course=${encodeURIComponent(course.slug)}`;
   $('modeFrq').href = `./frqs.html?course=${encodeURIComponent(course.slug)}`;
   $('modeLessons').href = `./lessons.html?course=${encodeURIComponent(course.slug)}`;
-  $('modeLessons').hidden = !LESSON_COURSES.includes(course.slug);
+  $('modeLessons').hidden = !LESSON_COURSES.includes(course.slug) || LESSON_PILOTS.includes(course.slug);
   modeModal.style.setProperty('--acc', tone.getPropertyValue('--acc'));
   modeModal.style.setProperty('--acc-fill', tone.getPropertyValue('--acc-fill'));
   modeModal.hidden = false;

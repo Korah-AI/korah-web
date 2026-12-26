@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"4-3-conservation-of-momentum",
+"Conservation of Linear Momentum",
+"A wall delivered six newton seconds west to our cart. Now replace the wall with another freely moving cart.",
+"Which momentum changes disappear from our account when we include both carts?",
+["Draw a boundary around two carts. The dashed enclosure identifies the system we follow through contact.",ground,rover(460,316),rover(705,316),p('M530 269 H633 V295 H530 Z',I,'pink'),p('M229 133 H487 M511 133 H730 M760 133 H932 V201 M932 220 V362 H766 M742 362 H472 M448 362 H229 V276 M229 250 V133',V)],
+["During contact the bumpers deliver opposite impulses of equal size. Each cart changes momentum.",vec(523,180,163,B),vec(642,985,163,P),txt(354,66,'Impulse on A'),txt(826,66,'Impulse on B')],
+["Those impulses cancel inside the boundary. With negligible external horizontal impulse, total horizontal momentum stays fixed.",arc(577,68,579,250),txt(588,390,'One system')],
+"Check external impulse first",
+"Momentum of the system changes only through net external impulse.|A brief collision may allow us to neglect an external force if its impulse is tiny compared with the momentum transfers.",
+"\\Delta p_{\\rm sys}=J_{\\rm ext}",
+"Does each cart have to keep its own momentum?|One cart can gain exactly the momentum the other loses. Add both before comparing the totals.",
+"One cart loses 6 kg m/s east. No external impulse. Partner gains?",
+"The partner gains six kilogram meters per second east, so the changes sum to zero.|Internal exchanges cancel",
+[["6 kg m/s east"],["6 kg m/s west","The changes point opposite ways."],["Zero","Only the system change is zero."],["12 kg m/s east","Match the loss exactly."]],
+"Initial (m/s)|Together (m/s)|m/s|m/s",
+[3,2,4,6],
+"Send a two kilogram cart at three meters per second east into a stationary one kilogram cart. They latch.|2(3)+1(0)=3v_f|Six kilogram meters per second shared by three kilograms gives two meters per second east.",
+"Repeat at six meters per second. Keep the second cart stationary and the track level with negligible resistance.|v_f=\\frac{2(6)}{2+1}=4\\,\\mathrm{m/s}|Both carts move east at four meters per second. Their combined mass carries the original twelve units of momentum.",
+"A 2 kg cart at 9 m/s east latches to 1 kg at rest. Find speed.|18 kg m/s shared by 3 kg gives 6 m/s.|The initial momentum is eighteen kilogram meters per second east. Divide by the combined three kilograms to obtain six meters per second.");

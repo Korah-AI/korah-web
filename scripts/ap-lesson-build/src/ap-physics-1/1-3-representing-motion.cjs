@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"1-3-representing-motion",
+"Representing Motion",
+"Our rover went six meters east and four back in five seconds. Now we learn it turned at three seconds.",
+"Can we recover both its speed and its direction from one sketch?",
+["Plot time horizontally and eastward position vertically. The graph starts at zero.",p('M190 86 V360 H990',I),txt(180,32,'Position (m)'),txt(995,383,'Time (s)'),rover(936,145,.75)],
+["The first segment climbs six meters in three seconds. Its slope gives positive two meters per second.",p('M190 360 L610 120 M610 120 V360 M190 120 H610',B),txt(610,380,3),txt(147,106,6)],
+["Coming back takes two seconds. The slope flips sign while the position stays positive. Each straight stretch models constant velocity, with an idealized instant turn.",p('M610 120 L890 280 V360 M190 280 H890',P),txt(890,380,5),txt(147,266,2),arc(837,101,751,194)],
+"Read velocity from position slope",
+"A falling position graph means negative velocity, even above the time axis.|On a velocity graph, signed area gives displacement. With constant acceleration the area is a rectangle plus a triangle.",
+"\\Delta x=v_i t+\\tfrac12 at^2",
+"Does a line above zero always mean forward motion?|Check the axis first. Positive position and negative velocity can coexist.",
+"What is the velocity on the return leg?",
+"The position falls by four meters in two seconds, giving negative two meters per second.|Slope carries the sign",
+[["−2 m/s"],["2 m/s","That gives speed alone."],["−4 m/s","That is the position change before dividing by time."],["0 m/s","The return segment is not horizontal."]],
+"Time (s)|Displacement (m)|s|m",
+[1,1,4,9],
+"In a new run from rest, acceleration stays at two meters per second squared. After one second velocity reaches two meters per second.|x=\\tfrac12(1)(2)=1\\,\\mathrm{m}|The triangular area under velocity gives one meter.",
+"After two seconds the velocity reaches four meters per second. Both triangle dimensions doubled.|x=\\tfrac12(2)(4)=4\\,\\mathrm{m}|Doubling base and height quadruples the area to four meters.",
+"From rest at 2 m/s², how far in 3 s?|Half of 3 s times 6 m/s gives 9 m.|Velocity reaches six meters per second. Half the three second base times that height gives nine meters.");

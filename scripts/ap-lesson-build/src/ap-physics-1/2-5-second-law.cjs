@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-5-second-law",
+"Newton’s Second Law",
+"Our glider kept its velocity when the forces balanced. Now a fan switches on while the glider moves.",
+"How much will its velocity change each second?",
+["Mount a fan on the rover. The fan drives air backward and the air pushes the rover forward.",ground,rover(572,315,1.25),o(450,182,53,53,I,'teal'),p('M450 129 Q402 181 450 182 Q498 182 450 235 M397 182 Q450 135 450 182 Q450 229 503 182 M451 235 V258',V)],
+["Draw six newtons east and two newtons of resistance west. The two forces compete along one axis.",vec(584,884,167,B),vec(571,471,93,P),txt(787,110,'6 N'),txt(391,68,'2 N')],
+["Their difference is four newtons east. Divide that by mass to predict the acceleration.",vec(575,775,394,G),arc(925,346,793,389),txt(950,277,'Net force')],
+"Net force determines acceleration",
+"Add force components first, then divide by the constant mass.|Choose east as positive. Negative acceleration means velocity is changing toward the west, regardless of current motion.",
+"a_x=\\frac{\\sum F_x}{m}",
+"Can we just divide the strongest force by mass?|Every external force along that direction contributes to the signed sum.",
+"A 2 kg cart has forces 6 N east and 2 N west. Acceleration?",
+"Four net newtons divided by two kilograms gives two meters per second squared east.|Subtract opposing forces before dividing",
+[["2 m/s² east"],["3 m/s² east","Include resistance."],["4 m/s² east","The forces oppose each other."],["2 m/s² west","The eastward force is larger."]],
+"Net force (N)|Acceleration (m/s²)|N|m/s²",
+[3,1.5,3,4.5],
+"Adjust the fan until the net reading is three newtons east. Keep the mass at two kilograms.|a=3/2=1.5\\,\\mathrm{m/s^2}|The rover gains one and a half meters per second of eastward velocity each second.",
+"Increase the net force to six newtons without changing the two kilogram mass.|a=6/2=3\\,\\mathrm{m/s^2}|Twice the net force yields twice the acceleration, three meters per second squared.",
+"A 2 kg cart feels 9 N net east. Find its acceleration.|4.5 m/s² east|Divide nine newtons by two kilograms. The acceleration is four point five meters per second squared east.");

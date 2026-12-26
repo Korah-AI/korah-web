@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"4-1-linear-momentum",
+"Linear Momentum",
+"Our motor lifted a load at steady speed. Suppose the same motor now pulls two carts at equal speeds on a track.",
+"Why is the more massive cart harder to stop in the same amount of time?",
+["Compare two small lab rovers moving east at the same velocity. A dense payload doubles the mass of the second one.",ground,rover(276,316),rover(688,316),p('M617 247 H714 V199 H617 Z M632 199 V247 M698 199 V247',I,'pink')],
+["Momentum combines mass and velocity. Draw one momentum arrow above the lighter cart.",vec(274,424,136,B),txt(342,79,'1 kg')],
+["The heavier cart gets twice the arrow length. Direction follows the velocity because mass is positive.",vec(688,988,136,P),txt(839,79,'2 kg'),arc(555,70,676,133),txt(592,384,'Equal speeds')],
+"Momentum carries direction",
+"Multiply mass by signed velocity and add momenta as vectors for a system.|Choose one frame for all measurements. The system momentum is its total mass times its center of mass velocity.",
+"\\vec p=m\\vec v,\\qquad \\vec p_{\\rm sys}=M\\vec v_{\\rm cm}",
+"If two carts carry equal kinetic energies, must their momenta match?|Two identical carts can move equally fast in opposite directions. Energy adds while their momenta cancel.",
+"Two identical carts approach at equal speeds. Total momentum?",
+"One momentum is the negative of the other, so the vector sum is zero. Both carts are moving.|Opposite arrows can cancel",
+[["Zero"],["Twice one magnitude","Count direction in the sum."],["Eastward","The westward contribution matches it."],["Westward","The eastward contribution matches it."]],
+"Mass (kg)|Momentum (kg m/s)|kg|kg m/s",
+[1,3,6,9],
+"Measure the first cart moving three meters per second east. Take east as positive.|p_x=1(3)=3\\,\\mathrm{kg\\,m/s}|One kilogram times three meters per second gives three kilogram meters per second east.",
+"Now add a kilogram of cargo before launching at the same velocity.|p_x=2(3)=6\\,\\mathrm{kg\\,m/s}|The momentum doubles to six kilogram meters per second east. Our longer arrow predicted exactly that.",
+"A 3 kg cart travels 3 m/s east. Find its momentum.|9 kg m/s east|Three kilograms times three meters per second gives nine kilogram meters per second directed east.");

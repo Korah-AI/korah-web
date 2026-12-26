@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-2-free-body-diagrams",
+"Forces and Free-Body Diagrams",
+"The center between two fragments depended on which objects we included. That same choice controls which force arrows we draw.",
+"Imagine lifting one fragment with a cable. Which interactions act on the fragment?",
+["Hang a sample from a light vertical cable. The cable pulls upward and Earth pulls downward.",p('M170 90 H460 M290 90 V218 M300 90 V218',I),ball(295,265,50),txt(295,359,'Sample')],
+["Now isolate the sample as a dot. Our system ends at its surface. Leave the ceiling and support off this diagram.",o(820,235,9,9,V),arc(456,242,784,235),txt(615,148,'Isolate')],
+["For a stationary sample, draw matching lengths for tension upward and weight downward. Each arrow starts at the dot.",p('M820 235 V90 L808 106 M820 90 L832 106 M820 235 V380 L808 364 M820 380 L832 364',B,null,4),txt(955,91,'Tension'),txt(943,347,'Weight')],
+"Draw only forces on your object",
+"Identify the agent behind each force. Sum components on one common axis.|For a hanging sample in equilibrium the upward tension must balance the downward gravitational force.",
+"T-mg=0",
+"Should a motion arrow appear among the forces?|Velocity describes motion. It does not identify a physical interaction.",
+"Which belongs on the hanging sample’s force diagram?",
+"The cable pulls directly on the sample. The reaction on the cable belongs to another body.|Check which object receives the force",
+[["Cable pulling on sample"],["Sample pulling on cable","That acts on the cable."],["Speed of sample","Speed is not an interaction."],["Weight of ceiling","That acts on the ceiling."]],
+"Mass (kg)|Tension (N)|kg|N",
+[1,10,20,30],
+"Hang one kilogram at rest. Use ten newtons per kilogram for gravity.|T=mg=1(10)=10\\,\\mathrm N|The downward weight is ten newtons. Ten newtons upward makes the sum zero.",
+"Hang two kilograms from the same cable and let it settle before reading the scale.|T=2(10)=20\\,\\mathrm N|Both force magnitudes double. The tension becomes twenty newtons while net force stays zero.",
+"What tension holds 3 kg still when gravity is 10 N/kg?|30 N up balances 30 N down.|Weight is thirty newtons down. Zero acceleration requires thirty newtons of upward tension.");

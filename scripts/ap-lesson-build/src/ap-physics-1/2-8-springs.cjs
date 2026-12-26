@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-8-springs",
+"Spring Forces",
+"Instead of pulling the cargo case with a cable, attach a spring and remove friction.",
+"If we move the case to the right and release it, why does it head left?",
+["Anchor a spring to a wall. The top sketch shows its relaxed length. Mark the position of the free end.",p('M201 69 V367 M172 102 L201 73 M172 161 L201 132 M172 220 L201 191 M172 279 L201 250 M172 338 L201 309',I),coil(201,582,118),p('M582 70 V382',M,null,2),txt(719,82,'Relaxed end')],
+["Stretch it with a sliding case. The change in length is measured from the relaxed mark.",coil(201,838,298),p('M838 238 H979 V339 H838 Z M859 238 V339 M958 238 V339',I,'teal'),ground,p('M582 371 H838 M838 357 V385',V),txt(710,380,'Stretch')],
+["The spring pulls the case toward its relaxed position. Compress it instead and the force reverses.",vec(838,615,193,P),arc(950,129,850,190),txt(735,131,'Restoring force')],
+"Measure deformation from rest length",
+"An ideal spring exerts a restoring force proportional to signed deformation.|Take right as positive. A positive extension produces a negative force on the attached case.",
+"F_x=-kx",
+"Is the current spring length what belongs in the force equation?|Subtract the relaxed length first. An undeformed ideal spring exerts zero force.",
+"Natural length 30 cm, stretched length 40 cm. Deformation?",
+"Subtract thirty centimeters from forty. Ten centimeters is one tenth of a meter.|Use the change in length",
+[["0.10 m"],["0.40 m","Subtract the relaxed length."],["0.30 m","That is the reference length."],["10 m","Convert centimeters to meters."]],
+"Stretch (m)|Force size (N)|m|N",
+[0.1,4,8,12],
+"Use a spring with stiffness forty newtons per meter and stretch it one tenth of a meter.|F_x=-40(0.10)=-4\\,\\mathrm N|Four newtons points left. Plot the positive magnitude.",
+"Stretch the same spring two tenths of a meter right while staying within its elastic range.|F_x=-40(0.20)=-8\\,\\mathrm N|The force now has magnitude eight newtons. Doubling deformation doubles the restoring force magnitude.",
+"Stretch a 40 N/m spring 0.30 m right. Find the spring force.|12 N left|Forty times three tenths gives twelve newtons. The spring pulls left toward equilibrium.");

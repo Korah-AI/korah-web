@@ -7,6 +7,7 @@ import { replyAudio } from '../../korah-bot/api/_lib/korah-gemini.js';
 import { matchKorah } from '../../korah-bot/api/_lib/korah-match.js';
 import { scriptVoice } from '../korah-voice/scripted.mjs';
 import { createNarrator } from '../../korah-bot/ap/js/lesson-voice.js';
+import { LESSON_COURSES } from '../../korah-bot/ap/js/lesson-format.js';
 
 process.chdir(fileURLToPath(new URL('../../korah-bot/', import.meta.url)));
 process.env.GEMINI_API_KEY = 'test-only';
@@ -97,8 +98,9 @@ for (const url of ['audio/saved.mp3', 'audio/saved.mp3', 'data:audio/wav;base64,
 assert.deepEqual([local,text,speech],[3,4,2]);
 const biology = 'ap/data/ap-biology/lessons/';
 let graded=0,asked=0;
-for(const courseName of ['ap-biology','ap-calculus-ab','ap-chemistry']){
+for(const courseName of LESSON_COURSES){
 const dir='ap/data/'+courseName+'/lessons/';
+if(!fs.existsSync(dir+'index.json'))continue;
 for(const l of JSON.parse(fs.readFileSync(dir+'index.json')).lessons){
   asked++;
   student=asked;
@@ -138,5 +140,5 @@ for (const action of ['ask', 'grade_check']) {
   assert.equal(pcm.readUInt32LE(40),pcm.length-44);
   assert.deepEqual(phrases.splice(0),['Why does water stick together?', 'Think about hydrogen bonds.']);
 }
-console.log('AP Biology, Calculus AB and Chemistry passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
+console.log('Registered lesson courses passed',asked,'spoken questions and',graded,'spoken open checks with mock Gemini.');
 console.log('Passed: zero Gemini calls on scripts, hints, reveals and replay. One TTS per audible answer or grade. None when muted.');

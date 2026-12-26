@@ -2,7 +2,8 @@
 // from data/<course>/lessons/index.json, grouped by unit, with the student's
 // progress when signed in. Guests can browse; opening a lesson needs an account.
 import { getCourse, unitLabel } from './mcq-bank.js';
-import { LESSON_COURSES } from './lesson-format.js';
+import { LESSON_COURSES as registered, LESSON_PILOTS } from './lesson-format.js';
+const LESSON_COURSES = registered.filter(course=>!LESSON_PILOTS.includes(course));
 
 const TONES = { math: 'blue', life: 'green' };
 const $ = id => document.getElementById(id);

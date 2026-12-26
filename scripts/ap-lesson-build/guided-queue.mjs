@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {parseSay,segmentsOf} from '../../korah-bot/ap/js/lesson-format.js';
+import {wave,included,validateScope} from './guided-scope.mjs';
 import {choiceSpeech} from '../../korah-bot/ap/js/lesson-speech.js';
 import {acknowledgement} from '../../korah-bot/ap/js/lesson-encouragement.js';
 
@@ -8,9 +9,10 @@ const data=new URL('../../korah-bot/ap/data/',import.meta.url);
 const output=new URL('../../.korah-voice/guided-soft/',import.meta.url);
 const read=file=>JSON.parse(fs.readFileSync(new URL(file,data),'utf8'));
 const queue=new Map(), counts={};
-const courses=fs.readdirSync(data).filter(c=>fs.existsSync(new URL(c+'/lessons/index.json',data))).sort();
+const courses=fs.readdirSync(data).filter(c=>included(c)&&fs.existsSync(new URL(c+'/lessons/index.json',data))).sort();
 const lessons=courses.map(course=>{
-  const rows=read(course+'/lessons/index.json').lessons;
+  const rows=read(course+'/lessons/index.json').lessons.filter(r=>included(course,r));
+  validateScope(course,rows);
   if (!rows.length || new Set(rows.map(l=>l.slug)).size!==rows.length) throw Error(course+' invalid index');
   counts[course]={lessons:rows.length,narration:0,hints:0};
   return rows;
@@ -48,10 +50,10 @@ for(let i=0;i<Math.max(...lessons.map(rows=>rows.length));i++){
     }
   }
 }
-if(!queue.size||feedback.size<22)throw Error('Incomplete queue');
+if(!queue.size||(!wave&&feedback.size<22)||(wave&&courses.length<2))throw Error('Incomplete queue');
 fs.mkdirSync(output,{recursive:true});
 const tmp=new URL('queue.'+process.pid+'.tmp',output);
 fs.writeFileSync(tmp,JSON.stringify([...queue.values()],null,2)+'\n');
-fs.renameSync(tmp,new URL('queue.json',output));
+fs.renameSync(tmp,new URL(wave?'wave-one.json':'queue.json',output));
 console.table(counts);
 console.log(feedback.size,'feedback files,',queue.size,'unique recordings total');

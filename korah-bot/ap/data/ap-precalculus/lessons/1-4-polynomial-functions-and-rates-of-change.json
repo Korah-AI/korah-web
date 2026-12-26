@@ -1,0 +1,2064 @@
+{
+ "formatVersion": 1,
+ "course": "ap-precalculus",
+ "slug": "1-4-polynomial-functions-and-rates-of-change",
+ "unit": 1,
+ "topic": "1.4",
+ "title": "Polynomial Functions and Rates of Change",
+ "objectives": [
+  {
+   "code": "1.4",
+   "statement": "Track intervals of rise and fall. A degree n polynomial can turn at most n minus one times."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "role": "hook",
+   "title": "Start with a prediction",
+   "kind": "teach",
+   "say": "Our line added three every step. What happens if the graph turns twice instead? Picture a mountain road climbing toward a crest. Right at the summit, a short piece of road looks level. Now add a valley. Count every switch between climbing and descending.",
+   "draw": [
+    {
+     "id": "art-0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 36,
+      "text": "Watch the direction of the slope",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 30
+     }
+    },
+    {
+     "id": "art-1-0",
+     "atWord": 14,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M110  296  H370 M140  290  V302 M340  290  V302",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-1-1",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M124  273  Q200  156  240  156 ",
+      "color": "blue",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-1-2",
+     "atWord": 16,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M167  212  C167  204  179  204  179  212  C179  220  167  220  167  212 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-3",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "label",
+      "x": 240,
+      "y": 380,
+      "text": "Climbing",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-2-0",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M470  296  H730 M500  290  V302 M700  290  V302",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-2-1",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M484  273 Q600  39  716  273 ",
+      "color": "blue",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-2-2",
+     "atWord": 25,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M537  156  H663",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-2-3",
+     "atWord": 26,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M594  156  C594  148  606  148  606  156  C606  164  594  164  594  156 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-4",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 380,
+      "text": "Local maximum",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-0",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M830  296  H1090 M860  290  V302 M1060  290  V302",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-3-1",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M840  294 C920  -42  1000  498  1080  162 ",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-3-2",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 960,
+      "y": 380,
+      "text": "Two turns",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-3",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "arrow",
+      "x1": 758,
+      "y1": 120,
+      "x2": 815,
+      "y2": 166,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "art-3-4",
+     "atWord": 39,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M819 425 Q960 419 1101 425",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 42,
+     "point": "art-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/opening.mp3",
+    "durationMs": 15069,
+    "wordStartsMs": [
+     40,
+     270,
+     547,
+     872,
+     1197,
+     1522,
+     2690,
+     2905,
+     3230,
+     3371,
+     3549,
+     3800,
+     4052,
+     4303,
+     5610,
+     5913,
+     6010,
+     6347,
+     6546,
+     6883,
+     7152,
+     7249,
+     8310,
+     8599,
+     8761,
+     8965,
+     9420,
+     9539,
+     9828,
+     10117,
+     10279,
+     10525,
+     10814,
+     11334,
+     11539,
+     11743,
+     11862,
+     12425,
+     12714,
+     13003,
+     13334,
+     13708,
+     14124,
+     14328
+    ],
+    "textHash": "6a3faa268c6d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "example",
+   "title": "Read the first model",
+   "kind": "teach",
+   "say": "Start at negative two and follow this cubic as the input increases. At negative one, negative one plus three gives two. The curve switches from rising to falling there. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. That peak is a local maximum. The matching valley occurs at positive one. Keep that reading handy for a moment.",
+   "draw": [
+    {
+     "id": "d0-1",
+     "atWord": 0,
+     "untilWord": 2,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 2,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=x^3-3x",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 1,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 1,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M823 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 2,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 3,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 3,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 4,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 5,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 5,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 6,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 7,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 7,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 8,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 12,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M596 425 L597.26 416.31 L598.52 407.76 L599.78 399.33 L601.04 391.03 L602.31 382.86 L603.57 374.81 L604.83 366.88 L606.09 359.09 L607.35 351.41 L608.61 343.86 L609.87 336.43 L611.13 329.13 L612.39 321.94 L613.66 314.87 L614.92 307.93 L616.18 301.1 L617.44 294.39 L618.7 287.8 L619.96 281.32 L621.22 274.97 L622.48 268.72 L623.74 262.59 L625.01 256.58 L626.27 250.67 L627.53 244.88 L628.79 239.21 L630.05 233.64 L631.31 228.18 L632.57 222.83 L633.83 217.59 L635.09 212.46 L636.36 207.44 L637.62 202.52 L638.88 197.71 L640.14 193 L641.4 188.4 L642.66 183.9 L643.92 179.51 L645.18 175.21 L646.44 171.02 L647.71 166.93 L648.97 162.94 L650.23 159.05 L651.49 155.26 L652.75 151.56 L654.01 147.97 L655.27 144.46 L656.53 141.06 L657.79 137.75 L659.06 134.53 L660.32 131.41 L661.58 128.38 L662.84 125.45 L664.1 122.6 L665.36 119.85 L666.62 117.18 L667.88 114.61 L669.14 112.12 L670.41 109.72 L671.67 107.41 L672.93 105.18 L674.19 103.04 L675.45 100.99 L676.71 99.02 L677.97 97.13 L679.23 95.33 L680.49 93.6 L681.76 91.96 L683.02 90.4 L684.28 88.92 L685.54 87.52 L686.8 86.2 L688.06 84.96 L689.32 83.79 L690.58 82.7 L691.84 81.68 L693.11 80.74 L694.37 79.87 L695.63 79.08 L696.89 78.36 L698.15 77.71 L699.41 77.14 L700.67 76.63 L701.93 76.19 L703.19 75.83 L704.46 75.53 L705.72 75.29 L706.98 75.13 L708.24 75.03 L709.5 75 L710.76 75.03 L712.02 75.13 L713.28 75.29 L714.54 75.51 L715.81 75.8 L717.07 76.14 L718.33 76.55 L719.59 77.01 L720.85 77.54 L722.11 78.12 L723.37 78.76 L724.63 79.46 L725.89 80.21 L727.16 81.02 L728.42 81.89 L729.68 82.8 L730.94 83.78 L732.2 84.8 L733.46 85.88 L734.72 87 L735.98 88.18 L737.24 89.41 L738.51 90.68 L739.77 92.01 L741.03 93.38 L742.29 94.8 L743.55 96.26 L744.81 97.77 L746.07 99.33 L747.33 100.93 L748.59 102.57 L749.86 104.25 L751.12 105.98 L752.38 107.75 L753.64 109.55 L754.9 111.4 L756.16 113.29 L757.42 115.21 L758.68 117.17 L759.94 119.17 L761.21 121.2 L762.47 123.27 L763.73 125.38 L764.99 127.52 L766.25 129.69 L767.51 131.89 L768.77 134.13 L770.03 136.39 L771.29 138.69 L772.56 141.02 L773.82 143.37 L775.08 145.75 L776.34 148.16 L777.6 150.6 L778.86 153.06 L780.12 155.55 L781.38 158.06 L782.64 160.6 L783.91 163.16 L785.17 165.74 L786.43 168.34 L787.69 170.97 L788.95 173.61 L790.21 176.28 L791.47 178.96 L792.73 181.66 L793.99 184.38 L795.26 187.11 L796.52 189.86 L797.78 192.63 L799.04 195.41 L800.3 198.2 L801.56 201.01 L802.82 203.82 L804.08 206.66 L805.34 209.5 L806.61 212.35 L807.87 215.21 L809.13 218.08 L810.39 220.95 L811.65 223.84 L812.91 226.73 L814.17 229.62 L815.43 232.53 L816.69 235.43 L817.96 238.34 L819.22 241.25 L820.48 244.17 L821.74 247.08 L823 250 L824.26 252.92 L825.52 255.83 L826.78 258.75 L828.04 261.66 L829.31 264.57 L830.57 267.47 L831.83 270.38 L833.09 273.27 L834.35 276.16 L835.61 279.05 L836.87 281.92 L838.13 284.79 L839.39 287.65 L840.66 290.5 L841.92 293.34 L843.18 296.18 L844.44 298.99 L845.7 301.8 L846.96 304.59 L848.22 307.37 L849.48 310.14 L850.74 312.89 L852.01 315.62 L853.27 318.34 L854.53 321.04 L855.79 323.72 L857.05 326.39 L858.31 329.03 L859.57 331.66 L860.83 334.26 L862.09 336.84 L863.36 339.4 L864.62 341.94 L865.88 344.45 L867.14 346.94 L868.4 349.4 L869.66 351.84 L870.92 354.25 L872.18 356.63 L873.44 358.98 L874.71 361.31 L875.97 363.61 L877.23 365.87 L878.49 368.11 L879.75 370.31 L881.01 372.48 L882.27 374.62 L883.53 376.73 L884.79 378.8 L886.06 380.83 L887.32 382.83 L888.58 384.79 L889.84 386.71 L891.1 388.6 L892.36 390.45 L893.62 392.25 L894.88 394.02 L896.14 395.75 L897.41 397.43 L898.67 399.07 L899.93 400.67 L901.19 402.23 L902.45 403.74 L903.71 405.2 L904.97 406.62 L906.23 407.99 L907.49 409.32 L908.76 410.59 L910.02 411.82 L911.28 413 L912.54 414.12 L913.8 415.2 L915.06 416.22 L916.32 417.2 L917.58 418.11 L918.84 418.98 L920.11 419.79 L921.37 420.54 L922.63 421.24 L923.89 421.88 L925.15 422.46 L926.41 422.99 L927.67 423.45 L928.93 423.86 L930.19 424.2 L931.46 424.49 L932.72 424.71 L933.98 424.87 L935.24 424.97 L936.5 425 L937.76 424.97 L939.02 424.87 L940.28 424.71 L941.54 424.47 L942.81 424.17 L944.07 423.81 L945.33 423.37 L946.59 422.86 L947.85 422.29 L949.11 421.64 L950.37 420.92 L951.63 420.13 L952.89 419.26 L954.16 418.32 L955.42 417.3 L956.68 416.21 L957.94 415.04 L959.2 413.8 L960.46 412.48 L961.72 411.08 L962.98 409.6 L964.24 408.04 L965.51 406.4 L966.77 404.67 L968.03 402.87 L969.29 400.98 L970.55 399.01 L971.81 396.96 L973.07 394.82 L974.33 392.59 L975.59 390.28 L976.86 387.88 L978.12 385.39 L979.38 382.82 L980.64 380.15 L981.9 377.4 L983.16 374.55 L984.42 371.62 L985.68 368.59 L986.94 365.47 L988.21 362.25 L989.47 358.94 L990.73 355.54 L991.99 352.03 L993.25 348.44 L994.51 344.74 L995.77 340.95 L997.03 337.06 L998.29 333.07 L999.56 328.98 L1000.82 324.79 L1002.08 320.49 L1003.34 316.1 L1004.6 311.6 L1005.86 307 L1007.12 302.29 L1008.38 297.48 L1009.64 292.56 L1010.91 287.54 L1012.17 282.41 L1013.43 277.17 L1014.69 271.82 L1015.95 266.36 L1017.21 260.79 L1018.47 255.12 L1019.73 249.33 L1020.99 243.42 L1022.26 237.41 L1023.52 231.28 L1024.78 225.03 L1026.04 218.68 L1027.3 212.2 L1028.56 205.61 L1029.82 198.9 L1031.08 192.07 L1032.34 185.13 L1033.61 178.06 L1034.87 170.87 L1036.13 163.57 L1037.39 156.14 L1038.65 148.59 L1039.91 140.91 L1041.17 133.12 L1042.43 125.19 L1043.69 117.14 L1044.96 108.97 L1046.22 100.67 L1047.48 92.24 L1048.74 83.69 L1050 75 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 29,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M596 75 H709.5 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 33,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M703.5 75 C703.5 67.02 715.5 67.02 715.5 75 C715.5 82.98 703.5 82.98 703.5 75Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 38,
+     "untilWord": 45,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=-1\\quad y\\approx 2",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 46,
+     "untilWord": 54,
+     "el": {
+      "type": "arrow",
+      "x1": 804.5,
+      "y1": 165,
+      "x2": 709.5,
+      "y2": 75,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 51,
+     "untilWord": 59,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Read the evidence",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 59,
+     "untilWord": 66,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 58,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/model.mp3",
+    "durationMs": 21539,
+    "wordStartsMs": [
+     50,
+     299,
+     439,
+     798,
+     975,
+     1151,
+     1437,
+     1650,
+     1899,
+     2039,
+     2215,
+     2465,
+     3680,
+     3817,
+     4168,
+     4444,
+     4795,
+     4967,
+     5175,
+     5419,
+     5663,
+     6480,
+     6648,
+     6885,
+     7227,
+     7430,
+     7702,
+     7835,
+     8143,
+     9150,
+     9387,
+     9554,
+     10000,
+     10237,
+     10439,
+     10571,
+     10739,
+     11800,
+     12040,
+     12209,
+     12449,
+     12759,
+     12999,
+     13274,
+     13584,
+     13753,
+     14850,
+     15103,
+     15355,
+     15521,
+     15644,
+     15940,
+     17190,
+     17368,
+     17730,
+     18019,
+     18307,
+     18448,
+     18811,
+     19820,
+     20023,
+     20226,
+     20533,
+     20771,
+     20939,
+     21037
+    ],
+    "textHash": "d9af9c184d95",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "reason",
+   "role": "idea",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "Find the term that controls the feature you just saw. Track intervals of rise and fall. A degree n polynomial can turn at most n minus one times.",
+   "draw": [
+    {
+     "id": "s29-0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=x^3-3x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s29-1-0",
+     "atWord": 10,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Look for the structure.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s29-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/reason.mp3",
+    "durationMs": 9504,
+    "wordStartsMs": [
+     60,
+     277,
+     457,
+     675,
+     892,
+     1259,
+     1439,
+     1769,
+     1949,
+     2166,
+     3190,
+     3476,
+     3930,
+     4090,
+     4335,
+     4537,
+     5640,
+     5788,
+     6199,
+     6347,
+     6969,
+     7222,
+     7528,
+     7729,
+     8035,
+     8183,
+     8541,
+     8795
+    ],
+    "textHash": "659196908a47",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "test",
+   "title": "Make a prediction",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "4"
+     },
+     {
+      "text": "5",
+      "misconception": "Subtract one from the degree.",
+      "audio": {
+       "url": "audio/1-4-polynomial-functions-and-rates-of-change/test-hint-1.mp3",
+       "durationMs": 3710,
+       "wordStartsMs": [
+        30,
+        501,
+        732,
+        1012,
+        1243,
+        2520,
+        2733,
+        3123
+       ],
+       "textHash": "dc2f36f7684b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2",
+      "misconception": "That bound applies to cubics.",
+      "audio": {
+       "url": "audio/1-4-polynomial-functions-and-rates-of-change/test-hint-2.mp3",
+       "durationMs": 4347,
+       "wordStartsMs": [
+        30,
+        348,
+        722,
+        1204,
+        1413,
+        2770,
+        3042,
+        3540
+       ],
+       "textHash": "6475a36f276b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "6",
+      "misconception": "The maximum lies below the degree.",
+      "audio": {
+       "url": "audio/1-4-polynomial-functions-and-rates-of-change/test-hint-3.mp3",
+       "durationMs": 4287,
+       "wordStartsMs": [
+        50,
+        287,
+        720,
+        1006,
+        1341,
+        1578,
+        3020,
+        3244,
+        3653
+       ],
+       "textHash": "3ca850765cf8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "How many turns can a fifth degree polynomial have at most?",
+   "draw": [
+    {
+     "id": "s30-0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "How many turns can a fifth degree polynomial have at most?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 10,
+     "point": "s30-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/test.mp3",
+    "durationMs": 4298,
+    "wordStartsMs": [
+     20,
+     285,
+     604,
+     979,
+     1243,
+     1398,
+     1773,
+     2202,
+     2851,
+     3171,
+     3381
+    ],
+    "textHash": "28d157d3d34a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Track intervals of rise and fall. A degree n polynomial can turn at most n minus one times. The choice that fits is 4. If you spotted that connection, you’re on track.",
+    "draw": [
+     {
+      "id": "s31-0-0",
+      "atWord": 0,
+      "untilWord": 18,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "Use the defining property.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s31-1-0",
+      "atWord": 18,
+      "untilWord": 32,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "4",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 31,
+      "point": "s31-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/1-4-polynomial-functions-and-rates-of-change/test-reveal.mp3",
+     "durationMs": 10135,
+     "wordStartsMs": [
+      0,
+      267,
+      691,
+      841,
+      1069,
+      1258,
+      1860,
+      1997,
+      2379,
+      2516,
+      3093,
+      3328,
+      3612,
+      3798,
+      4082,
+      4219,
+      4552,
+      4787,
+      5385,
+      5620,
+      6002,
+      6285,
+      6569,
+      6755,
+      7159,
+      7345,
+      7580,
+      8010,
+      8294,
+      9013,
+      9345,
+      9531
+     ],
+     "textHash": "edfe8928b9c4",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check the assumption",
+   "kind": "teach",
+   "say": "Flat does not guarantee a turn. The cube of x flattens at zero but keeps increasing. If that caught you, go back to the original expression. Find the step where your prediction first changed.",
+   "draw": [
+    {
+     "id": "s32-0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What could go wrong?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s32-1-0",
+     "atWord": 16,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=x^3-3x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 33,
+     "point": "s32-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/trap.mp3",
+    "durationMs": 11771,
+    "wordStartsMs": [
+     30,
+     283,
+     536,
+     746,
+     1217,
+     1339,
+     2400,
+     2546,
+     2722,
+     2838,
+     2924,
+     3221,
+     3337,
+     3514,
+     3660,
+     3866,
+     4970,
+     5181,
+     5501,
+     5932,
+     6359,
+     6569,
+     6890,
+     7100,
+     7366,
+     7908,
+     9490,
+     9699,
+     9873,
+     10082,
+     10327,
+     10536,
+     10961,
+     11207
+    ],
+    "textHash": "f012aa1e5147",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Now compare a fourth degree curve. Replace x by negative x and both powers stay unchanged. At zero the output is zero. At either one or negative one we subtract two from one to get negative one. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. Two valleys and a central peak give three turns, the maximum for degree four. Does the marked value agree with your prediction?",
+   "draw": [
+    {
+     "id": "d0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=x^4-2x^2",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M823 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "−1.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "−0.75",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "0.75",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "1.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 16,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M596 200.78 L597.26 206.18 L598.52 211.44 L599.78 216.57 L601.04 221.56 L602.31 226.42 L603.57 231.14 L604.83 235.74 L606.09 240.21 L607.35 244.56 L608.61 248.78 L609.87 252.88 L611.13 256.86 L612.39 260.72 L613.66 264.47 L614.92 268.09 L616.18 271.61 L617.44 275.01 L618.7 278.31 L619.96 281.49 L621.22 284.57 L622.48 287.54 L623.74 290.41 L625.01 293.18 L626.27 295.84 L627.53 298.41 L628.79 300.88 L630.05 303.25 L631.31 305.53 L632.57 307.72 L633.83 309.81 L635.09 311.82 L636.36 313.74 L637.62 315.57 L638.88 317.32 L640.14 318.98 L641.4 320.56 L642.66 322.06 L643.92 323.48 L645.18 324.82 L646.44 326.09 L647.71 327.28 L648.97 328.4 L650.23 329.45 L651.49 330.42 L652.75 331.33 L654.01 332.16 L655.27 332.94 L656.53 333.64 L657.79 334.28 L659.06 334.86 L660.32 335.38 L661.58 335.84 L662.84 336.24 L664.1 336.58 L665.36 336.87 L666.62 337.1 L667.88 337.28 L669.14 337.4 L670.41 337.48 L671.67 337.5 L672.93 337.48 L674.19 337.4 L675.45 337.29 L676.71 337.12 L677.97 336.92 L679.23 336.67 L680.49 336.38 L681.76 336.05 L683.02 335.68 L684.28 335.27 L685.54 334.82 L686.8 334.34 L688.06 333.83 L689.32 333.28 L690.58 332.69 L691.84 332.08 L693.11 331.44 L694.37 330.76 L695.63 330.06 L696.89 329.33 L698.15 328.57 L699.41 327.79 L700.67 326.99 L701.93 326.16 L703.19 325.31 L704.46 324.44 L705.72 323.54 L706.98 322.63 L708.24 321.7 L709.5 320.75 L710.76 319.79 L712.02 318.81 L713.28 317.81 L714.54 316.8 L715.81 315.78 L717.07 314.74 L718.33 313.69 L719.59 312.64 L720.85 311.57 L722.11 310.49 L723.37 309.41 L724.63 308.32 L725.89 307.22 L727.16 306.12 L728.42 305.01 L729.68 303.9 L730.94 302.78 L732.2 301.66 L733.46 300.54 L734.72 299.42 L735.98 298.29 L737.24 297.17 L738.51 296.05 L739.77 294.93 L741.03 293.81 L742.29 292.7 L743.55 291.59 L744.81 290.48 L746.07 289.38 L747.33 288.28 L748.59 287.19 L749.86 286.11 L751.12 285.03 L752.38 283.96 L753.64 282.9 L754.9 281.85 L756.16 280.81 L757.42 279.78 L758.68 278.75 L759.94 277.74 L761.21 276.75 L762.47 275.76 L763.73 274.79 L764.99 273.83 L766.25 272.88 L767.51 271.95 L768.77 271.03 L770.03 270.12 L771.29 269.24 L772.56 268.36 L773.82 267.51 L775.08 266.67 L776.34 265.85 L777.6 265.04 L778.86 264.25 L780.12 263.48 L781.38 262.73 L782.64 262 L783.91 261.29 L785.17 260.6 L786.43 259.92 L787.69 259.27 L788.95 258.64 L790.21 258.02 L791.47 257.43 L792.73 256.86 L793.99 256.31 L795.26 255.78 L796.52 255.28 L797.78 254.79 L799.04 254.33 L800.3 253.89 L801.56 253.48 L802.82 253.08 L804.08 252.71 L805.34 252.37 L806.61 252.04 L807.87 251.74 L809.13 251.46 L810.39 251.21 L811.65 250.98 L812.91 250.78 L814.17 250.59 L815.43 250.44 L816.69 250.3 L817.96 250.19 L819.22 250.11 L820.48 250.05 L821.74 250.01 L823 250 L824.26 250.01 L825.52 250.05 L826.78 250.11 L828.04 250.19 L829.31 250.3 L830.57 250.44 L831.83 250.59 L833.09 250.78 L834.35 250.98 L835.61 251.21 L836.87 251.46 L838.13 251.74 L839.39 252.04 L840.66 252.37 L841.92 252.71 L843.18 253.08 L844.44 253.48 L845.7 253.89 L846.96 254.33 L848.22 254.79 L849.48 255.28 L850.74 255.78 L852.01 256.31 L853.27 256.86 L854.53 257.43 L855.79 258.02 L857.05 258.64 L858.31 259.27 L859.57 259.92 L860.83 260.6 L862.09 261.29 L863.36 262 L864.62 262.73 L865.88 263.48 L867.14 264.25 L868.4 265.04 L869.66 265.85 L870.92 266.67 L872.18 267.51 L873.44 268.36 L874.71 269.24 L875.97 270.12 L877.23 271.03 L878.49 271.95 L879.75 272.88 L881.01 273.83 L882.27 274.79 L883.53 275.76 L884.79 276.75 L886.06 277.74 L887.32 278.75 L888.58 279.78 L889.84 280.81 L891.1 281.85 L892.36 282.9 L893.62 283.96 L894.88 285.03 L896.14 286.11 L897.41 287.19 L898.67 288.28 L899.93 289.38 L901.19 290.48 L902.45 291.59 L903.71 292.7 L904.97 293.81 L906.23 294.93 L907.49 296.05 L908.76 297.17 L910.02 298.29 L911.28 299.42 L912.54 300.54 L913.8 301.66 L915.06 302.78 L916.32 303.9 L917.58 305.01 L918.84 306.12 L920.11 307.22 L921.37 308.32 L922.63 309.41 L923.89 310.49 L925.15 311.57 L926.41 312.64 L927.67 313.69 L928.93 314.74 L930.19 315.78 L931.46 316.8 L932.72 317.81 L933.98 318.81 L935.24 319.79 L936.5 320.75 L937.76 321.7 L939.02 322.63 L940.28 323.54 L941.54 324.44 L942.81 325.31 L944.07 326.16 L945.33 326.99 L946.59 327.79 L947.85 328.57 L949.11 329.33 L950.37 330.06 L951.63 330.76 L952.89 331.44 L954.16 332.08 L955.42 332.69 L956.68 333.28 L957.94 333.83 L959.2 334.34 L960.46 334.82 L961.72 335.27 L962.98 335.68 L964.24 336.05 L965.51 336.38 L966.77 336.67 L968.03 336.92 L969.29 337.12 L970.55 337.29 L971.81 337.4 L973.07 337.48 L974.33 337.5 L975.59 337.48 L976.86 337.4 L978.12 337.28 L979.38 337.1 L980.64 336.87 L981.9 336.58 L983.16 336.24 L984.42 335.84 L985.68 335.38 L986.94 334.86 L988.21 334.28 L989.47 333.64 L990.73 332.94 L991.99 332.16 L993.25 331.33 L994.51 330.42 L995.77 329.45 L997.03 328.4 L998.29 327.28 L999.56 326.09 L1000.82 324.82 L1002.08 323.48 L1003.34 322.06 L1004.6 320.56 L1005.86 318.98 L1007.12 317.32 L1008.38 315.57 L1009.64 313.74 L1010.91 311.82 L1012.17 309.81 L1013.43 307.72 L1014.69 305.53 L1015.95 303.25 L1017.21 300.88 L1018.47 298.41 L1019.73 295.84 L1020.99 293.18 L1022.26 290.41 L1023.52 287.54 L1024.78 284.57 L1026.04 281.49 L1027.3 278.31 L1028.56 275.01 L1029.82 271.61 L1031.08 268.09 L1032.34 264.47 L1033.61 260.72 L1034.87 256.86 L1036.13 252.88 L1037.39 248.78 L1038.65 244.56 L1039.91 240.21 L1041.17 235.74 L1042.43 231.14 L1043.69 226.42 L1044.96 221.56 L1046.22 216.57 L1047.48 211.44 L1048.74 206.18 L1050 200.78 ",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 37,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M596 337.5 H974.33 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 41,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M968.33 337.5 C968.33 329.52 980.33 329.52 980.33 337.5 C980.33 345.48 968.33 345.48 968.33 337.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 46,
+     "untilWord": 53,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=1\\quad y\\approx −1",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 54,
+     "untilWord": 62,
+     "el": {
+      "type": "arrow",
+      "x1": 879.33,
+      "y1": 247.5,
+      "x2": 974.33,
+      "y2": 337.5,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 59,
+     "untilWord": 67,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Check the prediction",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 68,
+     "untilWord": 76,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 67,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/transfer.mp3",
+    "durationMs": 28013,
+    "wordStartsMs": [
+     30,
+     235,
+     611,
+     731,
+     1064,
+     1397,
+     2560,
+     2993,
+     3131,
+     3319,
+     3801,
+     3939,
+     4176,
+     4461,
+     4845,
+     5131,
+     6560,
+     6732,
+     6995,
+     7212,
+     7565,
+     7737,
+     8246,
+     8418,
+     8771,
+     8988,
+     9161,
+     9604,
+     9821,
+     9993,
+     10436,
+     10654,
+     10916,
+     11134,
+     11306,
+     11523,
+     11966,
+     13060,
+     13296,
+     13462,
+     13906,
+     14141,
+     14342,
+     14474,
+     14641,
+     15740,
+     15998,
+     16180,
+     16437,
+     16770,
+     17028,
+     17323,
+     17657,
+     17839,
+     19040,
+     19302,
+     19781,
+     20043,
+     20197,
+     20676,
+     20993,
+     21309,
+     21680,
+     22209,
+     22470,
+     22950,
+     23212,
+     23637,
+     24800,
+     25099,
+     25346,
+     25747,
+     26097,
+     26447,
+     26745,
+     27044
+    ],
+    "textHash": "b589a036901e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "contrast",
+   "role": "idea",
+   "title": "Explain the change",
+   "kind": "teach",
+   "say": "Before trying another input, check which operations come first. Try covering the graph and explaining that feature to a friend. Which part of the expression would you point to?",
+   "draw": [
+    {
+     "id": "s33-0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=x^4-2x^2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s33-1-0",
+     "atWord": 9,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Identify the decisive term.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s33-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/contrast.mp3",
+    "durationMs": 10592,
+    "wordStartsMs": [
+     10,
+     442,
+     873,
+     1360,
+     1897,
+     2273,
+     2649,
+     3302,
+     3623,
+     4940,
+     5127,
+     5509,
+     5696,
+     5961,
+     6148,
+     6608,
+     6834,
+     7176,
+     7325,
+     7434,
+     8590,
+     8814,
+     9006,
+     9131,
+     9290,
+     9678,
+     9902,
+     10061,
+     10285
+    ],
+    "textHash": "3c6c1bca0d93",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Use the rule",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "−0.809"
+     },
+     {
+      "text": "0.191",
+      "misconception": "This lands one unit too high. Check the last operation.",
+      "audio": {
+       "url": "audio/1-4-polynomial-functions-and-rates-of-change/verify-hint-1.mp3",
+       "durationMs": 5537,
+       "wordStartsMs": [
+        40,
+        313,
+        634,
+        860,
+        1134,
+        1360,
+        2540,
+        2799,
+        2982,
+        3202,
+        4460,
+        4652,
+        5002
+       ],
+       "textHash": "8ac2d970c8ba",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "−1.809",
+      "misconception": "That is one unit too low. Check the constant and any signs.",
+      "audio": {
+       "url": "audio/1-4-polynomial-functions-and-rates-of-change/verify-hint-2.mp3",
+       "durationMs": 6300,
+       "wordStartsMs": [
+        50,
+        368,
+        576,
+        839,
+        1156,
+        1419,
+        2620,
+        2906,
+        3108,
+        3520,
+        3723,
+        3925,
+        5140,
+        5348,
+        5728
+       ],
+       "textHash": "71ea5af85ee6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "1.191",
+      "misconception": "Trace the expression from the inside out. This overshoots by two.",
+      "audio": {
+       "url": "audio/1-4-polynomial-functions-and-rates-of-change/verify-hint-3.mp3",
+       "durationMs": 7036,
+       "wordStartsMs": [
+        40,
+        364,
+        593,
+        1155,
+        1431,
+        1660,
+        2032,
+        3170,
+        3476,
+        4098,
+        4299,
+        5640,
+        5887,
+        6339
+       ],
+       "textHash": "e549c9fc36a3",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "Try a fresh input on that second rule. Round to three decimal places if needed. Which result do you get?",
+   "draw": [
+    {
+     "id": "s27-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=x^4-2x^2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s27-1-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Find the given rule’s output at x = −0.75.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s27-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/verify.mp3",
+    "durationMs": 6884,
+    "wordStartsMs": [
+     50,
+     264,
+     389,
+     692,
+     995,
+     1164,
+     1422,
+     1769,
+     2900,
+     3213,
+     3388,
+     3701,
+     4106,
+     4465,
+     4640,
+     5250,
+     5563,
+     5922,
+     6097,
+     6318
+    ],
+    "textHash": "648debaeaaeb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Substitute into the same rule before rounding. The output is approximately −0.809. If you kept all the digits until the last step, that’s a good habit to carry forward.",
+    "draw": [
+     {
+      "id": "s28-0-0",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "−0.75  →  −0.809",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s28-1-0",
+      "atWord": 12,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Round at the end",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 28,
+      "point": "s28-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/1-4-polynomial-functions-and-rates-of-change/verify-reveal.mp3",
+     "durationMs": 11555,
+     "wordStartsMs": [
+      10,
+      496,
+      735,
+      933,
+      1172,
+      1411,
+      1732,
+      3000,
+      3291,
+      3763,
+      3994,
+      4889,
+      6120,
+      6316,
+      6564,
+      6863,
+      7110,
+      7358,
+      7760,
+      8110,
+      8358,
+      8657,
+      9105,
+      9456,
+      9601,
+      9900,
+      10250,
+      10446,
+      10797
+     ],
+     "textHash": "299439e12b05",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "role": "exam-tip",
+   "title": "Support the claim",
+   "kind": "teach",
+   "say": "In a written solution, connect a calculation to a feature. Here’s one piece of evidence you can use. The expression and your written conclusion should tell the same story. State the feature, then give a number or argument that supports it.",
+   "draw": [
+    {
+     "id": "s34-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=x^4-2x^2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s34-1-0",
+     "atWord": 18,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Claim plus evidence",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s34-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/tip.mp3",
+    "durationMs": 13903,
+    "wordStartsMs": [
+     20,
+     194,
+     322,
+     724,
+     1304,
+     1705,
+     1834,
+     2418,
+     2592,
+     2720,
+     4010,
+     4245,
+     4411,
+     4645,
+     4777,
+     5115,
+     5281,
+     5446,
+     6440,
+     6616,
+     7047,
+     7222,
+     7435,
+     7756,
+     8187,
+     8472,
+     8685,
+     8860,
+     9072,
+     10160,
+     10456,
+     10665,
+     11173,
+     11425,
+     11678,
+     11800,
+     12139,
+     12304,
+     12730,
+     12982,
+     13408
+    ],
+    "textHash": "19fbdcc0a4c2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "explain",
+   "title": "Make your case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "At zero the output is zero. At either one or negative one we subtract two from one to get negative one. Justifies the claim with relevant evidence or equivalent reasoning. Reference: Now compare a fourth degree curve. Replace x by negative x and both powers stay unchanged.",
+    "criteria": [
+     "At zero the output is zero. At either one or negative one we subtract two from one to get negative one.",
+     "Justifies the claim with relevant evidence or equivalent reasoning. Reference: Now compare a fourth degree curve. Replace x by negative x and both powers stay unchanged."
+    ]
+   },
+   "say": "How many turns does the quartic have? Identify the heights of the peaks and valleys.",
+   "draw": [
+    {
+     "id": "s35-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "How many turns does the quartic have? Identify the heights of the peaks and valleys.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "s35-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/explain.mp3",
+    "durationMs": 5805,
+    "wordStartsMs": [
+     0,
+     219,
+     483,
+     793,
+     1058,
+     1277,
+     1678,
+     3100,
+     3549,
+     3769,
+     4172,
+     4346,
+     4566,
+     4878,
+     5098
+    ],
+    "textHash": "825fe7fb6bfc",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "At zero the output is zero. At either one or negative one we subtract two from one to get negative one. Now compare a fourth degree curve. Replace x by negative x and both powers stay unchanged.",
+    "draw": [
+     {
+      "id": "s36-0-0",
+      "atWord": 0,
+      "untilWord": 21,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "y=x^4-2x^2",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s36-1-0",
+      "atWord": 21,
+      "untilWord": 37,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Explain the calculation.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 36,
+      "point": "s36-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/1-4-polynomial-functions-and-rates-of-change/explain-reveal.mp3",
+     "durationMs": 12645,
+     "wordStartsMs": [
+      20,
+      201,
+      476,
+      705,
+      1075,
+      1256,
+      2430,
+      2596,
+      2937,
+      3147,
+      3313,
+      3741,
+      3951,
+      4117,
+      4545,
+      4755,
+      5008,
+      5218,
+      5385,
+      5595,
+      6022,
+      7120,
+      7350,
+      7770,
+      7905,
+      8278,
+      8651,
+      9236,
+      9657,
+      9791,
+      9973,
+      10442,
+      10576,
+      10806,
+      11083,
+      11456,
+      11734
+     ],
+     "textHash": "66fb8edb2caa",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Carry it forward",
+   "kind": "teach",
+   "say": "Track intervals of rise and fall. A degree n polynomial can turn at most n minus one times. Keep the second example in mind. At zero the output is zero. At either one or negative one we subtract two from one to get negative one.",
+   "draw": [
+    {
+     "id": "s37-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What to remember",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s37-1-0",
+     "atWord": 18,
+     "untilWord": 45,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=x^4-2x^2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 44,
+     "point": "s37-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-4-polynomial-functions-and-rates-of-change/recap.mp3",
+    "durationMs": 14683,
+    "wordStartsMs": [
+     0,
+     362,
+     935,
+     1138,
+     1447,
+     1702,
+     2460,
+     2585,
+     2931,
+     3056,
+     3580,
+     3793,
+     4051,
+     4220,
+     4478,
+     4603,
+     4905,
+     5119,
+     5663,
+     5921,
+     6134,
+     6480,
+     6871,
+     7040,
+     8180,
+     8358,
+     8629,
+     8853,
+     9217,
+     9395,
+     10560,
+     10730,
+     11077,
+     11291,
+     11461,
+     11897,
+     12111,
+     12281,
+     12717,
+     12931,
+     13190,
+     13404,
+     13573,
+     13787,
+     14224
+    ],
+    "textHash": "419c32fc2169",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

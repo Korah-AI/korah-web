@@ -1,0 +1,1783 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "5-4-rotational-inertia",
+ "topic": "5.4",
+ "unit": 5,
+ "title": "Rotational Inertia",
+ "objectives": [
+  {
+   "code": "5.4.A",
+   "statement": "Why does moving mass outward matter so much?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "Imagine replacing the wrench with a very light rod carrying two sliding masses. Try turning it with the masses tucked in, then slid outward. Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Why does moving mass outward matter so much?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 24,
+     "untilWord": 30,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Mass placement matters",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 32,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/hook.mp3",
+    "durationMs": 12390,
+    "wordStartsMs": [
+     70,
+     520,
+     1072,
+     1317,
+     1716,
+     2013,
+     2157,
+     2453,
+     2801,
+     3047,
+     3548,
+     3793,
+     4243,
+     5560,
+     5700,
+     5956,
+     6067,
+     6237,
+     6377,
+     6604,
+     6831,
+     7027,
+     7196,
+     7365,
+     8230,
+     8523,
+     8694,
+     9412,
+     9887,
+     10119,
+     10412,
+     10948,
+     11180,
+     11473
+    ],
+    "textHash": "01d51b90798f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Mass placement matters",
+   "kind": "teach",
+   "say": "Mount the rod on a central axle. Ignore the mass of the rod itself. The green beads sit equally far from the axle, so the rod stays balanced. Slide both beads twice as far out. The pink marks show their new positions. Each small mass contributes its mass times the square of its perpendicular distance to the axis. Add those contributions to obtain rotational inertia. Why does moving mass outward matter so much? Always identify the axis before calculating inertia.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M110 225 h400 v25 h-400 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M110 225 v9 M130 225 v9 M150 225 v9 M170 225 v9 M190 225 v9 M210 225 v9 M230 225 v9 M250 225 v9 M270 225 v9 M290 225 v9 M310 225 v9 M330 225 v9 M350 225 v9 M370 225 v9 M390 225 v9 M410 225 v9 M430 225 v9 M450 225 v9 M470 225 v9 M490 225 v9",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M295 237 C295 217.05 325 217.05 325 237 C325 256.95 295 256.95 295 237Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M209 237 C209 209.07 251 209.07 251 237 C251 264.93 209 264.93 209 237Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 20,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M369 237 C369 209.07 411 209.07 411 237 C411 264.93 369 264.93 369 237Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M129 237 C129 209.07 171 209.07 171 237 C171 264.93 129 264.93 129 237Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M449 237 C449 209.07 491 209.07 491 237 C491 264.93 449 264.93 449 237Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M229 177 L153 177 M169 167 L153 177 L169 187",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M391 177 L467 177 M451 167 L467 177 L451 187",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 42,
+     "untilWord": 50,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "Same total mass",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 49,
+     "untilWord": 57,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Squared distance",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 56,
+     "untilWord": 64,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 65,
+     "untilWord": 73,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "Mass placement matters",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 73,
+     "untilWord": 80,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 78,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/apparatus.mp3",
+    "durationMs": 29080,
+    "wordStartsMs": [
+     30,
+     278,
+     453,
+     628,
+     767,
+     870,
+     1190,
+     2230,
+     2510,
+     2683,
+     2892,
+     3029,
+     3201,
+     3374,
+     4490,
+     4689,
+     4972,
+     5254,
+     5453,
+     5818,
+     6018,
+     6258,
+     6458,
+     6819,
+     6977,
+     7176,
+     7376,
+     7658,
+     8740,
+     9107,
+     9420,
+     9786,
+     10153,
+     10358,
+     10618,
+     11750,
+     11917,
+     12118,
+     12354,
+     12555,
+     12791,
+     12957,
+     14160,
+     14402,
+     14685,
+     14927,
+     15460,
+     15660,
+     15902,
+     16185,
+     16385,
+     16710,
+     16869,
+     17069,
+     17685,
+     18093,
+     18251,
+     18452,
+     19610,
+     19801,
+     20072,
+     20661,
+     20813,
+     21123,
+     21593,
+     22800,
+     23031,
+     23309,
+     23683,
+     23962,
+     24384,
+     24758,
+     24941,
+     26250,
+     26596,
+     27032,
+     27245,
+     27503,
+     27849,
+     28417
+    ],
+    "textHash": "02d52dd0af80",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "Each small mass contributes its mass times the square of its perpendicular distance to the axis. Add those contributions to obtain rotational inertia. Double both bead distances without changing mass.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I=\\sum_i m_i r_i^2",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Same total mass   •   Squared distance",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 26,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/rule.mp3",
+    "durationMs": 12475,
+    "wordStartsMs": [
+     20,
+     304,
+     638,
+     922,
+     1549,
+     1784,
+     2069,
+     2402,
+     2638,
+     3020,
+     3207,
+     3442,
+     4167,
+     4647,
+     4833,
+     5069,
+     6390,
+     6584,
+     6858,
+     7453,
+     7607,
+     7921,
+     8396,
+     9610,
+     9966,
+     10231,
+     10496,
+     10988,
+     11390,
+     11837
+    ],
+    "textHash": "87cf363dcc99",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "Each bead has mass two kilograms. Both start half a meter from the axis. Square the half first. Each bead contributes two times a quarter. Add the two halves together. Both contributions are positive. A bead on the other side still adds inertia because distance is squared.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "0.5 m   •   Radius",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 30,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "I=2(2)(0.5)^2=1\\,\\mathrm{kg\\,m^2}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 30,
+     "untilWord": 43,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Inertia   •   1 kg·m²",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 45,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/baseline.mp3",
+    "durationMs": 16822,
+    "wordStartsMs": [
+     30,
+     325,
+     620,
+     865,
+     1160,
+     1404,
+     2790,
+     3052,
+     3360,
+     3622,
+     3749,
+     4056,
+     4319,
+     4536,
+     5044,
+     5397,
+     5614,
+     5876,
+     6430,
+     6692,
+     6954,
+     7532,
+     7749,
+     8057,
+     8184,
+     8827,
+     9044,
+     9262,
+     9479,
+     9831,
+     11150,
+     11402,
+     12042,
+     12251,
+     12911,
+     13033,
+     13284,
+     13450,
+     13658,
+     13953,
+     14204,
+     14499,
+     14751,
+     15132,
+     15513,
+     15938,
+     16103
+    ],
+    "textHash": "2c39198f10e0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Distance enters twice as a factor"
+     },
+     {
+      "text": "The total mass increases",
+      "misconception": "Moving a bead leaves its mass unchanged.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/concept-hint-1.mp3",
+       "durationMs": 4928,
+       "wordStartsMs": [
+        30,
+        479,
+        641,
+        975,
+        1424,
+        1701,
+        2035,
+        3660,
+        3886,
+        4299
+       ],
+       "textHash": "80ac6c9fcfb0",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Opposite sides cancel",
+      "misconception": "Squaring the radius makes both contributions positive.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/concept-hint-2.mp3",
+       "durationMs": 5884,
+       "wordStartsMs": [
+        20,
+        565,
+        833,
+        1267,
+        1646,
+        1969,
+        2792,
+        4350,
+        4613,
+        5095
+       ],
+       "textHash": "39f2ac7efd0d",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The axle has more friction",
+      "misconception": "The effect persists on a frictionless axle.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/concept-hint-3.mp3",
+       "durationMs": 5289,
+       "wordStartsMs": [
+        0,
+        264,
+        693,
+        1231,
+        1440,
+        1595,
+        2352,
+        3710,
+        3991,
+        4506
+       ],
+       "textHash": "c2945da3e263",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Why does moving mass outward matter so much?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Why does moving mass outward matter so much?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 6,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/concept.mp3",
+    "durationMs": 3660,
+    "wordStartsMs": [
+     20,
+     327,
+     698,
+     1196,
+     1567,
+     2130,
+     2628,
+     2871
+    ],
+    "textHash": "29d55bd351fd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Each small mass contributes its mass times the square of its perpendicular distance to the axis. Add those contributions to obtain rotational inertia.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 23,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Distance enters twice as a factor",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-4-rotational-inertia/concept-reveal.mp3",
+     "durationMs": 10452,
+     "wordStartsMs": [
+      40,
+      331,
+      672,
+      963,
+      1604,
+      1845,
+      2136,
+      2478,
+      2719,
+      3110,
+      3301,
+      3542,
+      4283,
+      4774,
+      4965,
+      5206,
+      6800,
+      7071,
+      7455,
+      8288,
+      8503,
+      8942,
+      9607
+     ],
+     "textHash": "6bba8728ca64",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. The total mass increases. Can you spot the missing detail? Moving a bead leaves its mass unchanged. Always identify the axis before calculating inertia.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "The total mass increases",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Distance enters twice as a factor",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 27,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 29,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/trap.mp3",
+    "durationMs": 12950,
+    "wordStartsMs": [
+     0,
+     366,
+     482,
+     682,
+     1048,
+     1372,
+     1613,
+     2720,
+     2941,
+     3255,
+     3522,
+     4910,
+     5081,
+     5251,
+     5457,
+     5628,
+     5940,
+     7180,
+     7527,
+     7652,
+     7910,
+     8257,
+     8470,
+     8728,
+     10090,
+     10441,
+     10883,
+     11099,
+     11361,
+     11712,
+     12288
+    ],
+    "textHash": "8b2a4bc742c5",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double both bead distances without changing mass. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the square relationship in our equation. The new output is four times the original. Follow the second point back to the scale. Double both bead distances without changing mass. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Inertia (kg·m²)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "Radius (m)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "0.5 m   →   1 kg·m²",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 862.5,
+      "y": 381,
+      "text": "0.5",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 303.75,
+      "text": "1",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M690 313.75 H862.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M855.5 313.75 C855.5 304.44 869.5 304.44 869.5 313.75 C869.5 323.06 855.5 323.06 855.5 313.75Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 19,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M690 369 L698.625 368.862 L707.25 368.447 L715.875 367.757 L724.5 366.79 L733.125 365.547 L741.75 364.027 L750.375 362.232 L759 360.16 L767.625 357.812 L776.25 355.188 L784.875 352.287 L793.5 349.11 L802.125 345.657 L810.75 341.928 L819.375 337.922 L828 333.64 L836.625 329.082 L845.25 324.248 L853.875 319.137 L862.5 313.75 L871.125 308.087 L879.75 302.147 L888.375 295.932 L897 289.44 L905.625 282.672 L914.25 275.627 L922.875 268.307 L931.5 260.71 L940.125 252.837 L948.75 244.688 L957.375 236.262 L966 227.56 L974.625 218.582 L983.25 209.328 L991.875 199.797 L1000.5 189.99 L1009.125 179.907 L1017.75 169.548 L1026.375 158.912 L1035 148",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 26,
+     "untilWord": 35,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 36,
+     "untilWord": 39,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "1",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 38,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 138,
+      "text": "4",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 40,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M690 148 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 43,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M1028 148 C1028 138.69 1042 138.69 1042 148 C1042 157.31 1028 157.31 1028 148Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 45,
+     "untilWord": 48,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "1 m   →   4 kg·m²",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 47,
+     "untilWord": 50,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 138,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 52,
+     "untilWord": 59,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "Radius doubles   •   Inertia × 4",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 59,
+     "untilWord": 66,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 64,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/graph.mp3",
+    "durationMs": 24268,
+    "wordStartsMs": [
+     30,
+     408,
+     689,
+     971,
+     1494,
+     1920,
+     2395,
+     3580,
+     3752,
+     3865,
+     4007,
+     4297,
+     5260,
+     5532,
+     5700,
+     5937,
+     6383,
+     6515,
+     6683,
+     7750,
+     7972,
+     8333,
+     8555,
+     9121,
+     9343,
+     9565,
+     9925,
+     10101,
+     10370,
+     11166,
+     11388,
+     11610,
+     11971,
+     12608,
+     12784,
+     13006,
+     14340,
+     14519,
+     14699,
+     14990,
+     15132,
+     15348,
+     15602,
+     15782,
+     16990,
+     17230,
+     17378,
+     17619,
+     17828,
+     18007,
+     18125,
+     18273,
+     19290,
+     19637,
+     19895,
+     20153,
+     20633,
+     21024,
+     21460,
+     22600,
+     22719,
+     22932,
+     23082,
+     23389,
+     23539,
+     23721
+    ],
+    "textHash": "60c51bfb82ec",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "0.5 kg·m²",
+      "misconception": "That falls short. Compare the two inputs first, then use the square relationship.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/compare-hint-0.mp3",
+       "durationMs": 7220,
+       "wordStartsMs": [
+        50,
+        358,
+        720,
+        1710,
+        2123,
+        2349,
+        2575,
+        2941,
+        3397,
+        3669,
+        3895,
+        4121,
+        4487,
+        6030,
+        6243,
+        6633
+       ],
+       "textHash": "968d8cd531c5",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "1 kg·m²",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2 kg·m²",
+      "misconception": "That falls short. Compare the two inputs first, then use the square relationship.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/compare-hint-2.mp3",
+       "durationMs": 7220,
+       "wordStartsMs": [
+        50,
+        358,
+        720,
+        1710,
+        2123,
+        2349,
+        2575,
+        2941,
+        3397,
+        3669,
+        3895,
+        4121,
+        4487,
+        6030,
+        6243,
+        6633
+       ],
+       "textHash": "968d8cd531c5",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 kg·m²"
+     }
+    ],
+    "answerIndex": 3
+   },
+   "say": "Let’s check that prediction without the graph. Double both bead distances without changing mass. We started at 1 kilogram meters squared. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Radius   •   0.5 to 1 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 12,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Inertia starts at 1 kg·m²",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/compare.mp3",
+    "durationMs": 10042,
+    "wordStartsMs": [
+     40,
+     236,
+     465,
+     661,
+     1058,
+     1355,
+     1517,
+     2570,
+     2949,
+     3232,
+     3514,
+     4039,
+     4467,
+     4943,
+     6280,
+     6449,
+     6839,
+     7008,
+     7133,
+     7568,
+     7914,
+     8545,
+     8803,
+     8972,
+     9185,
+     9398
+    ],
+    "textHash": "ef1b5697b124",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 4 to get 4 kilogram meters squared.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 16,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "1 × 4 = 4 kg·m²",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-4-rotational-inertia/compare-reveal.mp3",
+     "durationMs": 6851,
+     "wordStartsMs": [
+      20,
+      440,
+      703,
+      1073,
+      2490,
+      3007,
+      3260,
+      3777,
+      4189,
+      4389,
+      4538,
+      4739,
+      4992,
+      5141,
+      5657,
+      6069
+     ],
+     "textHash": "f45daa37c88b",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. Always identify the axis before calculating inertia.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I=\\sum_i m_i r_i^2",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Squared distance",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/exam.mp3",
+    "durationMs": 15016,
+    "wordStartsMs": [
+     40,
+     386,
+     631,
+     1332,
+     1729,
+     2278,
+     2523,
+     3247,
+     3542,
+     3838,
+     4184,
+     4530,
+     4724,
+     5171,
+     5467,
+     5711,
+     6108,
+     6403,
+     7910,
+     8065,
+     8300,
+     8779,
+     9217,
+     9453,
+     9648,
+     10042,
+     10197,
+     10433,
+     10588,
+     10823,
+     11910,
+     12274,
+     12731,
+     12955,
+     13226,
+     13589,
+     14186
+    ],
+    "textHash": "24d6e7c4004e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Apply mass times radius squared to each location.",
+     "Inertia rises from 2 to 18 kg·m².",
+     "Tripling distance gives nine times the inertia."
+    ],
+    "expected": "Apply mass times radius squared to each location. Inertia rises from 2 to 18 kg·m². Tripling distance gives nine times the inertia."
+   },
+   "say": "Move a 2 kg point mass from 1 m to 3 m. Compare its inertia.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Move a 2 kg point mass from 1 m to 3 m. Compare its inertia.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/transfer.mp3",
+    "durationMs": 6179,
+    "wordStartsMs": [
+     30,
+     464,
+     674,
+     884,
+     1169,
+     1678,
+     2112,
+     2546,
+     2756,
+     2966,
+     3251,
+     3461,
+     4078,
+     4736,
+     5095
+    ],
+    "textHash": "9ab6b1683821",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Apply mass times radius squared to each location. Inertia rises from 2 to 18 kg·m². Tripling distance gives nine times the inertia.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 22,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Inertia rises from 2 to 18 kg·m².",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-4-rotational-inertia/transfer-reveal.mp3",
+     "durationMs": 12054,
+     "wordStartsMs": [
+      30,
+      385,
+      689,
+      1044,
+      1452,
+      1911,
+      2111,
+      2414,
+      3870,
+      4517,
+      5018,
+      5445,
+      5652,
+      5932,
+      6212,
+      7670,
+      8406,
+      9142,
+      9652,
+      10088,
+      10599,
+      10960
+     ],
+     "textHash": "0a3f39761a10",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "Always identify the axis before calculating inertia. Both contributions are positive. A bead on the other side still adds inertia because distance is squared. Our rod stayed balanced while inertia changed. What condition kept it from tipping?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Mass placement matters",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 24,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Squared distance",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/recap.mp3",
+    "durationMs": 14639,
+    "wordStartsMs": [
+     80,
+     428,
+     864,
+     1079,
+     1337,
+     1685,
+     2255,
+     3530,
+     3736,
+     4260,
+     4430,
+     5620,
+     5734,
+     5969,
+     6123,
+     6318,
+     6594,
+     6829,
+     7104,
+     7339,
+     7696,
+     8052,
+     8449,
+     8603,
+     9820,
+     10006,
+     10192,
+     10495,
+     10874,
+     11138,
+     11478,
+     12780,
+     13013,
+     13447,
+     13680,
+     13834,
+     14067
+    ],
+    "textHash": "f4db278a4f53",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

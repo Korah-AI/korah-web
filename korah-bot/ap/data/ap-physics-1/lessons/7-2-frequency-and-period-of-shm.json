@@ -1,0 +1,1887 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "7-2-frequency-and-period-of-shm",
+ "topic": "7.2",
+ "unit": 7,
+ "title": "Frequency and Period of SHM",
+ "objectives": [
+  {
+   "code": "7.2.A",
+   "statement": "What sets a small pendulum’s period?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "Let’s time that spring cart from one rightmost position to the next. Then compare it with a pendulum. Both offer reliable clocks under the right conditions. Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "What sets a small pendulum’s period?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 26,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Timing the return",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 34,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/hook.mp3",
+    "durationMs": 12344,
+    "wordStartsMs": [
+     10,
+     267,
+     523,
+     780,
+     1125,
+     1382,
+     1638,
+     1851,
+     2328,
+     2762,
+     2930,
+     3143,
+     4280,
+     4468,
+     4753,
+     4877,
+     5065,
+     5156,
+     6290,
+     6547,
+     6849,
+     7283,
+     7629,
+     7931,
+     8144,
+     8446,
+     9680,
+     9865,
+     9974,
+     10428,
+     10728,
+     10875,
+     11060,
+     11399,
+     11546,
+     11731
+    ],
+    "textHash": "17d267629cff",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Timing the return",
+   "kind": "teach",
+   "say": "Hang a small bob from a light string. Measure length from the pivot to the center of the bob. These two end positions are exaggerated so you can see the swing. Keep real angles small for the simple harmonic approximation. Crossing from one end to the other takes half a period. You need the return trip for a full cycle. At small angles gravity supplies an approximately linear restoring effect. A longer pendulum swings more slowly. The bob mass cancels. Frequency counts cycles per second and equals one divided by period. What sets a small pendulum’s period? The spring uses mass over stiffness where the pendulum uses length over gravity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M161 61 H441 V86 H161 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 5,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M293 87 C293 76.36 309 76.36 309 87 C309 97.64 293 97.64 293 87Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 11,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M301 87 V386",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M301 87 L177 352",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M153 352 C153 320.08 201 320.08 201 352 C201 383.92 153 383.92 153 352Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 26,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M177 352 Q301 409 425 352",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 30,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M301 87 L425 352",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 34,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M401 352 C401 320.08 449 320.08 449 352 C449 383.92 401 383.92 401 352Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 40,
+     "untilWord": 60,
+     "el": {
+      "type": "path",
+      "d": "M175 394 Q300 451 427 394 l-14 20 M427 394 l-28 -6",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 60,
+     "untilWord": 71,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "One complete cycle",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 69,
+     "untilWord": 80,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Frequency is reciprocal",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 79,
+     "untilWord": 90,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 91,
+     "untilWord": 97,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "Timing the return",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 97,
+     "untilWord": 110,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 108,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/apparatus.mp3",
+    "durationMs": 38349,
+    "wordStartsMs": [
+     0,
+     214,
+     317,
+     568,
+     745,
+     958,
+     1062,
+     1312,
+     2440,
+     2728,
+     2984,
+     3174,
+     3331,
+     3554,
+     3679,
+     3836,
+     4092,
+     4217,
+     4374,
+     5340,
+     5599,
+     5782,
+     5965,
+     6376,
+     6559,
+     7046,
+     7191,
+     7374,
+     7558,
+     7741,
+     7924,
+     9200,
+     9429,
+     9659,
+     9967,
+     10236,
+     10426,
+     10616,
+     10924,
+     11311,
+     12740,
+     13098,
+     13310,
+     13485,
+     13661,
+     13800,
+     13975,
+     14224,
+     14472,
+     14684,
+     14787,
+     15900,
+     16060,
+     16253,
+     16413,
+     16673,
+     16866,
+     17026,
+     17119,
+     17313,
+     18360,
+     18553,
+     18899,
+     19295,
+     19741,
+     20239,
+     20432,
+     21183,
+     21579,
+     22127,
+     22799,
+     22942,
+     23338,
+     23835,
+     24231,
+     24526,
+     25198,
+     25442,
+     25686,
+     25981,
+     26704,
+     27252,
+     27648,
+     28044,
+     28288,
+     28684,
+     28928,
+     29324,
+     29568,
+     30014,
+     30208,
+     31580,
+     31806,
+     32031,
+     32141,
+     32405,
+     32825,
+     34130,
+     34339,
+     34677,
+     34929,
+     35181,
+     35433,
+     35901,
+     36196,
+     36405,
+     36830,
+     37082,
+     37420,
+     37672
+    ],
+    "textHash": "2b601f71c64b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "At small angles gravity supplies an approximately linear restoring effect. A longer pendulum swings more slowly. The bob mass cancels. Frequency counts cycles per second and equals one divided by period. Double the pendulum length at the same location.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "T_p=2\\pi\\sqrt{\\ell/g},\\quad T_s=2\\pi\\sqrt{m/k},\\quad f=1/T",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "One complete cycle   •   Frequency is reciprocal",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/rule.mp3",
+    "durationMs": 16363,
+    "wordStartsMs": [
+     20,
+     203,
+     529,
+     902,
+     1324,
+     1793,
+     1976,
+     2684,
+     3058,
+     3575,
+     4840,
+     4954,
+     5271,
+     5669,
+     5986,
+     6222,
+     7400,
+     7585,
+     7770,
+     7993,
+     9170,
+     9705,
+     10092,
+     10479,
+     10717,
+     11104,
+     11343,
+     11730,
+     11968,
+     12404,
+     12593,
+     13960,
+     14265,
+     14453,
+     14836,
+     15141,
+     15290,
+     15477,
+     15704
+    ],
+    "textHash": "487ccea11848",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "For a clean comparison, choose a pendulum length of one meter and approximate gravity as nine point eight seven meters per second squared. Divide one by gravity, take the square root, then multiply by two pi. The result is very close to two seconds. Two seconds for one cycle means half a cycle per second. Ten swings should take about twenty seconds, a useful timing check.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "1 m   •   String length",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 23,
+     "untilWord": 44,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "T_p=2\\pi\\sqrt{1/9.87}\\approx2\\,\\mathrm s",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 44,
+     "untilWord": 62,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Period   •   2 s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 62,
+     "untilWord": 66,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 64,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/baseline.mp3",
+    "durationMs": 21829,
+    "wordStartsMs": [
+     10,
+     225,
+     351,
+     656,
+     1315,
+     1664,
+     1790,
+     2229,
+     2579,
+     2749,
+     2965,
+     3270,
+     3485,
+     4058,
+     4452,
+     4623,
+     4883,
+     5188,
+     5493,
+     5797,
+     6147,
+     6362,
+     6712,
+     7990,
+     8356,
+     8581,
+     8760,
+     9309,
+     9581,
+     9806,
+     10172,
+     10580,
+     10853,
+     11312,
+     11491,
+     11716,
+     12620,
+     12834,
+     13182,
+     13352,
+     13611,
+     13915,
+     14085,
+     14299,
+     14934,
+     15149,
+     15541,
+     15756,
+     15970,
+     16273,
+     16577,
+     16836,
+     16961,
+     17265,
+     17479,
+     18070,
+     18284,
+     18632,
+     18980,
+     19239,
+     19543,
+     19891,
+     20412,
+     20538,
+     20886,
+     21234
+    ],
+    "textHash": "8464ba2eb37c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "String length and local gravity"
+     },
+     {
+      "text": "Bob mass alone",
+      "misconception": "Gravity and inertia both scale with the bob mass.",
+      "audio": {
+       "url": "audio/7-2-frequency-and-period-of-shm/concept-hint-1.mp3",
+       "durationMs": 4733,
+       "wordStartsMs": [
+        20,
+        445,
+        677,
+        1102,
+        1383,
+        1712,
+        1992,
+        2224,
+        2457,
+        3640,
+        3835,
+        4192
+       ],
+       "textHash": "4a0062b69af1",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Exactly half a swing",
+      "misconception": "That takes the bob to the opposite side.",
+      "audio": {
+       "url": "audio/7-2-frequency-and-period-of-shm/concept-hint-2.mp3",
+       "durationMs": 4799,
+       "wordStartsMs": [
+        50,
+        335,
+        670,
+        906,
+        1142,
+        1329,
+        1566,
+        2047,
+        3440,
+        3682,
+        4124
+       ],
+       "textHash": "1f12176d9174",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Only the initial angle",
+      "misconception": "Small angle periods are nearly independent of amplitude.",
+      "audio": {
+       "url": "audio/7-2-frequency-and-period-of-shm/concept-hint-3.mp3",
+       "durationMs": 6209,
+       "wordStartsMs": [
+        40,
+        417,
+        794,
+        1282,
+        1548,
+        1980,
+        2689,
+        2900,
+        4840,
+        5084,
+        5529
+       ],
+       "textHash": "f810a389abf0",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What sets a small pendulum’s period?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What sets a small pendulum’s period?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 4,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/concept.mp3",
+    "durationMs": 3417,
+    "wordStartsMs": [
+     10,
+     435,
+     859,
+     1065,
+     1562,
+     2352
+    ],
+    "textHash": "ac93c9e47669",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "At small angles gravity supplies an approximately linear restoring effect. A longer pendulum swings more slowly. The bob mass cancels. Frequency counts cycles per second and equals one divided by period.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 31,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "String length and local gravity",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-2-frequency-and-period-of-shm/concept-reveal.mp3",
+     "durationMs": 12734,
+     "wordStartsMs": [
+      20,
+      200,
+      520,
+      888,
+      1302,
+      1764,
+      1943,
+      2640,
+      3007,
+      3516,
+      4790,
+      4899,
+      5203,
+      5585,
+      5888,
+      6114,
+      7260,
+      7443,
+      7626,
+      7847,
+      9000,
+      9482,
+      9829,
+      10177,
+      10392,
+      10740,
+      10954,
+      11302,
+      11517,
+      11909,
+      12079
+     ],
+     "textHash": "f753a359aa33",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. Bob mass alone. Can you spot the missing detail? Gravity and inertia both scale with the bob mass. The spring uses mass over stiffness where the pendulum uses length over gravity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Bob mass alone",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "String length and local gravity",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/trap.mp3",
+    "durationMs": 14014,
+    "wordStartsMs": [
+     0,
+     362,
+     478,
+     675,
+     1037,
+     1358,
+     1597,
+     2700,
+     2862,
+     3058,
+     4100,
+     4254,
+     4407,
+     4592,
+     4746,
+     5027,
+     6070,
+     6455,
+     6666,
+     7051,
+     7305,
+     7603,
+     7857,
+     8067,
+     8278,
+     9400,
+     9629,
+     10000,
+     10276,
+     10552,
+     10828,
+     11341,
+     11665,
+     11894,
+     12359,
+     12636,
+     13007,
+     13283
+    ],
+    "textHash": "2b95e8f8a989",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double the pendulum length at the same location. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the square root relationship in our equation. The new output is about one point four one times the original. Follow the second point back to the scale. Double the pendulum length at the same location. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Period (s)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "String length (m)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "1 m   →   2 s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 862.5,
+      "y": 381,
+      "text": "1",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 202.70579915134368,
+      "text": "2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M690 212.70579915134368 H862.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M855.5 212.70579915134368 C855.5 203.39579915134368 869.5 203.39579915134368 869.5 212.70579915134368 C869.5 222.01579915134369 855.5 222.01579915134369 855.5 212.70579915134368Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 20,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M690 369 L698.625 334.052 L707.25 319.575 L715.875 308.468 L724.5 299.103 L733.125 290.853 L741.75 283.394 L750.375 276.535 L759 270.151 L767.625 264.155 L776.25 258.483 L784.875 253.089 L793.5 247.935 L802.125 242.992 L810.75 238.235 L819.375 233.645 L828 229.206 L836.625 224.904 L845.25 220.726 L853.875 216.663 L862.5 212.706 L871.125 208.846 L879.75 205.077 L888.375 201.393 L897 197.788 L905.625 194.258 L914.25 190.797 L922.875 187.403 L931.5 184.07 L940.125 180.797 L948.75 177.579 L957.375 174.415 L966 171.302 L974.625 168.236 L983.25 165.217 L991.875 162.242 L1000.5 159.309 L1009.125 156.417 L1017.75 153.563 L1026.375 150.747 L1035 147.967",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 28,
+     "untilWord": 37,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 38,
+     "untilWord": 42,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "2",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 41,
+     "untilWord": 45,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 137.96662143956573,
+      "text": "2.828",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M690 147.96662143956573 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M1028 147.96662143956573 C1028 138.65662143956573 1042 138.65662143956573 1042 147.96662143956573 C1042 157.27662143956573 1028 157.27662143956573 1028 147.96662143956573Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "2 m   →   2.828 s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 53,
+     "untilWord": 57,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 137.96662143956573,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 58,
+     "untilWord": 66,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "String length doubles   •   Period × 1.414",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 66,
+     "untilWord": 73,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 71,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/graph.mp3",
+    "durationMs": 24672,
+    "wordStartsMs": [
+     20,
+     318,
+     501,
+     875,
+     1173,
+     1319,
+     1502,
+     1724,
+     2306,
+     2527,
+     2673,
+     2856,
+     3231,
+     4290,
+     4583,
+     4763,
+     5018,
+     5498,
+     5640,
+     5821,
+     6930,
+     7113,
+     7409,
+     7592,
+     8057,
+     8240,
+     8423,
+     8719,
+     8864,
+     9085,
+     10370,
+     10552,
+     10733,
+     11028,
+     11247,
+     11769,
+     11912,
+     12094,
+     13310,
+     13493,
+     13675,
+     13972,
+     14117,
+     14375,
+     14558,
+     14816,
+     15037,
+     15220,
+     15478,
+     15661,
+     16870,
+     17106,
+     17251,
+     17487,
+     17693,
+     17869,
+     17984,
+     18130,
+     19140,
+     19408,
+     19574,
+     19911,
+     20179,
+     20310,
+     20476,
+     20676,
+     21500,
+     21727,
+     22132,
+     22418,
+     23002,
+     23288,
+     23634
+    ],
+    "textHash": "c6eab1677421",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "2.828 s"
+     },
+     {
+      "text": "2 s",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/7-2-frequency-and-period-of-shm/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 s",
+      "misconception": "That overshoots the prediction. Apply the square root relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/7-2-frequency-and-period-of-shm/compare-hint-2.mp3",
+       "durationMs": 7200,
+       "wordStartsMs": [
+        50,
+        270,
+        716,
+        898,
+        2200,
+        2504,
+        2719,
+        3068,
+        3327,
+        3944,
+        4203,
+        4374,
+        4588,
+        4893,
+        6170,
+        6349,
+        6677
+       ],
+       "textHash": "3eb36b4e115b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "8 s",
+      "misconception": "That overshoots the prediction. Apply the square root relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/7-2-frequency-and-period-of-shm/compare-hint-3.mp3",
+       "durationMs": 7200,
+       "wordStartsMs": [
+        50,
+        270,
+        716,
+        898,
+        2200,
+        2504,
+        2719,
+        3068,
+        3327,
+        3944,
+        4203,
+        4374,
+        4588,
+        4893,
+        6170,
+        6349,
+        6677
+       ],
+       "textHash": "3eb36b4e115b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Let’s check that prediction without the graph. Double the pendulum length at the same location. We started at 2 seconds. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "String length   •   1 to 2 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 11,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Period starts at 2 s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 23,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/compare.mp3",
+    "durationMs": 9500,
+    "wordStartsMs": [
+     30,
+     249,
+     505,
+     723,
+     1167,
+     1498,
+     1679,
+     3220,
+     3567,
+     3780,
+     4215,
+     4562,
+     4731,
+     4945,
+     5203,
+     6530,
+     6699,
+     7089,
+     7258,
+     7383,
+     8015,
+     8272,
+     8441,
+     8655,
+     8868
+    ],
+    "textHash": "162d3febd9ab",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 1.414 to get 2.828 seconds.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "2 × 1.414 = 2.828 s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-2-frequency-and-period-of-shm/compare-reveal.mp3",
+     "durationMs": 8059,
+     "wordStartsMs": [
+      20,
+      394,
+      628,
+      958,
+      2290,
+      3077,
+      3463,
+      4250,
+      4876,
+      5182,
+      5648,
+      5954,
+      6340,
+      6806
+     ],
+     "textHash": "341b82363bc4",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. The spring uses mass over stiffness where the pendulum uses length over gravity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "T_p=2\\pi\\sqrt{\\ell/g},\\quad T_s=2\\pi\\sqrt{m/k},\\quad f=1/T",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 39,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Frequency is reciprocal",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 39,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 41,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/exam.mp3",
+    "durationMs": 15826,
+    "wordStartsMs": [
+     20,
+     319,
+     530,
+     1136,
+     1479,
+     1953,
+     2164,
+     3430,
+     3690,
+     3950,
+     4255,
+     4559,
+     4730,
+     5124,
+     5384,
+     5599,
+     5948,
+     6208,
+     7600,
+     7739,
+     7951,
+     8382,
+     8776,
+     8988,
+     9163,
+     9517,
+     9656,
+     9868,
+     10007,
+     10219,
+     11310,
+     11534,
+     11898,
+     12168,
+     12439,
+     12710,
+     13213,
+     13530,
+     13754,
+     14211,
+     14482,
+     14845,
+     15116
+    ],
+    "textHash": "6ce0ae2011a6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Spring period scales with the square root of mass at constant stiffness.",
+     "The period doubles and frequency halves.",
+     "A heavier cart accelerates less for the same displacement."
+    ],
+    "expected": "Spring period scales with the square root of mass at constant stiffness. The period doubles and frequency halves. A heavier cart accelerates less for the same displacement."
+   },
+   "say": "On a spring, quadruple the mass and keep stiffness fixed. Compare T and f.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "On a spring, quadruple the mass and keep stiffness fixed. Compare T and f.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/transfer.mp3",
+    "durationMs": 5945,
+    "wordStartsMs": [
+     60,
+     233,
+     361,
+     847,
+     1338,
+     1557,
+     1820,
+     2039,
+     2303,
+     2793,
+     3990,
+     4682,
+     4903,
+     5281
+    ],
+    "textHash": "82a2638b7acf",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Spring period scales with the square root of mass at constant stiffness. The period doubles and frequency halves. A heavier cart accelerates less for the same displacement.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 27,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "The period doubles and frequency halves.",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-2-frequency-and-period-of-shm/transfer-reveal.mp3",
+     "durationMs": 10453,
+     "wordStartsMs": [
+      40,
+      385,
+      730,
+      1075,
+      1331,
+      1544,
+      1889,
+      2145,
+      2314,
+      2571,
+      2739,
+      3172,
+      4540,
+      4739,
+      5062,
+      5426,
+      5625,
+      6072,
+      7260,
+      7383,
+      7769,
+      8024,
+      8585,
+      8840,
+      9051,
+      9262,
+      9516
+     ],
+     "textHash": "c52374a9278b",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "The spring uses mass over stiffness where the pendulum uses length over gravity. Two seconds for one cycle means half a cycle per second. Ten swings should take about twenty seconds, a useful timing check. Now turn that two second cycle into a graph. How many times does it cross the center?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Timing the return",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 35,
+     "untilWord": 48,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Frequency is reciprocal",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 48,
+     "untilWord": 52,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 50,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-2-frequency-and-period-of-shm/recap.mp3",
+    "durationMs": 18221,
+    "wordStartsMs": [
+     10,
+     236,
+     603,
+     876,
+     1149,
+     1422,
+     1930,
+     2250,
+     2476,
+     2937,
+     3210,
+     3577,
+     3850,
+     5160,
+     5381,
+     5785,
+     6006,
+     6227,
+     6540,
+     6852,
+     7119,
+     7248,
+     7561,
+     7782,
+     9030,
+     9193,
+     9457,
+     9722,
+     9919,
+     10149,
+     10414,
+     10811,
+     10906,
+     11170,
+     11435,
+     12490,
+     12739,
+     13039,
+     13340,
+     13589,
+     13992,
+     14345,
+     14645,
+     14791,
+     15424,
+     15673,
+     15974,
+     16326,
+     16626,
+     16824,
+     17176,
+     17425
+    ],
+    "textHash": "f9b9042cbcdc",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

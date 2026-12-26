@@ -591,7 +591,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       <div class="lb-finish-stats">${[['understood', 'check_circle', 'Understood'], ['partial', 'adjust', 'Partly there'], ['missed', 'lightbulb', 'To review']]
         .map(([k, ic, label]) => `<div class="is-${k}">${icon(ic)}<strong>${counts[k]}</strong><span>${label}</span></div>`).join('')}</div>
       <div class="lb-finish-actions">
-        ${nextLesson ? `<a class="lp-btn" href="./lesson.html?course=${courseSlug}&lesson=${nextLesson.slug}">Next: ${esc(nextLesson.title)}</a>` : ''}
+        ${nextLesson ? `<a class="lp-btn" href="?course=${courseSlug}&lesson=${nextLesson.slug}">Next: ${esc(nextLesson.title)}</a>` : ''}
         <a class="lp-btn ghost" href="./mcqs.html?course=${courseSlug}">Practice MCQs</a>
         <a class="lp-btn ghost" href="./lessons.html?course=${courseSlug}">All lessons</a>
       </div>`);

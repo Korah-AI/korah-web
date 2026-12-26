@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-6-gravitation",
+"Gravitational Force",
+"We divided net force by mass to predict the fan rover’s acceleration. What if gravity provides the only force?",
+"A massive planet pulls harder on a heavier object. Why can two dropped objects still fall together?",
+["Draw a spherical planet and mark its center. Place a satellite well beyond the atmosphere.",o(349,238,149,149,I,'teal'),p('M230 153 L299 177 L348 153 L374 208 L312 230 L286 286 L230 204 Z M400 160 L466 189 L449 225 L406 249 L389 205Z',G,'green'),o(349,238,6,6,I),p('M800 205 H850 V269 H800 Z M800 224 H735 V250 H800 M850 224 H915 V250 H850 M760 224 V250 M883 224 V250',I,'pink')],
+["Measure the separation between centers. Altitude measures only the gap above the surface.",p('M349 238 H825 M349 264 V337 M825 269 V337 M349 328 H825',M,null,2),txt(595,353,'Center distance')],
+["The force points toward the planet. Double the center distance and the gravitational pull falls to one quarter.",vec(825,594,155,V),txt(709,96,'Gravity'),arc(969,93,843,149)],
+"Measure between centers",
+"Gravity attracts masses with a force proportional to both masses and inversely proportional to squared separation.|In free fall the satellite mass cancels when we divide gravitational force by that same mass.",
+"F_g=G\\frac{Mm}{r^2},\\quad g=\\frac{GM}{r^2}",
+"Does doubling altitude always quarter the force?|Altitude must be added to the planet radius before using the inverse square rule.",
+"At twice the original center distance, what fraction of gravity remains?",
+"Squaring the distance factor gives four in the denominator. One quarter remains.|Square the distance ratio",
+[["One quarter"],["One half","Square the factor of two."],["Twice","Attraction weakens with distance."],["One eighth","The exponent is two."]],
+"Radius (R)|Field (N/kg)|R|N/kg",
+[1,36,9,4],
+"A hypothetical planet has a surface field of thirty six newtons per kilogram. Start at one planetary radius from the center.|g(R)=GM/R^2=36\\,\\mathrm{N/kg}|Each kilogram experiences thirty six newtons inward at the surface.",
+"Climb one radius above the surface. The center distance is now two radii.|g(2R)=36/2^2=9\\,\\mathrm{N/kg}|Divide by four to get nine newtons per kilogram. The field is weaker but still present.",
+"Surface field 36 N/kg. Find the field two radii above the surface.|36 divided by nine gives 4 N/kg inward.|Add the planet radius to reach three radii. Squaring three gives nine so the field is four newtons per kilogram inward.");

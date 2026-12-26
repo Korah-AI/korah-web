@@ -1,0 +1,2281 @@
+{
+ "formatVersion": 1,
+ "course": "ap-precalculus",
+ "slug": "2-6-competing-function-model-validation",
+ "unit": 2,
+ "topic": "2.6",
+ "title": "Competing Function Model Validation",
+ "objectives": [
+  {
+   "code": "2.6",
+   "statement": "A residual equals observed minus predicted. Look for systematic structure in the residuals before selecting a model."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "role": "hook",
+   "title": "Start with a prediction",
+   "kind": "teach",
+   "say": "Our model predicted twenty units. If the sensor reports twenty two instead, what should we do with the difference? Draw a line through the middle of these observations. Measure vertically from the prediction to each observation. Those signed gaps are residuals. Around zero the errors form a curve. What pattern did our straight line miss?",
+   "draw": [
+    {
+     "id": "art-0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 36,
+      "text": "Inspect the misses",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 30
+     }
+    },
+    {
+     "id": "art-1-1",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M129  251  C129  243  141  243  141  251  C141  259  129  259  129  251 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-0",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M120  288 L360  168 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "art-1-2",
+     "atWord": 20,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M164  250  C164  242  176  242  176  250  C176  258  164  258  164  250 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-4",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M234  257  C234  249  246  249  246  257  C246  265  234  265  234  257 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-3",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M199  263  C199  255  211  255  211  263  C211  271  199  271  199  263 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-5",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M269  231  C269  223  281  223  281  231  C281  239  269  239  269  231 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-7",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M339  137  C339  129  351  129  351  137  C351  145  339  145  339  137 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-6",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M304  192  C304  184  316  184  316  192  C316  200  304  200  304  192 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-8",
+     "atWord": 24,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 240,
+      "y": 380,
+      "text": "Fitted trend",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-2-0",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M480  288 L720  168 ",
+      "color": "blue",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-2-1",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M489  251  C489  243  501  243  501  251  C501  259  489  259  489  251 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-2",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M524  250  C524  242  536  242  536  250  C536  258  524  258  524  250 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-3",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M559  263  C559  255  571  255  571  263  C571  271  559  271  559  263 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-4",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M594  257  C594  249  606  249  606  257  C606  265  594  265  594  257 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-5",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M629  231  C629  223  641  223  641  231  C641  239  629  239  629  231 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-6",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M664  192  C664  184  676  184  676  192  C676  200  664  200  664  192 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-7",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M699  137  C699  129  711  129  711  137  C711  145  699  145  699  137 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-8",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M495  280.5 V251 M530  263 V250 M565  245.5 V263 M600  228 V257 M635  210.5 V231 M670  193 V192 M705  175.5 V137",
+      "color": "pink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-2-9",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 380,
+      "text": "Observed minus fitted",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-0",
+     "atWord": 41,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M831  228 H1089",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-3-1",
+     "atWord": 42,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M849  198.5  C849  190.5  861  190.5  861  198.5  C861  206.5  849  206.5  849  198.5 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-2",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M884  215  C884  207  896  207  896  215  C896  223  884  223  884  215 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-3",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M919  245.5  C919  237.5  931  237.5  931  245.5  C931  253.5  919  253.5  919  245.5 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-4",
+     "atWord": 45,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M954  257  C954  249  966  249  966  257  C966  265  954  265  954  257 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-5",
+     "atWord": 46,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M989  248.5  C989  240.5  1001  240.5  1001  248.5  C1001  256.5  989  256.5  989  248.5 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-6",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M1024  227  C1024  219  1036  219  1036  227  C1036  235  1024  235  1024  227 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-7",
+     "atWord": 48,
+     "untilWord": 52,
+     "el": {
+      "type": "path",
+      "d": "M1059  189.5  C1059  181.5  1071  181.5  1071  189.5  C1071  197.5  1059  197.5  1059  189.5 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-8",
+     "atWord": 49,
+     "untilWord": 53,
+     "el": {
+      "type": "label",
+      "x": 960,
+      "y": 380,
+      "text": "A pattern remains",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-9",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "arrow",
+      "x1": 758,
+      "y1": 120,
+      "x2": 815,
+      "y2": 166,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "art-3-10",
+     "atWord": 51,
+     "untilWord": 55,
+     "el": {
+      "type": "path",
+      "d": "M819 425 Q960 419 1101 425",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 53,
+     "point": "art-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/opening.mp3",
+    "durationMs": 20547,
+    "wordStartsMs": [
+     40,
+     259,
+     568,
+     1059,
+     1413,
+     2610,
+     2764,
+     2958,
+     3273,
+     3628,
+     3943,
+     4137,
+     4609,
+     4843,
+     5158,
+     5312,
+     5466,
+     5700,
+     5894,
+     7370,
+     7584,
+     7688,
+     7901,
+     8226,
+     8403,
+     8690,
+     8831,
+     9081,
+     10430,
+     10772,
+     11229,
+     11455,
+     11641,
+     12099,
+     12247,
+     12472,
+     13820,
+     14092,
+     14405,
+     14637,
+     14830,
+     16110,
+     16435,
+     16676,
+     16877,
+     17201,
+     17443,
+     17560,
+     18780,
+     18971,
+     19260,
+     19419,
+     19577,
+     19899,
+     20090
+    ],
+    "textHash": "7a0907c3a64b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "example",
+   "title": "Read the first model",
+   "kind": "teach",
+   "say": "Here is the same decay curve and its prediction at two seconds. Subtract twenty predicted from twenty two measured. The residual is positive two, so the point sits above the curve. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. This model underestimates that measurement by two units. Keep that reading handy for a moment.",
+   "draw": [
+    {
+     "id": "d0-1",
+     "atWord": 0,
+     "untilWord": 2,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 2,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=80(0.5)^x",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 1,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 1,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M596 425 H1050 M596 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 2,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 3,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "3",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 3,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 4,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 5,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "20",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 5,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 6,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "40",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 7,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "80",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 7,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "60",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 8,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 12,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M596 75 L597.26 77.69 L598.52 80.35 L599.78 82.99 L601.04 85.62 L602.31 88.22 L603.57 90.81 L604.83 93.37 L606.09 95.91 L607.35 98.44 L608.61 100.94 L609.87 103.43 L611.13 105.9 L612.39 108.35 L613.66 110.77 L614.92 113.19 L616.18 115.58 L617.44 117.95 L618.7 120.31 L619.96 122.64 L621.22 124.96 L622.48 127.27 L623.74 129.55 L625.01 131.82 L626.27 134.07 L627.53 136.3 L628.79 138.51 L630.05 140.71 L631.31 142.89 L632.57 145.06 L633.83 147.2 L635.09 149.34 L636.36 151.45 L637.62 153.55 L638.88 155.63 L640.14 157.7 L641.4 159.75 L642.66 161.78 L643.92 163.8 L645.18 165.81 L646.44 167.8 L647.71 169.77 L648.97 171.73 L650.23 173.67 L651.49 175.6 L652.75 177.51 L654.01 179.41 L655.27 181.3 L656.53 183.17 L657.79 185.02 L659.06 186.86 L660.32 188.69 L661.58 190.5 L662.84 192.3 L664.1 194.09 L665.36 195.86 L666.62 197.62 L667.88 199.36 L669.14 201.09 L670.41 202.81 L671.67 204.51 L672.93 206.21 L674.19 207.88 L675.45 209.55 L676.71 211.2 L677.97 212.84 L679.23 214.47 L680.49 216.09 L681.76 217.69 L683.02 219.28 L684.28 220.86 L685.54 222.42 L686.8 223.98 L688.06 225.52 L689.32 227.05 L690.58 228.57 L691.84 230.08 L693.11 231.57 L694.37 233.06 L695.63 234.53 L696.89 235.99 L698.15 237.44 L699.41 238.88 L700.67 240.31 L701.93 241.72 L703.19 243.13 L704.46 244.52 L705.72 245.91 L706.98 247.28 L708.24 248.65 L709.5 250 L710.76 251.34 L712.02 252.67 L713.28 254 L714.54 255.31 L715.81 256.61 L717.07 257.9 L718.33 259.18 L719.59 260.46 L720.85 261.72 L722.11 262.97 L723.37 264.22 L724.63 265.45 L725.89 266.67 L727.16 267.89 L728.42 269.09 L729.68 270.29 L730.94 271.48 L732.2 272.65 L733.46 273.82 L734.72 274.98 L735.98 276.13 L737.24 277.28 L738.51 278.41 L739.77 279.53 L741.03 280.65 L742.29 281.76 L743.55 282.86 L744.81 283.95 L746.07 285.03 L747.33 286.1 L748.59 287.17 L749.86 288.23 L751.12 289.27 L752.38 290.32 L753.64 291.35 L754.9 292.37 L756.16 293.39 L757.42 294.4 L758.68 295.4 L759.94 296.4 L761.21 297.38 L762.47 298.36 L763.73 299.34 L764.99 300.3 L766.25 301.26 L767.51 302.21 L768.77 303.15 L770.03 304.08 L771.29 305.01 L772.56 305.93 L773.82 306.84 L775.08 307.75 L776.34 308.65 L777.6 309.54 L778.86 310.43 L780.12 311.31 L781.38 312.18 L782.64 313.05 L783.91 313.9 L785.17 314.76 L786.43 315.6 L787.69 316.44 L788.95 317.27 L790.21 318.1 L791.47 318.92 L792.73 319.74 L793.99 320.54 L795.26 321.34 L796.52 322.14 L797.78 322.93 L799.04 323.71 L800.3 324.49 L801.56 325.26 L802.82 326.03 L804.08 326.78 L805.34 327.54 L806.61 328.29 L807.87 329.03 L809.13 329.76 L810.39 330.49 L811.65 331.22 L812.91 331.94 L814.17 332.65 L815.43 333.36 L816.69 334.06 L817.96 334.76 L819.22 335.45 L820.48 336.14 L821.74 336.82 L823 337.5 L824.26 338.17 L825.52 338.84 L826.78 339.5 L828.04 340.15 L829.31 340.81 L830.57 341.45 L831.83 342.09 L833.09 342.73 L834.35 343.36 L835.61 343.99 L836.87 344.61 L838.13 345.22 L839.39 345.84 L840.66 346.44 L841.92 347.05 L843.18 347.64 L844.44 348.24 L845.7 348.83 L846.96 349.41 L848.22 349.99 L849.48 350.57 L850.74 351.14 L852.01 351.7 L853.27 352.27 L854.53 352.82 L855.79 353.38 L857.05 353.93 L858.31 354.47 L859.57 355.01 L860.83 355.55 L862.09 356.08 L863.36 356.61 L864.62 357.14 L865.88 357.66 L867.14 358.17 L868.4 358.69 L869.66 359.2 L870.92 359.7 L872.18 360.2 L873.44 360.7 L874.71 361.19 L875.97 361.68 L877.23 362.17 L878.49 362.65 L879.75 363.13 L881.01 363.6 L882.27 364.07 L883.53 364.54 L884.79 365.01 L886.06 365.47 L887.32 365.92 L888.58 366.38 L889.84 366.83 L891.1 367.27 L892.36 367.71 L893.62 368.15 L894.88 368.59 L896.14 369.02 L897.41 369.45 L898.67 369.88 L899.93 370.3 L901.19 370.72 L902.45 371.14 L903.71 371.55 L904.97 371.96 L906.23 372.37 L907.49 372.77 L908.76 373.17 L910.02 373.57 L911.28 373.96 L912.54 374.36 L913.8 374.74 L915.06 375.13 L916.32 375.51 L917.58 375.89 L918.84 376.27 L920.11 376.64 L921.37 377.01 L922.63 377.38 L923.89 377.75 L925.15 378.11 L926.41 378.47 L927.67 378.83 L928.93 379.18 L930.19 379.53 L931.46 379.88 L932.72 380.23 L933.98 380.57 L935.24 380.91 L936.5 381.25 L937.76 381.59 L939.02 381.92 L940.28 382.25 L941.54 382.58 L942.81 382.9 L944.07 383.23 L945.33 383.55 L946.59 383.86 L947.85 384.18 L949.11 384.49 L950.37 384.8 L951.63 385.11 L952.89 385.42 L954.16 385.72 L955.42 386.02 L956.68 386.32 L957.94 386.62 L959.2 386.91 L960.46 387.21 L961.72 387.5 L962.98 387.78 L964.24 388.07 L965.51 388.35 L966.77 388.63 L968.03 388.91 L969.29 389.19 L970.55 389.46 L971.81 389.74 L973.07 390.01 L974.33 390.28 L975.59 390.54 L976.86 390.81 L978.12 391.07 L979.38 391.33 L980.64 391.59 L981.9 391.84 L983.16 392.1 L984.42 392.35 L985.68 392.6 L986.94 392.85 L988.21 393.1 L989.47 393.34 L990.73 393.58 L991.99 393.82 L993.25 394.06 L994.51 394.3 L995.77 394.54 L997.03 394.77 L998.29 395 L999.56 395.23 L1000.82 395.46 L1002.08 395.69 L1003.34 395.91 L1004.6 396.14 L1005.86 396.36 L1007.12 396.58 L1008.38 396.8 L1009.64 397.01 L1010.91 397.23 L1012.17 397.44 L1013.43 397.65 L1014.69 397.86 L1015.95 398.07 L1017.21 398.28 L1018.47 398.48 L1019.73 398.68 L1020.99 398.89 L1022.26 399.09 L1023.52 399.28 L1024.78 399.48 L1026.04 399.68 L1027.3 399.87 L1028.56 400.07 L1029.82 400.26 L1031.08 400.45 L1032.34 400.63 L1033.61 400.82 L1034.87 401.01 L1036.13 401.19 L1037.39 401.37 L1038.65 401.55 L1039.91 401.73 L1041.17 401.91 L1042.43 402.09 L1043.69 402.27 L1044.96 402.44 L1046.22 402.61 L1047.48 402.79 L1048.74 402.96 L1050 403.13 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 31,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M596 337.5 H823 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 35,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M817 337.5 C817 329.52 829 329.52 829 337.5 C829 345.48 817 345.48 817 337.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 40,
+     "untilWord": 47,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=2\\quad y\\approx 20",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 48,
+     "untilWord": 53,
+     "el": {
+      "type": "arrow",
+      "x1": 728,
+      "y1": 247.5,
+      "x2": 823,
+      "y2": 337.5,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 50,
+     "untilWord": 55,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Read the evidence",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 56,
+     "untilWord": 63,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 55,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/model.mp3",
+    "durationMs": 22046,
+    "wordStartsMs": [
+     40,
+     286,
+     448,
+     651,
+     897,
+     1186,
+     1474,
+     1678,
+     1881,
+     2381,
+     2543,
+     2746,
+     3990,
+     4361,
+     4657,
+     5065,
+     5285,
+     5581,
+     5763,
+     6940,
+     7164,
+     7620,
+     7797,
+     8253,
+     8612,
+     8789,
+     9013,
+     9329,
+     9600,
+     9916,
+     10140,
+     11340,
+     11593,
+     11772,
+     12248,
+     12501,
+     12717,
+     12858,
+     13037,
+     14160,
+     14390,
+     14552,
+     14782,
+     15079,
+     15309,
+     15573,
+     15870,
+     16033,
+     17120,
+     17349,
+     17618,
+     18241,
+     18471,
+     18976,
+     19126,
+     19316,
+     20430,
+     20615,
+     20800,
+     21080,
+     21296,
+     21449,
+     21539
+    ],
+    "textHash": "3fcca96966e5",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "reason",
+   "role": "idea",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "Find the term that controls the feature you just saw. A residual equals observed minus predicted. Look for systematic structure in the residuals before selecting a model.",
+   "draw": [
+    {
+     "id": "s221-0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=80(0.5)^x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s221-1-0",
+     "atWord": 10,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Look for the structure.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s221-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/reason.mp3",
+    "durationMs": 10700,
+    "wordStartsMs": [
+     70,
+     288,
+     469,
+     687,
+     906,
+     1274,
+     1455,
+     1786,
+     1966,
+     2185,
+     3130,
+     3288,
+     3838,
+     4276,
+     4826,
+     5208,
+     6760,
+     7024,
+     7244,
+     7781,
+     8272,
+     8446,
+     8665,
+     9157,
+     9512,
+     10004,
+     10132
+    ],
+    "textHash": "d451a96bf0b7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "test",
+   "title": "Make a prediction",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "−3"
+     },
+     {
+      "text": "3",
+      "misconception": "Subtract predicted from observed.",
+      "audio": {
+       "url": "audio/2-6-competing-function-model-validation/test-hint-1.mp3",
+       "durationMs": 4461,
+       "wordStartsMs": [
+        30,
+        602,
+        1232,
+        1571,
+        3100,
+        3336,
+        3769
+       ],
+       "textHash": "c562b356387e",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "27",
+      "misconception": "Use a difference.",
+      "audio": {
+       "url": "audio/2-6-competing-function-model-validation/test-hint-2.mp3",
+       "durationMs": 3599,
+       "wordStartsMs": [
+        30,
+        309,
+        471,
+        2160,
+        2414,
+        2880
+       ],
+       "textHash": "b452eee200f4",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0.8",
+      "misconception": "A ratio is not a residual.",
+      "audio": {
+       "url": "audio/2-6-competing-function-model-validation/test-hint-3.mp3",
+       "durationMs": 4041,
+       "wordStartsMs": [
+        30,
+        190,
+        579,
+        796,
+        1070,
+        1231,
+        2740,
+        2966,
+        3379
+       ],
+       "textHash": "54e741e5ff51",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "Observed twelve, predicted fifteen. What is the residual?",
+   "draw": [
+    {
+     "id": "s222-0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "Observed twelve, predicted fifteen. What is the residual?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 7,
+     "point": "s222-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/test.mp3",
+    "durationMs": 5066,
+    "wordStartsMs": [
+     20,
+     642,
+     1321,
+     2006,
+     3600,
+     3886,
+     4073,
+     4310
+    ],
+    "textHash": "faefe3728261",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "A residual equals observed minus predicted. Look for systematic structure in the residuals before selecting a model. The choice that fits is −3. If you spotted that connection, you’re on track.",
+    "draw": [
+     {
+      "id": "s223-0-0",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "Use the defining property.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s223-1-0",
+      "atWord": 17,
+      "untilWord": 31,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "−3",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 30,
+      "point": "s223-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/2-6-competing-function-model-validation/test-reveal.mp3",
+     "durationMs": 12075,
+     "wordStartsMs": [
+      20,
+      155,
+      624,
+      997,
+      1467,
+      1792,
+      3210,
+      3436,
+      3623,
+      4083,
+      4503,
+      4652,
+      4839,
+      5259,
+      5563,
+      5984,
+      6093,
+      7220,
+      7460,
+      7849,
+      8138,
+      8428,
+      8618,
+      9029,
+      9219,
+      9459,
+      9898,
+      10187,
+      10920,
+      11259,
+      11449
+     ],
+     "textHash": "ff088518d9bc",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check the assumption",
+   "kind": "teach",
+   "say": "Residuals can sum to zero while forming a clear curve. Random scatter around zero is more reassuring. If that caught you, go back to the original expression. Find the step where your prediction first changed.",
+   "draw": [
+    {
+     "id": "s224-0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What could go wrong?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s224-1-0",
+     "atWord": 17,
+     "untilWord": 35,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=80(0.5)^x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 34,
+     "point": "s224-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/trap.mp3",
+    "durationMs": 13234,
+    "wordStartsMs": [
+     30,
+     555,
+     788,
+     1022,
+     1207,
+     1489,
+     1820,
+     2248,
+     2384,
+     2715,
+     3990,
+     4366,
+     4790,
+     5166,
+     5446,
+     5630,
+     5909,
+     7380,
+     7528,
+     7753,
+     8055,
+     8354,
+     8502,
+     8727,
+     8875,
+     9062,
+     9442,
+     10840,
+     11055,
+     11233,
+     11448,
+     11700,
+     11914,
+     12351,
+     12603
+    ],
+    "textHash": "9b09563951aa",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Now inspect residuals for a different fit. At five equally spaced observations we get two, negative one, negative two, negative one and two. The endpoints are positive, but the middle three are negative. At the center the model overestimates by two. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. The curved pattern suggests a missed bend. Compare a nonlinear model before making predictions. Does the marked value agree with your prediction?",
+   "draw": [
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=(x-2)^2-2",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M596 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "3",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 23,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M589 75 C589 65.69 603 65.69 603 75 C603 84.31 589 84.31 589 75Z M702.5 337.5 C702.5 328.19 716.5 328.19 716.5 337.5 C716.5 346.81 702.5 346.81 702.5 337.5Z M816 425 C816 415.69 830 415.69 830 425 C830 434.31 816 434.31 816 425Z M929.5 337.5 C929.5 328.19 943.5 328.19 943.5 337.5 C943.5 346.81 929.5 346.81 929.5 337.5Z M1043 75 C1043 65.69 1057 65.69 1057 75 C1057 84.31 1043 84.31 1043 75Z",
+      "color": "pink",
+      "width": 2,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 41,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M596 425 H823 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 45,
+     "untilWord": 52,
+     "el": {
+      "type": "path",
+      "d": "M817 425 C817 417.02 829 417.02 829 425 C829 432.98 817 432.98 817 425Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 50,
+     "untilWord": 57,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=2\\quad y\\approx −2",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 58,
+     "untilWord": 66,
+     "el": {
+      "type": "arrow",
+      "x1": 728,
+      "y1": 335,
+      "x2": 823,
+      "y2": 425,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 63,
+     "untilWord": 71,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Check the prediction",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 72,
+     "untilWord": 80,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 71,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/transfer.mp3",
+    "durationMs": 31486,
+    "wordStartsMs": [
+     30,
+     229,
+     594,
+     1042,
+     1241,
+     1358,
+     1805,
+     2850,
+     3034,
+     3314,
+     3739,
+     4115,
+     4781,
+     4964,
+     5197,
+     5569,
+     6041,
+     6414,
+     6886,
+     7258,
+     7731,
+     7963,
+     8195,
+     9250,
+     9425,
+     9819,
+     9994,
+     10457,
+     10632,
+     10807,
+     11091,
+     11339,
+     11515,
+     12840,
+     12999,
+     13201,
+     13527,
+     13728,
+     14013,
+     14632,
+     14791,
+     15850,
+     16102,
+     16280,
+     16754,
+     17006,
+     17220,
+     17362,
+     17540,
+     18670,
+     18901,
+     19064,
+     19295,
+     19593,
+     19824,
+     20089,
+     20387,
+     20551,
+     21690,
+     21995,
+     22491,
+     23050,
+     23672,
+     23850,
+     24346,
+     25700,
+     26098,
+     26225,
+     26713,
+     27020,
+     27373,
+     27726,
+     29240,
+     29452,
+     29627,
+     29912,
+     30160,
+     30408,
+     30620,
+     30831
+    ],
+    "textHash": "d4323f2ca0f0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "contrast",
+   "role": "idea",
+   "title": "Explain the change",
+   "kind": "teach",
+   "say": "Before trying another input, check which operations come first. Try covering the graph and explaining that feature to a friend. Which part of the expression would you point to?",
+   "draw": [
+    {
+     "id": "s225-0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=(x-2)^2-2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s225-1-0",
+     "atWord": 9,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Identify the decisive term.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s225-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/contrast.mp3",
+    "durationMs": 10592,
+    "wordStartsMs": [
+     10,
+     442,
+     873,
+     1360,
+     1897,
+     2273,
+     2649,
+     3302,
+     3623,
+     4940,
+     5127,
+     5509,
+     5696,
+     5961,
+     6148,
+     6608,
+     6834,
+     7176,
+     7325,
+     7434,
+     8590,
+     8814,
+     9006,
+     9131,
+     9290,
+     9678,
+     9902,
+     10061,
+     10285
+    ],
+    "textHash": "3c6c1bca0d93",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Use the rule",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "−1"
+     },
+     {
+      "text": "0",
+      "misconception": "This lands one unit too high. Check the last operation.",
+      "audio": {
+       "url": "audio/2-6-competing-function-model-validation/verify-hint-1.mp3",
+       "durationMs": 5537,
+       "wordStartsMs": [
+        40,
+        313,
+        634,
+        860,
+        1134,
+        1360,
+        2540,
+        2799,
+        2982,
+        3202,
+        4460,
+        4652,
+        5002
+       ],
+       "textHash": "8ac2d970c8ba",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "−2",
+      "misconception": "That is one unit too low. Check the constant and any signs.",
+      "audio": {
+       "url": "audio/2-6-competing-function-model-validation/verify-hint-2.mp3",
+       "durationMs": 6300,
+       "wordStartsMs": [
+        50,
+        368,
+        576,
+        839,
+        1156,
+        1419,
+        2620,
+        2906,
+        3108,
+        3520,
+        3723,
+        3925,
+        5140,
+        5348,
+        5728
+       ],
+       "textHash": "71ea5af85ee6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "1",
+      "misconception": "Trace the expression from the inside out. This overshoots by two.",
+      "audio": {
+       "url": "audio/2-6-competing-function-model-validation/verify-hint-3.mp3",
+       "durationMs": 7036,
+       "wordStartsMs": [
+        40,
+        364,
+        593,
+        1155,
+        1431,
+        1660,
+        2032,
+        3170,
+        3476,
+        4098,
+        4299,
+        5640,
+        5887,
+        6339
+       ],
+       "textHash": "e549c9fc36a3",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "Try a fresh input on that second rule. Round to three decimal places if needed. Which result do you get?",
+   "draw": [
+    {
+     "id": "s219-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=(x-2)^2-2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s219-1-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Find the given rule’s output at x = 1.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s219-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/verify.mp3",
+    "durationMs": 6884,
+    "wordStartsMs": [
+     50,
+     264,
+     389,
+     692,
+     995,
+     1164,
+     1422,
+     1769,
+     2900,
+     3213,
+     3388,
+     3701,
+     4106,
+     4465,
+     4640,
+     5250,
+     5563,
+     5922,
+     6097,
+     6318
+    ],
+    "textHash": "648debaeaaeb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Substitute into the same rule before rounding. The output is approximately −1. If you kept all the digits until the last step, that’s a good habit to carry forward.",
+    "draw": [
+     {
+      "id": "s220-0-0",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "1  →  −1",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s220-1-0",
+      "atWord": 12,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Round at the end",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 28,
+      "point": "s220-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/2-6-competing-function-model-validation/verify-reveal.mp3",
+     "durationMs": 11075,
+     "wordStartsMs": [
+      0,
+      548,
+      817,
+      1041,
+      1310,
+      1580,
+      1942,
+      3290,
+      3549,
+      3968,
+      4173,
+      4968,
+      5412,
+      5617,
+      5875,
+      6187,
+      6446,
+      6704,
+      7124,
+      7490,
+      7748,
+      8060,
+      8529,
+      8894,
+      9046,
+      9358,
+      9724,
+      9928,
+      10294
+     ],
+     "textHash": "cc0de0344df4",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "role": "exam-tip",
+   "title": "Support the claim",
+   "kind": "teach",
+   "say": "In a written solution, connect a calculation to a feature. Here’s one piece of evidence you can use. The expression and your written conclusion should tell the same story. State the feature, then give a number or argument that supports it.",
+   "draw": [
+    {
+     "id": "s226-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=(x-2)^2-2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s226-1-0",
+     "atWord": 18,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Claim plus evidence",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s226-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/tip.mp3",
+    "durationMs": 13903,
+    "wordStartsMs": [
+     20,
+     194,
+     322,
+     724,
+     1304,
+     1705,
+     1834,
+     2418,
+     2592,
+     2720,
+     4010,
+     4245,
+     4411,
+     4645,
+     4777,
+     5115,
+     5281,
+     5446,
+     6440,
+     6616,
+     7047,
+     7222,
+     7435,
+     7756,
+     8187,
+     8472,
+     8685,
+     8860,
+     9072,
+     10160,
+     10456,
+     10665,
+     11173,
+     11425,
+     11678,
+     11800,
+     12139,
+     12304,
+     12730,
+     12982,
+     13408
+    ],
+    "textHash": "19fbdcc0a4c2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "explain",
+   "title": "Make your case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The endpoints are positive, but the middle three are negative. At the center the model overestimates by two. Justifies the claim with relevant evidence or equivalent reasoning. Reference: Now inspect residuals for a different fit. At five equally spaced observations we get two, negative one, negative two, negative one and two.",
+    "criteria": [
+     "The endpoints are positive, but the middle three are negative. At the center the model overestimates by two.",
+     "Justifies the claim with relevant evidence or equivalent reasoning. Reference: Now inspect residuals for a different fit. At five equally spaced observations we get two, negative one, negative two, negative one and two."
+    ]
+   },
+   "say": "What pattern do the five residuals show? Interpret the middle one.",
+   "draw": [
+    {
+     "id": "s227-0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What pattern do the five residuals show? Interpret the middle one.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 10,
+     "point": "s227-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/explain.mp3",
+    "durationMs": 4678,
+    "wordStartsMs": [
+     30,
+     311,
+     736,
+     921,
+     1153,
+     1434,
+     1956,
+     3380,
+     3794,
+     3978,
+     4277
+    ],
+    "textHash": "d75682de212b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The endpoints are positive, but the middle three are negative. At the center the model overestimates by two. Now inspect residuals for a different fit. At five equally spaced observations we get two, negative one, negative two, negative one and two.",
+    "draw": [
+     {
+      "id": "s228-0-0",
+      "atWord": 0,
+      "untilWord": 18,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "y=(x-2)^2-2",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s228-1-0",
+      "atWord": 18,
+      "untilWord": 41,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Explain the calculation.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 40,
+      "point": "s228-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/2-6-competing-function-model-validation/explain-reveal.mp3",
+     "durationMs": 17676,
+     "wordStartsMs": [
+      50,
+      277,
+      786,
+      1013,
+      1612,
+      1839,
+      2065,
+      2433,
+      2754,
+      2981,
+      4330,
+      4506,
+      4727,
+      5086,
+      5308,
+      5621,
+      6302,
+      6478,
+      7590,
+      7865,
+      8367,
+      8983,
+      9258,
+      9418,
+      10035,
+      10790,
+      11006,
+      11336,
+      11835,
+      12278,
+      13061,
+      13277,
+      13550,
+      13988,
+      14544,
+      14982,
+      15538,
+      15976,
+      16532,
+      16805,
+      17078
+     ],
+     "textHash": "e9b4feea6492",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Carry it forward",
+   "kind": "teach",
+   "say": "A residual equals observed minus predicted. Look for systematic structure in the residuals before selecting a model. Keep the second example in mind. The endpoints are positive, but the middle three are negative. At the center the model overestimates by two.",
+   "draw": [
+    {
+     "id": "s229-0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What to remember",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s229-1-0",
+     "atWord": 17,
+     "untilWord": 41,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=(x-2)^2-2",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s229-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-6-competing-function-model-validation/recap.mp3",
+    "durationMs": 15466,
+    "wordStartsMs": [
+     20,
+     157,
+     636,
+     1017,
+     1495,
+     1827,
+     3260,
+     3484,
+     3670,
+     4125,
+     4542,
+     4689,
+     4874,
+     5291,
+     5592,
+     6009,
+     6117,
+     7180,
+     7371,
+     7529,
+     7786,
+     8075,
+     8200,
+     9210,
+     9406,
+     9847,
+     10044,
+     10562,
+     10759,
+     10955,
+     11273,
+     11551,
+     11748,
+     13020,
+     13181,
+     13385,
+     13716,
+     13919,
+     14208,
+     14834,
+     14996
+    ],
+    "textHash": "530d04cf2bbb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

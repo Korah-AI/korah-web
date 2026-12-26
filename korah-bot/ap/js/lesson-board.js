@@ -1,8 +1,9 @@
 import { handwriting } from './sketch-pen.js';
+import { LESSON_COURSES } from './lesson-format.js';
 import { createGuide } from './sketch-guide.js';
 
 export async function prepareBoard(root,lesson) {
-  const sketch = ['ap-biology', 'ap-calculus-ab', 'ap-chemistry'].includes(lesson.course);
+  const sketch = LESSON_COURSES.includes(lesson.course);
   root.classList.toggle('lb-sketch',sketch);
   await document.fonts.load('28px "Round Marker"').catch(()=>{});
 }

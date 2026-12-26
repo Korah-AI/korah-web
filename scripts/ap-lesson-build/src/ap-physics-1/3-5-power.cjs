@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"3-5-power",
+"Power",
+"Suppose a motor restores the forty joules our block started with. One motor does it in half the time.",
+"Which motor delivers more power, and can we tell which used more electrical energy?",
+["Picture a winch lifting a crate at steady speed. Ignore losses in the rope and drum.",o(391,159,82,82,I,'teal'),o(391,159,20,20,V),seq(8,i=>p('M391 159 L'+(391+74*Math.cos(i*Math.PI/4))+' '+(159+74*Math.sin(i*Math.PI/4)),V)),p('M473 159 V270 M395 318 L473 270 L551 318 M395 318 H551 V396 H395 Z M405 328 L541 386 M541 328 L405 386',I,'pink')],
+["Mark how far the load rises during one timed interval. At steady speed the lifting force matches weight.",p('M633 138 V373 M620 138 H646 M620 373 H646',V),txt(709,237,'Rise')],
+["Count the joules delivered during each second. Input energy would also require knowing motor efficiency.",o(910,210,90,90,I,'teal'),p('M910 121 V92 H892 H928 M910 139 V210 L953 228',P),arc(791,341,850,288),txt(925,344,'Time')],
+"Power measures energy transfer per second",
+"Divide transferred energy by elapsed time to get average power in watts.|At an instant, mechanical power is the force component along motion multiplied by speed.",
+"P_{\\rm avg}=W/\\Delta t,\\qquad P=Fv\\cos\\theta",
+"If both motors lift the same load, do their power ratings have to match?|Equal work can take different times. Compare useful work per second before discussing efficiency.",
+"Same 40 J delivered in half the time. What happens to average power?",
+"Half the time puts twice as many joules into each second. That doubles average power.|Time is in the denominator",
+[["Doubles"],["Halves","A shorter time raises the rate."],["Same","Work alone stays constant."],["Quadruples","Time is not squared."]],
+"Speed (m/s)|Power (W)|m/s|W",
+[1,20,40,60],
+"Lift a twenty newton crate at one meter per second. Force and motion both point up.|P=20(1)=20\\,\\mathrm W|Twenty joules per second gives twenty watts. The crate gains potential energy, not speed.",
+"Adjust the winch for a steady two meters per second with the same load.|P=20(2)=40\\,\\mathrm W|The useful output is forty watts. It can restore forty joules in a single second.",
+"Lift a 20 N crate steadily at 3 m/s. Find useful power.|20 N times 3 m/s gives 60 W.|The upward force matches the weight. Multiply twenty newtons by three meters per second to get sixty watts.");

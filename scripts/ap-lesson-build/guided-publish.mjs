@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {voiceLesson,toMp3,atomicWrite} from './voice.cjs';
 import {summary} from './compile.cjs';
+import {included} from './guided-scope.mjs';
 import {acknowledgement} from '../../korah-bot/ap/js/lesson-encouragement.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -26,10 +27,12 @@ function render(text){
 let made=0;
 const feedback=new Map();
 for(const course of fs.readdirSync(data)){
+  if(!included(course))continue;
   const dir=path.join(data,course,'lessons'), indexFile=path.join(dir,'index.json');
   if(!fs.existsSync(indexFile))continue;
   const index=read(indexFile);
   for(const row of index.lessons){
+    if(!included(course,row))continue;
     const {slug}=row;
     made+=await voiceLesson(course,slug,null,true,{version,cached,render},true);
     const lesson=read(path.join(dir,slug+'.json'));

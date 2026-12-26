@@ -9,7 +9,9 @@ export const COLORS = ['ink', 'muted', 'blue', 'green', 'red', 'amber', 'pink', 
 export const ROLES = ['hook', 'idea', 'example', 'mistake', 'exam-tip', 'recap'];
 export const MAX_SILENT_WORDS = 12;
 // Courses that have lessons; the hub chooser and lessons.html read this.
-export const LESSON_COURSES = ['ap-biology', 'ap-calculus-ab', 'ap-chemistry'];
+export const LESSON_PILOTS = ['ap-environmental-science','ap-physics-c-mechanics','ap-physics-2','ap-psychology','ap-us-government','ap-us-history'];
+export const LESSON_EXPANSION = ['ap-precalculus','ap-physics-1',...LESSON_PILOTS];
+export const LESSON_COURSES = ['ap-biology', 'ap-calculus-ab', 'ap-chemistry', ...LESSON_EXPANSION];
 
 // Parse narration. Math is written {spoken words|$latex$}: the voice reads the
 // spoken words, captions show the math. Returns the spoken words and caption
@@ -214,8 +216,9 @@ export function validateLesson(lesson) {
   if (checks.length < 3) err(`detail: needs at least 3 checks, has ${checks.length}`);
   if (!checks.some(b => b.answer?.mode === 'open')) err('detail: needs at least one open check');
   for (const role of ['hook', 'example', 'mistake', 'exam-tip', 'recap']) if (!lesson.beats.some(b => b.role === role)) err(`detail: needs a ${role} beat`);
-  if (lesson.course === 'ap-chemistry' && lesson.beats.length < 11) err('detail: chemistry lessons need 11 beats');
-  if (['ap-calculus-ab','ap-chemistry'].includes(lesson.course) && lesson.beats.filter(b => b.role === 'example').length < 2) err('detail: need at least 2 worked examples');
+  if (['ap-chemistry', ...LESSON_EXPANSION].includes(lesson.course) && lesson.beats.length < 11) err('detail: need at least 11 beats');
+  if (LESSON_EXPANSION.includes(lesson.course) && checks.filter(b=>b.answer?.mode==='choice').length<2) err('detail: need two multiple-choice checks');
+  if (['ap-calculus-ab','ap-chemistry', ...LESSON_EXPANSION].includes(lesson.course) && lesson.beats.filter(b => b.role === 'example').length < 2) err('detail: need at least 2 worked examples');
   return errors;
 }
 
