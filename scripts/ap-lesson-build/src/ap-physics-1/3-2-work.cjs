@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"3-2-work",
+"Work",
+"Our two kilogram puck went from four to sixteen joules. What transferred those extra twelve joules?",
+"Imagine pulling a sled with a tilted rope. Which part of your effort changes the sled’s speed?",
+["Draw the sled on a level surface. During this pull the attachment point moves horizontally.",ground,p('M255 240 H519 L569 204 Q581 279 531 282 H255 Z M279 282 V316 M476 282 V316 M217 316 H549 Q582 316 581 285 M217 333 H554 Q601 333 600 285',I,'teal')],
+["Draw the rope force and resolve it into a horizontal component and a vertical component.",p('M565 224 L865 74 L845 73 M865 74 L853 93',B,null,4),p('M565 224 H865 V74 M851 224 V210 H865',P),txt(933,100,'Force')],
+["Only the parallel part contributes to work during horizontal travel. A perpendicular force contributes zero.",vec(566,866,224,V),txt(710,267,'Parallel'),arc(953,278,879,226)],
+"Project force along displacement",
+"Multiply the constant force component along displacement by the displacement magnitude.|Net work gives the change in kinetic energy. For a varying force use signed area under the force component versus position graph.",
+"W=Fd\\cos\\theta,\\qquad W_{\\rm net}=\\Delta K",
+"Does every upward force on a moving sled transfer energy?|For horizontal displacement, normal force and gravity are perpendicular to motion and do no work.",
+"Net work to raise kinetic energy from 4 J to 16 J?",
+"Subtract the initial four from the final sixteen. Positive twelve joules entered the motion.|Final minus initial",
+[["12 J"],["20 J","Compute the change rather than the sum."],["16 J","Account for initial motion."],["−12 J","The energy increased."]],
+"Travel (m)|Work (J)|m|J",
+[1,6,12,18],
+"Use a twelve newton pull sixty degrees above horizontal. The cosine of sixty degrees is one half.|W=12(1)\\cos60^\\circ=6\\,\\mathrm J|One meter of travel receives six joules of work from the rope.",
+"Continue pulling at the same angle for two meters total. Ignore friction on this run.|W=6(2)=12\\,\\mathrm J|The six newton parallel component supplies twelve joules. That matches the energy difference we wanted.",
+"A 12 N pull acts at 60° above a 3 m horizontal displacement. Find work.|6 N times 3 m gives 18 J.|The horizontal component is six newtons. Over three meters the rope does eighteen joules of positive work.");

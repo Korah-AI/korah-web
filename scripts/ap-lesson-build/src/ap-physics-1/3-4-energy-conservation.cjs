@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"3-4-energy-conservation",
+"Conservation of Energy",
+"Our raised two kilogram load stored forty joules after a two meter lift. Let it slide back down.",
+"At the bottom, can we tell how much energy reached the motion just by knowing the height?",
+["Release a small sliding block from rest above a curved track. Choose the bottom as zero gravitational energy.",p('M170 120 C420 120 343 342 605 342 H1020 M170 132 C410 132 341 354 605 354 H1020',I),p('M160 65 H226 V120 H160 Z M170 75 L216 110 M216 75 L170 110',V,'teal')],
+["On the smooth section the stored energy becomes kinetic. Include the track in our system before the block meets a rough patch.",p('M642 284 H708 V339 H642 Z M652 294 L698 329 M698 294 L652 329',V,'teal'),seq(15,i=>p('M'+(750+i*17)+' 342 l10 -12',P)),txt(874,375,'Rough patch')],
+["Sliding contact raises thermal energy. Keep it in our account even though a motion sensor cannot see it directly.",seq(3,i=>p('M'+(807+49*i)+' 284 q-19 -31 0 -63 t0 -65',P)),arc(706,102,795,179),txt(619,55,'Heating')],
+"Track every energy store",
+"For a closed isolated system the total energy stays constant even when mechanical energy decreases.|If energy crosses the boundary by external work, include that input before comparing final stores.",
+"K_i+U_i+W_{\\rm ext}=K_f+U_f+\\Delta E_{\\rm th}",
+"If the block stops on a rough track, did its energy disappear?|Microscopic motion and deformation can increase internal energy. Include those changes inside the boundary.",
+"Start with 40 J stored. Heating takes 10 J. Kinetic energy at bottom?",
+"Thirty joules remains for motion. Ten plus thirty recovers the full forty.|All final stores must add up",
+[["30 J"],["40 J","Include the heating."],["50 J","Heating uses part of the original supply."],["10 J","That is the thermal share."]],
+"Heating (J)|Final kinetic (J)|J|J",
+[8,32,24,16],
+"Keep the initial forty joules. Change the rough patch so it transfers eight joules to thermal energy.|K_f=40-8=32\\,\\mathrm J|The remaining thirty two joules appears as kinetic energy at the bottom.",
+"Increase the rough distance until heating accounts for sixteen joules.|K_f=40-16=24\\,\\mathrm J|Our remaining twenty four joules is smaller. Adding sixteen restores the initial total.",
+"Start with 40 J. Heating takes 24 J. Find kinetic energy at bottom.|40 J minus 24 J gives 16 J.|Sixteen joules remains for motion. The two final energy stores together account for all forty joules.");

@@ -1,0 +1,2059 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "2-1-systems-and-center-of-mass",
+ "unit": 2,
+ "topic": "2.1",
+ "title": "Systems and Center of Mass",
+ "objectives": [
+  {
+   "code": "2.1",
+   "statement": "Which point on a tumbling rod follows the familiar parabola? For a continuous rod, integrate position times density and divide by the total mass."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Systems and Center of Mass",
+   "kind": "teach",
+   "say": "Our last launch landed twenty meters away. Now give that projectile some length. Which point on a tumbling rod follows the familiar parabola?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Systems and Center of Mass",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Weight each position by mass",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 8680,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     893,
+     1272,
+     1650,
+     2028,
+     2574,
+     2807,
+     3089,
+     3370,
+     3942,
+     4224,
+     4866,
+     5196,
+     5526,
+     5711,
+     5848,
+     6323,
+     6556,
+     6983,
+     7216,
+     7691
+    ],
+    "textHash": "fe08d632ef26",
+    "estimated": true
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Weight each position by mass",
+   "kind": "teach",
+   "say": "Mark the rod from its left end. Its linear density increases in proportion to position. Imagine slicing the rod into narrow pieces. Darker, larger marks represent more mass per unit length. The balance point shifts toward the heavier right end. It stays inside the rod. Notice that the density constant cancels. Only its pattern along the rod matters here. Which part of the picture sets the sign?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M220 300h760m-760 12h760",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M220 300 v20 M243.75 300 v10 M267.5 300 v10 M291.25 300 v10 M315 300 v20 M338.75 300 v10 M362.5 300 v10 M386.25 300 v10 M410 300 v20 M433.75 300 v10 M457.5 300 v10 M481.25 300 v10 M505 300 v20 M528.75 300 v10 M552.5 300 v10 M576.25 300 v10 M600 300 v20 M623.75 300 v10 M647.5 300 v10 M671.25 300 v10 M695 300 v20 M718.75 300 v10 M742.5 300 v10 M766.25 300 v10 M790 300 v20 M813.75 300 v10 M837.5 300 v10 M861.25 300 v10 M885 300 v20 M908.75 300 v10 M932.5 300 v10 M956.25 300 v10 M980 300 v20",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M220 222 H980 V281 H220 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M305.08 251 C305.08 245.7864 312.92 245.7864 312.92 251 C312.92 256.2136 305.08 256.2136 305.08 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M258.65 249.98 C258.65 249.3416 259.61 249.3416 259.61 249.98 C259.61 250.61839999999998 258.65 250.61839999999998 258.65 249.98Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M257 251 C257 247.01 263 247.01 263 251 C263 254.99 257 254.99 257 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M353.16 251 C353.16 244.5628 362.84 244.5628 362.84 251 C362.84 257.4372 353.16 257.4372 353.16 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M307.236 249.6672 C307.236 248.833024 308.4904 248.833024 308.4904 249.6672 C308.4904 250.50137600000002 307.236 250.50137600000002 307.236 249.6672Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-6",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M401.24 251 C401.24 243.3392 412.76 243.3392 412.76 251 C412.76 258.6608 401.24 258.6608 401.24 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-5",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M355.822 249.3544 C355.822 248.324448 357.37080000000003 248.324448 357.37080000000003 249.3544 C357.37080000000003 250.384352 355.822 250.384352 355.822 249.3544Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-9",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M452.99399999999997 248.7288 C452.99399999999997 247.307296 455.1316 247.307296 455.1316 248.7288 C455.1316 250.150304 452.99399999999997 250.150304 452.99399999999997 248.7288Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-8",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M449.32 251 C449.32 242.1156 462.68 242.1156 462.68 251 C462.68 259.8844 449.32 259.8844 449.32 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-7",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M404.408 249.0416 C404.408 247.81587199999998 406.25120000000004 247.81587199999998 406.25120000000004 249.0416 C406.25120000000004 250.267328 404.408 250.267328 404.408 249.0416Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-11",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M501.58 248.416 C501.58 246.79872 504.012 246.79872 504.012 248.416 C504.012 250.03328 501.58 250.03328 501.58 248.416Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-10",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M497.4 251 C497.4 240.892 512.6 240.892 512.6 251 C512.6 261.108 497.4 261.108 497.4 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-13",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M550.1659999999999 248.1032 C550.1659999999999 246.290144 552.8924 246.290144 552.8924 248.1032 C552.8924 249.91625599999998 550.1659999999999 249.91625599999998 550.1659999999999 248.1032Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-12",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M545.48 251 C545.48 239.6684 562.52 239.6684 562.52 251 C562.52 262.3316 545.48 262.3316 545.48 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-15",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M598.752 247.7904 C598.752 245.781568 601.7728 245.781568 601.7728 247.7904 C601.7728 249.79923200000002 598.752 249.79923200000002 598.752 247.7904Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-14",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M593.56 251 C593.56 238.4448 612.44 238.4448 612.44 251 C612.44 263.5552 593.56 263.5552 593.56 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-18",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M689.72 251 C689.72 235.9976 712.28 235.9976 712.28 251 C712.28 266.0024 689.72 266.0024 689.72 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-17",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M647.338 247.4776 C647.338 245.272992 650.6532 245.272992 650.6532 247.4776 C650.6532 249.682208 647.338 249.682208 647.338 247.4776Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-16",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M641.64 251 C641.64 237.2212 662.36 237.2212 662.36 251 C662.36 264.7788 641.64 264.7788 641.64 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-20",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M737.8 251 C737.8 234.774 762.2 234.774 762.2 251 C762.2 267.226 737.8 267.226 737.8 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-19",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M695.924 247.16479999999999 C695.924 244.76441599999998 699.5336 244.76441599999998 699.5336 247.16479999999999 C699.5336 249.565184 695.924 249.565184 695.924 247.16479999999999Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-22",
+     "atWord": 24,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M785.88 251 C785.88 233.5504 812.12 233.5504 812.12 251 C812.12 268.44960000000003 785.88 268.44960000000003 785.88 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-21",
+     "atWord": 24,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M744.51 246.852 C744.51 244.25584 748.414 244.25584 748.414 246.852 C748.414 249.44816 744.51 249.44816 744.51 246.852Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-25",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M841.682 246.2264 C841.682 243.23868800000002 846.1748 243.23868800000002 846.1748 246.2264 C846.1748 249.214112 841.682 249.214112 841.682 246.2264Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-24",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M833.96 251 C833.96 232.3268 862.04 232.3268 862.04 251 C862.04 269.6732 833.96 269.6732 833.96 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-23",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M793.096 246.5392 C793.096 243.747264 797.2944 243.747264 797.2944 246.5392 C797.2944 249.331136 793.096 249.331136 793.096 246.5392Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-27",
+     "atWord": 26,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M890.268 245.9136 C890.268 242.730112 895.0552 242.730112 895.0552 245.9136 C895.0552 249.097088 890.268 249.097088 890.268 245.9136Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-26",
+     "atWord": 26,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M882.04 251 C882.04 231.1032 911.96 231.1032 911.96 251 C911.96 270.8968 882.04 270.8968 882.04 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-29",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M938.854 245.6008 C938.854 242.221536 943.9356 242.221536 943.9356 245.6008 C943.9356 248.980064 938.854 248.980064 938.854 245.6008Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-28",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M930.12 251 C930.12 229.87959999999998 961.88 229.87959999999998 961.88 251 C961.88 272.1204 930.12 272.1204 930.12 251Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-31",
+     "atWord": 28,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 123,
+      "text": "Length",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-30",
+     "atWord": 28,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M220 181 H980 M220 174 V190 M980 174 V190",
+      "color": "blue",
+      "width": 3
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 31,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M727 281L688 368H766Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 35,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M727 110L727 213M718.4059331995176 198.33227980124906L727 213L735.5940668004824 198.33227980124906",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 39,
+     "untilWord": 44,
+     "el": {
+      "type": "label",
+      "x": 862,
+      "y": 95,
+      "text": "Balance",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 45,
+     "untilWord": 52,
+     "el": {
+      "type": "arrow",
+      "x1": 642,
+      "y1": 183,
+      "x2": 729,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 51,
+     "untilWord": 58,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "\\lambda=kx,\\quad x_{cm}=\\frac{\\int_0^L kx^2dx}{\\int_0^L kx\\,dx}=\\frac{2L}{3}",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 59,
+     "untilWord": 67,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 65,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 24199,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     748,
+     1030,
+     1263,
+     1544,
+     2042,
+     2275,
+     2653,
+     3080,
+     3604,
+     3788,
+     4360,
+     4545,
+     5284,
+     5711,
+     6138,
+     6371,
+     6604,
+     6886,
+     7264,
+     7907,
+     8426,
+     8804,
+     9134,
+     9658,
+     9940,
+     10221,
+     10454,
+     10736,
+     11378,
+     11612,
+     12038,
+     12368,
+     12747,
+     13125,
+     13358,
+     13785,
+     14115,
+     14612,
+     14797,
+     15127,
+     15506,
+     15739,
+     16236,
+     16614,
+     16896,
+     17129,
+     17556,
+     18031,
+     18722,
+     19004,
+     19237,
+     19664,
+     19994,
+     20227,
+     20460,
+     20887,
+     21432,
+     21762,
+     22044,
+     22229,
+     22462,
+     22889,
+     23170,
+     23404
+    ],
+    "textHash": "3e85531cc028",
+    "estimated": true
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "For a continuous rod, integrate position times density and divide by the total mass. Notice that the density constant cancels. Only its pattern along the rod matters here.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\lambda=kx,\\quad x_{cm}=\\frac{\\int_0^L kx^2dx}{\\int_0^L kx\\,dx}=\\frac{2L}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Weight each position by mass",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 10423,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     942,
+     1316,
+     1839,
+     2314,
+     2644,
+     3071,
+     3304,
+     3683,
+     3868,
+     4101,
+     4431,
+     4976,
+     5355,
+     5636,
+     5870,
+     6296,
+     6772,
+     7462,
+     7744,
+     7977,
+     8404,
+     8734,
+     8967,
+     9200,
+     9627
+    ],
+    "textHash": "29ab76d18b7c",
+    "estimated": true
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "For a three meter rod, the numerator contributes nine times k. The mass is four and a half times k. Two meters from the left is beyond the geometric midpoint, just as we expected.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "x_{cm}=9/4.5=2\\,\\mathrm m",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 20,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "3 m     →     2 m",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 32,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 11140,
+    "wordStartsMs": [
+     0,
+     233,
+     370,
+     700,
+     1030,
+     1404,
+     1637,
+     2160,
+     2781,
+     3062,
+     3392,
+     3793,
+     4026,
+     4308,
+     4492,
+     4774,
+     5007,
+     5144,
+     5425,
+     5755,
+     6156,
+     6389,
+     6767,
+     7049,
+     7282,
+     7564,
+     7748,
+     8127,
+     8360,
+     8884,
+     9500,
+     9781,
+     9966,
+     10151
+    ],
+    "textHash": "d72df650ae54",
+    "estimated": true
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "It stays put"
+     },
+     {
+      "text": "Twice as far",
+      "misconception": "The denominator doubles too."
+     },
+     {
+      "text": "To the midpoint",
+      "misconception": "The density is still nonuniform."
+     },
+     {
+      "text": "To the right tip",
+      "misconception": "Some mass still lies to the left."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Double the density everywhere. Where does the center move?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Double the density everywhere. Where does the center move?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 7,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 3893,
+    "wordStartsMs": [
+     0,
+     378,
+     612,
+     1038,
+     1874,
+     2204,
+     2486,
+     2719,
+     3098
+    ],
+    "textHash": "70b3c8c49205",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Yes. For a continuous rod, integrate position times density and divide by the total mass. Notice that the density constant cancels. Only its pattern along the rod matters here.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "It stays put",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 10920,
+     "wordStartsMs": [
+      0,
+      497,
+      730,
+      867,
+      1439,
+      1813,
+      2336,
+      2812,
+      3142,
+      3568,
+      3802,
+      4180,
+      4365,
+      4598,
+      4928,
+      5474,
+      5852,
+      6134,
+      6367,
+      6794,
+      7269,
+      7960,
+      8241,
+      8474,
+      8901,
+      9231,
+      9464,
+      9698,
+      10124
+     ],
+     "textHash": "a3b296ffe705",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "This alternative can look convincing at first. The denominator doubles too. The balance point shifts toward the heavier right end. It stays inside the rod.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Twice as far",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 11,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\lambda=kx,\\quad x_{cm}=\\frac{\\int_0^L kx^2dx}{\\int_0^L kx\\,dx}=\\frac{2L}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 11,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Weight each position by mass",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 23,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 9653,
+    "wordStartsMs": [
+     0,
+     282,
+     902,
+     1135,
+     1417,
+     1989,
+     2174,
+     2768,
+     3001,
+     3621,
+     4048,
+     4545,
+     4778,
+     5205,
+     5535,
+     5914,
+     6292,
+     6525,
+     6952,
+     7282,
+     7779,
+     7964,
+     8294,
+     8672,
+     8906
+    ],
+    "textHash": "13b7ac8cdf12",
+    "estimated": true
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "Center (m) against L (m)",
+   "kind": "teach",
+   "say": "Imagine taking enough measurements to sketch a continuous curve. Start by deciding which quantity you control. For a continuous rod, integrate position times density and divide by the total mass. Two meters from the left is beyond the geometric midpoint, just as we expected. Extend the same density rule to six meters. Integrate over the longer rod. Trace the new reading back to the vertical axis, then check its units. Ready to check the prediction?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "L (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "Center (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "9",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 417.71 L298.61 415.42 L302.92 413.13 L307.22 410.83 L311.53 408.54 L315.83 406.25 L320.14 403.96 L324.44 401.67 L328.75 399.38 L333.06 397.08 L337.36 394.79 L341.67 392.5 L345.97 390.21 L350.28 387.92 L354.58 385.63 L358.89 383.33 L363.19 381.04 L367.5 378.75 L371.81 376.46 L376.11 374.17 L380.42 371.88 L384.72 369.58 L389.03 367.29 L393.33 365 L397.64 362.71 L401.94 360.42 L406.25 358.13 L410.56 355.83 L414.86 353.54 L419.17 351.25 L423.47 348.96 L427.78 346.67 L432.08 344.38 L436.39 342.08 L440.69 339.79 L445 337.5 L449.31 335.21 L453.61 332.92 L457.92 330.63 L462.22 328.33 L466.53 326.04 L470.83 323.75 L475.14 321.46 L479.44 319.17 L483.75 316.88 L488.06 314.58 L492.36 312.29 L496.67 310 L500.97 307.71 L505.28 305.42 L509.58 303.13 L513.89 300.83 L518.19 298.54 L522.5 296.25 L526.81 293.96 L531.11 291.67 L535.42 289.38 L539.72 287.08 L544.03 284.79 L548.33 282.5 L552.64 280.21 L556.94 277.92 L561.25 275.63 L565.56 273.33 L569.86 271.04 L574.17 268.75 L578.47 266.46 L582.78 264.17 L587.08 261.88 L591.39 259.58 L595.69 257.29 L600 255 L604.31 252.71 L608.61 250.42 L612.92 248.13 L617.22 245.83 L621.53 243.54 L625.83 241.25 L630.14 238.96 L634.44 236.67 L638.75 234.38 L643.06 232.08 L647.36 229.79 L651.67 227.5 L655.97 225.21 L660.28 222.92 L664.58 220.63 L668.89 218.33 L673.19 216.04 L677.5 213.75 L681.81 211.46 L686.11 209.17 L690.42 206.88 L694.72 204.58 L699.03 202.29 L703.33 200 L707.64 197.71 L711.94 195.42 L716.25 193.13 L720.56 190.83 L724.86 188.54 L729.17 186.25 L733.47 183.96 L737.78 181.67 L742.08 179.38 L746.39 177.08 L750.69 174.79 L755 172.5 L759.31 170.21 L763.61 167.92 L767.92 165.63 L772.22 163.33 L776.53 161.04 L780.83 158.75 L785.14 156.46 L789.44 154.17 L793.75 151.88 L798.06 149.58 L802.36 147.29 L806.67 145 L810.97 142.71 L815.28 140.42 L819.58 138.13 L823.89 135.83 L828.19 133.54 L832.5 131.25 L836.81 128.96 L841.11 126.67 L845.42 124.38 L849.72 122.08 L854.03 119.79 L858.33 117.5 L862.64 115.21 L866.94 112.92 L871.25 110.63 L875.56 108.33 L879.86 106.04 L884.17 103.75 L888.47 101.46 L892.78 99.17 L897.08 96.88 L901.39 94.58 L905.69 92.29 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 30,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 415.77 M496.67 411.54 L496.67 407.31 M496.67 403.08 L496.67 398.85 M496.67 394.62 L496.67 390.38 M496.67 386.15 L496.67 381.92 M496.67 377.69 L496.67 373.46 M496.67 369.23 L496.67 365 M496.67 360.77 L496.67 356.54 M496.67 352.31 L496.67 348.08 M496.67 343.85 L496.67 339.62 M496.67 335.38 L496.67 331.15 M496.67 326.92 L496.67 322.69 M496.67 318.46 L496.67 314.23",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 34,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M290 310 L297.95 310 M305.9 310 L313.85 310 M321.79 310 L329.74 310 M337.69 310 L345.64 310 M353.59 310 L361.54 310 M369.49 310 L377.44 310 M385.38 310 L393.33 310 M401.28 310 L409.23 310 M417.18 310 L425.13 310 M433.08 310 L441.03 310 M448.97 310 L456.92 310 M464.87 310 L472.82 310 M480.77 310 L488.72 310",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 38,
+     "untilWord": 43,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 310,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 411.54 M703.33 403.08 L703.33 394.62 M703.33 386.15 L703.33 377.69 M703.33 369.23 L703.33 360.77 M703.33 352.31 L703.33 343.85 M703.33 335.38 L703.33 326.92 M703.33 318.46 L703.33 310 M703.33 301.54 L703.33 293.08 M703.33 284.62 L703.33 276.15 M703.33 267.69 L703.33 259.23 M703.33 250.77 L703.33 242.31 M703.33 233.85 L703.33 225.38 M703.33 216.92 L703.33 208.46",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 46,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M290 200 L305.9 200 M321.79 200 L337.69 200 M353.59 200 L369.49 200 M385.38 200 L401.28 200 M417.18 200 L433.08 200 M448.97 200 L464.87 200 M480.77 200 L496.67 200 M512.56 200 L528.46 200 M544.36 200 L560.26 200 M576.15 200 L592.05 200 M607.95 200 L623.85 200 M639.74 200 L655.64 200 M671.54 200 L687.44 200",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 49,
+     "untilWord": 53,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 200,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 52,
+     "untilWord": 56,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 315.5,
+      "x2": 703.33,
+      "y2": 200,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 57,
+     "untilWord": 70,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "3 m   →   2 m       6 m   →   4 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 70,
+     "untilWord": 75,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 73,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 27147,
+    "wordStartsMs": [
+     0,
+     427,
+     805,
+     1184,
+     1852,
+     2037,
+     2416,
+     2552,
+     3124,
+     3718,
+     4048,
+     4233,
+     4708,
+     5038,
+     5513,
+     5746,
+     6437,
+     6670,
+     6807,
+     7379,
+     7753,
+     8276,
+     8752,
+     9082,
+     9508,
+     9742,
+     10120,
+     10305,
+     10538,
+     10868,
+     11414,
+     11647,
+     12025,
+     12307,
+     12540,
+     12822,
+     13006,
+     13385,
+     13618,
+     14142,
+     14758,
+     15039,
+     15224,
+     15409,
+     16148,
+     16526,
+     16760,
+     17041,
+     17468,
+     17750,
+     17934,
+     18168,
+     18810,
+     19334,
+     19615,
+     19848,
+     20227,
+     20724,
+     21054,
+     21287,
+     21520,
+     21947,
+     22229,
+     22414,
+     22647,
+     23122,
+     23544,
+     23826,
+     24156,
+     24389,
+     24983,
+     25313,
+     25498,
+     25828,
+     26061
+    ],
+    "textHash": "ea5d421d751f",
+    "estimated": true
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Extend the same density rule to six meters. Integrate over the longer rod. The center doubles its distance from the left while remaining two thirds of the way along.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "x_{cm}=72/18=4\\,\\mathrm m",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "3 m   →   2 m       6 m   →   4 m",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 10080,
+    "wordStartsMs": [
+     0,
+     378,
+     612,
+     893,
+     1320,
+     1602,
+     1786,
+     2020,
+     2662,
+     3186,
+     3467,
+     3700,
+     4079,
+     4576,
+     4809,
+     5188,
+     5614,
+     5848,
+     6323,
+     6604,
+     6838,
+     7119,
+     7449,
+     7973,
+     8206,
+     8584,
+     8769,
+     9002,
+     9236
+    ],
+    "textHash": "cad6c65e72e1",
+    "estimated": true
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "6 m"
+     },
+     {
+      "text": "2 m",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression."
+     },
+     {
+      "text": "4 m",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs."
+     },
+     {
+      "text": "0 m",
+      "misconception": "Check the starting value and carry the units through the last operation."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Here’s one more trial. Try the expression first, then check your prediction against the scale.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At L = 9 m, find Center.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 5917,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     845,
+     1439,
+     1672,
+     1905,
+     2477,
+     2948,
+     3230,
+     3560,
+     3841,
+     4413,
+     4840,
+     5073
+    ],
+    "textHash": "a85139067dbf",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 6 m. The center doubles its distance from the left while remaining two thirds of the way along.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 33,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "9 m     →     6 m",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 11083,
+     "wordStartsMs": [
+      0,
+      546,
+      779,
+      1012,
+      1439,
+      1624,
+      1954,
+      2284,
+      2517,
+      2847,
+      3441,
+      3916,
+      4149,
+      4431,
+      4712,
+      5042,
+      5179,
+      5579,
+      5812,
+      6191,
+      6618,
+      6851,
+      7326,
+      7608,
+      7841,
+      8122,
+      8452,
+      8976,
+      9209,
+      9588,
+      9772,
+      10006,
+      10239
+     ],
+     "textHash": "3c1de0836918",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "If the algebra starts to feel crowded, name the quantities in the diagram first. Notice that the density constant cancels. Only its pattern along the rod matters here. The center doubles its distance from the left while remaining two thirds of the way along.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\lambda=kx,\\quad x_{cm}=\\frac{\\int_0^L kx^2dx}{\\int_0^L kx\\,dx}=\\frac{2L}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Weight each position by mass",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 28,
+     "untilWord": 44,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "x_{cm}=72/18=4\\,\\mathrm m",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 42,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 15483,
+    "wordStartsMs": [
+     0,
+     185,
+     418,
+     845,
+     1223,
+     1408,
+     1690,
+     2257,
+     2539,
+     2772,
+     3344,
+     3529,
+     3762,
+     4189,
+     4783,
+     5161,
+     5443,
+     5676,
+     6103,
+     6578,
+     7269,
+     7550,
+     7784,
+     8210,
+     8540,
+     8774,
+     9007,
+     9434,
+     9979,
+     10212,
+     10591,
+     11018,
+     11251,
+     11726,
+     12008,
+     12241,
+     12522,
+     12852,
+     13376,
+     13609,
+     13988,
+     14172,
+     14406,
+     14639
+    ],
+    "textHash": "20d38420e2be",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. In uniform gravity without drag, only gravity acts externally.",
+     "Justifies the conclusion using the relevant model. Internal forces cancel in the sum, leaving the center with constant downward acceleration even as the rod rotates."
+    ],
+    "expected": "In uniform gravity without drag, only gravity acts externally. Internal forces cancel in the sum, leaving the center with constant downward acceleration even as the rod rotates."
+   },
+   "say": "Why does the center follow a parabola in free flight? Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Why does the center follow a parabola in free flight?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 7,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 15,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 6436,
+    "wordStartsMs": [
+     0,
+     233,
+     515,
+     748,
+     1126,
+     1505,
+     1641,
+     2116,
+     2301,
+     2583,
+     3225,
+     3652,
+     3885,
+     4360,
+     4884,
+     5262,
+     5544
+    ],
+    "textHash": "aad6fd012963",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "In uniform gravity without drag, only gravity acts externally. Internal forces cancel in the sum, leaving the center with constant downward acceleration even as the rod rotates.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 27,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Weight each position by mass",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 10550,
+     "wordStartsMs": [
+      0,
+      185,
+      612,
+      1038,
+      1465,
+      1888,
+      2169,
+      2596,
+      2878,
+      3714,
+      4189,
+      4567,
+      4946,
+      5130,
+      5364,
+      5738,
+      6164,
+      6398,
+      6776,
+      7058,
+      7533,
+      8008,
+      8677,
+      8958,
+      9143,
+      9376,
+      9610
+     ],
+     "textHash": "6fa2f1864bd3",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "In uniform gravity without drag, only gravity acts externally. Internal forces cancel in the sum, leaving the center with constant downward acceleration even as the rod rotates. Take a final look at the readings. A prediction you can defend matters more than a bare number.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Weight each position by mass",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\lambda=kx,\\quad x_{cm}=\\frac{\\int_0^L kx^2dx}{\\int_0^L kx\\,dx}=\\frac{2L}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 27,
+     "untilWord": 45,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "3 m   →   2 m       6 m   →   4 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 43,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 16341,
+    "wordStartsMs": [
+     0,
+     185,
+     612,
+     1038,
+     1465,
+     1888,
+     2169,
+     2596,
+     2878,
+     3714,
+     4189,
+     4567,
+     4946,
+     5130,
+     5364,
+     5738,
+     6164,
+     6398,
+     6776,
+     7058,
+     7533,
+     8008,
+     8677,
+     8958,
+     9143,
+     9376,
+     9610,
+     10300,
+     10582,
+     10718,
+     11048,
+     11330,
+     11515,
+     11748,
+     12487,
+     12624,
+     13196,
+     13429,
+     13662,
+     14040,
+     14467,
+     14749,
+     15030,
+     15167,
+     15448
+    ],
+    "textHash": "f654e30ad502",
+    "estimated": true
+   }
+  }
+ ]
+}

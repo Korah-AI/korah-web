@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"1-4-reference-frames",
+"Reference Frames and Relative Motion",
+"Our rover moved east at two meters per second relative to the ground. Put that same run inside a moving railcar.",
+"Could someone outside measure a different speed and still be right?",
+["Imagine a flatcar rolling east at three meters per second. The platform marks our ground frame.",ground,p('M220 270 H912 V298 H220 Z M245 288 H874',I,'teal'),seq(4,i=>[o(280+185*i,318,20,20,I,'muted'),o(280+185*i,318,8,8,V)])],
+["The rover travels east at two meters per second relative to the deck. Its wheels measure only this smaller motion.",rover(360,249),vec(449,629,199,V),txt(542,144,'2 m/s')],
+["Add the deck’s three to the rover’s two. The stationary observer sees five meters per second east.",vec(629,899,199,P),txt(763,144,'3 m/s'),vec(449,899,85,G),arc(997,122,906,88)],
+"Name the observer first",
+"Add signed velocities along the same axis to change frames.|Chain the frame labels. Rover relative to deck plus deck relative to ground gives rover relative to ground.",
+"v_{R/G}=v_{R/D}+v_{D/G}",
+"It’s easy to add the two speed readings even when the rover turns.|Use east as positive. Westward motion contributes a negative component.",
+"Rover moves west at 2 m/s on a deck going 3 m/s east. Ground velocity?",
+"Three east plus two west leaves one meter per second east. You kept the directions attached.|The deck still carries it east",
+[["1 m/s east"],["5 m/s east","The rover runs against the deck."],["1 m/s west","The deck is faster."],["2 m/s west","That reading uses the deck frame."]],
+"Deck (m/s)|Ground speed (m/s)|m/s|m/s",
+[2,4,6,8],
+"Face the rover east again. Keep its deck speed at two meters per second. Try a deck speed of two.|v_{R/G}=2+2=4\\,\\mathrm{m/s}|In one second each contributor adds two meters, giving four meters per second.",
+"Now the deck moves east at four meters per second. The rover still adds two.|v_{R/G}=2+4=6\\,\\mathrm{m/s}|The ground speed reaches six meters per second. Only the deck contribution doubled.",
+"Deck 6 m/s east, rover 2 m/s east on deck. Find ground velocity.|8 m/s east relative to ground|Both velocities point east so their sum is eight meters per second east.");

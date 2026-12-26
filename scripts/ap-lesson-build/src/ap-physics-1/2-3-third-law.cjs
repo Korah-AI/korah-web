@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-3-third-law",
+"Newton’s Third Law",
+"Remember the cable pulling upward on the sample? The sample simultaneously pulls the cable down.",
+"What if the two interacting objects have very different masses?",
+["Bring two rovers together on a nearly frictionless test track. The left rover carries extra cargo.",ground,rover(402,318),rover(713,318),p('M480 282 H554 V302 H480 Z M554 282 H639 V302 H554 Z',I,'muted'),txt(404,373,'Heavy'),txt(714,373,'Light')],
+["The bumper on the left pushes the right rover east. Draw that force on the right rover alone.",vec(715,913,176,P),txt(818,111,'On light rover')],
+["The other bumper pushes back west just as strongly. The arrows are offset above the rovers so you can compare them.",vec(402,204,176,G),txt(301,111,'On heavy rover'),arc(564,140,554,266)],
+"Same interaction, different recipients",
+"Interaction forces are simultaneous, equal in magnitude and opposite in direction.|They cancel in the sum for the pair, but each changes the motion of its own recipient.",
+"\\vec F_{A\\to B}=-\\vec F_{B\\to A}",
+"Does the heavier rover push harder because the lighter rover speeds up faster?|Equal forces can produce unequal accelerations when the masses differ.",
+"A bumper pushes east with 8 N. What is its partner?",
+"The opposite force is eight newtons west. Mass affects the response, not the equality of this pair.|Equal magnitudes, opposite directions",
+[["8 N west"],["8 N east","Reverse the direction."],["4 N west","A mass ratio does not scale the partner force."],["Zero","Both surfaces interact at once."]],
+"Push (N)|Reaction size (N)|N|N",
+[4,4,8,12],
+"Use two facing force probes. Read four newtons east on the right probe and choose east as positive.|F_{\\rm left}=-(+4)=-4\\,\\mathrm N|The left probe reads four newtons west. Our graph displays magnitudes so we plot positive four.",
+"Compress the bumpers further until the right probe measures eight newtons east.|F_{\\rm left}=-(+8)=-8\\,\\mathrm N|The left probe reads negative eight newtons. Its magnitude is eight, matching the other probe.",
+"A rover pushes its neighbor east with 12 N. Find the reaction.|12 N west on the first rover|The neighbor exerts twelve newtons west on the original rover. These are two sides of one contact.");

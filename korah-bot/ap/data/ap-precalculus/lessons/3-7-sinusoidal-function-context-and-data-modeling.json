@@ -1,0 +1,2444 @@
+{
+ "formatVersion": 1,
+ "course": "ap-precalculus",
+ "slug": "3-7-sinusoidal-function-context-and-data-modeling",
+ "unit": 3,
+ "topic": "3.7",
+ "title": "Sinusoidal Function Context and Data Modeling",
+ "objectives": [
+  {
+   "code": "3.7",
+   "statement": "Use the observed starting position and direction to choose a phase. Fit period and amplitude with consistent physical units."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "role": "hook",
+   "title": "Start with a prediction",
+   "kind": "teach",
+   "say": "We shifted a rising crossing. What if a sensor starts exactly at high tide instead? Decide where the clock starts. Here the cabin begins at the lowest point. It travels from the bottom to the top in half a revolution. A negative cosine starts at a minimum. How far should we shift that curve vertically to represent actual height?",
+   "draw": [
+    {
+     "id": "art-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 36,
+      "text": "Build a height model",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 30
+     }
+    },
+    {
+     "id": "art-1-1",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M155  228  C155  115  325  115  325  228  C325  341.1  155  341.1  155  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-0",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M140  337  H340 M175  336  L240  228  L305  336  M196  336  L240  253  L284  336 ",
+      "color": "ink",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-1-2",
+     "atWord": 16,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M167  228  C167  130.9  313  130.9  313  228  C313  325.1  167  325.1  167  228 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-4",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M231  228  C231  216  249  216  249  228  C249  240  231  240  231  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-1-3",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M240  228 L325 ,228  M240  228 L300 ,168  M240  228 L240 ,143  M240  228 L180 ,168  M240  228 L155 ,228  M240  228 L180 ,288  M240  228 L240 ,313  M240  228 L300 ,288 ",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-1-5",
+     "atWord": 18,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M325  228 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-7",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M240  143 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-6",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M300  168 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-8",
+     "atWord": 20,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M180  168 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-10",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M180  288 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-9",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M155  228 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-11",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M240  313 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 5,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-1-13",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M234  313  C234  305  246  305  246  313  C246  321  234  321  234  313 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-1-12",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M300  288 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-14",
+     "atWord": 24,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 240,
+      "y": 380,
+      "text": "First observation",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-2-1",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M515  228  C515  115  685  115  685  228  C685  341.1  515  341.1  515  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-0",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M500  337  H700 M535  336  L600  228  L665  336  M556  336  L600  253  L644  336 ",
+      "color": "ink",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-2-3",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M600  228 L685 ,228  M600  228 L660 ,168  M600  228 L600 ,143  M600  228 L540 ,168  M600  228 L515 ,228  M600  228 L540 ,288  M600  228 L600 ,313  M600  228 L660 ,288 ",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-2-2",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M527  228  C527  130.9  673  130.9  673  228  C673  325.1  527  325.1  527  228 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-4",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M591  228  C591  216  609  216  609  228  C609  240  591  240  591  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-2-6",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M660  168 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-5",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M685  228 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-8",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M540  168 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-7",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M600  143 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 5,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-2-9",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M515  228 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-11",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M600  313 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-10",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M540  288 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-13",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M594  143  C594  135  606  135  606  143  C606  151  594  151  594  143 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-2-12",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M660  288 l-12 9v14h24v-14Z",
+      "color": "ink",
+      "width": 2,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-14",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 380,
+      "text": "Second observation",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-0",
+     "atWord": 40,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M825  228 H1095 M960  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-3-1",
+     "atWord": 41,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M1087  222  L1095  228  L1087  234  M954  126  L960  118  L966  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-3-2",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M840  292  L842  291.9  L844  291.7  L846  291.2  L848  290.6  L850  289.8  L852  288.9  L854  287.8  L856  286.5  L858  285  L860  283.4  L862  281.7  L864  279.8  L866  277.7  L868  275.6  L870  273.3  L872  270.8  L874  268.3  L876  265.6  L878  262.9  L880  260  L882  257.1  L884  254  L886  250.9  L888  247.8  L890  244.6  L892  241.3  L894  238  L896  234.7  L898  231.4  L900  228  L902  224.7  L904  221.3  L906  218  L908  214.7  L910  211.4  L912  208.2  L914  205.1  L916  202  L918  198.9  L920  196  L922  193.1  L924  190.4  L926  187.7  L928  185.2  L930  182.8  L932  180.4  L934  178.3  L936  176.2  L938  174.3  L940  172.6  L942  171  L944  169.5  L946  168.3  L948  167.1  L950  166.2  L952  165.4  L954  164.8  L956  164.4  L958  164.1  L960  164  L962  164.1  L964  164.4  L966  164.8  L968  165.4  L970  166.2  L972  167.1  L974  168.3  L976  169.5  L978  171  L980  172.6  L982  174.3  L984  176.2  L986  178.3  L988  180.4  L990  182.8  L992  185.2  L994  187.7  L996  190.4  L998  193.1  L1000  196  L1002  198.9  L1004  202  L1006  205.1  L1008  208.2  L1010  211.4  L1012  214.7  L1014  218  L1016  221.3  L1018  224.7  L1020  228  L1022  231.4  L1024  234.7  L1026  238  L1028  241.3  L1030  244.6  L1032  247.8  L1034  250.9  L1036  254  L1038  257.1  L1040  260  L1042  262.9  L1044  265.6  L1046  268.3  L1048  270.8  L1050  273.3  L1052  275.6  L1054  277.7  L1056  279.8  L1058  281.7  L1060  283.4  L1062  285  L1064  286.5  L1066  287.8  L1068  288.9  L1070  289.8  L1072  290.6  L1074  291.2  L1076  291.7  L1078  291.9  L1080  292 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "art-3-3",
+     "atWord": 45,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M834  292  C834  284  846  284  846  292  C846  300  834  300  834  292 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-4",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M954  164  C954  156  966  156  966  164  C966  172  954  172  954  164 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-5",
+     "atWord": 48,
+     "untilWord": 52,
+     "el": {
+      "type": "path",
+      "d": "M1074  292  C1074  284  1086  284  1086  292  C1086  300  1074  300  1074  292 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-3-6",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "label",
+      "x": 960,
+      "y": 380,
+      "text": "Choose a starting phase",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-7",
+     "atWord": 52,
+     "untilWord": 56,
+     "el": {
+      "type": "arrow",
+      "x1": 758,
+      "y1": 120,
+      "x2": 815,
+      "y2": 166,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "art-3-8",
+     "atWord": 54,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M819 425 Q960 419 1101 425",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 57,
+     "point": "art-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/opening.mp3",
+    "durationMs": 18888,
+    "wordStartsMs": [
+     20,
+     176,
+     535,
+     649,
+     968,
+     2220,
+     2472,
+     2638,
+     2760,
+     3098,
+     3437,
+     3819,
+     3985,
+     4237,
+     4489,
+     5107,
+     5446,
+     5741,
+     5950,
+     6245,
+     6820,
+     7072,
+     7281,
+     7577,
+     7915,
+     8081,
+     8290,
+     8628,
+     9800,
+     9935,
+     10246,
+     10451,
+     10621,
+     10897,
+     11031,
+     11201,
+     11371,
+     11506,
+     11711,
+     11811,
+     13060,
+     13160,
+     13507,
+     13784,
+     14060,
+     14195,
+     14295,
+     15430,
+     15613,
+     15796,
+     16092,
+     16237,
+     16496,
+     16717,
+     16976,
+     17424,
+     17569,
+     17980,
+     18276
+    ],
+    "textHash": "96d610cd627d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "example",
+   "title": "Read the first model",
+   "kind": "teach",
+   "say": "At hour zero water reaches seven meters. Six hours later it bottoms out at one meter. Assume sinusoidal motion. The average is four and the amplitude is three. Double six hours for the full period. Divide two pi by twelve for the angular coefficient. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. Positive cosine starts at the crest and predicts one meter after six hours. Keep that reading handy for a moment.",
+   "draw": [
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "h=4+3\\cos(\\pi x/6)",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M596 425 H1050 M596 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "6",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "12",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "18",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "24",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "6",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "8",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 19,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M596 118.75 L597.26 118.83 L598.52 119.07 L599.78 119.47 L601.04 120.03 L602.31 120.74 L603.57 121.62 L604.83 122.65 L606.09 123.83 L607.35 125.17 L608.61 126.67 L609.87 128.31 L611.13 130.1 L612.39 132.03 L613.66 134.11 L614.92 136.33 L616.18 138.69 L617.44 141.19 L618.7 143.82 L619.96 146.57 L621.22 149.46 L622.48 152.46 L623.74 155.59 L625.01 158.83 L626.27 162.18 L627.53 165.63 L628.79 169.19 L630.05 172.85 L631.31 176.61 L632.57 180.45 L633.83 184.38 L635.09 188.38 L636.36 192.46 L637.62 196.62 L638.88 200.83 L640.14 205.11 L641.4 209.44 L642.66 213.82 L643.92 218.25 L645.18 222.71 L646.44 227.21 L647.71 231.73 L648.97 236.28 L650.23 240.84 L651.49 245.42 L652.75 250 L654.01 254.58 L655.27 259.16 L656.53 263.72 L657.79 268.27 L659.06 272.79 L660.32 277.29 L661.58 281.75 L662.84 286.18 L664.1 290.56 L665.36 294.89 L666.62 299.17 L667.88 303.38 L669.14 307.54 L670.41 311.62 L671.67 315.62 L672.93 319.55 L674.19 323.39 L675.45 327.15 L676.71 330.81 L677.97 334.37 L679.23 337.82 L680.49 341.17 L681.76 344.41 L683.02 347.54 L684.28 350.54 L685.54 353.43 L686.8 356.18 L688.06 358.81 L689.32 361.31 L690.58 363.67 L691.84 365.89 L693.11 367.97 L694.37 369.9 L695.63 371.69 L696.89 373.33 L698.15 374.83 L699.41 376.17 L700.67 377.35 L701.93 378.38 L703.19 379.26 L704.46 379.97 L705.72 380.53 L706.98 380.93 L708.24 381.17 L709.5 381.25 L710.76 381.17 L712.02 380.93 L713.28 380.53 L714.54 379.97 L715.81 379.26 L717.07 378.38 L718.33 377.35 L719.59 376.17 L720.85 374.83 L722.11 373.33 L723.37 371.69 L724.63 369.9 L725.89 367.97 L727.16 365.89 L728.42 363.67 L729.68 361.31 L730.94 358.81 L732.2 356.18 L733.46 353.43 L734.72 350.54 L735.98 347.54 L737.24 344.41 L738.51 341.17 L739.77 337.82 L741.03 334.37 L742.29 330.81 L743.55 327.15 L744.81 323.39 L746.07 319.55 L747.33 315.63 L748.59 311.62 L749.86 307.54 L751.12 303.38 L752.38 299.17 L753.64 294.89 L754.9 290.56 L756.16 286.18 L757.42 281.75 L758.68 277.29 L759.94 272.79 L761.21 268.27 L762.47 263.72 L763.73 259.16 L764.99 254.58 L766.25 250 L767.51 245.42 L768.77 240.84 L770.03 236.28 L771.29 231.73 L772.56 227.21 L773.82 222.71 L775.08 218.25 L776.34 213.82 L777.6 209.44 L778.86 205.11 L780.12 200.83 L781.38 196.62 L782.64 192.46 L783.91 188.38 L785.17 184.38 L786.43 180.45 L787.69 176.61 L788.95 172.85 L790.21 169.19 L791.47 165.63 L792.73 162.18 L793.99 158.83 L795.26 155.59 L796.52 152.46 L797.78 149.46 L799.04 146.57 L800.3 143.82 L801.56 141.19 L802.82 138.69 L804.08 136.33 L805.34 134.11 L806.61 132.03 L807.87 130.1 L809.13 128.31 L810.39 126.67 L811.65 125.17 L812.91 123.83 L814.17 122.65 L815.43 121.62 L816.69 120.74 L817.96 120.03 L819.22 119.47 L820.48 119.07 L821.74 118.83 L823 118.75 L824.26 118.83 L825.52 119.07 L826.78 119.47 L828.04 120.03 L829.31 120.74 L830.57 121.62 L831.83 122.65 L833.09 123.83 L834.35 125.17 L835.61 126.67 L836.87 128.31 L838.13 130.1 L839.39 132.03 L840.66 134.11 L841.92 136.33 L843.18 138.69 L844.44 141.19 L845.7 143.82 L846.96 146.57 L848.22 149.46 L849.48 152.46 L850.74 155.59 L852.01 158.83 L853.27 162.18 L854.53 165.63 L855.79 169.19 L857.05 172.85 L858.31 176.61 L859.57 180.45 L860.83 184.37 L862.09 188.38 L863.36 192.46 L864.62 196.62 L865.88 200.83 L867.14 205.11 L868.4 209.44 L869.66 213.82 L870.92 218.25 L872.18 222.71 L873.44 227.21 L874.71 231.73 L875.97 236.28 L877.23 240.84 L878.49 245.42 L879.75 250 L881.01 254.58 L882.27 259.16 L883.53 263.72 L884.79 268.27 L886.06 272.79 L887.32 277.29 L888.58 281.75 L889.84 286.18 L891.1 290.56 L892.36 294.89 L893.62 299.17 L894.88 303.38 L896.14 307.54 L897.41 311.62 L898.67 315.62 L899.93 319.55 L901.19 323.39 L902.45 327.15 L903.71 330.81 L904.97 334.37 L906.23 337.82 L907.49 341.17 L908.76 344.41 L910.02 347.54 L911.28 350.54 L912.54 353.43 L913.8 356.18 L915.06 358.81 L916.32 361.31 L917.58 363.67 L918.84 365.89 L920.11 367.97 L921.37 369.9 L922.63 371.69 L923.89 373.33 L925.15 374.83 L926.41 376.17 L927.67 377.35 L928.93 378.38 L930.19 379.26 L931.46 379.97 L932.72 380.53 L933.98 380.93 L935.24 381.17 L936.5 381.25 L937.76 381.17 L939.02 380.93 L940.28 380.53 L941.54 379.97 L942.81 379.26 L944.07 378.38 L945.33 377.35 L946.59 376.17 L947.85 374.83 L949.11 373.33 L950.37 371.69 L951.63 369.9 L952.89 367.97 L954.16 365.89 L955.42 363.67 L956.68 361.31 L957.94 358.81 L959.2 356.18 L960.46 353.43 L961.72 350.54 L962.98 347.54 L964.24 344.41 L965.51 341.17 L966.77 337.82 L968.03 334.37 L969.29 330.81 L970.55 327.15 L971.81 323.39 L973.07 319.55 L974.33 315.63 L975.59 311.62 L976.86 307.54 L978.12 303.38 L979.38 299.17 L980.64 294.89 L981.9 290.56 L983.16 286.18 L984.42 281.75 L985.68 277.29 L986.94 272.79 L988.21 268.27 L989.47 263.72 L990.73 259.16 L991.99 254.58 L993.25 250 L994.51 245.42 L995.77 240.84 L997.03 236.28 L998.29 231.73 L999.56 227.21 L1000.82 222.71 L1002.08 218.25 L1003.34 213.82 L1004.6 209.44 L1005.86 205.11 L1007.12 200.83 L1008.38 196.62 L1009.64 192.46 L1010.91 188.38 L1012.17 184.38 L1013.43 180.45 L1014.69 176.61 L1015.95 172.85 L1017.21 169.19 L1018.47 165.63 L1019.73 162.18 L1020.99 158.83 L1022.26 155.59 L1023.52 152.46 L1024.78 149.46 L1026.04 146.57 L1027.3 143.82 L1028.56 141.19 L1029.82 138.69 L1031.08 136.33 L1032.34 134.11 L1033.61 132.03 L1034.87 130.1 L1036.13 128.31 L1037.39 126.67 L1038.65 125.17 L1039.91 123.83 L1041.17 122.65 L1042.43 121.62 L1043.69 120.74 L1044.96 120.03 L1046.22 119.47 L1047.48 119.07 L1048.74 118.83 L1050 118.75 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 44,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M596 381.25 H709.5 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 48,
+     "untilWord": 55,
+     "el": {
+      "type": "path",
+      "d": "M703.5 381.25 C703.5 373.27 715.5 373.27 715.5 381.25 C715.5 389.23 703.5 389.23 703.5 381.25Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 53,
+     "untilWord": 60,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=6\\quad y\\approx 1",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 61,
+     "untilWord": 69,
+     "el": {
+      "type": "arrow",
+      "x1": 804.5,
+      "y1": 291.25,
+      "x2": 709.5,
+      "y2": 381.25,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 66,
+     "untilWord": 74,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Read the evidence",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 74,
+     "untilWord": 81,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 73,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/model.mp3",
+    "durationMs": 29649,
+    "wordStartsMs": [
+     20,
+     204,
+     483,
+     763,
+     1091,
+     1514,
+     1842,
+     3110,
+     3276,
+     3511,
+     3747,
+     3878,
+     4183,
+     4349,
+     4480,
+     4647,
+     5710,
+     6073,
+     6621,
+     7236,
+     7460,
+     7868,
+     8045,
+     8315,
+     8539,
+     8762,
+     9264,
+     9441,
+     10650,
+     10923,
+     11091,
+     11328,
+     11496,
+     11664,
+     11867,
+     12970,
+     13311,
+     13521,
+     13688,
+     13854,
+     14195,
+     14405,
+     14615,
+     15000,
+     15797,
+     16094,
+     16304,
+     16863,
+     17161,
+     17414,
+     17581,
+     17791,
+     19010,
+     19255,
+     19428,
+     19672,
+     19989,
+     20234,
+     20514,
+     20831,
+     21004,
+     22110,
+     22640,
+     23063,
+     23485,
+     23691,
+     23951,
+     24320,
+     24580,
+     25110,
+     25370,
+     25739,
+     26107,
+     26367,
+     27840,
+     28057,
+     28275,
+     28604,
+     28859,
+     29039,
+     29144
+    ],
+    "textHash": "3746965b3352",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "reason",
+   "role": "idea",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "Find the term that controls the feature you just saw. Use the observed starting position and direction to choose a phase. Fit period and amplitude with consistent physical units.",
+   "draw": [
+    {
+     "id": "s397-0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "h=4+3\\cos(\\pi x/6)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s397-1-0",
+     "atWord": 10,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Look for the structure.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s397-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/reason.mp3",
+    "durationMs": 11116,
+    "wordStartsMs": [
+     70,
+     289,
+     471,
+     690,
+     909,
+     1279,
+     1460,
+     1792,
+     1974,
+     2193,
+     3220,
+     3451,
+     3683,
+     4154,
+     4625,
+     5096,
+     5328,
+     5847,
+     6030,
+     6406,
+     6541,
+     7930,
+     8152,
+     8514,
+     8736,
+     9236,
+     9504,
+     10050,
+     10503
+    ],
+    "textHash": "311147422b3f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "test",
+   "title": "Make a prediction",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "6 hours"
+     },
+     {
+      "text": "12 hours",
+      "misconception": "That reaches high tide again.",
+      "audio": {
+       "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/test-hint-1.mp3",
+       "durationMs": 4124,
+       "wordStartsMs": [
+        20,
+        322,
+        779,
+        1081,
+        1383,
+        2690,
+        2946,
+        3415
+       ],
+       "textHash": "da50ff89c2a2",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "3 hours",
+      "misconception": "That reaches the midline.",
+      "audio": {
+       "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/test-hint-2.mp3",
+       "durationMs": 3796,
+       "wordStartsMs": [
+        0,
+        231,
+        582,
+        773,
+        1990,
+        2312,
+        2902
+       ],
+       "textHash": "fa82dfa643f2",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "24 hours",
+      "misconception": "Count half a cycle.",
+      "audio": {
+       "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/test-hint-3.mp3",
+       "durationMs": 3654,
+       "wordStartsMs": [
+        30,
+        487,
+        878,
+        1067,
+        2520,
+        2722,
+        3093
+       ],
+       "textHash": "87eceb40449c",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "High tide repeats every twelve hours. How long from high to next low in a cosine model?",
+   "draw": [
+    {
+     "id": "s398-0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "High tide repeats every twelve hours. How long from high to next low in a cosine model?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "s398-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/test.mp3",
+    "durationMs": 5587,
+    "wordStartsMs": [
+     0,
+     263,
+     526,
+     924,
+     1232,
+     1585,
+     2890,
+     3093,
+     3338,
+     3582,
+     3827,
+     3988,
+     4233,
+     4435,
+     4596,
+     4715,
+     5044
+    ],
+    "textHash": "8cc5a8bf025a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Use the observed starting position and direction to choose a phase. Fit period and amplitude with consistent physical units. The choice that fits is 6 hours. If you spotted that connection, you’re on track.",
+    "draw": [
+     {
+      "id": "s399-0-0",
+      "atWord": 0,
+      "untilWord": 19,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "Use the defining property.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s399-1-0",
+      "atWord": 19,
+      "untilWord": 34,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "6 hours",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 33,
+      "point": "s399-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/test-reveal.mp3",
+     "durationMs": 12767,
+     "wordStartsMs": [
+      10,
+      229,
+      448,
+      894,
+      1340,
+      1786,
+      2005,
+      2496,
+      2669,
+      3025,
+      3153,
+      4400,
+      4615,
+      4965,
+      5180,
+      5664,
+      5924,
+      6452,
+      6891,
+      8060,
+      8260,
+      8584,
+      8825,
+      9066,
+      9224,
+      9341,
+      10480,
+      10621,
+      10799,
+      11125,
+      11340,
+      11884,
+      12136,
+      12277
+     ],
+     "textHash": "1832b42a5f3c",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check the assumption",
+   "kind": "teach",
+   "say": "Radius determines amplitude. The distance from ground to the center includes clearance beneath the wheel. If that caught you, go back to the original expression. Find the step where your prediction first changed.",
+   "draw": [
+    {
+     "id": "s400-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What could go wrong?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s400-1-0",
+     "atWord": 15,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "h=4+3\\cos(\\pi x/6)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 32,
+     "point": "s400-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/trap.mp3",
+    "durationMs": 11331,
+    "wordStartsMs": [
+     10,
+     360,
+     890,
+     1619,
+     1835,
+     2275,
+     2536,
+     2886,
+     3058,
+     3274,
+     3624,
+     4064,
+     4549,
+     4944,
+     5160,
+     6350,
+     6473,
+     6660,
+     6912,
+     7160,
+     7283,
+     7470,
+     7593,
+     7748,
+     8064,
+     9240,
+     9430,
+     9588,
+     9779,
+     10002,
+     10192,
+     10579,
+     10803
+    ],
+    "textHash": "16e947544799",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "A wheel has radius nine meters and its lowest seat clears the ground by two meters. One revolution takes twenty seconds. Add nine to two for an eleven meter center. Use negative cosine to start low. After five seconds the seat is a quarter turn along. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. At five seconds the seat reaches the eleven meter midline while rising. Does the marked value agree with your prediction?",
+   "draw": [
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "h=11-9\\cos(\\pi x/10)",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M596 425 H1050 M596 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "10",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "20",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "30",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "40",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "6",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "12",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "18",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "24",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 21,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M596 395.83 L597.26 395.75 L598.52 395.51 L599.78 395.11 L601.04 394.56 L602.31 393.84 L603.57 392.97 L604.83 391.93 L606.09 390.75 L607.35 389.41 L608.61 387.92 L609.87 386.28 L611.13 384.49 L612.39 382.55 L613.66 380.47 L614.92 378.25 L616.18 375.89 L617.44 373.39 L618.7 370.77 L619.96 368.01 L621.22 365.13 L622.48 362.12 L623.74 359 L625.01 355.76 L626.27 352.41 L627.53 348.95 L628.79 345.39 L630.05 341.73 L631.31 337.98 L632.57 334.14 L633.83 330.21 L635.09 326.2 L636.36 322.12 L637.62 317.97 L638.88 313.75 L640.14 309.47 L641.4 305.14 L642.66 300.76 L643.92 296.34 L645.18 291.87 L646.44 287.37 L647.71 282.85 L648.97 278.3 L650.23 273.74 L651.49 269.16 L652.75 264.58 L654.01 260 L655.27 255.43 L656.53 250.86 L657.79 246.32 L659.06 241.79 L660.32 237.29 L661.58 232.83 L662.84 228.41 L664.1 224.02 L665.36 219.69 L666.62 215.42 L667.88 211.2 L669.14 207.05 L670.41 202.97 L671.67 198.96 L672.93 195.03 L674.19 191.19 L675.45 187.44 L676.71 183.78 L677.97 180.22 L679.23 176.76 L680.49 173.41 L681.76 170.17 L683.02 167.05 L684.28 164.04 L685.54 161.16 L686.8 158.4 L688.06 155.77 L689.32 153.28 L690.58 150.92 L691.84 148.7 L693.11 146.62 L694.37 144.68 L695.63 142.89 L696.89 141.25 L698.15 139.76 L699.41 138.42 L700.67 137.23 L701.93 136.2 L703.19 135.33 L704.46 134.61 L705.72 134.05 L706.98 133.65 L708.24 133.41 L709.5 133.33 L710.76 133.41 L712.02 133.65 L713.28 134.05 L714.54 134.61 L715.81 135.33 L717.07 136.2 L718.33 137.23 L719.59 138.42 L720.85 139.76 L722.11 141.25 L723.37 142.89 L724.63 144.68 L725.89 146.62 L727.16 148.7 L728.42 150.92 L729.68 153.28 L730.94 155.77 L732.2 158.4 L733.46 161.16 L734.72 164.04 L735.98 167.05 L737.24 170.17 L738.51 173.41 L739.77 176.76 L741.03 180.22 L742.29 183.78 L743.55 187.44 L744.81 191.19 L746.07 195.03 L747.33 198.96 L748.59 202.97 L749.86 207.05 L751.12 211.2 L752.38 215.42 L753.64 219.69 L754.9 224.02 L756.16 228.41 L757.42 232.83 L758.68 237.29 L759.94 241.79 L761.21 246.32 L762.47 250.86 L763.73 255.43 L764.99 260 L766.25 264.58 L767.51 269.16 L768.77 273.74 L770.03 278.3 L771.29 282.85 L772.56 287.37 L773.82 291.87 L775.08 296.34 L776.34 300.76 L777.6 305.14 L778.86 309.47 L780.12 313.75 L781.38 317.97 L782.64 322.12 L783.91 326.2 L785.17 330.21 L786.43 334.14 L787.69 337.98 L788.95 341.73 L790.21 345.39 L791.47 348.95 L792.73 352.41 L793.99 355.76 L795.26 359 L796.52 362.12 L797.78 365.13 L799.04 368.01 L800.3 370.77 L801.56 373.39 L802.82 375.89 L804.08 378.25 L805.34 380.47 L806.61 382.55 L807.87 384.49 L809.13 386.28 L810.39 387.92 L811.65 389.41 L812.91 390.75 L814.17 391.93 L815.43 392.97 L816.69 393.84 L817.96 394.56 L819.22 395.11 L820.48 395.51 L821.74 395.75 L823 395.83 L824.26 395.75 L825.52 395.51 L826.78 395.11 L828.04 394.56 L829.31 393.84 L830.57 392.97 L831.83 391.93 L833.09 390.75 L834.35 389.41 L835.61 387.92 L836.87 386.28 L838.13 384.49 L839.39 382.55 L840.66 380.47 L841.92 378.25 L843.18 375.89 L844.44 373.39 L845.7 370.77 L846.96 368.01 L848.22 365.13 L849.48 362.12 L850.74 359 L852.01 355.76 L853.27 352.41 L854.53 348.95 L855.79 345.39 L857.05 341.73 L858.31 337.98 L859.57 334.14 L860.83 330.21 L862.09 326.2 L863.36 322.12 L864.62 317.97 L865.88 313.75 L867.14 309.47 L868.4 305.14 L869.66 300.76 L870.92 296.34 L872.18 291.87 L873.44 287.37 L874.71 282.85 L875.97 278.3 L877.23 273.74 L878.49 269.16 L879.75 264.58 L881.01 260 L882.27 255.43 L883.53 250.86 L884.79 246.32 L886.06 241.79 L887.32 237.29 L888.58 232.83 L889.84 228.41 L891.1 224.02 L892.36 219.69 L893.62 215.42 L894.88 211.2 L896.14 207.05 L897.41 202.97 L898.67 198.96 L899.93 195.03 L901.19 191.19 L902.45 187.44 L903.71 183.78 L904.97 180.22 L906.23 176.76 L907.49 173.41 L908.76 170.17 L910.02 167.05 L911.28 164.04 L912.54 161.16 L913.8 158.4 L915.06 155.77 L916.32 153.28 L917.58 150.92 L918.84 148.7 L920.11 146.62 L921.37 144.68 L922.63 142.89 L923.89 141.25 L925.15 139.76 L926.41 138.42 L927.67 137.23 L928.93 136.2 L930.19 135.33 L931.46 134.61 L932.72 134.05 L933.98 133.65 L935.24 133.41 L936.5 133.33 L937.76 133.41 L939.02 133.65 L940.28 134.05 L941.54 134.61 L942.81 135.33 L944.07 136.2 L945.33 137.23 L946.59 138.42 L947.85 139.76 L949.11 141.25 L950.37 142.89 L951.63 144.68 L952.89 146.62 L954.16 148.7 L955.42 150.92 L956.68 153.28 L957.94 155.77 L959.2 158.4 L960.46 161.16 L961.72 164.04 L962.98 167.05 L964.24 170.17 L965.51 173.41 L966.77 176.76 L968.03 180.22 L969.29 183.78 L970.55 187.44 L971.81 191.19 L973.07 195.03 L974.33 198.96 L975.59 202.97 L976.86 207.05 L978.12 211.2 L979.38 215.42 L980.64 219.69 L981.9 224.02 L983.16 228.41 L984.42 232.83 L985.68 237.29 L986.94 241.79 L988.21 246.32 L989.47 250.86 L990.73 255.43 L991.99 260 L993.25 264.58 L994.51 269.16 L995.77 273.74 L997.03 278.3 L998.29 282.85 L999.56 287.37 L1000.82 291.87 L1002.08 296.34 L1003.34 300.76 L1004.6 305.14 L1005.86 309.47 L1007.12 313.75 L1008.38 317.97 L1009.64 322.12 L1010.91 326.2 L1012.17 330.21 L1013.43 334.14 L1014.69 337.98 L1015.95 341.73 L1017.21 345.39 L1018.47 348.95 L1019.73 352.41 L1020.99 355.76 L1022.26 359 L1023.52 362.12 L1024.78 365.13 L1026.04 368.01 L1027.3 370.77 L1028.56 373.39 L1029.82 375.89 L1031.08 378.25 L1032.34 380.47 L1033.61 382.55 L1034.87 384.49 L1036.13 386.28 L1037.39 387.92 L1038.65 389.41 L1039.91 390.75 L1041.17 391.93 L1042.43 392.97 L1043.69 393.84 L1044.96 394.56 L1046.22 395.11 L1047.48 395.51 L1048.74 395.75 L1050 395.83 ",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 46,
+     "untilWord": 53,
+     "el": {
+      "type": "path",
+      "d": "M596 264.58 H652.75 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 50,
+     "untilWord": 57,
+     "el": {
+      "type": "path",
+      "d": "M646.75 264.58 C646.75 256.59999999999997 658.75 256.59999999999997 658.75 264.58 C658.75 272.56 646.75 272.56 646.75 264.58Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 55,
+     "untilWord": 62,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=5\\quad y\\approx 11",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 63,
+     "untilWord": 70,
+     "el": {
+      "type": "arrow",
+      "x1": 747.75,
+      "y1": 174.57999999999998,
+      "x2": 652.75,
+      "y2": 264.58,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 67,
+     "untilWord": 74,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Check the prediction",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 75,
+     "untilWord": 83,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 74,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/transfer.mp3",
+    "durationMs": 28790,
+    "wordStartsMs": [
+     60,
+     180,
+     470,
+     675,
+     1008,
+     1255,
+     1588,
+     1793,
+     1998,
+     2330,
+     2578,
+     2910,
+     3115,
+     3448,
+     3610,
+     3815,
+     5060,
+     5262,
+     5758,
+     6044,
+     6371,
+     7630,
+     7812,
+     8032,
+     8176,
+     8359,
+     8541,
+     8685,
+     8981,
+     9238,
+     10590,
+     10815,
+     11272,
+     11637,
+     11814,
+     12132,
+     12611,
+     12929,
+     13200,
+     13611,
+     13835,
+     14107,
+     14285,
+     14416,
+     14827,
+     15098,
+     16330,
+     16583,
+     16762,
+     17238,
+     17491,
+     17707,
+     17848,
+     18027,
+     19160,
+     19406,
+     19579,
+     19825,
+     20143,
+     20389,
+     20670,
+     20988,
+     21162,
+     22280,
+     22448,
+     22703,
+     23091,
+     23302,
+     23558,
+     23945,
+     24157,
+     24501,
+     24800,
+     25188,
+     25487,
+     26070,
+     26326,
+     26537,
+     26881,
+     27180,
+     27480,
+     27736,
+     27991
+    ],
+    "textHash": "249149021797",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "contrast",
+   "role": "idea",
+   "title": "Explain the change",
+   "kind": "teach",
+   "say": "Before trying another input, check which operations come first. Try covering the graph and explaining that feature to a friend. Which part of the expression would you point to?",
+   "draw": [
+    {
+     "id": "s401-0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "h=11-9\\cos(\\pi x/10)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s401-1-0",
+     "atWord": 9,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Identify the decisive term.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s401-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/contrast.mp3",
+    "durationMs": 10592,
+    "wordStartsMs": [
+     10,
+     442,
+     873,
+     1360,
+     1897,
+     2273,
+     2649,
+     3302,
+     3623,
+     4940,
+     5127,
+     5509,
+     5696,
+     5961,
+     6148,
+     6608,
+     6834,
+     7176,
+     7325,
+     7434,
+     8590,
+     8814,
+     9006,
+     9131,
+     9290,
+     9678,
+     9902,
+     10061,
+     10285
+    ],
+    "textHash": "3c6c1bca0d93",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Use the rule",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "20"
+     },
+     {
+      "text": "21",
+      "misconception": "This lands one unit too high. Check the last operation.",
+      "audio": {
+       "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/verify-hint-1.mp3",
+       "durationMs": 5537,
+       "wordStartsMs": [
+        40,
+        313,
+        634,
+        860,
+        1134,
+        1360,
+        2540,
+        2799,
+        2982,
+        3202,
+        4460,
+        4652,
+        5002
+       ],
+       "textHash": "8ac2d970c8ba",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "19",
+      "misconception": "That is one unit too low. Check the constant and any signs.",
+      "audio": {
+       "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/verify-hint-2.mp3",
+       "durationMs": 6300,
+       "wordStartsMs": [
+        50,
+        368,
+        576,
+        839,
+        1156,
+        1419,
+        2620,
+        2906,
+        3108,
+        3520,
+        3723,
+        3925,
+        5140,
+        5348,
+        5728
+       ],
+       "textHash": "71ea5af85ee6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "22",
+      "misconception": "Trace the expression from the inside out. This overshoots by two.",
+      "audio": {
+       "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/verify-hint-3.mp3",
+       "durationMs": 7036,
+       "wordStartsMs": [
+        40,
+        364,
+        593,
+        1155,
+        1431,
+        1660,
+        2032,
+        3170,
+        3476,
+        4098,
+        4299,
+        5640,
+        5887,
+        6339
+       ],
+       "textHash": "e549c9fc36a3",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "Try a fresh input on that second rule. Round to three decimal places if needed. Which result do you get?",
+   "draw": [
+    {
+     "id": "s395-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "h=11-9\\cos(\\pi x/10)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s395-1-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Find the given rule’s output at x = 10.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s395-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/verify.mp3",
+    "durationMs": 6884,
+    "wordStartsMs": [
+     50,
+     264,
+     389,
+     692,
+     995,
+     1164,
+     1422,
+     1769,
+     2900,
+     3213,
+     3388,
+     3701,
+     4106,
+     4465,
+     4640,
+     5250,
+     5563,
+     5922,
+     6097,
+     6318
+    ],
+    "textHash": "648debaeaaeb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Substitute into the same rule before rounding. The output is approximately 20. If you kept all the digits until the last step, that’s a good habit to carry forward.",
+    "draw": [
+     {
+      "id": "s396-0-0",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "10  →  20",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s396-1-0",
+      "atWord": 12,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Round at the end",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 28,
+      "point": "s396-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/verify-reveal.mp3",
+     "durationMs": 10796,
+     "wordStartsMs": [
+      20,
+      615,
+      908,
+      1151,
+      1444,
+      1737,
+      2131,
+      3540,
+      3779,
+      4167,
+      4356,
+      5091,
+      5550,
+      5740,
+      5979,
+      6267,
+      6506,
+      6745,
+      7132,
+      7471,
+      7709,
+      7998,
+      8431,
+      8769,
+      8908,
+      9197,
+      9535,
+      9724,
+      10062
+     ],
+     "textHash": "729d289d0909",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "role": "exam-tip",
+   "title": "Support the claim",
+   "kind": "teach",
+   "say": "In a written solution, connect a calculation to a feature. Here’s one piece of evidence you can use. The expression and your written conclusion should tell the same story. State the feature, then give a number or argument that supports it.",
+   "draw": [
+    {
+     "id": "s402-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "h=11-9\\cos(\\pi x/10)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s402-1-0",
+     "atWord": 18,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Claim plus evidence",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s402-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/tip.mp3",
+    "durationMs": 13903,
+    "wordStartsMs": [
+     20,
+     194,
+     322,
+     724,
+     1304,
+     1705,
+     1834,
+     2418,
+     2592,
+     2720,
+     4010,
+     4245,
+     4411,
+     4645,
+     4777,
+     5115,
+     5281,
+     5446,
+     6440,
+     6616,
+     7047,
+     7222,
+     7435,
+     7756,
+     8187,
+     8472,
+     8685,
+     8860,
+     9072,
+     10160,
+     10456,
+     10665,
+     11173,
+     11425,
+     11678,
+     11800,
+     12139,
+     12304,
+     12730,
+     12982,
+     13408
+    ],
+    "textHash": "19fbdcc0a4c2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "explain",
+   "title": "Make your case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Add nine to two for an eleven meter center. Use negative cosine to start low. After five seconds the seat is a quarter turn along. Justifies the claim with relevant evidence or equivalent reasoning. Reference: A wheel has radius nine meters and its lowest seat clears the ground by two meters. One revolution takes twenty seconds.",
+    "criteria": [
+     "Add nine to two for an eleven meter center. Use negative cosine to start low. After five seconds the seat is a quarter turn along.",
+     "Justifies the claim with relevant evidence or equivalent reasoning. Reference: A wheel has radius nine meters and its lowest seat clears the ground by two meters. One revolution takes twenty seconds."
+    ]
+   },
+   "say": "Build the wheel height equation using the radius, clearance and period. Explain the sign.",
+   "draw": [
+    {
+     "id": "s403-0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "Build the wheel height equation using the radius, clearance and period. Explain the sign.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s403-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/explain.mp3",
+    "durationMs": 6180,
+    "wordStartsMs": [
+     0,
+     348,
+     594,
+     942,
+     1341,
+     1842,
+     2191,
+     2437,
+     2984,
+     3536,
+     3782,
+     5120,
+     5488,
+     5689
+    ],
+    "textHash": "1d2ca1cdfe83",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Add nine to two for an eleven meter center. Use negative cosine to start low. After five seconds the seat is a quarter turn along. A wheel has radius nine meters and its lowest seat clears the ground by two meters. One revolution takes twenty seconds.",
+    "draw": [
+     {
+      "id": "s404-0-0",
+      "atWord": 0,
+      "untilWord": 25,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "h=11-9\\cos(\\pi x/10)",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s404-1-0",
+      "atWord": 25,
+      "untilWord": 46,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Explain the calculation.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 45,
+      "point": "s404-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/explain-reveal.mp3",
+     "durationMs": 15803,
+     "wordStartsMs": [
+      20,
+      248,
+      523,
+      704,
+      932,
+      1159,
+      1340,
+      1710,
+      2032,
+      3300,
+      3516,
+      3955,
+      4305,
+      4475,
+      4780,
+      5850,
+      6116,
+      6343,
+      6687,
+      6875,
+      7102,
+      7251,
+      7360,
+      7704,
+      7931,
+      9060,
+      9175,
+      9455,
+      9652,
+      9972,
+      10211,
+      10531,
+      10728,
+      10926,
+      11246,
+      11484,
+      11805,
+      12002,
+      12322,
+      12479,
+      12676,
+      13900,
+      14096,
+      14576,
+      14853,
+      15170
+     ],
+     "textHash": "fcc269e6e19e",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Carry it forward",
+   "kind": "teach",
+   "say": "Use the observed starting position and direction to choose a phase. Fit period and amplitude with consistent physical units. Keep the second example in mind. Add nine to two for an eleven meter center. Use negative cosine to start low. After five seconds the seat is a quarter turn along.",
+   "draw": [
+    {
+     "id": "s405-0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What to remember",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s405-1-0",
+     "atWord": 19,
+     "untilWord": 50,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "h=11-9\\cos(\\pi x/10)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 49,
+     "point": "s405-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-7-sinusoidal-function-context-and-data-modeling/recap.mp3",
+    "durationMs": 17856,
+    "wordStartsMs": [
+     10,
+     228,
+     447,
+     891,
+     1336,
+     1781,
+     1999,
+     2489,
+     2662,
+     3016,
+     3144,
+     4340,
+     4549,
+     4888,
+     5097,
+     5567,
+     5819,
+     6332,
+     6758,
+     7930,
+     8117,
+     8271,
+     8522,
+     8806,
+     8928,
+     9920,
+     10104,
+     10326,
+     10472,
+     10655,
+     10839,
+     10985,
+     11283,
+     11544,
+     12680,
+     12901,
+     13352,
+     13710,
+     13886,
+     14199,
+     15310,
+     15573,
+     15797,
+     16137,
+     16323,
+     16547,
+     16694,
+     16803,
+     17143,
+     17367
+    ],
+    "textHash": "ee2e285a84dc",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

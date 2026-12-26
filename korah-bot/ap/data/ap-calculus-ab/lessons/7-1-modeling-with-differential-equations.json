@@ -1,0 +1,1658 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "7-1-modeling-with-differential-equations",
+ "title": "Modeling with differential equations",
+ "topic": "7.1",
+ "unit": 7,
+ "objectives": [
+  {
+   "code": "7.1",
+   "statement": "A population grows at a rate proportional to its current size. Write the equation and explain the sign."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Modeling with differential equations",
+   "say": "What if the rate at which a drink cools depends on how hot it still is? The room stays at twenty degrees. The drink is at eighty and the proportionality constant is one tenth per minute.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "What if the rate at which a drink cools depends on how hot it still is?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 16,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "T_a=20,\\ T=80,\\ k=0.1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/opening.mp3",
+    "durationMs": 9915,
+    "wordStartsMs": [
+     10,
+     217,
+     352,
+     523,
+     730,
+     866,
+     1108,
+     1208,
+     1450,
+     1692,
+     2005,
+     2141,
+     2312,
+     2483,
+     2619,
+     2861,
+     3970,
+     4129,
+     4321,
+     4546,
+     4672,
+     4929,
+     6080,
+     6270,
+     6540,
+     6691,
+     6842,
+     7151,
+     7341,
+     7532,
+     8196,
+     8584,
+     8735,
+     8926,
+     9195,
+     9385
+    ],
+    "textHash": "9be22f1a9942",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "The horizontal coordinate now measures temperature. Follow the line toward twenty. On the warm side the rate is negative and on the cold side it is positive.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 183 L290 195 M328.75 186 L328.75 192 M367.5 183 L367.5 195 M406.25 186 L406.25 192 M445 183 L445 195 M483.75 186 L483.75 192 M522.5 183 L522.5 195 M561.25 186 L561.25 192 M600 183 L600 195 M638.75 186 L638.75 192 M677.5 183 L677.5 195 M716.25 186 L716.25 192 M755 183 L755 195 M793.75 186 L793.75 192 M832.5 183 L832.5 195 M871.25 186 L871.25 192 M910 183 L910 195M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 189,
+      "x2": 923,
+      "y2": 189,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 183 L924 189 L911 195 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 173,
+      "text": "T",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "rate",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "40",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "80",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "-7",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "-2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 123 L294.31 124.83 L298.61 126.67 L302.92 128.5 L307.22 130.33 L311.53 132.17 L315.83 134 L320.14 135.83 L324.44 137.67 L328.75 139.5 L333.06 141.33 L337.36 143.17 L341.67 145 L345.97 146.83 L350.28 148.67 L354.58 150.5 L358.89 152.33 L363.19 154.17 L367.5 156 L371.81 157.83 L376.11 159.67 L380.42 161.5 L384.72 163.33 L389.03 165.17 L393.33 167 L397.64 168.83 L401.94 170.67 L406.25 172.5 L410.56 174.33 L414.86 176.17 L419.17 178 L423.47 179.83 L427.78 181.67 L432.08 183.5 L436.39 185.33 L440.69 187.17 L445 189 L449.31 190.83 L453.61 192.67 L457.92 194.5 L462.22 196.33 L466.53 198.17 L470.83 200 L475.14 201.83 L479.44 203.67 L483.75 205.5 L488.06 207.33 L492.36 209.17 L496.67 211 L500.97 212.83 L505.28 214.67 L509.58 216.5 L513.89 218.33 L518.19 220.17 L522.5 222 L526.81 223.83 L531.11 225.67 L535.42 227.5 L539.72 229.33 L544.03 231.17 L548.33 233 L552.64 234.83 L556.94 236.67 L561.25 238.5 L565.56 240.33 L569.86 242.17 L574.17 244 L578.47 245.83 L582.78 247.67 L587.08 249.5 L591.39 251.33 L595.69 253.17 L600 255 L604.31 256.83 L608.61 258.67 L612.92 260.5 L617.22 262.33 L621.53 264.17 L625.83 266 L630.14 267.83 L634.44 269.67 L638.75 271.5 L643.06 273.33 L647.36 275.17 L651.67 277 L655.97 278.83 L660.28 280.67 L664.58 282.5 L668.89 284.33 L673.19 286.17 L677.5 288 L681.81 289.83 L686.11 291.67 L690.42 293.5 L694.72 295.33 L699.03 297.17 L703.33 299 L707.64 300.83 L711.94 302.67 L716.25 304.5 L720.56 306.33 L724.86 308.17 L729.17 310 L733.47 311.83 L737.78 313.67 L742.08 315.5 L746.39 317.33 L750.69 319.17 L755 321 L759.31 322.83 L763.61 324.67 L767.92 326.5 L772.22 328.33 L776.53 330.17 L780.83 332 L785.14 333.83 L789.44 335.67 L793.75 337.5 L798.06 339.33 L802.36 341.17 L806.67 343 L810.97 344.83 L815.28 346.67 L819.58 348.5 L823.89 350.33 L828.19 352.17 L832.5 354 L836.81 355.83 L841.11 357.67 L845.42 359.5 L849.72 361.33 L854.03 363.17 L858.33 365 L862.64 366.83 L866.94 368.67 L871.25 370.5 L875.56 372.33 L879.86 374.17 L884.17 376 L888.47 377.83 L892.78 379.67 L897.08 381.5 L901.39 383.33 L905.69 385.17 L910 387",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "dot",
+      "x": 445,
+      "y": 189,
+      "color": "green",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 367.5,
+      "y": 156,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 910,
+      "y": 387,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "arrow",
+      "x1": 755,
+      "y1": 288,
+      "x2": 499.25,
+      "y2": 195.6,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "The room temperature is an equilibrium",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "T'=-k(T-T_a),\\quad k>0",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 25,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M349.20000000000005 556 Q600 550 850.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/visual.mp3",
+    "durationMs": 9611,
+    "wordStartsMs": [
+     30,
+     226,
+     705,
+     1185,
+     1380,
+     1779,
+     3170,
+     3395,
+     3534,
+     3702,
+     3927,
+     4480,
+     4691,
+     4957,
+     5278,
+     5599,
+     5865,
+     6187,
+     6398,
+     6940,
+     7206,
+     7416,
+     7683,
+     8004,
+     8325,
+     8536,
+     8747
+    ],
+    "textHash": "3784d46c152e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "A differential equation links an unknown function to a rate. Translate the words into a signed rate and check the units and equilibrium before solving.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "A differential equation links an unknown function to a rate.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 10,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "T'=-k(T-T_a),\\quad k>0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/principle.mp3",
+    "durationMs": 8612,
+    "wordStartsMs": [
+     40,
+     160,
+     747,
+     1164,
+     1454,
+     1617,
+     1991,
+     2409,
+     2571,
+     2691,
+     3820,
+     4301,
+     4515,
+     4818,
+     5077,
+     5202,
+     5550,
+     5809,
+     6023,
+     6326,
+     6540,
+     6844,
+     7058,
+     7628,
+     7975
+    ],
+    "textHash": "1570f74b5beb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The drink is sixty degrees above room temperature, so it cools at six degrees per minute. At room temperature the model predicts zero rate.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "T_a=20,\\ T=80,\\ k=0.1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 8,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "T'=-0.1(80-20)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 16,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "-6",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/worked.mp3",
+    "durationMs": 9144,
+    "wordStartsMs": [
+     50,
+     301,
+     656,
+     855,
+     1210,
+     1669,
+     2024,
+     2327,
+     3146,
+     3345,
+     3544,
+     3899,
+     4098,
+     4349,
+     4808,
+     5059,
+     6360,
+     6530,
+     6788,
+     7358,
+     7572,
+     7875,
+     8311,
+     8569
+    ],
+    "textHash": "0e33aa868541",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "A zero temperature",
+      "misconception": "Set the rate equal to zero before solving for the equilibrium temperature.",
+      "audio": {
+       "url": "audio/7-1-modeling-with-differential-equations/concept-hint-0.mp3",
+       "durationMs": 6361,
+       "wordStartsMs": [
+        60,
+        296,
+        533,
+        818,
+        1153,
+        1340,
+        1626,
+        2009,
+        2442,
+        2678,
+        2915,
+        3543,
+        5380,
+        5554,
+        5872
+       ],
+       "textHash": "0c8c79dcb1cb",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "A negative temperature",
+      "misconception": "Translate the words into a signed rate and check the units and equilibrium before solving.",
+      "audio": {
+       "url": "audio/7-1-modeling-with-differential-equations/concept-hint-1.mp3",
+       "durationMs": 7211,
+       "wordStartsMs": [
+        40,
+        543,
+        767,
+        1084,
+        1355,
+        1486,
+        1850,
+        2120,
+        2344,
+        2661,
+        2885,
+        3202,
+        3427,
+        4023,
+        4386,
+        6140,
+        6330,
+        6677
+       ],
+       "textHash": "95892194d5cf",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "A zero derivative"
+     },
+     {
+      "text": "A room at zero degrees",
+      "misconception": "Steady means the rate is zero, whatever the room temperature.",
+      "audio": {
+       "url": "audio/7-1-modeling-with-differential-equations/concept-hint-3.mp3",
+       "durationMs": 5649,
+       "wordStartsMs": [
+        50,
+        395,
+        696,
+        909,
+        1166,
+        1335,
+        1720,
+        2153,
+        2366,
+        2623,
+        4550,
+        4738,
+        5082
+       ],
+       "textHash": "4261c3d90ebf",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "What does a steady temperature require?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What does a steady temperature require?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/concept.mp3",
+    "durationMs": 3023,
+    "wordStartsMs": [
+     10,
+     359,
+     708,
+     877,
+     1346,
+     2114
+    ],
+    "textHash": "b2584dcdcfc4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "A zero derivative. A differential equation links an unknown function to a rate.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 13,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "A zero derivative",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-1-modeling-with-differential-equations/concept-reveal.mp3",
+     "durationMs": 5851,
+     "wordStartsMs": [
+      30,
+      147,
+      390,
+      1740,
+      1896,
+      2662,
+      3206,
+      3584,
+      3795,
+      4284,
+      4828,
+      5039,
+      5195
+     ],
+     "textHash": "24881491d16c",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Set the rate equal to zero before solving for the equilibrium temperature. If that felt close, look back at the marked step.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Set the rate equal to zero before solving for the equilibrium temperature.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/pitfall.mp3",
+    "durationMs": 7948,
+    "wordStartsMs": [
+     40,
+     259,
+     477,
+     741,
+     1050,
+     1224,
+     1488,
+     1842,
+     2242,
+     2461,
+     2680,
+     3261,
+     4810,
+     4990,
+     5265,
+     5540,
+     6000,
+     6275,
+     6550,
+     6730,
+     6958,
+     7327
+    ],
+    "textHash": "77f9424d1f36",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(-1\\)",
+      "misconception": "The cold drink is getting warmer. Keep the leading negative sign in the model.",
+      "audio": {
+       "url": "audio/7-1-modeling-with-differential-equations/practice-hint-0.mp3",
+       "durationMs": 6380,
+       "wordStartsMs": [
+        30,
+        242,
+        498,
+        799,
+        967,
+        1355,
+        2580,
+        2778,
+        2943,
+        3244,
+        3578,
+        3777,
+        3907,
+        4071,
+        5150,
+        5367,
+        5763
+       ],
+       "textHash": "68f5a7145bae",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(1\\)"
+     },
+     {
+      "text": "\\(3\\)",
+      "misconception": "Use the temperature difference from the room. Adding temperatures gives the wrong reference.",
+      "audio": {
+       "url": "audio/7-1-modeling-with-differential-equations/practice-hint-2.mp3",
+       "durationMs": 6443,
+       "wordStartsMs": [
+        40,
+        231,
+        423,
+        932,
+        1401,
+        1632,
+        1824,
+        2271,
+        2582,
+        3131,
+        3402,
+        3593,
+        3864,
+        5300,
+        5504,
+        5878
+       ],
+       "textHash": "29535091a91b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(10\\)",
+      "misconception": "Ten is the temperature difference. Multiply it by the constant zero point one.",
+      "audio": {
+       "url": "audio/7-1-modeling-with-differential-equations/practice-hint-3.mp3",
+       "durationMs": 7113,
+       "wordStartsMs": [
+        20,
+        231,
+        399,
+        610,
+        1172,
+        2570,
+        3077,
+        3274,
+        3471,
+        3720,
+        4227,
+        4527,
+        4880,
+        6040,
+        6230,
+        6577
+       ],
+       "textHash": "ff4b79cc0e5e",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "How fast is the cold drink changing in degrees per minute?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "T_a=20,\\ T=10,\\ k=0.1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "How fast is the cold drink changing in degrees per minute?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/practice.mp3",
+    "durationMs": 4691,
+    "wordStartsMs": [
+     10,
+     321,
+     697,
+     944,
+     1255,
+     1631,
+     2071,
+     2705,
+     2952,
+     3521,
+     3833
+    ],
+    "textHash": "1a42a5d1240c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Below room temperature the difference is negative. The outer negative sign makes the rate positive, so the drink warms.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "T_a=20,\\ T=10,\\ k=0.1",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "T'=-0.1(10-20)",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 19,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "1",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 16,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "url": "audio/7-1-modeling-with-differential-equations/practice-reveal.mp3",
+     "durationMs": 7244,
+     "wordStartsMs": [
+      80,
+      355,
+      590,
+      1108,
+      1302,
+      1779,
+      1933,
+      3180,
+      3406,
+      3725,
+      4185,
+      4457,
+      4777,
+      5003,
+      5275,
+      5871,
+      6050,
+      6276,
+      6595
+     ],
+     "textHash": "7ec88d7c00ef",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "Focus on temperatures below room temperature. The graph sits above the axis, so the colder drink warms up.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "°C",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "rate",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "10",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "20",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L294.31 92.29 L298.61 94.58 L302.92 96.88 L307.22 99.17 L311.53 101.46 L315.83 103.75 L320.14 106.04 L324.44 108.33 L328.75 110.63 L333.06 112.92 L337.36 115.21 L341.67 117.5 L345.97 119.79 L350.28 122.08 L354.58 124.38 L358.89 126.67 L363.19 128.96 L367.5 131.25 L371.81 133.54 L376.11 135.83 L380.42 138.13 L384.72 140.42 L389.03 142.71 L393.33 145 L397.64 147.29 L401.94 149.58 L406.25 151.88 L410.56 154.17 L414.86 156.46 L419.17 158.75 L423.47 161.04 L427.78 163.33 L432.08 165.63 L436.39 167.92 L440.69 170.21 L445 172.5 L449.31 174.79 L453.61 177.08 L457.92 179.38 L462.22 181.67 L466.53 183.96 L470.83 186.25 L475.14 188.54 L479.44 190.83 L483.75 193.13 L488.06 195.42 L492.36 197.71 L496.67 200 L500.97 202.29 L505.28 204.58 L509.58 206.88 L513.89 209.17 L518.19 211.46 L522.5 213.75 L526.81 216.04 L531.11 218.33 L535.42 220.63 L539.72 222.92 L544.03 225.21 L548.33 227.5 L552.64 229.79 L556.94 232.08 L561.25 234.38 L565.56 236.67 L569.86 238.96 L574.17 241.25 L578.47 243.54 L582.78 245.83 L587.08 248.13 L591.39 250.42 L595.69 252.71 L600 255 L604.31 257.29 L608.61 259.58 L612.92 261.88 L617.22 264.17 L621.53 266.46 L625.83 268.75 L630.14 271.04 L634.44 273.33 L638.75 275.63 L643.06 277.92 L647.36 280.21 L651.67 282.5 L655.97 284.79 L660.28 287.08 L664.58 289.38 L668.89 291.67 L673.19 293.96 L677.5 296.25 L681.81 298.54 L686.11 300.83 L690.42 303.13 L694.72 305.42 L699.03 307.71 L703.33 310 L707.64 312.29 L711.94 314.58 L716.25 316.88 L720.56 319.17 L724.86 321.46 L729.17 323.75 L733.47 326.04 L737.78 328.33 L742.08 330.63 L746.39 332.92 L750.69 335.21 L755 337.5 L759.31 339.79 L763.61 342.08 L767.92 344.38 L772.22 346.67 L776.53 348.96 L780.83 351.25 L785.14 353.54 L789.44 355.83 L793.75 358.13 L798.06 360.42 L802.36 362.71 L806.67 365 L810.97 367.29 L815.28 369.58 L819.58 371.88 L823.89 374.17 L828.19 376.46 L832.5 378.75 L836.81 381.04 L841.11 383.33 L845.42 385.63 L849.72 387.92 L854.03 390.21 L858.33 392.5 L862.64 394.79 L866.94 397.08 L871.25 399.38 L875.56 401.67 L879.86 403.96 L884.17 406.25 L888.47 408.54 L892.78 410.83 L897.08 413.13 L901.39 415.42 L905.69 417.71 L910 420",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 413.65 M600 407.31 L600 400.96 M600 394.62 L600 388.27 M600 381.92 L600 375.58 M600 369.23 L600 362.88 M600 356.54 L600 350.19 M600 343.85 L600 337.5 M600 331.15 L600 324.81 M600 318.46 L600 312.12 M600 305.77 L600 299.42 M600 293.08 L600 286.73 M600 280.38 L600 274.04 M600 267.69 L600 261.35",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M290 255 L301.92 255 M313.85 255 L325.77 255 M337.69 255 L349.62 255 M361.54 255 L373.46 255 M385.38 255 L397.31 255 M409.23 255 L421.15 255 M433.08 255 L445 255 M456.92 255 L468.85 255 M480.77 255 L492.69 255 M504.62 255 L516.54 255 M528.46 255 L540.38 255 M552.31 255 L564.23 255 M576.15 255 L588.08 255",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 255,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "A positive temperature rate",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 14,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "T'=-k(T-T_a),\\quad k>0",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 16,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M421.8 556 Q600 550 778.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/second.mp3",
+    "durationMs": 7450,
+    "wordStartsMs": [
+     120,
+     444,
+     625,
+     1282,
+     1606,
+     1882,
+     3480,
+     3727,
+     4077,
+     4376,
+     4725,
+     4973,
+     5420,
+     5616,
+     5863,
+     6265,
+     6614,
+     6964
+    ],
+    "textHash": "b84f0406461d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Check a model by testing values below, at and above equilibrium. Give the rate constant units of inverse time.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Check a model by testing values below, at and above equilibrium.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 11,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "T'=-k(T-T_a),\\quad k>0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/exam.mp3",
+    "durationMs": 7311,
+    "wordStartsMs": [
+     40,
+     384,
+     526,
+     869,
+     1062,
+     1506,
+     1900,
+     2390,
+     2583,
+     2826,
+     3169,
+     4790,
+     5046,
+     5258,
+     5515,
+     5947,
+     6247,
+     6415,
+     6804
+    ],
+    "textHash": "c30e70c0ab00",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "P prime equals k times P with positive k. A positive population must have a positive rate in a growth model.",
+    "criteria": [
+     "P prime equals k times P with positive k.",
+     "A positive population must have a positive rate in a growth model."
+    ]
+   },
+   "say": "A population grows at a rate proportional to its current size. Write the equation and explain the sign. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "A population grows at a rate proportional to its current size. Write the equation and explain the sign. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/transfer.mp3",
+    "durationMs": 8375,
+    "wordStartsMs": [
+     30,
+     177,
+     796,
+     1152,
+     1352,
+     1500,
+     1804,
+     2527,
+     2727,
+     2979,
+     3440,
+     4920,
+     5217,
+     5426,
+     5853,
+     6063,
+     6446,
+     6656,
+     7146,
+     7399,
+     7652
+    ],
+    "textHash": "cc7a731fd2ca",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "P prime equals k times P with positive k. A positive population must have a positive rate in a growth model.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 9,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "P prime equals k times P with positive k.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 9,
+      "untilWord": 21,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "A positive population must have a positive rate in a growth model.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-1-modeling-with-differential-equations/transfer-reveal.mp3",
+     "durationMs": 7658,
+     "wordStartsMs": [
+      10,
+      169,
+      552,
+      992,
+      1151,
+      1534,
+      1693,
+      2020,
+      2572,
+      3038,
+      3196,
+      3749,
+      4413,
+      4741,
+      5068,
+      5227,
+      5779,
+      6106,
+      6321,
+      6480,
+      6920
+     ],
+     "textHash": "9e7fcde66c4b",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "A differential equation links an unknown function to a rate. Translate the words into a signed rate and check the units and equilibrium before solving. Does an exponential actually obey the cooling rule at every time?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "T'=-k(T-T_a),\\quad k>0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 25,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Does an exponential actually obey the cooling rule at every time?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-modeling-with-differential-equations/recap.mp3",
+    "durationMs": 12524,
+    "wordStartsMs": [
+     110,
+     244,
+     898,
+     1364,
+     1687,
+     1868,
+     2286,
+     2751,
+     2932,
+     3066,
+     4230,
+     4668,
+     4863,
+     5139,
+     5374,
+     5488,
+     5805,
+     6040,
+     6235,
+     6511,
+     6706,
+     6982,
+     7177,
+     7696,
+     8012,
+     9280,
+     9517,
+     9673,
+     10196,
+     10596,
+     10833,
+     11030,
+     11389,
+     11627,
+     11782,
+     12060
+    ],
+    "textHash": "3ee925278a5c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

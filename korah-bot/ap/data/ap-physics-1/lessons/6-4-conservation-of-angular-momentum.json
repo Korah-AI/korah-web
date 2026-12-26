@@ -1,0 +1,1843 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "6-4-conservation-of-angular-momentum",
+ "topic": "6.4",
+ "unit": 6,
+ "title": "Conservation of Angular Momentum",
+ "objectives": [
+  {
+   "code": "6.4.A",
+   "statement": "Why does the spin rate increase?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "Our rotor is coasting. A student holding two weights draws them inward, and the platform speeds up. Which quantity stayed fixed? Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Why does the spin rate increase?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Pulling masses inward",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 27,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 29,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/hook.mp3",
+    "durationMs": 11028,
+    "wordStartsMs": [
+     60,
+     289,
+     613,
+     795,
+     1521,
+     1655,
+     2074,
+     2493,
+     2722,
+     3141,
+     3465,
+     3742,
+     4252,
+     4481,
+     4710,
+     5177,
+     5548,
+     5989,
+     6313,
+     6780,
+     7151,
+     7735,
+     7964,
+     8098,
+     8660,
+     9031,
+     9213,
+     9442,
+     9861,
+     10043,
+     10272
+    ],
+    "textHash": "16b595214c1a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Pulling masses inward",
+   "kind": "teach",
+   "say": "Draw a boundary around the rider, weights and rotating platform. The bearing has negligible friction. The pink weights begin far from the vertical rotation axis. Bring them in toward the blue positions. Their contribution to rotational inertia falls sharply. External angular impulse about the shaft is negligible. The system keeps the same angular momentum. A smaller rotational inertia requires a larger angular velocity to keep the product constant. Why does the spin rate increase? Choose the whole rotating system before applying conservation.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M239 205 Q300 170 361 205 L335 336 H265 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 3,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M262 143 C262 92.46 338 92.46 338 143 C338 193.54000000000002 262 193.54000000000002 262 143Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 6,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M133 382 C133 343.43 467 343.43 467 382 C467 420.57 133 420.57 133 382Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 9,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M285 337 L259 376 M315 337 L341 376",
+      "color": "ink",
+      "width": 10
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M240 209 H116 M360 209 H484",
+      "color": "ink",
+      "width": 8
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M94 209 C94 179.74 138 179.74 138 209 C138 238.26 94 238.26 94 209Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 20,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M462 209 C462 179.74 506 179.74 506 209 C506 238.26 462 238.26 462 209Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 25,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M116 155 L215 155 M199 145 L215 155 L199 165",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M484 155 L385 155 M401 145 L385 155 L401 165",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M224 209 C224 179.74 268 179.74 268 209 C268 238.26 224 238.26 224 209Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M332 209 C332 179.74 376 179.74 376 209 C376 238.26 332 238.26 332 209Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 39,
+     "untilWord": 49,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "Smaller inertia",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 48,
+     "untilWord": 58,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Faster rotation",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 57,
+     "untilWord": 67,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 68,
+     "untilWord": 74,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "Pulling masses inward",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 74,
+     "untilWord": 82,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 80,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/apparatus.mp3",
+    "durationMs": 33089,
+    "wordStartsMs": [
+     0,
+     253,
+     376,
+     803,
+     1143,
+     1352,
+     1775,
+     2159,
+     2369,
+     2796,
+     3920,
+     4098,
+     4423,
+     4601,
+     5037,
+     6170,
+     6356,
+     6580,
+     6920,
+     7183,
+     7368,
+     7593,
+     7779,
+     8157,
+     8535,
+     9610,
+     9836,
+     10030,
+     10157,
+     10416,
+     10576,
+     10770,
+     11950,
+     12237,
+     12820,
+     12981,
+     13479,
+     13851,
+     14138,
+     15460,
+     15886,
+     16269,
+     16652,
+     16949,
+     17158,
+     17454,
+     17620,
+     19050,
+     19263,
+     19610,
+     19912,
+     20125,
+     20383,
+     20773,
+     22100,
+     22233,
+     22648,
+     23205,
+     23621,
+     24084,
+     24217,
+     24585,
+     25001,
+     25463,
+     25643,
+     25918,
+     26145,
+     26560,
+     27920,
+     28133,
+     28391,
+     28604,
+     28861,
+     29119,
+     29795,
+     30141,
+     30354,
+     30656,
+     31090,
+     31436,
+     31783,
+     32217
+    ],
+    "textHash": "b0833052788b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "External angular impulse about the shaft is negligible. The system keeps the same angular momentum. A smaller rotational inertia requires a larger angular velocity to keep the product constant. Double the final inertia while keeping angular momentum fixed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 29,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I_i\\omega_i=I_f\\omega_f",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 29,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Smaller inertia   •   Faster rotation",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/rule.mp3",
+    "durationMs": 15162,
+    "wordStartsMs": [
+     30,
+     436,
+     800,
+     1165,
+     1447,
+     1646,
+     1928,
+     2086,
+     3440,
+     3645,
+     3979,
+     4269,
+     4475,
+     4723,
+     5099,
+     6390,
+     6521,
+     6929,
+     7476,
+     7885,
+     8339,
+     8470,
+     8832,
+     9240,
+     9695,
+     9872,
+     10141,
+     10364,
+     10773,
+     12120,
+     12427,
+     12617,
+     12884,
+     13231,
+     13499,
+     13845,
+     14192,
+     14578
+    ],
+    "textHash": "8ec27ae7b0a1",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "Suppose the initial inertia is four kilogram meters squared and angular speed is two radians per second. The final inertia is two. Multiply four by two to get eight units of angular momentum. Divide by the new inertia. Halving the inertia doubled the speed. Energy can rise because muscles do work while pulling the weights inward.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "2 kg·m²   •   Final inertia",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 22,
+     "untilWord": 38,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\omega_f=\\frac{4(2)}{2}=4\\,\\mathrm{rad/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 38,
+     "untilWord": 52,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Final angular speed   •   4 rad/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 52,
+     "untilWord": 56,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 54,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/baseline.mp3",
+    "durationMs": 21006,
+    "wordStartsMs": [
+     50,
+     506,
+     755,
+     1211,
+     1667,
+     1865,
+     2166,
+     2673,
+     3078,
+     3534,
+     3783,
+     4239,
+     4592,
+     4789,
+     5038,
+     5494,
+     5744,
+     7060,
+     7248,
+     7515,
+     7860,
+     8009,
+     8410,
+     8794,
+     9022,
+     9171,
+     9359,
+     9508,
+     9697,
+     9963,
+     10230,
+     10379,
+     10724,
+     11321,
+     11626,
+     11775,
+     11964,
+     12152,
+     13360,
+     13850,
+     14117,
+     14607,
+     15097,
+     15365,
+     16047,
+     16481,
+     16748,
+     17072,
+     17562,
+     18051,
+     18263,
+     18587,
+     18965,
+     19455,
+     19723,
+     20213
+    ],
+    "textHash": "5ab5ddaaba4e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "The product stays constant as inertia falls"
+     },
+     {
+      "text": "Angular momentum is created",
+      "misconception": "There is negligible external torque about this axis.",
+      "audio": {
+       "url": "audio/6-4-conservation-of-angular-momentum/concept-hint-1.mp3",
+       "durationMs": 5487,
+       "wordStartsMs": [
+        30,
+        384,
+        582,
+        1195,
+        1704,
+        2110,
+        2463,
+        2765,
+        4270,
+        4487,
+        4883
+       ],
+       "textHash": "2c0057316564",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Kinetic energy must be constant",
+      "misconception": "The student can transfer internal energy into motion.",
+      "audio": {
+       "url": "audio/6-4-conservation-of-angular-momentum/concept-hint-2.mp3",
+       "durationMs": 6210,
+       "wordStartsMs": [
+        30,
+        313,
+        831,
+        1115,
+        1692,
+        2269,
+        2728,
+        3070,
+        4780,
+        5034,
+        5500
+       ],
+       "textHash": "c72457ec3a45",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The weights lose mass",
+      "misconception": "Moving them changes their distance from the axis.",
+      "audio": {
+       "url": "audio/6-4-conservation-of-angular-momentum/concept-hint-3.mp3",
+       "durationMs": 5045,
+       "wordStartsMs": [
+        0,
+        359,
+        626,
+        1031,
+        1344,
+        1794,
+        2061,
+        2283,
+        3520,
+        3792,
+        4290
+       ],
+       "textHash": "75b977484ee2",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Why does the spin rate increase?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Why does the spin rate increase?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 4,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/concept.mp3",
+    "durationMs": 3220,
+    "wordStartsMs": [
+     30,
+     388,
+     821,
+     1179,
+     1612,
+     2044
+    ],
+    "textHash": "9f4f9c7fd7d2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "External angular impulse about the shaft is negligible. The system keeps the same angular momentum. A smaller rotational inertia requires a larger angular velocity to keep the product constant.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "The product stays constant as inertia falls",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/6-4-conservation-of-angular-momentum/concept-reveal.mp3",
+     "durationMs": 12184,
+     "wordStartsMs": [
+      20,
+      490,
+      913,
+      1335,
+      1662,
+      1893,
+      2220,
+      2402,
+      3880,
+      4106,
+      4472,
+      4792,
+      5018,
+      5291,
+      5704,
+      7050,
+      7182,
+      7593,
+      8145,
+      8556,
+      9015,
+      9146,
+      9511,
+      9923,
+      10381,
+      10559,
+      10831,
+      11056,
+      11467
+     ],
+     "textHash": "7b7ab6af5358",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. Angular momentum is created. Can you spot the missing detail? There is negligible external torque about this axis. Choose the whole rotating system before applying conservation.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Angular momentum is created",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "The product stays constant as inertia falls",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/trap.mp3",
+    "durationMs": 13767,
+    "wordStartsMs": [
+     0,
+     394,
+     519,
+     734,
+     1128,
+     1477,
+     1737,
+     2880,
+     3267,
+     3697,
+     3864,
+     5120,
+     5293,
+     5466,
+     5675,
+     5847,
+     6164,
+     7420,
+     7704,
+     7864,
+     8357,
+     8766,
+     9093,
+     9377,
+     9620,
+     10730,
+     11050,
+     11247,
+     11527,
+     11929,
+     12249,
+     12569,
+     12971
+    ],
+    "textHash": "5647e31279a3",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double the final inertia while keeping angular momentum fixed. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the inverse relationship in our equation. The new output is one half. Follow the second point back to the scale. Double the final inertia while keeping angular momentum fixed. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Final angular speed (rad/s)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "Final inertia (kg·m²)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "2 kg·m²   →   4 rad/s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 747.5,
+      "y": 381,
+      "text": "2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 182.2,
+      "text": "4",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M690 192.2 H747.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M740.5 192.2 C740.5 182.89 754.5 182.89 754.5 192.2 C754.5 201.51 740.5 201.51 740.5 192.2Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 21,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M690 148 L698.625 155.988 L707.25 163.419 L715.875 170.348 L724.5 176.826 L733.125 182.895 L741.75 188.592 L750.375 193.95 L759 199 L767.625 203.766 L776.25 208.273 L784.875 212.54 L793.5 216.586 L802.125 220.429 L810.75 224.082 L819.375 227.56 L828 230.875 L836.625 234.038 L845.25 237.06 L853.875 239.949 L862.5 242.714 L871.125 245.364 L879.75 247.904 L888.375 250.342 L897 252.684 L905.625 254.935 L914.25 257.101 L922.875 259.186 L931.5 261.195 L940.125 263.132 L948.75 265 L957.375 266.803 L966 268.545 L974.625 270.229 L983.25 271.857 L991.875 273.432 L1000.5 274.957 L1009.125 276.435 L1017.75 277.866 L1026.375 279.254 L1035 280.6",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 28,
+     "untilWord": 37,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 38,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "4",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 40,
+     "untilWord": 43,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 270.6,
+      "text": "2",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 42,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M690 280.6 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 44,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M1028 280.6 C1028 271.29 1042 271.29 1042 280.6 C1042 289.91 1028 289.91 1028 280.6Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 46,
+     "untilWord": 49,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "4 kg·m²   →   2 rad/s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 48,
+     "untilWord": 51,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 270.6,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 52,
+     "untilWord": 61,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "Final inertia doubles   •   Final angular speed × 0.5",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 61,
+     "untilWord": 68,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 66,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/graph.mp3",
+    "durationMs": 26583,
+    "wordStartsMs": [
+     30,
+     380,
+     596,
+     901,
+     1296,
+     1601,
+     1996,
+     2391,
+     2830,
+     4000,
+     4198,
+     4328,
+     4492,
+     4826,
+     5830,
+     6150,
+     6348,
+     6627,
+     7153,
+     7309,
+     7507,
+     8650,
+     8802,
+     9050,
+     9202,
+     10230,
+     10389,
+     10547,
+     10804,
+     10930,
+     11122,
+     12470,
+     12646,
+     12822,
+     13143,
+     13648,
+     13787,
+     13963,
+     15160,
+     15341,
+     15521,
+     15814,
+     15957,
+     16138,
+     17310,
+     17578,
+     17743,
+     18011,
+     18244,
+     18444,
+     18574,
+     18740,
+     19800,
+     20116,
+     20310,
+     20585,
+     20941,
+     21216,
+     21572,
+     21928,
+     22325,
+     23460,
+     23684,
+     24084,
+     24367,
+     24943,
+     25225,
+     25567
+    ],
+    "textHash": "690cac40d38c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "2 rad/s"
+     },
+     {
+      "text": "4 rad/s",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/6-4-conservation-of-angular-momentum/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "8 rad/s",
+      "misconception": "That overshoots the prediction. Apply the inverse relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/6-4-conservation-of-angular-momentum/compare-hint-2.mp3",
+       "durationMs": 6770,
+       "wordStartsMs": [
+        50,
+        318,
+        863,
+        1086,
+        1882,
+        2197,
+        2419,
+        2826,
+        3463,
+        3731,
+        3907,
+        4130,
+        4444,
+        5760,
+        5941,
+        6272
+       ],
+       "textHash": "f27c3a5d7397",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "16 rad/s",
+      "misconception": "That overshoots the prediction. Apply the inverse relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/6-4-conservation-of-angular-momentum/compare-hint-3.mp3",
+       "durationMs": 6770,
+       "wordStartsMs": [
+        50,
+        318,
+        863,
+        1086,
+        1882,
+        2197,
+        2419,
+        2826,
+        3463,
+        3731,
+        3907,
+        4130,
+        4444,
+        5760,
+        5941,
+        6272
+       ],
+       "textHash": "f27c3a5d7397",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Let’s check that prediction without the graph. Double the final inertia while keeping angular momentum fixed. We started at 4 radians per second. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Final inertia   •   2 to 4 kg·m²",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 13,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Final angular speed starts at 4 rad/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/compare.mp3",
+    "durationMs": 10832,
+    "wordStartsMs": [
+     30,
+     250,
+     507,
+     726,
+     1172,
+     1505,
+     1687,
+     2800,
+     3157,
+     3378,
+     3689,
+     4092,
+     4404,
+     4807,
+     5210,
+     5659,
+     6860,
+     7048,
+     7483,
+     7671,
+     7810,
+     8245,
+     8482,
+     9136,
+     9423,
+     9611,
+     9849,
+     10086
+    ],
+    "textHash": "2f1e7b63fce9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 0.5 to get 2 radians per second.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 16,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "4 × 0.5 = 2 rad/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/6-4-conservation-of-angular-momentum/compare-reveal.mp3",
+     "durationMs": 7914,
+     "wordStartsMs": [
+      0,
+      434,
+      705,
+      1088,
+      2530,
+      3187,
+      3510,
+      4167,
+      4691,
+      4946,
+      5202,
+      5457,
+      5780,
+      5969,
+      6559,
+      6881
+     ],
+     "textHash": "2471aec2e0f5",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. Choose the whole rotating system before applying conservation.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I_i\\omega_i=I_f\\omega_f",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Faster rotation",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/exam.mp3",
+    "durationMs": 14694,
+    "wordStartsMs": [
+     30,
+     379,
+     625,
+     1331,
+     1731,
+     2284,
+     2530,
+     3840,
+     4088,
+     4335,
+     4625,
+     4915,
+     5078,
+     5453,
+     5701,
+     5906,
+     6238,
+     6486,
+     7221,
+     7383,
+     7631,
+     8134,
+     8594,
+     8841,
+     9046,
+     9460,
+     9623,
+     9870,
+     10033,
+     10280,
+     11400,
+     11744,
+     11957,
+     12257,
+     12690,
+     13034,
+     13378,
+     13811
+    ],
+    "textHash": "db214f3116e1",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "With negligible external torque the angular momentum remains constant.",
+     "The new angular speed is 2 rad/s.",
+     "Tripling inertia reduces angular speed by a factor of three."
+    ],
+    "expected": "With negligible external torque the angular momentum remains constant. The new angular speed is 2 rad/s. Tripling inertia reduces angular speed by a factor of three."
+   },
+   "say": "A skater triples inertia from a spin of 6 rad/s. Predict the new speed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A skater triples inertia from a spin of 6 rad/s. Predict the new speed.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/transfer.mp3",
+    "durationMs": 5802,
+    "wordStartsMs": [
+     40,
+     217,
+     709,
+     1264,
+     1819,
+     2186,
+     2363,
+     2729,
+     2969,
+     3147,
+     3856,
+     4411,
+     4714,
+     5018
+    ],
+    "textHash": "0832ec6a7644",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "With negligible external torque the angular momentum remains constant. The new angular speed is 2 rad/s. Tripling inertia reduces angular speed by a factor of three.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 26,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "The new angular speed is 2 rad/s.",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/6-4-conservation-of-angular-momentum/transfer-reveal.mp3",
+     "durationMs": 12417,
+     "wordStartsMs": [
+      20,
+      323,
+      940,
+      1452,
+      1860,
+      2111,
+      2571,
+      3083,
+      3543,
+      4980,
+      5284,
+      5587,
+      6143,
+      6572,
+      6813,
+      6990,
+      7701,
+      8319,
+      8875,
+      9430,
+      9986,
+      10416,
+      10656,
+      10834,
+      11326,
+      11567
+     ],
+     "textHash": "64343a207016",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "Choose the whole rotating system before applying conservation. Halving the inertia doubled the speed. Energy can rise because muscles do work while pulling the weights inward. Next, let our rotor leave its stand and roll. The center can move too.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Pulling masses inward",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 26,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Faster rotation",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 38,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/6-4-conservation-of-angular-momentum/recap.mp3",
+    "durationMs": 13781,
+    "wordStartsMs": [
+     0,
+     297,
+     480,
+     739,
+     1112,
+     1408,
+     1705,
+     2078,
+     3340,
+     3639,
+     3802,
+     4101,
+     4400,
+     4564,
+     5620,
+     5919,
+     6104,
+     6327,
+     6664,
+     7002,
+     7148,
+     7371,
+     7632,
+     7970,
+     8154,
+     8492,
+     9630,
+     10000,
+     10204,
+     10408,
+     10697,
+     10985,
+     11190,
+     11478,
+     11682,
+     12760,
+     12905,
+     13140,
+     13286,
+     13461
+    ],
+    "textHash": "07a1b4055aed",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

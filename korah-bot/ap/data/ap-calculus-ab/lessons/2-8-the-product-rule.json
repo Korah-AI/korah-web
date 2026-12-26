@@ -1,0 +1,1518 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "2-8-the-product-rule",
+ "title": "The product rule",
+ "topic": "2.8",
+ "unit": 2,
+ "objectives": [
+  {
+   "code": "2.8",
+   "statement": "Find the derivative of x sine x at pi and explain both terms."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "The product rule",
+   "say": "If both sides of a rectangle grow, why are there two contributions to its area change? Give a rectangle side lengths x and x plus two. Its area is their product. Increase the common input a little.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "If both sides of a rectangle grow, why are there two contributions to its area change?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 16,
+     "untilWord": 37,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "A(x)=x(x+2)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/opening.mp3",
+    "durationMs": 12889,
+    "wordStartsMs": [
+     100,
+     280,
+     554,
+     874,
+     1054,
+     1187,
+     1696,
+     2107,
+     2333,
+     2560,
+     2881,
+     3108,
+     3805,
+     3985,
+     4212,
+     4485,
+     5890,
+     6176,
+     6315,
+     6847,
+     7133,
+     7566,
+     7705,
+     7942,
+     8080,
+     8366,
+     8872,
+     9108,
+     9395,
+     9582,
+     9918,
+     10619,
+     11102,
+     11339,
+     11724,
+     12059,
+     12197
+    ],
+    "textHash": "8b4e8b8c3758",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Start with a rectangle. Stretch one side and then the other. The two strips matter to first order. The tiny corner multiplies two small changes together.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M330 130 L780 130 L780 400 L330 400Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 550,
+      "y": 415,
+      "text": "width",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 254,
+      "y": 240,
+      "text": "height",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M780 130 L853 130 L853 400 L780 400Z",
+      "color": "green",
+      "width": 3,
+      "fill": "green",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M330 64 L780 64 L780 130 L330 130Z",
+      "color": "amber",
+      "width": 3,
+      "fill": "amber",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M780 64 L853 64 L853 130 L780 130Z",
+      "color": "red",
+      "width": 3,
+      "fill": "red",
+      "paint": "coral"
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "arrow",
+      "x1": 951,
+      "y1": 116,
+      "x2": 868,
+      "y2": 93,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Two edge strips and a small corner",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "(uv)'=u'v+uv'",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 24,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M375.6 556 Q600 550 824.4 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "layer-2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/visual.mp3",
+    "durationMs": 9997,
+    "wordStartsMs": [
+     30,
+     262,
+     460,
+     556,
+     1750,
+     2047,
+     2210,
+     2406,
+     2568,
+     2764,
+     2926,
+     3980,
+     4226,
+     4472,
+     4871,
+     5270,
+     5465,
+     5813,
+     7020,
+     7230,
+     7484,
+     7825,
+     8341,
+     8551,
+     8849,
+     9234
+    ],
+    "textHash": "7fe143d8a00e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Let one factor change while the other keeps its current value. Add the two resulting rates. The tiny corner contributes no first-order term.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Let one factor change while the other keeps its current value.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 11,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "(uv)'=u'v+uv'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/principle.mp3",
+    "durationMs": 8505,
+    "wordStartsMs": [
+     60,
+     247,
+     433,
+     736,
+     1038,
+     1302,
+     1489,
+     1753,
+     2017,
+     2203,
+     2545,
+     3460,
+     3687,
+     3914,
+     4141,
+     4651,
+     5870,
+     6082,
+     6338,
+     6682,
+     7246,
+     7414,
+     7934
+    ],
+    "textHash": "1bb227c4f1f7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The two edge strips come from the changing width and height. Adding them agrees with differentiating the expanded polynomial.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "A(x)=x(x+2)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 6,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "1(x+2)+x(1)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 12,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "2x+2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/worked.mp3",
+    "durationMs": 7607,
+    "wordStartsMs": [
+     20,
+     254,
+     489,
+     771,
+     1152,
+     1434,
+     1717,
+     1952,
+     2429,
+     2760,
+     2995,
+     4290,
+     4626,
+     4877,
+     5213,
+     5463,
+     6187,
+     6394,
+     6817
+    ],
+    "textHash": "e8948798f897",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "It always gives zero",
+      "misconception": "For x times x, multiplying the two slopes gives one everywhere.",
+      "audio": {
+       "url": "audio/2-8-the-product-rule/concept-hint-0.mp3",
+       "durationMs": 6361,
+       "wordStartsMs": [
+        70,
+        332,
+        485,
+        855,
+        1166,
+        1862,
+        2124,
+        2385,
+        2810,
+        3180,
+        3442,
+        5230,
+        5427,
+        5787
+       ],
+       "textHash": "5501e2ba213d",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Products are never differentiable",
+      "misconception": "The tiny corner contributes no first-order term.",
+      "audio": {
+       "url": "audio/2-8-the-product-rule/concept-hint-1.mp3",
+       "durationMs": 5354,
+       "wordStartsMs": [
+        30,
+        305,
+        637,
+        1083,
+        1815,
+        2032,
+        2707,
+        3990,
+        4234,
+        4679
+       ],
+       "textHash": "2ae434c01a47",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "It misses the original factor values"
+     },
+     {
+      "text": "It uses the wrong order of factors",
+      "misconception": "Multiplication works in either order. The problem is that the original factor values are left out.",
+      "audio": {
+       "url": "audio/2-8-the-product-rule/concept-hint-3.mp3",
+       "durationMs": 8242,
+       "wordStartsMs": [
+        10,
+        822,
+        1172,
+        1368,
+        1770,
+        2960,
+        3155,
+        3513,
+        3668,
+        3904,
+        4099,
+        4498,
+        4815,
+        5132,
+        5327,
+        5563,
+        6890,
+        7132,
+        7574
+       ],
+       "textHash": "2f3443456b31",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Why is multiplying the derivatives insufficient?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Why is multiplying the derivatives insufficient?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/concept.mp3",
+    "durationMs": 4216,
+    "wordStartsMs": [
+     30,
+     375,
+     649,
+     1567,
+     1912,
+     2830
+    ],
+    "textHash": "e173b6f541a0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "It misses the original factor values. Let one factor change while the other keeps its current value.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "It misses the original factor values",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/2-8-the-product-rule/concept-reveal.mp3",
+     "durationMs": 6913,
+     "wordStartsMs": [
+      30,
+      198,
+      543,
+      756,
+      1189,
+      1534,
+      2700,
+      2965,
+      3231,
+      3661,
+      4092,
+      4467,
+      4732,
+      5108,
+      5483,
+      5749,
+      6234
+     ],
+     "textHash": "a638106a0b4e",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "For x times x, multiplying the two slopes gives one everywhere. The square actually has changing slope. If that felt close, look back at the marked step.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "For x times x, multiplying the two slopes gives one everywhere. The square actually has changing slope.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/pitfall.mp3",
+    "durationMs": 9402,
+    "wordStartsMs": [
+     30,
+     252,
+     382,
+     697,
+     961,
+     1552,
+     1774,
+     1996,
+     2357,
+     2671,
+     2893,
+     4370,
+     4563,
+     4877,
+     5271,
+     5464,
+     5858,
+     7150,
+     7282,
+     7483,
+     7684,
+     8020,
+     8221,
+     8422,
+     8554,
+     8720,
+     8991
+    ],
+    "textHash": "549f31101cd8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(2xe^x\\)",
+      "misconception": "That accounts for the changing square only. The exponential changes too.",
+      "audio": {
+       "url": "audio/2-8-the-product-rule/practice-hint-0.mp3",
+       "durationMs": 7143,
+       "wordStartsMs": [
+        50,
+        344,
+        841,
+        1084,
+        1328,
+        1825,
+        2220,
+        3440,
+        3698,
+        4386,
+        4859,
+        6030,
+        6229,
+        6593
+       ],
+       "textHash": "80db192527e8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(x^2e^x\\)",
+      "misconception": "That accounts for the changing exponential only. Differentiate the square as well.",
+      "audio": {
+       "url": "audio/2-8-the-product-rule/practice-hint-1.mp3",
+       "durationMs": 7457,
+       "wordStartsMs": [
+        50,
+        293,
+        703,
+        904,
+        1105,
+        1515,
+        2050,
+        3160,
+        3909,
+        4152,
+        4547,
+        4740,
+        6240,
+        6455,
+        6848
+       ],
+       "textHash": "ce8c56140f56",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(e^x(2x-x^2)\\)",
+      "misconception": "The product rule adds its two terms. Check the sign between them.",
+      "audio": {
+       "url": "audio/2-8-the-product-rule/practice-hint-2.mp3",
+       "durationMs": 6348,
+       "wordStartsMs": [
+        30,
+        294,
+        779,
+        1098,
+        1417,
+        1682,
+        1946,
+        3260,
+        3494,
+        3660,
+        3860,
+        4163,
+        5180,
+        5388,
+        5768
+       ],
+       "textHash": "bed39adc516e",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(e^x(2x+x^2)\\)"
+     }
+    ],
+    "answerIndex": 3
+   },
+   "say": "Which expression differentiates this product completely?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "f(x)=x^2e^x",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Which expression differentiates this product completely?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/practice.mp3",
+    "durationMs": 4853,
+    "wordStartsMs": [
+     20,
+     512,
+     1365,
+     2507,
+     2927,
+     3563
+    ],
+    "textHash": "f8229572e78c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Differentiate the square in the first term. Differentiate the exponential in the second, then factor out the shared exponential.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "f(x)=x^2e^x",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "2xe^x+x^2e^x",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 19,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "e^x(2x+x^2)",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 16,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "url": "audio/2-8-the-product-rule/practice-reveal.mp3",
+     "durationMs": 8747,
+     "wordStartsMs": [
+      40,
+      781,
+      1022,
+      1413,
+      1604,
+      1845,
+      2186,
+      3440,
+      4216,
+      4469,
+      5140,
+      5340,
+      5592,
+      6154,
+      6459,
+      6869,
+      7121,
+      7373,
+      7783
+     ],
+     "textHash": "eab94f6df51d",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "At one the exponential term contributes to both pieces of the derivative. Check that the total tangent slope is three times the value of e.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M594 90 L606 90 M597 117.5 L603 117.5 M594 145 L606 145 M597 172.5 L603 172.5 M594 200 L606 200 M597 227.5 L603 227.5 M594 255 L606 255 M597 282.5 L603 282.5 M594 310 L606 310 M597 337.5 L603 337.5 M594 365 L606 365 M597 392.5 L603 392.5 M594 420 L606 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "2",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "16",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "32",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 414.42 L294.31 414.42 L298.61 414.42 L302.92 414.43 L307.22 414.44 L311.53 414.45 L315.83 414.46 L320.14 414.47 L324.44 414.49 L328.75 414.51 L333.06 414.53 L337.36 414.56 L341.67 414.59 L345.97 414.62 L350.28 414.66 L354.58 414.69 L358.89 414.73 L363.19 414.78 L367.5 414.82 L371.81 414.87 L376.11 414.92 L380.42 414.98 L384.72 415.04 L389.03 415.1 L393.33 415.17 L397.64 415.24 L401.94 415.31 L406.25 415.38 L410.56 415.46 L414.86 415.54 L419.17 415.63 L423.47 415.72 L427.78 415.81 L432.08 415.9 L436.39 416 L440.69 416.1 L445 416.21 L449.31 416.31 L453.61 416.42 L457.92 416.54 L462.22 416.65 L466.53 416.77 L470.83 416.89 L475.14 417.01 L479.44 417.13 L483.75 417.26 L488.06 417.39 L492.36 417.52 L496.67 417.65 L500.97 417.78 L505.28 417.91 L509.58 418.04 L513.89 418.17 L518.19 418.31 L522.5 418.44 L526.81 418.57 L531.11 418.69 L535.42 418.82 L539.72 418.94 L544.03 419.06 L548.33 419.18 L552.64 419.29 L556.94 419.4 L561.25 419.5 L565.56 419.59 L569.86 419.68 L574.17 419.76 L578.47 419.83 L582.78 419.89 L587.08 419.93 L591.39 419.97 L595.69 419.99 L600 420 L604.31 419.99 L608.61 419.97 L612.92 419.92 L617.22 419.86 L621.53 419.77 L625.83 419.66 L630.14 419.53 L634.44 419.36 L638.75 419.17 L643.06 418.95 L647.36 418.69 L651.67 418.4 L655.97 418.07 L660.28 417.7 L664.58 417.28 L668.89 416.82 L673.19 416.31 L677.5 415.75 L681.81 415.13 L686.11 414.45 L690.42 413.71 L694.72 412.9 L699.03 412.03 L703.33 411.07 L707.64 410.04 L711.94 408.92 L716.25 407.72 L720.56 406.42 L724.86 405.02 L729.17 403.52 L733.47 401.91 L737.78 400.18 L742.08 398.33 L746.39 396.35 L750.69 394.23 L755 391.97 L759.31 389.55 L763.61 386.98 L767.92 384.24 L772.22 381.33 L776.53 378.22 L780.83 374.93 L785.14 371.42 L789.44 367.7 L793.75 363.76 L798.06 359.58 L802.36 355.14 L806.67 350.45 L810.97 345.48 L815.28 340.22 L819.58 334.66 L823.89 328.78 L828.19 322.57 L832.5 316.01 L836.81 309.09 L841.11 301.78 L845.42 294.07 L849.72 285.94 L854.03 277.37 L858.33 268.33 L862.64 258.82 L866.94 248.8 L871.25 238.26 L875.56 227.16 L879.86 215.48 L884.17 203.2 L888.47 190.29 L892.78 176.72 L897.08 162.45 L901.39 147.47 L905.69 131.73 L910 115.2",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M755 420 L755 418.92 M755 417.84 L755 416.77 M755 415.69 L755 414.61 M755 413.53 L755 412.45 M755 411.37 L755 410.3 M755 409.22 L755 408.14 M755 407.06 L755 405.98 M755 404.91 L755 403.83 M755 402.75 L755 401.67 M755 400.59 L755 399.51 M755 398.44 L755 397.36 M755 396.28 L755 395.2 M755 394.12 L755 393.05",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M290 391.97 L307.88 391.97 M325.77 391.97 L343.65 391.97 M361.54 391.97 L379.42 391.97 M397.31 391.97 L415.19 391.97 M433.08 391.97 L450.96 391.97 M468.85 391.97 L486.73 391.97 M504.62 391.97 L522.5 391.97 M540.38 391.97 L558.27 391.97 M576.15 391.97 L594.04 391.97 M611.92 391.97 L629.81 391.97 M647.69 391.97 L665.58 391.97 M683.46 391.97 L701.35 391.97 M719.23 391.97 L737.12 391.97",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L707.64 417.66 L711.94 415.33 L716.25 412.99 L720.56 410.66 L724.86 408.32 L729.17 405.98 L733.47 403.65 L737.78 401.31 L742.08 398.98 L746.39 396.64 L750.69 394.3 L755 391.97 L759.31 389.63 L763.61 387.3 L767.92 384.96 L772.22 382.62 L776.53 380.29 L780.83 377.95 L785.14 375.62 L789.44 373.28 L793.75 370.94 L798.06 368.61 L802.36 366.27 L806.67 363.94 L810.97 361.6 L815.28 359.26 L819.58 356.93 L823.89 354.59 L828.19 352.26 L832.5 349.92 L836.81 347.58 L841.11 345.25 L845.42 342.91 L849.72 340.58 L854.03 338.24 L858.33 335.9 L862.64 333.57 L866.94 331.23 L871.25 328.9 L875.56 326.56 L879.86 324.22 L884.17 321.89 L888.47 319.55 L892.78 317.21 L897.08 314.88 L901.39 312.54 L905.69 310.21 L910 307.87",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "dot",
+      "x": 755,
+      "y": 391.97,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Two terms contribute to the slope",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "(uv)'=u'v+uv'",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M382.20000000000005 556 Q600 550 817.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/second.mp3",
+    "durationMs": 9078,
+    "wordStartsMs": [
+     20,
+     218,
+     467,
+     717,
+     1380,
+     1681,
+     2345,
+     2543,
+     2844,
+     3249,
+     3446,
+     3696,
+     5270,
+     5590,
+     5862,
+     6088,
+     6407,
+     6821,
+     7140,
+     7319,
+     7639,
+     7958,
+     8184,
+     8503,
+     8682
+    ],
+    "textHash": "051257d9d45b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Write two terms. Check that each term differentiates exactly one factor while retaining the other factor.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Write two terms.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 3,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "(uv)'=u'v+uv'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/exam.mp3",
+    "durationMs": 7184,
+    "wordStartsMs": [
+     40,
+     414,
+     679,
+     1353,
+     1728,
+     2047,
+     2367,
+     2686,
+     3555,
+     4039,
+     4304,
+     4733,
+     5108,
+     5702,
+     5967,
+     6341
+    ],
+    "textHash": "354abe814440",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The derivative at pi is negative pi. Sine pi contributes zero and pi times cosine pi contributes negative pi.",
+    "criteria": [
+     "The derivative at pi is negative pi.",
+     "Sine pi contributes zero and pi times cosine pi contributes negative pi."
+    ]
+   },
+   "say": "Find the derivative of x sine x at pi and explain both terms. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Find the derivative of x sine x at pi and explain both terms. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/transfer.mp3",
+    "durationMs": 6245,
+    "wordStartsMs": [
+     140,
+     477,
+     756,
+     1440,
+     1661,
+     1825,
+     2161,
+     2325,
+     2546,
+     2767,
+     3046,
+     3556,
+     3893,
+     4604,
+     4941,
+     5278
+    ],
+    "textHash": "13ba3480a58d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The derivative at pi is negative pi. Sine pi contributes zero and pi times cosine pi contributes negative pi.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The derivative at pi is negative pi.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 7,
+      "untilWord": 19,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Sine pi contributes zero and pi times cosine pi contributes negative pi.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/2-8-the-product-rule/transfer-reveal.mp3",
+     "durationMs": 7703,
+     "wordStartsMs": [
+      30,
+      272,
+      866,
+      1057,
+      1249,
+      1441,
+      1934,
+      3040,
+      3349,
+      3552,
+      4234,
+      4543,
+      4799,
+      5002,
+      5365,
+      5781,
+      5984,
+      6665,
+      7187
+     ],
+     "textHash": "e58d113f6d14",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Let one factor change while the other keeps its current value. Add the two resulting rates. The tiny corner contributes no first-order term. If the same growing quantity appears in a ratio, how does the denominator affect the rate?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "(uv)'=u'v+uv'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 23,
+     "untilWord": 39,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "If the same growing quantity appears in a ratio, how does the denominator affect the rate?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 23,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-8-the-product-rule/recap.mp3",
+    "durationMs": 13491,
+    "wordStartsMs": [
+     40,
+     235,
+     431,
+     748,
+     1065,
+     1341,
+     1537,
+     1813,
+     2089,
+     2285,
+     2642,
+     3780,
+     3958,
+     4137,
+     4315,
+     4716,
+     5800,
+     6021,
+     6288,
+     6647,
+     7235,
+     7410,
+     7953,
+     9140,
+     9289,
+     9476,
+     9703,
+     10046,
+     10428,
+     10772,
+     10920,
+     11030,
+     11409,
+     11596,
+     11823,
+     12010,
+     12509,
+     12814,
+     13001
+    ],
+    "textHash": "e72d36cb347a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

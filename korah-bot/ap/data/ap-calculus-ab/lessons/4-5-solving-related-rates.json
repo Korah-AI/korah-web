@@ -1,0 +1,1844 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "4-5-solving-related-rates",
+ "title": "Solving related rates",
+ "topic": "4.5",
+ "unit": 4,
+ "objectives": [
+  {
+   "code": "4.5",
+   "statement": "In the conical tank from the setup, depth is two meters and inflow is three cubic meters per minute. Find the depth rate."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Solving related rates",
+   "say": "A ladder slides away from a wall. Can its top move faster than its foot? A ten foot ladder has its base six feet out and its top eight feet up. The base moves outward at two feet per second.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "A ladder slides away from a wall. Can its top move faster than its foot?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 15,
+     "untilWord": 40,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "L=10,\\ x=6,\\ y=8,\\ x'=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/opening.mp3",
+    "durationMs": 11344,
+    "wordStartsMs": [
+     40,
+     156,
+     478,
+     800,
+     1040,
+     1280,
+     1396,
+     2450,
+     2616,
+     2781,
+     2947,
+     3147,
+     3416,
+     3616,
+     3782,
+     4950,
+     5055,
+     5235,
+     5451,
+     5743,
+     5922,
+     6102,
+     6319,
+     6498,
+     6715,
+     6895,
+     7074,
+     7254,
+     7433,
+     7688,
+     7904,
+     9340,
+     9503,
+     9700,
+     9931,
+     10229,
+     10358,
+     10521,
+     10718,
+     10881
+    ],
+    "textHash": "e6470f436898",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "The wall and floor form a right angle. Slide the lower end outward. Watch the top descend while the length along each ladder stays fixed.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 368,
+      "y1": 62,
+      "x2": 368,
+      "y2": 421,
+      "color": "ink",
+      "width": 6
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "line",
+      "x1": 368,
+      "y1": 421,
+      "x2": 906,
+      "y2": 421,
+      "color": "ink",
+      "width": 6
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M368 391 L398 391 L398 421",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "line",
+      "x1": 368,
+      "y1": 101,
+      "x2": 608,
+      "y2": 421,
+      "color": "blue",
+      "width": 13
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M388 133 C388 127.68 396 127.68 396 133 C396 138.32 388 138.32 388 133Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-2",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M412 165 C412 159.68 420 159.68 420 165 C420 170.32 412 170.32 412 165Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-3",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M436 197 C436 191.68 444 191.68 444 197 C444 202.32 436 202.32 436 197Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-4",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M460 229 C460 223.68 468 223.68 468 229 C468 234.32 460 234.32 460 229Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-5",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M484 261 C484 255.68 492 255.68 492 261 C492 266.32 484 266.32 484 261Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-6",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M508 293 C508 287.68 516 287.68 516 293 C516 298.32 508 298.32 508 293Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-7",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M532 325 C532 319.68 540 319.68 540 325 C540 330.32 532 330.32 532 325Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-8",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M556 357 C556 351.68 564 351.68 564 357 C564 362.32 556 362.32 556 357Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-9",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M580 389 C580 383.68 588 383.68 588 389 C588 394.32 580 394.32 580 389Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-10",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "dot",
+      "x": 368,
+      "y": 101,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-1-11",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "dot",
+      "x": 608,
+      "y": 421,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-1-12",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "line",
+      "x1": 368,
+      "y1": 181,
+      "x2": 688,
+      "y2": 421,
+      "color": "red",
+      "width": 13
+     }
+    },
+    {
+     "id": "layer-1-13",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M396 205 C396 199.68 404 199.68 404 205 C404 210.32 396 210.32 396 205Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-14",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M428 229 C428 223.68 436 223.68 436 229 C436 234.32 428 234.32 428 229Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-15",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M460 253 C460 247.68 468 247.68 468 253 C468 258.32 460 258.32 460 253Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-16",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M492 277 C492 271.68 500 271.68 500 277 C500 282.32 492 282.32 492 277Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-17",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M524 301 C524 295.68 532 295.68 532 301 C532 306.32 524 306.32 524 301Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-18",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M556 325 C556 319.68 564 319.68 564 325 C564 330.32 556 330.32 556 325Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-19",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M588 349 C588 343.68 596 343.68 596 349 C596 354.32 588 354.32 588 349Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-20",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M620 373 C620 367.68 628 367.68 628 373 C628 378.32 620 378.32 620 373Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-21",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M652 397 C652 391.68 660 391.68 660 397 C660 402.32 652 402.32 652 397Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-1-22",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "dot",
+      "x": 368,
+      "y": 181,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-1-23",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 688,
+      "y": 421,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "arrow",
+      "x1": 319,
+      "y1": 100,
+      "x2": 319,
+      "y2": 178,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "arrow",
+      "x1": 608,
+      "y1": 450,
+      "x2": 690,
+      "y2": 450,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "label",
+      "x": 795,
+      "y": 335,
+      "text": "10 ft",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Six by eight becomes eight by six",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "x^2+y^2=L^2\\Rightarrow xx'+yy'=0",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M382.20000000000005 556 Q600 550 817.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/visual.mp3",
+    "durationMs": 9043,
+    "wordStartsMs": [
+     20,
+     231,
+     486,
+     697,
+     996,
+     1250,
+     1374,
+     1672,
+     2850,
+     3131,
+     3330,
+     3612,
+     3811,
+     5040,
+     5353,
+     5574,
+     5796,
+     6201,
+     6514,
+     6735,
+     7094,
+     7407,
+     7674,
+     8033,
+     8346
+    ],
+    "textHash": "1784c81b3bba",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Connect the two distances with the fixed length. Differentiate before substituting the snapshot, solve for the unknown rate and interpret its sign.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Connect the two distances with the fixed length.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 8,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "x^2+y^2=L^2\\Rightarrow xx'+yy'=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/principle.mp3",
+    "durationMs": 9168,
+    "wordStartsMs": [
+     30,
+     396,
+     596,
+     796,
+     1245,
+     1486,
+     1686,
+     1969,
+     3160,
+     3917,
+     4317,
+     5023,
+     5269,
+     5920,
+     6268,
+     6514,
+     6761,
+     7211,
+     7509,
+     7755,
+     8308,
+     8554
+    ],
+    "textHash": "4149fc2f0322",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The foot moves away at two feet per second. At this instant the height falls by one and a half feet per second.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "L=10,\\ x=6,\\ y=8,\\ x'=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 7,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "y'=-6(2)/8",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 15,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "-1.5",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/worked.mp3",
+    "durationMs": 7659,
+    "wordStartsMs": [
+     30,
+     263,
+     544,
+     874,
+     1156,
+     1340,
+     1573,
+     1855,
+     2088,
+     3370,
+     3563,
+     3858,
+     4305,
+     4549,
+     4945,
+     5290,
+     5483,
+     5728,
+     5972,
+     6114,
+     6409,
+     6704,
+     6948
+    ],
+    "textHash": "0780995a7d93",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Height",
+      "misconception": "A fixed length can connect two changing legs.",
+      "audio": {
+       "url": "audio/4-5-solving-related-rates/concept-hint-0.mp3",
+       "durationMs": 4901,
+       "wordStartsMs": [
+        30,
+        186,
+        563,
+        995,
+        1261,
+        1748,
+        2014,
+        2557,
+        3820,
+        4013,
+        4367
+       ],
+       "textHash": "df10c977b650",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Distance from the wall",
+      "misconception": "Differentiate before substituting the snapshot, solve for the unknown rate and interpret its sign.",
+      "audio": {
+       "url": "audio/4-5-solving-related-rates/concept-hint-1.mp3",
+       "durationMs": 7728,
+       "wordStartsMs": [
+        20,
+        715,
+        1082,
+        1730,
+        1956,
+        2553,
+        2873,
+        3099,
+        3325,
+        3739,
+        4012,
+        4238,
+        4745,
+        4971,
+        6720,
+        6899,
+        7227
+       ],
+       "textHash": "4a546b054b22",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Ladder length"
+     },
+     {
+      "text": "The angle at the floor",
+      "misconception": "The angle changes as the ladder slides. Only the ladder's length stays fixed.",
+      "audio": {
+       "url": "audio/4-5-solving-related-rates/concept-hint-3.mp3",
+       "durationMs": 6477,
+       "wordStartsMs": [
+        0,
+        226,
+        545,
+        958,
+        1137,
+        1362,
+        1728,
+        2980,
+        3258,
+        3488,
+        3909,
+        4282,
+        4607,
+        5193,
+        5423,
+        5844
+       ],
+       "textHash": "3929eb2efb23",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Which quantity has zero derivative?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Which quantity has zero derivative?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/concept.mp3",
+    "durationMs": 3544,
+    "wordStartsMs": [
+     60,
+     585,
+     1341,
+     1712,
+     2160
+    ],
+    "textHash": "30b484ef21f2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Ladder length. Connect the two distances with the fixed length.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 10,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "Ladder length",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-5-solving-related-rates/concept-reveal.mp3",
+     "durationMs": 4163,
+     "wordStartsMs": [
+      10,
+      251,
+      1290,
+      1710,
+      1940,
+      2170,
+      2685,
+      2963,
+      3192,
+      3517
+     ],
+     "textHash": "97791bfbc030",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "A fixed length can connect two changing legs. Differentiate each leg with its own time rate. Take a breath and check that step once more.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A fixed length can connect two changing legs. Differentiate each leg with its own time rate.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/pitfall.mp3",
+    "durationMs": 8851,
+    "wordStartsMs": [
+     30,
+     175,
+     527,
+     930,
+     1179,
+     1634,
+     1882,
+     2389,
+     3610,
+     4205,
+     4439,
+     4633,
+     4866,
+     5060,
+     5253,
+     5487,
+     6580,
+     6804,
+     6913,
+     7214,
+     7400,
+     7663,
+     7887,
+     8111,
+     8336
+    ],
+    "textHash": "cb266ed97394",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(-\\frac83\\)"
+     },
+     {
+      "text": "\\(\\frac83\\)",
+      "misconception": "That is a positive speed. The vertical coordinate decreases as the foot moves outward.",
+      "audio": {
+       "url": "audio/4-5-solving-related-rates/practice-hint-1.mp3",
+       "durationMs": 7544,
+       "wordStartsMs": [
+        50,
+        325,
+        505,
+        638,
+        1101,
+        2320,
+        2527,
+        2949,
+        3457,
+        3922,
+        4086,
+        4293,
+        4543,
+        4837,
+        6220,
+        6456,
+        6889
+       ],
+       "textHash": "0108740324ad",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(-\\frac32\\)",
+      "misconception": "You may have used the old snapshot. The horizontal and vertical distances have exchanged values.",
+      "audio": {
+       "url": "audio/4-5-solving-related-rates/practice-hint-2.mp3",
+       "durationMs": 7725,
+       "wordStartsMs": [
+        30,
+        230,
+        431,
+        673,
+        914,
+        1115,
+        1315,
+        2440,
+        2653,
+        3177,
+        3391,
+        3826,
+        4305,
+        4563,
+        5042,
+        6500,
+        6718,
+        7118
+       ],
+       "textHash": "b39c9f49f003",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(-\\frac43\\)",
+      "misconception": "That leaves out the horizontal rate. Multiply by x prime, which is two.",
+      "audio": {
+       "url": "audio/4-5-solving-related-rates/practice-hint-3.mp3",
+       "durationMs": 6830,
+       "wordStartsMs": [
+        30,
+        238,
+        518,
+        691,
+        863,
+        1286,
+        2320,
+        2917,
+        3149,
+        3321,
+        3912,
+        4327,
+        4559,
+        5184,
+        5477,
+        6013
+       ],
+       "textHash": "16abd8d8840c",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Find the vertical rate in feet per second as the foot moves outward.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "L=10,\\ x=8,\\ y=6,\\ x'=2",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Find the vertical rate in feet per second as the foot moves outward.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/practice.mp3",
+    "durationMs": 4569,
+    "wordStartsMs": [
+     100,
+     408,
+     663,
+     1182,
+     1490,
+     1692,
+     2000,
+     2255,
+     2669,
+     2871,
+     3126,
+     3434,
+     3795
+    ],
+    "textHash": "cdfa466dcc1f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Closer to the ground the same outward speed gives a larger downward speed. The negative sign tracks decreasing height.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "L=10,\\ x=8,\\ y=6,\\ x'=2",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "y'=-8(2)/6",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 19,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "-\\frac83",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 16,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "url": "audio/4-5-solving-related-rates/practice-reveal.mp3",
+     "durationMs": 7131,
+     "wordStartsMs": [
+      30,
+      386,
+      560,
+      779,
+      1135,
+      1354,
+      1619,
+      2020,
+      2330,
+      2641,
+      2769,
+      3125,
+      3571,
+      5020,
+      5211,
+      5599,
+      5829,
+      6138,
+      6605
+     ],
+     "textHash": "5a96892eadca",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "Graph height against foot position. Near the right edge the tangent is steeper. Multiply this geometric slope by the speed of the foot.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "foot",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "top",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "10",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "10",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L294.31 90.01 L298.61 90.03 L302.92 90.07 L307.22 90.13 L311.53 90.2 L315.83 90.29 L320.14 90.39 L324.44 90.51 L328.75 90.65 L333.06 90.8 L337.36 90.96 L341.67 91.15 L345.97 91.35 L350.28 91.56 L354.58 91.8 L358.89 92.04 L363.19 92.31 L367.5 92.59 L371.81 92.89 L376.11 93.2 L380.42 93.53 L384.72 93.87 L389.03 94.24 L393.33 94.62 L397.64 95.01 L401.94 95.42 L406.25 95.85 L410.56 96.3 L414.86 96.76 L419.17 97.24 L423.47 97.74 L427.78 98.25 L432.08 98.78 L436.39 99.33 L440.69 99.9 L445 100.48 L449.31 101.08 L453.61 101.7 L457.92 102.33 L462.22 102.99 L466.53 103.66 L470.83 104.35 L475.14 105.06 L479.44 105.78 L483.75 106.53 L488.06 107.29 L492.36 108.07 L496.67 108.87 L500.97 109.69 L505.28 110.53 L509.58 111.39 L513.89 112.27 L518.19 113.16 L522.5 114.08 L526.81 115.02 L531.11 115.98 L535.42 116.95 L539.72 117.95 L544.03 118.97 L548.33 120.01 L552.64 121.07 L556.94 122.15 L561.25 123.26 L565.56 124.38 L569.86 125.53 L574.17 126.7 L578.47 127.9 L582.78 129.11 L587.08 130.35 L591.39 131.61 L595.69 132.9 L600 134.21 L604.31 135.55 L608.61 136.91 L612.92 138.29 L617.22 139.7 L621.53 141.14 L625.83 142.6 L630.14 144.09 L634.44 145.61 L638.75 147.16 L643.06 148.73 L647.36 150.33 L651.67 151.96 L655.97 153.62 L660.28 155.31 L664.58 157.04 L668.89 158.79 L673.19 160.58 L677.5 162.39 L681.81 164.25 L686.11 166.13 L690.42 168.05 L694.72 170.01 L699.03 172 L703.33 174.03 L707.64 176.1 L711.94 178.21 L716.25 180.36 L720.56 182.55 L724.86 184.78 L729.17 187.06 L733.47 189.38 L737.78 191.75 L742.08 194.17 L746.39 196.64 L750.69 199.15 L755 201.73 L759.31 204.35 L763.61 207.04 L767.92 209.78 L772.22 212.58 L776.53 215.45 L780.83 218.39 L785.14 221.39 L789.44 224.47 L793.75 227.62 L798.06 230.86 L802.36 234.18 L806.67 237.59 L810.97 241.09 L815.28 244.69 L819.58 248.4 L823.89 252.22 L828.19 256.17 L832.5 260.24 L836.81 264.45 L841.11 268.82 L845.42 273.35 L849.72 278.06 L854.03 282.98 L858.33 288.11 L862.64 293.5 L866.94 299.17 L871.25 305.16 L875.56 311.54 L879.86 318.36 L884.17 325.73 L888.47 333.8 L892.78 342.76 L897.08 352.99 L901.39 365.19 L905.69 381.18 L910 420",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M786 420 L786 412.38 M786 404.77 L786 397.15 M786 389.54 L786 381.92 M786 374.31 L786 366.69 M786 359.08 L786 351.46 M786 343.85 L786 336.23 M786 328.62 L786 321 M786 313.38 L786 305.77 M786 298.15 L786 290.54 M786 282.92 L786 275.31 M786 267.69 L786 260.08 M786 252.46 L786 244.85 M786 237.23 L786 229.62",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M290 222 L309.08 222 M328.15 222 L347.23 222 M366.31 222 L385.38 222 M404.46 222 L423.54 222 M442.62 222 L461.69 222 M480.77 222 L499.85 222 M518.92 222 L538 222 M557.08 222 L576.15 222 M595.23 222 L614.31 222 M633.38 222 L652.46 222 M671.54 222 L690.62 222 M709.69 222 L728.77 222 M747.85 222 L766.92 222",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M600 90 L604.31 93.06 L608.61 96.11 L612.92 99.17 L617.22 102.22 L621.53 105.28 L625.83 108.33 L630.14 111.39 L634.44 114.44 L638.75 117.5 L643.06 120.56 L647.36 123.61 L651.67 126.67 L655.97 129.72 L660.28 132.78 L664.58 135.83 L668.89 138.89 L673.19 141.94 L677.5 145 L681.81 148.06 L686.11 151.11 L690.42 154.17 L694.72 157.22 L699.03 160.28 L703.33 163.33 L707.64 166.39 L711.94 169.44 L716.25 172.5 L720.56 175.56 L724.86 178.61 L729.17 181.67 L733.47 184.72 L737.78 187.78 L742.08 190.83 L746.39 193.89 L750.69 196.94 L755 200 L759.31 203.06 L763.61 206.11 L767.92 209.17 L772.22 212.22 L776.53 215.28 L780.83 218.33 L785.14 221.39 L789.44 224.44 L793.75 227.5 L798.06 230.56 L802.36 233.61 L806.67 236.67 L810.97 239.72 L815.28 242.78 L819.58 245.83 L823.89 248.89 L828.19 251.94 L832.5 255 L836.81 258.06 L841.11 261.11 L845.42 264.17 L849.72 267.22 L854.03 270.28 L858.33 273.33 L862.64 276.39 L866.94 279.44 L871.25 282.5 L875.56 285.56 L879.86 288.61 L884.17 291.67 L888.47 294.72 L892.78 297.78 L897.08 300.83 L901.39 303.89 L905.69 306.94 L910 310",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "dot",
+      "x": 786,
+      "y": 222,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Height versus distance from wall",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "x^2+y^2=L^2\\Rightarrow xx'+yy'=0",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 21,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M388.8 556 Q600 550 811.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/second.mp3",
+    "durationMs": 8281,
+    "wordStartsMs": [
+     20,
+     300,
+     621,
+     984,
+     1223,
+     2490,
+     2716,
+     2904,
+     3169,
+     3396,
+     3583,
+     3926,
+     4075,
+     5270,
+     5695,
+     5947,
+     6415,
+     6710,
+     6875,
+     7083,
+     7379,
+     7544,
+     7752
+    ],
+    "textHash": "5eec1b2ff089",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Use a signed rate in the equation. If asked how fast it falls, report the positive magnitude with the downward direction stated.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Use a signed rate in the equation.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 7,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "x^2+y^2=L^2\\Rightarrow xx'+yy'=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/exam.mp3",
+    "durationMs": 8517,
+    "wordStartsMs": [
+     30,
+     232,
+     349,
+     676,
+     920,
+     1080,
+     1281,
+     2560,
+     2760,
+     3118,
+     3371,
+     3676,
+     3877,
+     4387,
+     4797,
+     5050,
+     5565,
+     6133,
+     6438,
+     6691,
+     7206,
+     7774
+    ],
+    "textHash": "2da165ade7a6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Depth rises at three over pi meters per minute. Volume rate is pi times depth squared over four times depth rate, giving three equals pi times depth rate.",
+    "criteria": [
+     "Depth rises at three over pi meters per minute.",
+     "Volume rate is pi times depth squared over four times depth rate, giving three equals pi times depth rate."
+    ]
+   },
+   "say": "In the conical tank from the setup, depth is two meters and inflow is three cubic meters per minute. Find the depth rate. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "In the conical tank from the setup, depth is two meters and inflow is three cubic meters per minute. Find the depth rate. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/transfer.mp3",
+    "durationMs": 9016,
+    "wordStartsMs": [
+     20,
+     210,
+     450,
+     889,
+     1179,
+     1469,
+     1708,
+     2193,
+     2532,
+     2722,
+     2962,
+     3352,
+     3591,
+     3981,
+     4171,
+     4510,
+     4850,
+     5239,
+     5479,
+     6140,
+     6430,
+     6670,
+     7009,
+     7570,
+     7860,
+     8150
+    ],
+    "textHash": "873db5468cab",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Depth rises at three over pi meters per minute. Volume rate is pi times depth squared over four times depth rate, giving three equals pi times depth rate.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 9,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "Depth rises at three over pi meters per minute.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 9,
+      "untilWord": 28,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "Volume rate is pi times depth squared over four times depth rate, giving three equals pi times depth rate.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-5-solving-related-rates/transfer-reveal.mp3",
+     "durationMs": 10766,
+     "wordStartsMs": [
+      20,
+      343,
+      665,
+      846,
+      1168,
+      1444,
+      1624,
+      1994,
+      2222,
+      3360,
+      3802,
+      4131,
+      4347,
+      4563,
+      4949,
+      5334,
+      5833,
+      6162,
+      6491,
+      6876,
+      7262,
+      7756,
+      8198,
+      8583,
+      9025,
+      9241,
+      9627,
+      10013
+     ],
+     "textHash": "1f8d215c207e",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Connect the two distances with the fixed length. Differentiate before substituting the snapshot, solve for the unknown rate and interpret its sign. Can a tangent line estimate a square root before you reach for a calculator?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "x^2+y^2=L^2\\Rightarrow xx'+yy'=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 22,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Can a tangent line estimate a square root before you reach for a calculator?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-5-solving-related-rates/recap.mp3",
+    "durationMs": 12958,
+    "wordStartsMs": [
+     80,
+     425,
+     614,
+     803,
+     1227,
+     1454,
+     1643,
+     1910,
+     3080,
+     3766,
+     4128,
+     4768,
+     4991,
+     5581,
+     5897,
+     6120,
+     6343,
+     6751,
+     7021,
+     7244,
+     7745,
+     7968,
+     9200,
+     9394,
+     9508,
+     9864,
+     10099,
+     10495,
+     10609,
+     10925,
+     11159,
+     11475,
+     11669,
+     11945,
+     12139,
+     12253
+    ],
+    "textHash": "efd1456e7e8f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1864 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "7-1-defining-simple-harmonic-motion",
+ "topic": "7.1",
+ "unit": 7,
+ "title": "Defining Simple Harmonic Motion",
+ "objectives": [
+  {
+   "code": "7.1.A",
+   "statement": "What makes the motion simple harmonic?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "Our satellite repeated its orbit. A cart on a spring also repeats, but it turns around twice every cycle. Is repeating enough to call it simple harmonic motion? Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "What makes the motion simple harmonic?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 28,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "A restoring force",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/hook.mp3",
+    "durationMs": 13766,
+    "wordStartsMs": [
+     40,
+     240,
+     691,
+     1099,
+     1299,
+     2560,
+     2708,
+     3014,
+     3214,
+     3363,
+     3773,
+     4079,
+     4695,
+     4949,
+     5149,
+     5508,
+     5918,
+     6277,
+     6635,
+     7910,
+     8055,
+     8464,
+     8760,
+     8905,
+     9125,
+     9270,
+     9566,
+     9937,
+     11220,
+     11397,
+     11500,
+     11933,
+     12220,
+     12360,
+     12537,
+     12860,
+     13000,
+     13177
+    ],
+    "textHash": "0a25ea74ffc3",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "A restoring force",
+   "kind": "teach",
+   "say": "Mark the center position on a level track with negligible friction. Set displacement to zero at that mark. Pull the cart to the right. The stretched spring now exerts a leftward force. Release it. The force points toward the center, and its size falls steadily as the cart approaches equilibrium. The net force must be proportional to displacement and directed opposite it. A spring obeying Hooke’s law gives exactly that combination. The negative sign records direction. What makes the motion simple harmonic? At the turning point speed vanishes while restoring force is greatest.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M100 112 V357 H526 M100 126 l-19 12 M100 147 l-19 12 M100 168 l-19 12 M100 189 l-19 12 M100 210 l-19 12 M100 231 l-19 12 M100 252 l-19 12 M100 273 l-19 12 M100 294 l-19 12 M100 315 l-19 12 M100 336 l-19 12",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 5,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M110 357 l-12 11 M130 357 l-12 11 M150 357 l-12 11 M170 357 l-12 11 M190 357 l-12 11 M210 357 l-12 11 M230 357 l-12 11 M250 357 l-12 11 M270 357 l-12 11 M290 357 l-12 11 M310 357 l-12 11 M330 357 l-12 11 M350 357 l-12 11 M370 357 l-12 11 M390 357 l-12 11 M410 357 l-12 11 M430 357 l-12 11 M450 357 l-12 11 M470 357 l-12 11 M490 357 l-12 11",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 10,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M285 109 V356 M270 351 H300",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M100 270 H118 L133 247 L147 293 L162 247 L177 293 L192 247 L206 293 L221 247 L236 293 L250 247 L265 293 L280 247 L294 293 L309 247 L324 293 L339 247 L353 293 L368 270 H378",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M378 218 h94 v104 h-94 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M416 270 C416 258.03 434 258.03 434 270 C434 281.97 416 281.97 416 270Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M383 339 C383 319.05 413 319.05 413 339 C413 358.95 383 358.95 383 339Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M433 339 C433 319.05 463 319.05 463 339 C463 358.95 433 358.95 433 339Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M425 162 L285 162 M301 152 L285 162 L301 172",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 40,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M425 191 V218",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 50,
+     "untilWord": 59,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "Stretch to the right",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 58,
+     "untilWord": 67,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Force to the left",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 66,
+     "untilWord": 75,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 76,
+     "untilWord": 82,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "A restoring force",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 82,
+     "untilWord": 93,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 91,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/apparatus.mp3",
+    "durationMs": 35602,
+    "wordStartsMs": [
+     10,
+     263,
+     472,
+     812,
+     1239,
+     1405,
+     1527,
+     1823,
+     2120,
+     2373,
+     2886,
+     4180,
+     4400,
+     5033,
+     5207,
+     5473,
+     5648,
+     5914,
+     7070,
+     7218,
+     7340,
+     7488,
+     7585,
+     7708,
+     8640,
+     8830,
+     9258,
+     9567,
+     9757,
+     10066,
+     10177,
+     10565,
+     11690,
+     12102,
+     12534,
+     12759,
+     13078,
+     13442,
+     13807,
+     14032,
+     14533,
+     14758,
+     14983,
+     15254,
+     15573,
+     16031,
+     16209,
+     16434,
+     16705,
+     17257,
+     18760,
+     18950,
+     19140,
+     19409,
+     19638,
+     19789,
+     20334,
+     20485,
+     21030,
+     21220,
+     21607,
+     21994,
+     22990,
+     23119,
+     23477,
+     23881,
+     24239,
+     24460,
+     24772,
+     25176,
+     25443,
+     26920,
+     27097,
+     27457,
+     27670,
+     27993,
+     29190,
+     29408,
+     29663,
+     29843,
+     30136,
+     30428,
+     31770,
+     31941,
+     32157,
+     32551,
+     32856,
+     33162,
+     33601,
+     33906,
+     34390,
+     34696,
+     34866
+    ],
+    "textHash": "f5d12fbb02cc",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "The net force must be proportional to displacement and directed opposite it. A spring obeying Hooke’s law gives exactly that combination. The negative sign records direction. Double the distance from equilibrium on the same ideal spring.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "F_x=-kx,\\quad a_x=-\\frac{k}{m}x",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 26,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Stretch to the right   •   Force to the left",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 34,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/rule.mp3",
+    "durationMs": 14589,
+    "wordStartsMs": [
+     20,
+     232,
+     444,
+     745,
+     1001,
+     1169,
+     1778,
+     1946,
+     2555,
+     2767,
+     3199,
+     3632,
+     4680,
+     4814,
+     5187,
+     5606,
+     5979,
+     6208,
+     6533,
+     6953,
+     7230,
+     8740,
+     8929,
+     9315,
+     9544,
+     9890,
+     11160,
+     11514,
+     11731,
+     12175,
+     12438,
+     13018,
+     13191,
+     13408,
+     13672,
+     13980
+    ],
+    "textHash": "bddab7dff80f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "Our spring constant is twenty newtons per meter. Hold the cart a tenth of a meter to the right, then release it. Multiply twenty by a tenth and reverse the sign. The negative result means the force points left. The force magnitude is two newtons. At the center the force vanishes, even though the moving cart can pass straight through.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "0.1 m   •   Distance from center",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 22,
+     "untilWord": 39,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "F_x=-20(0.1)=-2\\,\\mathrm N",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 39,
+     "untilWord": 56,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Force magnitude   •   2 N",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 56,
+     "untilWord": 60,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 58,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/baseline.mp3",
+    "durationMs": 20138,
+    "wordStartsMs": [
+     30,
+     247,
+     599,
+     1040,
+     1212,
+     1564,
+     1961,
+     2178,
+     3370,
+     3602,
+     3794,
+     4026,
+     4138,
+     4410,
+     4562,
+     4674,
+     4946,
+     5098,
+     5290,
+     5677,
+     5909,
+     6261,
+     7250,
+     7634,
+     7940,
+     8090,
+     8200,
+     8467,
+     8655,
+     9000,
+     9189,
+     10270,
+     10456,
+     10836,
+     11138,
+     11402,
+     11588,
+     11852,
+     12154,
+     13210,
+     13421,
+     13720,
+     14195,
+     14362,
+     14574,
+     15199,
+     15367,
+     15578,
+     15921,
+     16132,
+     16431,
+     16990,
+     17245,
+     17588,
+     17799,
+     18142,
+     18397,
+     18608,
+     18863,
+     19294
+    ],
+    "textHash": "d0a3d3518736",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "A linear restoring force"
+     },
+     {
+      "text": "Any repeating motion",
+      "misconception": "A bouncing ball repeats but gravity does not reverse at its midpoint.",
+      "audio": {
+       "url": "audio/7-1-defining-simple-harmonic-motion/concept-hint-1.mp3",
+       "durationMs": 5803,
+       "wordStartsMs": [
+        30,
+        176,
+        684,
+        984,
+        1440,
+        1690,
+        2146,
+        2447,
+        2696,
+        3152,
+        3349,
+        3598,
+        4388,
+        4638,
+        5094
+       ],
+       "textHash": "955d80f1c8f4",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Acceleration away from equilibrium",
+      "misconception": "That would drive the cart farther from the center.",
+      "audio": {
+       "url": "audio/7-1-defining-simple-harmonic-motion/concept-hint-2.mp3",
+       "durationMs": 4928,
+       "wordStartsMs": [
+        50,
+        320,
+        637,
+        954,
+        1178,
+        1449,
+        1859,
+        2129,
+        2353,
+        3620,
+        3853,
+        4279
+       ],
+       "textHash": "66c620aa14eb",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Constant speed through a cycle",
+      "misconception": "The cart briefly stops at each end.",
+      "audio": {
+       "url": "audio/7-1-defining-simple-harmonic-motion/concept-hint-3.mp3",
+       "durationMs": 4287,
+       "wordStartsMs": [
+        30,
+        266,
+        551,
+        982,
+        1316,
+        1503,
+        1787,
+        2950,
+        3188,
+        3624
+       ],
+       "textHash": "5e0a47ea43dc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What makes the motion simple harmonic?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What makes the motion simple harmonic?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 4,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/concept.mp3",
+    "durationMs": 3104,
+    "wordStartsMs": [
+     10,
+     375,
+     802,
+     1104,
+     1593,
+     2083
+    ],
+    "textHash": "10da4947f4c2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The net force must be proportional to displacement and directed opposite it. A spring obeying Hooke’s law gives exactly that combination. The negative sign records direction.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 26,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "A linear restoring force",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-1-defining-simple-harmonic-motion/concept-reveal.mp3",
+     "durationMs": 10036,
+     "wordStartsMs": [
+      10,
+      201,
+      392,
+      663,
+      893,
+      1045,
+      1593,
+      1744,
+      2292,
+      2483,
+      2873,
+      3262,
+      4260,
+      4386,
+      4737,
+      5132,
+      5483,
+      5699,
+      6005,
+      6400,
+      6661,
+      8120,
+      8318,
+      8721,
+      8960,
+      9322
+     ],
+     "textHash": "115b304ea218",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. Any repeating motion. Can you spot the missing detail? A bouncing ball repeats but gravity does not reverse at its midpoint. At the turning point speed vanishes while restoring force is greatest.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Any repeating motion",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "A linear restoring force",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/trap.mp3",
+    "durationMs": 13816,
+    "wordStartsMs": [
+     0,
+     364,
+     480,
+     679,
+     1043,
+     1365,
+     1605,
+     2700,
+     2893,
+     3327,
+     3860,
+     4053,
+     4247,
+     4480,
+     4674,
+     5027,
+     6200,
+     6315,
+     6714,
+     6951,
+     7310,
+     7506,
+     7865,
+     8102,
+     8298,
+     8657,
+     8812,
+     9008,
+     10290,
+     10445,
+     10641,
+     10999,
+     11276,
+     11553,
+     11951,
+     12228,
+     12668,
+     12945,
+     13100
+    ],
+    "textHash": "ccbfe0b0a409",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double the distance from equilibrium on the same ideal spring. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the direct relationship in our equation. The new output is twice the original. Follow the second point back to the scale. Double the distance from equilibrium on the same ideal spring. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Force magnitude (N)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "Distance from center (m)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "0.1 m   →   2 N",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 862.5,
+      "y": 381,
+      "text": "0.1",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 248.5,
+      "text": "2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M690 258.5 H862.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M855.5 258.5 C855.5 249.19 869.5 249.19 869.5 258.5 C869.5 267.81 855.5 267.81 855.5 258.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 22,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M690 369 L698.625 363.475 L707.25 357.95 L715.875 352.425 L724.5 346.9 L733.125 341.375 L741.75 335.85 L750.375 330.325 L759 324.8 L767.625 319.275 L776.25 313.75 L784.875 308.225 L793.5 302.7 L802.125 297.175 L810.75 291.65 L819.375 286.125 L828 280.6 L836.625 275.075 L845.25 269.55 L853.875 264.025 L862.5 258.5 L871.125 252.975 L879.75 247.45 L888.375 241.925 L897 236.4 L905.625 230.875 L914.25 225.35 L922.875 219.825 L931.5 214.3 L940.125 208.775 L948.75 203.25 L957.375 197.725 L966 192.2 L974.625 186.675 L983.25 181.15 L991.875 175.625 L1000.5 170.1 L1009.125 164.575 L1017.75 159.05 L1026.375 153.525 L1035 148",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 29,
+     "untilWord": 38,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 39,
+     "untilWord": 42,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "0.2",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 41,
+     "untilWord": 44,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 138,
+      "text": "4",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 43,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M690 148 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 45,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M1028 148 C1028 138.69 1042 138.69 1042 148 C1042 157.31 1028 157.31 1028 148Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 47,
+     "untilWord": 50,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "0.2 m   →   4 N",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 49,
+     "untilWord": 52,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 138,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 54,
+     "untilWord": 64,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "Distance from center doubles   •   Force magnitude × 2",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 64,
+     "untilWord": 71,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 69,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/graph.mp3",
+    "durationMs": 26068,
+    "wordStartsMs": [
+     30,
+     363,
+     568,
+     986,
+     1234,
+     1779,
+     1942,
+     2147,
+     2395,
+     2685,
+     3840,
+     4036,
+     4165,
+     4328,
+     4659,
+     5680,
+     5978,
+     6162,
+     6423,
+     6912,
+     7058,
+     7242,
+     8340,
+     8522,
+     8816,
+     8998,
+     10100,
+     10256,
+     10413,
+     10667,
+     10790,
+     10979,
+     12320,
+     12492,
+     12664,
+     12943,
+     13436,
+     13573,
+     13745,
+     14930,
+     15105,
+     15280,
+     15564,
+     15703,
+     15950,
+     16125,
+     17230,
+     17480,
+     17635,
+     17885,
+     18104,
+     18290,
+     18412,
+     18567,
+     19610,
+     19889,
+     20061,
+     20412,
+     20619,
+     21077,
+     21213,
+     21385,
+     21593,
+     21836,
+     22590,
+     22836,
+     23276,
+     23587,
+     24220,
+     24531,
+     24906
+    ],
+    "textHash": "bc18283ca34f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "1 N",
+      "misconception": "That falls short. Compare the two inputs first, then use the direct relationship.",
+      "audio": {
+       "url": "audio/7-1-defining-simple-harmonic-motion/compare-hint-0.mp3",
+       "durationMs": 7715,
+       "wordStartsMs": [
+        50,
+        321,
+        638,
+        1860,
+        2310,
+        2556,
+        2802,
+        3201,
+        3698,
+        3995,
+        4241,
+        4487,
+        4886,
+        6710,
+        6889,
+        7217
+       ],
+       "textHash": "f2b9a0ade1c8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2 N",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/7-1-defining-simple-harmonic-motion/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 N"
+     },
+     {
+      "text": "8 N",
+      "misconception": "That overshoots the prediction. Apply the direct relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/7-1-defining-simple-harmonic-motion/compare-hint-3.mp3",
+       "durationMs": 7203,
+       "wordStartsMs": [
+        50,
+        300,
+        809,
+        1017,
+        2400,
+        2699,
+        2910,
+        3253,
+        3859,
+        4114,
+        4282,
+        4493,
+        4792,
+        6060,
+        6262,
+        6633
+       ],
+       "textHash": "b3254b1310de",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Let’s check that prediction without the graph. Double the distance from equilibrium on the same ideal spring. We started at 2 newtons. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Distance from center   •   0.1 to 0.2 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 12,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Force magnitude starts at 2 N",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/compare.mp3",
+    "durationMs": 10195,
+    "wordStartsMs": [
+     40,
+     241,
+     476,
+     677,
+     1085,
+     1390,
+     1556,
+     2670,
+     3004,
+     3210,
+     3629,
+     3877,
+     4425,
+     4588,
+     4794,
+     5042,
+     5333,
+     6940,
+     7125,
+     7552,
+     7737,
+     7874,
+     8565,
+     8847,
+     9032,
+     9265,
+     9499
+    ],
+    "textHash": "ae60844964c4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 2 to get 4 newtons.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 14,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "2 × 2 = 4 N",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-1-defining-simple-harmonic-motion/compare-reveal.mp3",
+     "durationMs": 6462,
+     "wordStartsMs": [
+      20,
+      422,
+      673,
+      1027,
+      1940,
+      2625,
+      2961,
+      3646,
+      4192,
+      4458,
+      4655,
+      4921,
+      5257,
+      5454
+     ],
+     "textHash": "aad17ec42f75",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. At the turning point speed vanishes while restoring force is greatest.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "F_x=-kx,\\quad a_x=-\\frac{k}{m}x",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 37,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Force to the left",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 39,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/exam.mp3",
+    "durationMs": 15873,
+    "wordStartsMs": [
+     40,
+     353,
+     574,
+     1209,
+     1568,
+     2065,
+     2286,
+     2941,
+     3209,
+     3476,
+     3789,
+     4102,
+     4277,
+     4682,
+     4949,
+     5171,
+     5530,
+     5797,
+     7220,
+     7399,
+     7672,
+     8226,
+     8733,
+     9006,
+     9232,
+     9688,
+     9867,
+     10140,
+     10319,
+     10591,
+     11760,
+     11940,
+     12167,
+     12583,
+     12904,
+     13225,
+     13688,
+     14009,
+     14519,
+     14840,
+     15020
+    ],
+    "textHash": "0499ef6c458b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Multiply negative twenty by negative zero point two for positive four newtons.",
+     "Divide by two kilograms to get +2 m/s².",
+     "The cart accelerates right toward equilibrium."
+    ],
+    "expected": "Multiply negative twenty by negative zero point two for positive four newtons. Divide by two kilograms to get +2 m/s². The cart accelerates right toward equilibrium."
+   },
+   "say": "At x = −0.2 m a 2 kg cart has a 20 N/m spring. Find acceleration.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At x = −0.2 m a 2 kg cart has a 20 N/m spring. Find acceleration.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/transfer.mp3",
+    "durationMs": 8448,
+    "wordStartsMs": [
+     30,
+     340,
+     568,
+     716,
+     1026,
+     1255,
+     1483,
+     1712,
+     2022,
+     2494,
+     2885,
+     3113,
+     3423,
+     3733,
+     5550,
+     6218
+    ],
+    "textHash": "e782d0f37230",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Multiply negative twenty by negative zero point two for positive four newtons. Divide by two kilograms to get +2 m/s². The cart accelerates right toward equilibrium.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 26,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Divide by two kilograms to get +2 m/s².",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-1-defining-simple-harmonic-motion/transfer-reveal.mp3",
+     "durationMs": 12237,
+     "wordStartsMs": [
+      20,
+      523,
+      1026,
+      1427,
+      1623,
+      2126,
+      2424,
+      2773,
+      3020,
+      3267,
+      3770,
+      4069,
+      5440,
+      5896,
+      6119,
+      6400,
+      7032,
+      7255,
+      7536,
+      7700,
+      9110,
+      9371,
+      9686,
+      10379,
+      10748,
+      11171
+     ],
+     "textHash": "4ba84b87f743",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "At the turning point speed vanishes while restoring force is greatest. The force magnitude is two newtons. At the center the force vanishes, even though the moving cart can pass straight through. How long does it take the cart to come back to that turning point?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "A restoring force",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 32,
+     "untilWord": 42,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Force to the left",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 42,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 44,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-1-defining-simple-harmonic-motion/recap.mp3",
+    "durationMs": 14462,
+    "wordStartsMs": [
+     40,
+     197,
+     396,
+     759,
+     1040,
+     1321,
+     1726,
+     2007,
+     2452,
+     2733,
+     2891,
+     4160,
+     4370,
+     4667,
+     5138,
+     5305,
+     5515,
+     6137,
+     6303,
+     6513,
+     6854,
+     7064,
+     7361,
+     7915,
+     8169,
+     8510,
+     8720,
+     9060,
+     9314,
+     9524,
+     9777,
+     10205,
+     10827,
+     11037,
+     11291,
+     11544,
+     11711,
+     11964,
+     12174,
+     12428,
+     12594,
+     12847,
+     13101,
+     13267,
+     13521,
+     13905
+    ],
+    "textHash": "f10619aea2de",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

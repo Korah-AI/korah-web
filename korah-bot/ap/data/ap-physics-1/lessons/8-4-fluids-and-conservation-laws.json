@@ -1,0 +1,1789 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "8-4-fluids-and-conservation-laws",
+ "topic": "8.4",
+ "unit": 8,
+ "title": "Fluids and Conservation Laws",
+ "objectives": [
+  {
+   "code": "8.4.A",
+   "statement": "What stays constant along this unbranched pipe?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "Connect a narrowing pipe to our water tank. A little dye lets us follow the flow. Why does a narrow section speed up the water even though it carries the same volume every second? Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "What stays constant along this unbranched pipe?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 34,
+     "untilWord": 40,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Through a narrowing pipe",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 40,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 42,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 14229,
+    "wordStartsMs": [
+     0,
+     427,
+     563,
+     1087,
+     1368,
+     1553,
+     1786,
+     2116,
+     2662,
+     2798,
+     3177,
+     3410,
+     3692,
+     3876,
+     4255,
+     4488,
+     5034,
+     5267,
+     5548,
+     5685,
+     6063,
+     6490,
+     6820,
+     7005,
+     7238,
+     7568,
+     7850,
+     8228,
+     8413,
+     8840,
+     9073,
+     9354,
+     9733,
+     10063,
+     10705,
+     10938,
+     11075,
+     11647,
+     12025,
+     12210,
+     12443,
+     12870,
+     13055,
+     13288
+    ],
+    "textHash": "05b50fc48540",
+    "estimated": true
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Through a narrowing pipe",
+   "kind": "teach",
+   "say": "This sealed pipe stays full. Assume steady incompressible flow with negligible viscosity. The narrow section has half the cross sectional area. Follow the dye along streamlines. Fluid cannot accumulate in the middle of the pipe during steady flow. Compare the arrows. In the narrow section water must cover twice the distance each second to pass the same volume. Conservation of mass fixes the volume passing each section per second when density is constant. Multiply cross sectional area by mean speed to get volume flow rate. What stays constant along this unbranched pipe? Bernoulli’s equation accounts for pressure work, motion and gravity along a streamline.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M78 123 H230 Q308 123 372 189 H531 V311 H372 Q308 377 230 377 H78 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 9,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M82 123 V377 M230 123 V377 M375 189 V311",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M81 174 H213 Q308 174 377 214 H533 M81 326 H213 Q308 326 377 286 H533 M81 250 H531",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 38,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M122 250 L182 250 M166 240 L182 250 L166 260",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 41,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M388 250 L508 250 M492 240 L508 250 L492 260",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M122 174 L182 174 M166 164 L182 174 L166 184",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M388 214 L508 214 M492 204 L508 214 L492 224",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-4",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M122 326 L182 326 M166 316 L182 326 L166 336",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-5",
+     "atWord": 53,
+     "untilWord": 57,
+     "el": {
+      "type": "path",
+      "d": "M388 286 L508 286 M492 276 L508 286 L492 296",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 58,
+     "untilWord": 67,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "One flow rate",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 66,
+     "untilWord": 75,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Less area means more speed",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 74,
+     "untilWord": 83,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 85,
+     "untilWord": 92,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "Through a narrowing pipe",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 92,
+     "untilWord": 104,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 102,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 38922,
+    "wordStartsMs": [
+     0,
+     282,
+     660,
+     942,
+     1272,
+     1817,
+     2196,
+     2574,
+     3340,
+     3621,
+     3903,
+     4475,
+     5262,
+     5496,
+     5874,
+     6301,
+     6534,
+     6816,
+     7049,
+     7379,
+     7902,
+     8448,
+     8826,
+     9060,
+     9293,
+     9623,
+     10507,
+     10837,
+     11216,
+     11788,
+     11972,
+     12206,
+     12584,
+     12769,
+     13002,
+     13284,
+     13662,
+     14040,
+     14586,
+     15013,
+     15246,
+     15888,
+     16073,
+     16306,
+     16685,
+     17112,
+     17442,
+     17723,
+     18053,
+     18383,
+     18616,
+     19092,
+     19373,
+     19752,
+     19936,
+     20218,
+     20451,
+     20733,
+     21375,
+     22044,
+     22229,
+     22510,
+     22840,
+     23074,
+     23452,
+     23879,
+     24160,
+     24587,
+     24820,
+     25199,
+     25480,
+     25907,
+     26092,
+     26831,
+     27306,
+     27636,
+     28160,
+     28442,
+     28626,
+     28908,
+     29238,
+     29423,
+     29656,
+     30034,
+     30316,
+     30862,
+     31143,
+     31473,
+     31948,
+     32278,
+     32560,
+     33132,
+     33678,
+     34250,
+     34725,
+     35200,
+     35433,
+     35908,
+     36331,
+     36709,
+     36942,
+     37369,
+     37699,
+     37836
+    ],
+    "textHash": "910ffcc1731d",
+    "estimated": true
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "Conservation of mass fixes the volume passing each section per second when density is constant. Multiply cross sectional area by mean speed to get volume flow rate. Double cross sectional area while holding flow rate fixed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "A_1v_1=A_2v_2,\\quad P+\\tfrac12\\rho v^2+\\rho gy=\\text{constant}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 27,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "One flow rate   •   Less area means more speed",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 34,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 13164,
+    "wordStartsMs": [
+     0,
+     669,
+     854,
+     1135,
+     1465,
+     1698,
+     2077,
+     2504,
+     2785,
+     3212,
+     3445,
+     3824,
+     4105,
+     4532,
+     4717,
+     5456,
+     5931,
+     6261,
+     6785,
+     7066,
+     7251,
+     7533,
+     7863,
+     8048,
+     8281,
+     8659,
+     8941,
+     9486,
+     9865,
+     10195,
+     10718,
+     11000,
+     11330,
+     11757,
+     12038,
+     12320
+    ],
+    "textHash": "8179a690b30c",
+    "estimated": true
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "Send two cubic meters each second through a channel with area half a square meter. What average speed does that require? Divide the flow rate by the area. Two divided by one half gives four meters per second. Multiply area by speed to recover two cubic meters per second. The units also recover a volume divided by time.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "0.5 m²   •   Area",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 38,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "v=Q/A=2/0.5=4\\,\\mathrm{m/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 38,
+     "untilWord": 54,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Mean speed   •   4 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 54,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 56,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 19377,
+    "wordStartsMs": [
+     0,
+     282,
+     515,
+     845,
+     1223,
+     1505,
+     1883,
+     2310,
+     2446,
+     2873,
+     3155,
+     3436,
+     3718,
+     3854,
+     4233,
+     4827,
+     5108,
+     5535,
+     5865,
+     6147,
+     6428,
+     7119,
+     7498,
+     7731,
+     8012,
+     8294,
+     8479,
+     8712,
+     9258,
+     9491,
+     9918,
+     10102,
+     10336,
+     10617,
+     10947,
+     11229,
+     11607,
+     11840,
+     12483,
+     12958,
+     13240,
+     13424,
+     13754,
+     13939,
+     14366,
+     14599,
+     14929,
+     15308,
+     15541,
+     16183,
+     16416,
+     16746,
+     17028,
+     17455,
+     17591,
+     17970,
+     18396,
+     18581
+    ],
+    "textHash": "581bde3e19fd",
+    "estimated": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Volume flow rate"
+     },
+     {
+      "text": "Water speed everywhere",
+      "misconception": "The same volume passes through a narrower area more quickly."
+     },
+     {
+      "text": "Pressure everywhere",
+      "misconception": "At fixed height a faster ideal stream has lower static pressure."
+     },
+     {
+      "text": "Cross sectional area",
+      "misconception": "The walls clearly narrow while flow continues."
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What stays constant along this unbranched pipe?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What stays constant along this unbranched pipe?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 5,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 3066,
+    "wordStartsMs": [
+     0,
+     282,
+     612,
+     1087,
+     1417,
+     1698,
+     2270
+    ],
+    "textHash": "53385673ec7e",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Conservation of mass fixes the volume passing each section per second when density is constant. Multiply cross sectional area by mean speed to get volume flow rate.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 27,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Volume flow rate",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 9736,
+     "wordStartsMs": [
+      0,
+      669,
+      854,
+      1135,
+      1465,
+      1698,
+      2077,
+      2504,
+      2785,
+      3212,
+      3445,
+      3824,
+      4105,
+      4532,
+      4717,
+      5456,
+      5931,
+      6261,
+      6785,
+      7066,
+      7251,
+      7533,
+      7863,
+      8048,
+      8281,
+      8659,
+      8941
+     ],
+     "textHash": "3b74caf693e4",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. Water speed everywhere. Can you spot the missing detail? The same volume passes through a narrower area more quickly. Bernoulli’s equation accounts for pressure work, motion and gravity along a streamline.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Water speed everywhere",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Volume flow rate",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 14783,
+    "wordStartsMs": [
+     0,
+     427,
+     563,
+     796,
+     1223,
+     1602,
+     1883,
+     2429,
+     2759,
+     3089,
+     3925,
+     4158,
+     4391,
+     4673,
+     4906,
+     5333,
+     5975,
+     6208,
+     6490,
+     6868,
+     7247,
+     7674,
+     7810,
+     8285,
+     8567,
+     8848,
+     9539,
+     10111,
+     10586,
+     11062,
+     11295,
+     11770,
+     12192,
+     12571,
+     12804,
+     13231,
+     13561,
+     13697
+    ],
+    "textHash": "6fb53df46a22",
+    "estimated": true
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double cross sectional area while holding flow rate fixed. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the inverse relationship in our equation. The new output is one half. Follow the second point back to the scale. Double cross sectional area while holding flow rate fixed. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Mean speed (m/s)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "Area (m²)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "0.5 m²   →   4 m/s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 747.5,
+      "y": 381,
+      "text": "0.5",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 182.2,
+      "text": "4",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M690 192.2 H747.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M740.5 192.2 C740.5 182.89 754.5 182.89 754.5 192.2 C754.5 201.51 740.5 201.51 740.5 192.2Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 21,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M690 148 L698.625 155.988 L707.25 163.419 L715.875 170.348 L724.5 176.826 L733.125 182.895 L741.75 188.592 L750.375 193.95 L759 199 L767.625 203.766 L776.25 208.273 L784.875 212.54 L793.5 216.586 L802.125 220.429 L810.75 224.082 L819.375 227.56 L828 230.875 L836.625 234.038 L845.25 237.06 L853.875 239.949 L862.5 242.714 L871.125 245.364 L879.75 247.904 L888.375 250.342 L897 252.684 L905.625 254.935 L914.25 257.101 L922.875 259.186 L931.5 261.195 L940.125 263.132 L948.75 265 L957.375 266.803 L966 268.545 L974.625 270.229 L983.25 271.857 L991.875 273.432 L1000.5 274.957 L1009.125 276.435 L1017.75 277.866 L1026.375 279.254 L1035 280.6",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 28,
+     "untilWord": 37,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 38,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "1",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 40,
+     "untilWord": 43,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 270.6,
+      "text": "2",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 42,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M690 280.6 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 44,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M1028 280.6 C1028 271.29 1042 271.29 1042 280.6 C1042 289.91 1028 289.91 1028 280.6Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 46,
+     "untilWord": 49,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "1 m²   →   2 m/s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 48,
+     "untilWord": 51,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 270.6,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 52,
+     "untilWord": 61,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "Area doubles   •   Mean speed × 0.5",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 61,
+     "untilWord": 68,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 66,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 24701,
+    "wordStartsMs": [
+     0,
+     378,
+     708,
+     1232,
+     1514,
+     1844,
+     2270,
+     2552,
+     2834,
+     3428,
+     3709,
+     3894,
+     4127,
+     4602,
+     5148,
+     5526,
+     5760,
+     6090,
+     6710,
+     6895,
+     7128,
+     7722,
+     7955,
+     8334,
+     8567,
+     9161,
+     9394,
+     9627,
+     10006,
+     10190,
+     10472,
+     11308,
+     11541,
+     11774,
+     12201,
+     12870,
+     13055,
+     13288,
+     14027,
+     14260,
+     14494,
+     14872,
+     15057,
+     15290,
+     15836,
+     16214,
+     16447,
+     16826,
+     17156,
+     17437,
+     17622,
+     17855,
+     18449,
+     18828,
+     19158,
+     19681,
+     19963,
+     20293,
+     20720,
+     21001,
+     21283,
+     21877,
+     22062,
+     22392,
+     22625,
+     23100,
+     23333,
+     23615
+    ],
+    "textHash": "e9a8586c9600",
+    "estimated": true
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "2 m/s"
+     },
+     {
+      "text": "4 m/s",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/8-4-fluids-and-conservation-laws/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "8 m/s",
+      "misconception": "That overshoots the prediction. Apply the inverse relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/8-4-fluids-and-conservation-laws/compare-hint-2.mp3",
+       "durationMs": 6770,
+       "wordStartsMs": [
+        50,
+        318,
+        863,
+        1086,
+        1882,
+        2197,
+        2419,
+        2826,
+        3463,
+        3731,
+        3907,
+        4130,
+        4444,
+        5760,
+        5941,
+        6272
+       ],
+       "textHash": "f27c3a5d7397",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "16 m/s",
+      "misconception": "That overshoots the prediction. Apply the inverse relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/8-4-fluids-and-conservation-laws/compare-hint-3.mp3",
+       "durationMs": 6770,
+       "wordStartsMs": [
+        50,
+        318,
+        863,
+        1086,
+        1882,
+        2197,
+        2419,
+        2826,
+        3463,
+        3731,
+        3907,
+        4130,
+        4444,
+        5760,
+        5941,
+        6272
+       ],
+       "textHash": "f27c3a5d7397",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Let’s check that prediction without the graph. Double cross sectional area while holding flow rate fixed. We started at 4 meters per second. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Area   •   0.5 to 1 m²",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 13,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Mean speed starts at 4 m/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 10207,
+    "wordStartsMs": [
+     0,
+     282,
+     612,
+     893,
+     1465,
+     1892,
+     2125,
+     2719,
+     3098,
+     3428,
+     3951,
+     4233,
+     4563,
+     4990,
+     5271,
+     5553,
+     6147,
+     6332,
+     6758,
+     6943,
+     7080,
+     7458,
+     7691,
+     8334,
+     8615,
+     8800,
+     9033,
+     9266
+    ],
+    "textHash": "2d0596df4c2b",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 0.5 to get 2 meters per second.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 16,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "4 × 0.5 = 2 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 5618,
+     "wordStartsMs": [
+      0,
+      374,
+      607,
+      937,
+      1628,
+      2103,
+      2336,
+      2812,
+      3190,
+      3375,
+      3560,
+      3744,
+      3978,
+      4114,
+      4492,
+      4726
+     ],
+     "textHash": "8c1981798b63",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. Bernoulli’s equation accounts for pressure work, motion and gravity along a streamline.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "A_1v_1=A_2v_2,\\quad P+\\tfrac12\\rho v^2+\\rho gy=\\text{constant}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 38,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Less area means more speed",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 38,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 16174,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     1232,
+     1610,
+     2134,
+     2367,
+     3058,
+     3340,
+     3621,
+     3951,
+     4281,
+     4466,
+     4893,
+     5174,
+     5408,
+     5786,
+     6068,
+     6904,
+     7088,
+     7370,
+     7942,
+     8466,
+     8747,
+     8980,
+     9451,
+     9636,
+     9918,
+     10102,
+     10384,
+     10930,
+     11502,
+     11977,
+     12452,
+     12685,
+     13160,
+     13583,
+     13961,
+     14194,
+     14621,
+     14951,
+     15088
+    ],
+    "textHash": "14dc395329db",
+    "estimated": true
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "On one streamline with no losses, gravity terms cancel. Subtract final kinetic energy per volume from initial.",
+     "Pressure changes by −6000 Pa.",
+     "Half of one thousand times four minus sixteen gives a pressure drop."
+    ],
+    "expected": "On one streamline with no losses, gravity terms cancel. Subtract final kinetic energy per volume from initial. Pressure changes by −6000 Pa. Half of one thousand times four minus sixteen gives a pressure drop."
+   },
+   "say": "Water speeds up from 2 to 4 m/s at equal height. Find ΔP for density 1000 kg/m³.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Water speeds up from 2 to 4 m/s at equal height. Find ΔP for density 1000 kg/m³.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 15,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 5178,
+    "wordStartsMs": [
+     0,
+     330,
+     708,
+     893,
+     1175,
+     1311,
+     1496,
+     1632,
+     1817,
+     2002,
+     2332,
+     2974,
+     3256,
+     3441,
+     3674,
+     4101,
+     4382
+    ],
+    "textHash": "9aacbf26ecb5",
+    "estimated": true
+   },
+   "reveal": {
+    "say": "On one streamline with no losses, gravity terms cancel. Subtract final kinetic energy per volume from initial. Pressure changes by −6000 Pa. Half of one thousand times four minus sixteen gives a pressure drop.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 34,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Pressure changes by −6000 Pa.",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "durationMs": 12667,
+     "wordStartsMs": [
+      0,
+      185,
+      418,
+      990,
+      1272,
+      1456,
+      1976,
+      2402,
+      2732,
+      3375,
+      3850,
+      4180,
+      4607,
+      4985,
+      5218,
+      5597,
+      5878,
+      6569,
+      7044,
+      7471,
+      7656,
+      7938,
+      8386,
+      8668,
+      8853,
+      9086,
+      9561,
+      9891,
+      10173,
+      10503,
+      10930,
+      11260,
+      11396,
+      11871
+     ],
+     "textHash": "15ed9148a69c",
+     "estimated": true
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "Bernoulli’s equation accounts for pressure work, motion and gravity along a streamline. Multiply area by speed to recover two cubic meters per second. The units also recover a volume divided by time. You’ve now used conservation twice in one pipe. Carry that habit into a lab by checking flow rate before interpreting pressure readings.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Through a narrowing pipe",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 32,
+     "untilWord": 50,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Less area means more speed",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 52,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "durationMs": 19773,
+    "wordStartsMs": [
+     0,
+     572,
+     1047,
+     1522,
+     1756,
+     2231,
+     2653,
+     3032,
+     3265,
+     3692,
+     4022,
+     4158,
+     4994,
+     5469,
+     5751,
+     5936,
+     6266,
+     6450,
+     6877,
+     7110,
+     7440,
+     7819,
+     8052,
+     8694,
+     8928,
+     9258,
+     9539,
+     9966,
+     10102,
+     10481,
+     10908,
+     11092,
+     11638,
+     11968,
+     12201,
+     12483,
+     13152,
+     13482,
+     13666,
+     13900,
+     14445,
+     14775,
+     15057,
+     15387,
+     15668,
+     15805,
+     16038,
+     16223,
+     16698,
+     16980,
+     17261,
+     17640,
+     18308,
+     18784
+    ],
+    "textHash": "a7711c2fa001",
+    "estimated": true
+   }
+  }
+ ]
+}

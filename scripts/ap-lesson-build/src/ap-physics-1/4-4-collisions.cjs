@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"4-4-collisions",
+"Elastic and Inelastic Collisions",
+"Our carts latched together and momentum survived the collision. Did all their kinetic energy survive too?",
+"Start with two identical carts. Launch just one and compare two possible outcomes.",
+["With ideal elastic bumpers, the moving cart stops and its identical stationary partner takes over the original velocity.",rover(321,178,.72),rover(752,178,.72),p('M192 193 H1002',I),vec(828,976,142,B),txt(526,76,'Elastic')],
+["With hook and loop fasteners the carts stick instead. Each travels with half the original velocity.",rover(507,356,.72),rover(616,356,.72),p('M192 371 H1002',I),vec(697,771,311,P),txt(319,284,'Sticking')],
+["Momentum matches in both outcomes. In the lower sketch both carts move, but squaring their smaller speed reduces the kinetic energy total.",arc(934,238,782,309),txt(943,331,'Half speed')],
+"Compare momentum and kinetic energy",
+"In an isolated collision total momentum stays constant. Elastic collisions also preserve total kinetic energy.|In a perfectly inelastic collision the objects share a final velocity. Energy can enter deformation, sound and internal motion.",
+"p_i=p_f,\\qquad K_i-K_f=\\Delta E_{\\rm other}",
+"If two objects bounce apart, does that prove an elastic collision?|A partial rebound can still leave permanent deformation. Compare kinetic energy totals before deciding.",
+"Which measurement distinguishes elastic from inelastic collisions?",
+"Check the total kinetic energy before and after. Rebound alone cannot establish equality.|Compare both kinetic energy totals",
+[["Change in total kinetic energy"],["Total momentum change","Both ideal isolated systems conserve momentum."],["Contact time","Different materials can have similar durations."],["Largest force","Peak force alone does not tell us final speeds."]],
+"Initial (m/s)|Energy lost (J)|m/s|J",
+[2,1,4,9],
+"Two one kilogram carts stick on a smooth track. One approaches at two meters per second and one starts at rest. Shared speed is one.|K_i=2\\,\\mathrm J,\\quad K_f=\\tfrac12(2)(1)^2=1\\,\\mathrm J|The difference is one joule. That is half the original kinetic energy.",
+"Double the approach speed to four meters per second. The joined pair now travels at two.|K_i=8\\,\\mathrm J,\\quad K_f=\\tfrac12(2)(2)^2=4\\,\\mathrm J|Four joules leaves translational motion. The lost fraction stays one half, but the lost amount quadruples.",
+"Equal 1 kg carts stick. One starts at 6 m/s, one at rest. Find energy lost.|18 J minus 9 J gives 9 J lost.|Momentum gives a shared speed of three meters per second. Eighteen joules falls to nine. Nine joules leaves translational motion.");
