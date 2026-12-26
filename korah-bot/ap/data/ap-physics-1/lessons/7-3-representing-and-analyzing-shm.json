@@ -1,0 +1,1853 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "7-3-representing-and-analyzing-shm",
+ "topic": "7.3",
+ "unit": 7,
+ "title": "Representing and Analyzing SHM",
+ "objectives": [
+  {
+   "code": "7.3.A",
+   "statement": "What happens at the first center crossing?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "Start our two second clock at the right turning point. A camera tracks the cart as it moves through one full cycle. Where is the cart moving fastest? Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "What happens at the first center crossing?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 28,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Read the slope",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/hook.mp3",
+    "durationMs": 11587,
+    "wordStartsMs": [
+     10,
+     296,
+     498,
+     700,
+     1027,
+     1313,
+     1473,
+     1675,
+     1961,
+     2331,
+     2845,
+     2963,
+     3291,
+     3618,
+     3820,
+     4064,
+     4224,
+     4384,
+     4670,
+     5040,
+     5242,
+     5486,
+     6650,
+     6909,
+     7055,
+     7238,
+     7459,
+     7757,
+     9070,
+     9243,
+     9344,
+     9769,
+     10050,
+     10187,
+     10360,
+     10677,
+     10814,
+     10987
+    ],
+    "textHash": "8fc2aac2b939",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Read the slope",
+   "kind": "teach",
+   "say": "This is position against time. The horizontal line means zero displacement, and time increases to the right. Release from positive amplitude. Half a cycle later the cart is at negative amplitude. The position graph is flat at both ends of the swing. The first crossing has a steep downward slope. Velocity is negative there, while acceleration is momentarily zero. The slope of position against time gives velocity. Acceleration points opposite the displacement. At equilibrium the slope magnitude is greatest and the acceleration vanishes. What happens at the first center crossing? Read height for position and slope for velocity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M112 80 V404 M90 238 H529",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M112 233 v10 M162 233 v10 M212 233 v10 M262 233 v10 M312 233 v10 M362 233 v10 M412 233 v10 M462 233 v10 M512 233 v10",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 508,
+      "y": 254,
+      "text": "t",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 89,
+      "y": 42,
+      "text": "x",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M112 114 L116 114 L120 115 L124 116 L128 118 L132 120 L136 123 L140 126 L144 129 L148 133 L152 138 L156 142 L160 148 L164 153 L168 159 L172 165 L176 172 L180 178 L184 185 L188 192 L192 200 L196 207 L200 215 L204 222 L208 230 L212 238 L216 246 L220 254 L224 261 L228 269 L232 276 L236 284 L240 291 L244 298 L248 304 L252 311 L256 317 L260 323 L264 328 L268 334 L272 338 L276 343 L280 347 L284 350 L288 353 L292 356 L296 358 L300 360 L304 361 L308 362 L312 362 L316 362 L320 361 L324 360 L328 358 L332 356 L336 353 L340 350 L344 347 L348 343 L352 338 L356 334 L360 328 L364 323 L368 317 L372 311 L376 304 L380 298 L384 291 L388 284 L392 276 L396 269 L400 261 L404 254 L408 246 L412 238 L416 230 L420 222 L424 215 L428 207 L432 200 L436 192 L440 185 L444 178 L448 172 L452 165 L456 159 L460 153 L464 148 L468 142 L472 138 L476 133 L480 129 L484 126 L488 123 L492 120 L496 118 L500 116 L504 115 L508 114 L512 114",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 24,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M105 114 C105 104.69 119 104.69 119 114 C119 123.31 105 123.31 105 114Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 32,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M305 362 C305 352.69 319 352.69 319 362 C319 371.31 305 371.31 305 362Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 42,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M205 238 C205 228.69 219 228.69 219 238 C219 247.31 205 247.31 205 238Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 45,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M183 181 L241 295 M231 192 l-17 28",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 49,
+     "untilWord": 54,
+     "el": {
+      "type": "label",
+      "x": 321,
+      "y": 93,
+      "text": "Equilibrium crossing",
+      "color": "green",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 53,
+     "untilWord": 58,
+     "el": {
+      "type": "arrow",
+      "x1": 284,
+      "y1": 132,
+      "x2": 216,
+      "y2": 226,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 59,
+     "untilWord": 67,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "Steepest at the center",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 66,
+     "untilWord": 74,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Flat at the extremes",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 73,
+     "untilWord": 81,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 83,
+     "untilWord": 90,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "Read the slope",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 90,
+     "untilWord": 98,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 96,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/apparatus.mp3",
+    "durationMs": 40268,
+    "wordStartsMs": [
+     10,
+     254,
+     415,
+     827,
+     1197,
+     2310,
+     2515,
+     3017,
+     3264,
+     3553,
+     3800,
+     4511,
+     4715,
+     4963,
+     5422,
+     5584,
+     5789,
+     6760,
+     7057,
+     7252,
+     7583,
+     8760,
+     9090,
+     9250,
+     9637,
+     10023,
+     10297,
+     10627,
+     10843,
+     11060,
+     11617,
+     13150,
+     13294,
+     13586,
+     13789,
+     13903,
+     14076,
+     14190,
+     14364,
+     14537,
+     14651,
+     14794,
+     15810,
+     15999,
+     16265,
+     16650,
+     16838,
+     16949,
+     17215,
+     17600,
+     18720,
+     19140,
+     19304,
+     19724,
+     20141,
+     20433,
+     21025,
+     21188,
+     21737,
+     22880,
+     23143,
+     23514,
+     23723,
+     24258,
+     24739,
+     25056,
+     25427,
+     26910,
+     27547,
+     27907,
+     28360,
+     28582,
+     30110,
+     30295,
+     30918,
+     31152,
+     31483,
+     32008,
+     32193,
+     32670,
+     32904,
+     33138,
+     33809,
+     35180,
+     35336,
+     35574,
+     35676,
+     35806,
+     35989,
+     36199,
+     37200,
+     37495,
+     37891,
+     38135,
+     38632,
+     38877,
+     39222,
+     39466
+    ],
+    "textHash": "793ad476e42e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "The slope of position against time gives velocity. Acceleration points opposite the displacement. At equilibrium the slope magnitude is greatest and the acceleration vanishes. Double amplitude at fixed angular frequency.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "x=A\\cos(\\omega t),\\quad v_{\\max}=\\omega A,\\quad a_x=-\\omega^2x",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 24,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Steepest at the center   •   Flat at the extremes",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 26,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/rule.mp3",
+    "durationMs": 14412,
+    "wordStartsMs": [
+     20,
+     275,
+     636,
+     838,
+     1357,
+     1824,
+     2131,
+     2492,
+     3940,
+     4495,
+     4809,
+     5203,
+     5396,
+     6810,
+     6984,
+     7567,
+     7786,
+     8096,
+     8588,
+     8762,
+     9208,
+     9428,
+     9647,
+     10275,
+     11630,
+     12018,
+     12556,
+     12745,
+     13084,
+     13522
+    ],
+    "textHash": "7fa33a216b6d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "In a faster trial use angular frequency four radians per second and amplitude half a meter. We want the largest speed. Multiply four by a half. That gives two meters per second. At the first crossing the signed velocity is negative. At either end the velocity returns to zero. That matches the horizontal tangent we saw on the graph.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "0.5 m   •   Amplitude",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 41,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "v_{\\max}=4(0.5)=2\\,\\mathrm{m/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 41,
+     "untilWord": 55,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Peak speed   •   2 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 55,
+     "untilWord": 59,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 57,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/baseline.mp3",
+    "durationMs": 19733,
+    "wordStartsMs": [
+     20,
+     202,
+     336,
+     708,
+     1032,
+     1261,
+     1681,
+     2195,
+     2472,
+     2891,
+     3121,
+     3492,
+     3722,
+     4236,
+     4513,
+     4647,
+     5231,
+     5412,
+     5689,
+     5918,
+     6338,
+     6922,
+     7389,
+     7665,
+     7847,
+     7981,
+     8517,
+     8794,
+     9118,
+     9348,
+     9719,
+     9949,
+     11230,
+     11377,
+     11563,
+     11827,
+     12206,
+     12392,
+     12694,
+     13073,
+     13220,
+     14420,
+     14552,
+     14822,
+     14988,
+     15155,
+     15494,
+     15799,
+     15931,
+     16960,
+     17178,
+     17509,
+     17689,
+     18132,
+     18463,
+     18606,
+     18786,
+     18929,
+     19110
+    ],
+    "textHash": "2d5bf88f75c7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Maximum speed with zero acceleration"
+     },
+     {
+      "text": "Zero velocity and zero acceleration",
+      "misconception": "The graph crosses zero with a steep slope.",
+      "audio": {
+       "url": "audio/7-3-representing-and-analyzing-shm/concept-hint-1.mp3",
+       "durationMs": 5009,
+       "wordStartsMs": [
+        20,
+        283,
+        656,
+        1137,
+        1455,
+        1773,
+        1927,
+        2300,
+        3880,
+        4081,
+        4448
+       ],
+       "textHash": "c1bde03ab24e",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Positive velocity on the first crossing",
+      "misconception": "The displacement is decreasing at that instant.",
+      "audio": {
+       "url": "audio/7-3-representing-and-analyzing-shm/concept-hint-2.mp3",
+       "durationMs": 4928,
+       "wordStartsMs": [
+        30,
+        271,
+        962,
+        1153,
+        1744,
+        1935,
+        2226,
+        3620,
+        3854,
+        4283
+       ],
+       "textHash": "9b570bad624b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Largest acceleration at the center",
+      "misconception": "Acceleration magnitude grows with distance from equilibrium.",
+      "audio": {
+       "url": "audio/7-3-representing-and-analyzing-shm/concept-hint-3.mp3",
+       "durationMs": 6046,
+       "wordStartsMs": [
+        40,
+        797,
+        1390,
+        1763,
+        2082,
+        2620,
+        2939,
+        4800,
+        5015,
+        5408
+       ],
+       "textHash": "4c16ab5b4357",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What happens at the first center crossing?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What happens at the first center crossing?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 5,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/concept.mp3",
+    "durationMs": 3695,
+    "wordStartsMs": [
+     30,
+     430,
+     1037,
+     1300,
+     1632,
+     2101,
+     2639
+    ],
+    "textHash": "0b73c88b6e70",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The slope of position against time gives velocity. Acceleration points opposite the displacement. At equilibrium the slope magnitude is greatest and the acceleration vanishes.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 24,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Maximum speed with zero acceleration",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-3-representing-and-analyzing-shm/concept-reveal.mp3",
+     "durationMs": 12083,
+     "wordStartsMs": [
+      10,
+      270,
+      637,
+      843,
+      1371,
+      1847,
+      2160,
+      2527,
+      4020,
+      4634,
+      4982,
+      5419,
+      5633,
+      7120,
+      7327,
+      8020,
+      8281,
+      8650,
+      9236,
+      9442,
+      9974,
+      10235,
+      10495,
+      11243
+     ],
+     "textHash": "4e426302e831",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. Zero velocity and zero acceleration. Can you spot the missing detail? The graph crosses zero with a steep slope. Read height for position and slope for velocity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Zero velocity and zero acceleration",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 30,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Maximum speed with zero acceleration",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 32,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/trap.mp3",
+    "durationMs": 13274,
+    "wordStartsMs": [
+     0,
+     371,
+     489,
+     692,
+     1063,
+     1391,
+     1636,
+     2750,
+     3049,
+     3553,
+     3801,
+     4100,
+     5720,
+     5946,
+     6171,
+     6443,
+     6669,
+     7082,
+     7703,
+     7928,
+     8247,
+     8660,
+     8932,
+     9205,
+     9337,
+     9656,
+     10870,
+     11102,
+     11413,
+     11605,
+     11996,
+     12188,
+     12460,
+     12652
+    ],
+    "textHash": "ae42c7c987f5",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double amplitude at fixed angular frequency. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the direct relationship in our equation. The new output is twice the original. Follow the second point back to the scale. Double amplitude at fixed angular frequency. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Peak speed (m/s)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "Amplitude (m)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "0.5 m   →   2 m/s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 862.5,
+      "y": 381,
+      "text": "0.5",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 248.5,
+      "text": "2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M690 258.5 H862.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M855.5 258.5 C855.5 249.19 869.5 249.19 869.5 258.5 C869.5 267.81 855.5 267.81 855.5 258.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 18,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M690 369 L698.625 363.475 L707.25 357.95 L715.875 352.425 L724.5 346.9 L733.125 341.375 L741.75 335.85 L750.375 330.325 L759 324.8 L767.625 319.275 L776.25 313.75 L784.875 308.225 L793.5 302.7 L802.125 297.175 L810.75 291.65 L819.375 286.125 L828 280.6 L836.625 275.075 L845.25 269.55 L853.875 264.025 L862.5 258.5 L871.125 252.975 L879.75 247.45 L888.375 241.925 L897 236.4 L905.625 230.875 L914.25 225.35 L922.875 219.825 L931.5 214.3 L940.125 208.775 L948.75 203.25 L957.375 197.725 L966 192.2 L974.625 186.675 L983.25 181.15 L991.875 175.625 L1000.5 170.1 L1009.125 164.575 L1017.75 159.05 L1026.375 153.525 L1035 148",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 25,
+     "untilWord": 34,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 35,
+     "untilWord": 38,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "1",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 37,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 138,
+      "text": "4",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 39,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M690 148 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 41,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M1028 148 C1028 138.69 1042 138.69 1042 148 C1042 157.31 1028 157.31 1028 148Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 43,
+     "untilWord": 46,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "1 m   →   4 m/s",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 45,
+     "untilWord": 48,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 138,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 50,
+     "untilWord": 56,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "Amplitude doubles   •   Peak speed × 2",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 56,
+     "untilWord": 63,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 61,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/graph.mp3",
+    "durationMs": 23256,
+    "wordStartsMs": [
+     30,
+     371,
+     842,
+     1009,
+     1306,
+     1691,
+     2950,
+     3109,
+     3213,
+     3344,
+     3612,
+     4550,
+     4860,
+     5051,
+     5322,
+     5830,
+     5982,
+     6173,
+     7300,
+     7451,
+     7695,
+     7846,
+     8860,
+     9023,
+     9186,
+     9450,
+     9579,
+     9776,
+     11130,
+     11308,
+     11486,
+     11775,
+     12286,
+     12427,
+     12605,
+     13810,
+     13987,
+     14164,
+     14451,
+     14591,
+     14842,
+     15019,
+     16220,
+     16476,
+     16634,
+     16890,
+     17114,
+     17305,
+     17430,
+     17588,
+     18860,
+     19153,
+     19559,
+     19703,
+     19958,
+     20289,
+     21550,
+     21672,
+     21890,
+     22044,
+     22358,
+     22512,
+     22698
+    ],
+    "textHash": "13a17c253679",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "1 m/s",
+      "misconception": "That falls short. Compare the two inputs first, then use the direct relationship.",
+      "audio": {
+       "url": "audio/7-3-representing-and-analyzing-shm/compare-hint-0.mp3",
+       "durationMs": 7715,
+       "wordStartsMs": [
+        50,
+        321,
+        638,
+        1860,
+        2310,
+        2556,
+        2802,
+        3201,
+        3698,
+        3995,
+        4241,
+        4487,
+        4886,
+        6710,
+        6889,
+        7217
+       ],
+       "textHash": "f2b9a0ade1c8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2 m/s",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/7-3-representing-and-analyzing-shm/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 m/s"
+     },
+     {
+      "text": "8 m/s",
+      "misconception": "That overshoots the prediction. Apply the direct relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/7-3-representing-and-analyzing-shm/compare-hint-3.mp3",
+       "durationMs": 7203,
+       "wordStartsMs": [
+        50,
+        300,
+        809,
+        1017,
+        2400,
+        2699,
+        2910,
+        3253,
+        3859,
+        4114,
+        4282,
+        4493,
+        4792,
+        6060,
+        6262,
+        6633
+       ],
+       "textHash": "b3254b1310de",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Let’s check that prediction without the graph. Double amplitude at fixed angular frequency. We started at 2 meters per second. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Amplitude   •   0.5 to 1 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 11,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Peak speed starts at 2 m/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 23,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/compare.mp3",
+    "durationMs": 10372,
+    "wordStartsMs": [
+     30,
+     245,
+     498,
+     713,
+     1151,
+     1477,
+     1656,
+     2610,
+     2957,
+     3436,
+     3605,
+     3908,
+     4299,
+     5480,
+     5717,
+     6265,
+     6502,
+     6677,
+     7163,
+     7462,
+     8286,
+     8648,
+     8885,
+     9184,
+     9483
+    ],
+    "textHash": "7434c8d1b257",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 2 to get 4 meters per second.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 16,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "2 × 2 = 4 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-3-representing-and-analyzing-shm/compare-reveal.mp3",
+     "durationMs": 7120,
+     "wordStartsMs": [
+      30,
+      506,
+      802,
+      1222,
+      2730,
+      3295,
+      3572,
+      4138,
+      4588,
+      4807,
+      4969,
+      5189,
+      5467,
+      5629,
+      6079,
+      6356
+     ],
+     "textHash": "b07c766d7a18",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. Read height for position and slope for velocity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "x=A\\cos(\\omega t),\\quad v_{\\max}=\\omega A,\\quad a_x=-\\omega^2x",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Flat at the extremes",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 36,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/exam.mp3",
+    "durationMs": 14426,
+    "wordStartsMs": [
+     30,
+     326,
+     535,
+     1134,
+     1473,
+     1942,
+     2151,
+     3410,
+     3639,
+     3868,
+     4137,
+     4406,
+     4556,
+     4903,
+     5133,
+     5322,
+     5630,
+     5860,
+     7170,
+     7334,
+     7584,
+     8091,
+     8555,
+     8805,
+     9012,
+     9429,
+     9593,
+     9843,
+     10006,
+     10256,
+     11390,
+     11678,
+     12065,
+     12304,
+     12790,
+     13028,
+     13366,
+     13604
+    ],
+    "textHash": "2e263542f7ec",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "One second is half a cycle, so displacement is most negative.",
+     "Velocity is zero and acceleration is positive.",
+     "The restoring force points back toward the center."
+    ],
+    "expected": "One second is half a cycle, so displacement is most negative. Velocity is zero and acceleration is positive. The restoring force points back toward the center."
+   },
+   "say": "With period 2 s, release at positive amplitude. Describe motion at 1 s.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "With period 2 s, release at positive amplitude. Describe motion at 1 s.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 11,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/transfer.mp3",
+    "durationMs": 6591,
+    "wordStartsMs": [
+     40,
+     307,
+     667,
+     796,
+     1060,
+     1465,
+     1641,
+     2092,
+     3550,
+     4452,
+     5170,
+     5521,
+     5780
+    ],
+    "textHash": "89c9cd231903",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "One second is half a cycle, so displacement is most negative. Velocity is zero and acceleration is positive. The restoring force points back toward the center.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 26,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Velocity is zero and acceleration is positive.",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-3-representing-and-analyzing-shm/transfer-reveal.mp3",
+     "durationMs": 10870,
+     "wordStartsMs": [
+      30,
+      293,
+      719,
+      928,
+      1245,
+      1399,
+      1929,
+      2138,
+      2891,
+      3100,
+      3417,
+      4880,
+      5297,
+      5459,
+      5707,
+      5911,
+      6499,
+      6661,
+      7940,
+      8158,
+      8649,
+      8958,
+      9312,
+      9576,
+      9930,
+      10148
+     ],
+     "textHash": "53611ff76a0d",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "Read height for position and slope for velocity. At either end the velocity returns to zero. That matches the horizontal tangent we saw on the graph. How can the cart move fastest right where the force is zero? Trace where its energy went.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Read the slope",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 26,
+     "untilWord": 39,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Flat at the extremes",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 39,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 41,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-3-representing-and-analyzing-shm/recap.mp3",
+    "durationMs": 15132,
+    "wordStartsMs": [
+     50,
+     318,
+     677,
+     899,
+     1351,
+     1572,
+     1886,
+     2107,
+     3450,
+     3619,
+     3964,
+     4177,
+     4390,
+     4824,
+     5213,
+     5382,
+     6500,
+     6710,
+     7028,
+     7201,
+     7627,
+     7945,
+     8083,
+     8256,
+     8394,
+     8568,
+     9730,
+     9944,
+     10159,
+     10373,
+     10632,
+     10891,
+     11284,
+     11587,
+     11891,
+     12105,
+     12408,
+     12578,
+     13860,
+     14074,
+     14289,
+     14440,
+     14686
+    ],
+    "textHash": "ddb0bc5b23df",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

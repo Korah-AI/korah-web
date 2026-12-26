@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korah · Unit 1 review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252039;background:#f7f6fb;font:16px/1.55 "Segoe UI",sans-serif}
+main{max-width:1260px;margin:auto;padding:36px 4vw}
+header{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#655882}
+header b{font-size:23px;color:#632fc2;letter-spacing:-1px}
+h1{margin:26px 0 4px;font-size:clamp(32px,4vw,52px);line-height:1.13;letter-spacing:-.045em}
+p{margin:0 0 14px;color:#635d75}
+#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:24px;align-items:start;margin-top:26px}
+article{border:1px solid #dedbeb;border-radius:20px;background:white;overflow:hidden}
+h2{margin:0;font-size:23px;letter-spacing:-.04em}
+.top,.row{padding:20px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+img{display:block;width:100%;height:auto}
+a{color:#5d2cbc;text-underline-offset:4px;font-size:14px;font-weight:600}
+.row{border-top:1px solid #eeeaf5}
+.play{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:18px;color:#28203c;line-height:1.35}
+.play:before{content:"▶";font-size:13px;background:#6932cb;color:white;padding:11px 14px;border-radius:50%}
+.play:hover{color:#6531bd}
+summary{cursor:pointer;color:#675985;font-size:14px;margin-top:12px}
+details p{font-size:15px}
+h3{font-size:16px;margin-bottom:4px}
+</style>
+<main>
+<header><b>Korah</b> / &nbsp; Lesson review &nbsp; · &nbsp; Unit 1</header>
+<h1>Motion and change</h1>
+<p>Open a lesson to watch the board, or select a plate to inspect the drawings at full size.</p>
+<p>Caption preview · Progress resets on refresh. Narration has not been recorded.</p>
+<div id="courses"></div>
+</main>
+<script type="module">
+import {parseSay} from '/ap/js/lesson-format.js';
+function add(parent,tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.append(e);return e}
+for(const [course,name] of [['ap-precalculus','AP Precalculus'],['ap-physics-1','AP Physics 1']]){
+ const parent=add(document.querySelector('#courses'),'article');
+ const top=add(parent,'div','','top');
+ add(top,'h2',name);
+ const plate='/review/'+course+'-pilot.png';
+ add(top,'a','Full plate ↗').href=plate;
+ const link=add(parent,'a');link.href=plate;
+ const pic=add(link,'img');pic.alt=name+' illustration sequences';pic.src=plate;
+ const dir='/ap/data/'+course+'/lessons/';
+ const index=await (await fetch(dir+'index.json')).json();
+ for(const item of index.lessons.slice(0,2)){
+  const {beats}=await (await fetch(dir+item.slug+'.json')).json();
+  const row=add(parent,'div','','row');
+  add(row,'a',item.topic+'  '+item.title,'play').href='/ap/_lesson-test.html?course='+course+'&lesson='+item.slug;
+  const details=add(row,'details');add(details,'summary','Read script · '+beats.length+' parts · '+item.checks+' checks');
+  for(const beat of beats){
+   add(details,'h3',beat.title);add(details,'p',parseSay(beat.say).spoken);
+   if(beat.reveal?.say)add(details,'p',parseSay(beat.reveal.say).spoken);
+  }
+ }
+}
+</script>
+</html>

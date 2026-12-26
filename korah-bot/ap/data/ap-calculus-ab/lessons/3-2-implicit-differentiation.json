@@ -1,0 +1,1582 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "3-2-implicit-differentiation",
+ "title": "Implicit differentiation",
+ "topic": "3.2",
+ "unit": 3,
+ "objectives": [
+  {
+   "code": "3.2",
+   "statement": "On the same radius five circle, find and justify the tangent at zero comma five."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Implicit differentiation",
+   "say": "A circle gives two heights for many inputs. Can we still find a slope at one point? Use a circle centered at the origin with radius five. The point three comma four lies on its upper half.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "A circle gives two heights for many inputs. Can we still find a slope at one point?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 17,
+     "untilWord": 37,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "x^2+y^2=25,\\ (3,4)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/opening.mp3",
+    "durationMs": 11004,
+    "wordStartsMs": [
+     40,
+     164,
+     508,
+     808,
+     1020,
+     1408,
+     1620,
+     1876,
+     3290,
+     3433,
+     3547,
+     3749,
+     3922,
+     4006,
+     4209,
+     4322,
+     4465,
+     5600,
+     5777,
+     5881,
+     6168,
+     6529,
+     6670,
+     6847,
+     7134,
+     7348,
+     7636,
+     8690,
+     8857,
+     9092,
+     9328,
+     9564,
+     9765,
+     9966,
+     10098,
+     10265,
+     10500
+    ],
+    "textHash": "9d620f98fed6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Mark the point three comma four. The radius rises four units for a run of three. The red tangent is perpendicular to that radius, so its slope is negative three fourths.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 315,
+      "y1": 257,
+      "x2": 885,
+      "y2": 257,
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 62,
+      "x2": 600,
+      "y2": 453,
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 908,
+      "y": 243,
+      "text": "x",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 17,
+      "text": "y",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M440 257 C440 44.19999999999999 760 44.19999999999999 760 257 C760 469.8 440 469.8 440 257Z",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 257,
+      "x2": 696,
+      "y2": 129,
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "line",
+      "x1": 696,
+      "y1": 257,
+      "x2": 696,
+      "y2": 129,
+      "color": "amber",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "line",
+      "x1": 566,
+      "y1": 31.5,
+      "x2": 826,
+      "y2": 226.5,
+      "color": "red",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "dot",
+      "x": 696,
+      "y": 129,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 26,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Radius and tangent meet at a right angle",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 27,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "\\frac{d}{dx}(y^2)=2y\\,y'",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 29,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M336 556 Q600 550 864 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/visual.mp3",
+    "durationMs": 11754,
+    "wordStartsMs": [
+     10,
+     344,
+     620,
+     1011,
+     1402,
+     1793,
+     3080,
+     3313,
+     3691,
+     4020,
+     4301,
+     4631,
+     4863,
+     5000,
+     5232,
+     5417,
+     6640,
+     6862,
+     7085,
+     7492,
+     7668,
+     8353,
+     8529,
+     8798,
+     9293,
+     9469,
+     9692,
+     10007,
+     10183,
+     10636,
+     10951
+    ],
+    "textHash": "9f8c38e3c08b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Treat y as a local function of x. Differentiate both sides, attach the chain factor to each function of y, then collect all terms containing the derivative.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Treat y as a local function of x.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 8,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "\\frac{d}{dx}(y^2)=2y\\,y'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/principle.mp3",
+    "durationMs": 10756,
+    "wordStartsMs": [
+     0,
+     350,
+     495,
+     691,
+     835,
+     1185,
+     1689,
+     1885,
+     2940,
+     3723,
+     4031,
+     4545,
+     4958,
+     5213,
+     5573,
+     5986,
+     6188,
+     6496,
+     7015,
+     7216,
+     7519,
+     7827,
+     8293,
+     8547,
+     8908,
+     9532,
+     9787
+    ],
+    "textHash": "2ef7ea5b1449",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The derivative of the constant radius squared is zero. Solving for the slope at three comma four gives negative three fourths.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "x^2+y^2=25,\\ (3,4)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 7,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "2x+2yy'=0",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 14,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "y'=-3/4",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/worked.mp3",
+    "durationMs": 7691,
+    "wordStartsMs": [
+     30,
+     227,
+     710,
+     866,
+     1063,
+     1464,
+     1783,
+     2143,
+     2299,
+     3450,
+     3876,
+     4109,
+     4342,
+     4672,
+     4856,
+     5186,
+     5515,
+     5796,
+     6126,
+     6601,
+     6930
+    ],
+    "textHash": "188131cd92fd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Every constant needs a derivative factor",
+      "misconception": "Think of y squared as an outer square receiving an inner function of x.",
+      "audio": {
+       "url": "audio/3-2-implicit-differentiation/concept-hint-0.mp3",
+       "durationMs": 6768,
+       "wordStartsMs": [
+        90,
+        435,
+        628,
+        771,
+        1217,
+        1411,
+        1604,
+        1949,
+        2345,
+        2893,
+        3086,
+        3431,
+        3928,
+        4121,
+        5500,
+        5711,
+        6098
+       ],
+       "textHash": "7a8a16f60093",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The radius changes",
+      "misconception": "Differentiate both sides, attach the chain factor to each function of y, then collect all terms containing the derivative.",
+      "audio": {
+       "url": "audio/3-2-implicit-differentiation/concept-hint-1.mp3",
+       "durationMs": 9344,
+       "wordStartsMs": [
+        50,
+        811,
+        1110,
+        1609,
+        2011,
+        2258,
+        2608,
+        3010,
+        3206,
+        3505,
+        4009,
+        4205,
+        4499,
+        4798,
+        5251,
+        5498,
+        5849,
+        6455,
+        6703,
+        8310,
+        8493,
+        8827
+       ],
+       "textHash": "a7c1f2d9b1bd",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The height depends on x"
+     },
+     {
+      "text": "x is held constant",
+      "misconception": "x is the variable we differentiate with respect to. y depends on x, so each y term picks up y prime.",
+      "audio": {
+       "url": "audio/3-2-implicit-differentiation/concept-hint-3.mp3",
+       "durationMs": 8291,
+       "wordStartsMs": [
+        30,
+        177,
+        375,
+        626,
+        1137,
+        1335,
+        2106,
+        2409,
+        2867,
+        3350,
+        3496,
+        3955,
+        4153,
+        4451,
+        4650,
+        4953,
+        5099,
+        5402,
+        5756,
+        5955,
+        6102,
+        7370,
+        7533,
+        7831
+       ],
+       "textHash": "e61a1a27ebb7",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Why does y prime appear?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Why does y prime appear?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/concept.mp3",
+    "durationMs": 2583,
+    "wordStartsMs": [
+     30,
+     389,
+     823,
+     1033,
+     1541
+    ],
+    "textHash": "a22af89d55f9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The height depends on x. Treat y as a local function of x.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 13,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "The height depends on x",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/3-2-implicit-differentiation/concept-reveal.mp3",
+     "durationMs": 4838,
+     "wordStartsMs": [
+      50,
+      297,
+      698,
+      1150,
+      1346,
+      2440,
+      2792,
+      2937,
+      3134,
+      3279,
+      3630,
+      4137,
+      4333
+     ],
+     "textHash": "031376e20a8e",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "Think of y squared as an outer square receiving an inner function of x. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Think of y squared as an outer square receiving an inner function of x.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/pitfall.mp3",
+    "durationMs": 7654,
+    "wordStartsMs": [
+     120,
+     416,
+     582,
+     705,
+     1088,
+     1254,
+     1420,
+     1716,
+     2056,
+     2526,
+     2692,
+     2988,
+     3415,
+     3581,
+     4890,
+     5103,
+     5625,
+     5838,
+     6360,
+     6528,
+     6785,
+     6998
+    ],
+    "textHash": "011fa9770eee",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(-\\frac23\\)",
+      "misconception": "From x times y prime equals negative y, divide by the coefficient of y prime.",
+      "audio": {
+       "url": "audio/3-2-implicit-differentiation/practice-hint-0.mp3",
+       "durationMs": 8178,
+       "wordStartsMs": [
+        80,
+        461,
+        645,
+        1091,
+        1275,
+        1721,
+        2232,
+        2874,
+        3249,
+        3760,
+        4010,
+        4325,
+        5163,
+        5413,
+        5597,
+        6400,
+        6715,
+        7292
+       ],
+       "textHash": "279893a87ad7",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(3\\)",
+      "misconception": "The product remains constant. An increase in x must be offset by a decrease in y.",
+      "audio": {
+       "url": "audio/3-2-implicit-differentiation/practice-hint-1.mp3",
+       "durationMs": 7656,
+       "wordStartsMs": [
+        20,
+        287,
+        775,
+        1264,
+        2110,
+        2321,
+        2865,
+        3076,
+        3232,
+        3555,
+        3766,
+        4199,
+        4410,
+        4567,
+        5110,
+        5322,
+        6600,
+        6789,
+        7135
+       ],
+       "textHash": "c6d344b0f413",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(-\\frac32\\)"
+     },
+     {
+      "text": "\\(\\frac32\\)",
+      "misconception": "The product stays at six. As x grows, y must fall, so the slope is negative.",
+      "audio": {
+       "url": "audio/3-2-implicit-differentiation/practice-hint-3.mp3",
+       "durationMs": 8169,
+       "wordStartsMs": [
+        30,
+        332,
+        885,
+        1312,
+        1551,
+        2195,
+        2434,
+        2611,
+        3220,
+        3397,
+        3762,
+        4309,
+        4548,
+        4850,
+        5277,
+        5516,
+        6474,
+        6776,
+        7328
+       ],
+       "textHash": "be7faaa4ce7c",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Find the tangent slope at the point two comma three.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "xy=6,\\quad (2,3)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Find the tangent slope at the point two comma three.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/practice.mp3",
+    "durationMs": 3602,
+    "wordStartsMs": [
+     130,
+     438,
+     692,
+     1159,
+     1519,
+     1721,
+     1976,
+     2336,
+     2591,
+     2951
+    ],
+    "textHash": "018ad0b1ed33",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The product gives y plus x times y prime. Move y across and divide by x before evaluating.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "xy=6,\\quad (2,3)",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "y+xy'=0",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 18,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "-\\frac32",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 15,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-2-implicit-differentiation/practice-reveal.mp3",
+     "durationMs": 7095,
+     "wordStartsMs": [
+      30,
+      299,
+      790,
+      1170,
+      1327,
+      1652,
+      1809,
+      2189,
+      2346,
+      3680,
+      4006,
+      4164,
+      4603,
+      4873,
+      5311,
+      5525,
+      5683,
+      6122
+     ],
+     "textHash": "8c26e1020f24",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "This branch is also a reciprocal graph. Its negative slope agrees with the implicit product calculation at two comma three.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "2.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "3.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "7",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 137.14 L294.31 142.92 L298.61 148.46 L302.92 153.78 L307.22 158.9 L311.53 163.83 L315.83 168.57 L320.14 173.14 L324.44 177.55 L328.75 181.8 L333.06 185.91 L337.36 189.88 L341.67 193.71 L345.97 197.42 L350.28 201.01 L354.58 204.49 L358.89 207.86 L363.19 211.12 L367.5 214.29 L371.81 217.36 L376.11 220.34 L380.42 223.23 L384.72 226.04 L389.03 228.77 L393.33 231.43 L397.64 234.01 L401.94 236.53 L406.25 238.97 L410.56 241.35 L414.86 243.67 L419.17 245.93 L423.47 248.14 L427.78 250.29 L432.08 252.38 L436.39 254.43 L440.69 256.42 L445 258.37 L449.31 260.27 L453.61 262.13 L457.92 263.94 L462.22 265.71 L466.53 267.45 L470.83 269.14 L475.14 270.8 L479.44 272.42 L483.75 274.01 L488.06 275.56 L492.36 277.08 L496.67 278.57 L500.97 280.03 L505.28 281.46 L509.58 282.86 L513.89 284.23 L518.19 285.57 L522.5 286.89 L526.81 288.18 L531.11 289.45 L535.42 290.69 L539.72 291.91 L544.03 293.11 L548.33 294.29 L552.64 295.44 L556.94 296.57 L561.25 297.68 L565.56 298.78 L569.86 299.85 L574.17 300.9 L578.47 301.94 L582.78 302.96 L587.08 303.96 L591.39 304.94 L595.69 305.91 L600 306.86 L604.31 307.79 L608.61 308.71 L612.92 309.62 L617.22 310.51 L621.53 311.38 L625.83 312.24 L630.14 313.09 L634.44 313.93 L638.75 314.75 L643.06 315.56 L647.36 316.36 L651.67 317.14 L655.97 317.92 L660.28 318.68 L664.58 319.43 L668.89 320.17 L673.19 320.9 L677.5 321.61 L681.81 322.32 L686.11 323.02 L690.42 323.71 L694.72 324.39 L699.03 325.05 L703.33 325.71 L707.64 326.36 L711.94 327.01 L716.25 327.64 L720.56 328.26 L724.86 328.88 L729.17 329.49 L733.47 330.09 L737.78 330.68 L742.08 331.26 L746.39 331.84 L750.69 332.41 L755 332.97 L759.31 333.52 L763.61 334.07 L767.92 334.61 L772.22 335.14 L776.53 335.67 L780.83 336.19 L785.14 336.7 L789.44 337.21 L793.75 337.71 L798.06 338.21 L802.36 338.7 L806.67 339.18 L810.97 339.66 L815.28 340.13 L819.58 340.6 L823.89 341.06 L828.19 341.52 L832.5 341.97 L836.81 342.42 L841.11 342.86 L845.42 343.29 L849.72 343.72 L854.03 344.15 L858.33 344.57 L862.64 344.99 L866.94 345.4 L871.25 345.81 L875.56 346.21 L879.86 346.61 L884.17 347 L888.47 347.39 L892.78 347.78 L897.08 348.16 L901.39 348.54 L905.69 348.92 L910 349.29",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 414.56 M496.67 409.12 L496.67 403.68 M496.67 398.24 L496.67 392.8 M496.67 387.36 L496.67 381.92 M496.67 376.48 L496.67 371.04 M496.67 365.6 L496.67 360.16 M496.67 354.73 L496.67 349.29 M496.67 343.85 L496.67 338.41 M496.67 332.97 L496.67 327.53 M496.67 322.09 L496.67 316.65 M496.67 311.21 L496.67 305.77 M496.67 300.33 L496.67 294.89 M496.67 289.45 L496.67 284.01",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M290 278.57 L297.95 278.57 M305.9 278.57 L313.85 278.57 M321.79 278.57 L329.74 278.57 M337.69 278.57 L345.64 278.57 M353.59 278.57 L361.54 278.57 M369.49 278.57 L377.44 278.57 M385.38 278.57 L393.33 278.57 M401.28 278.57 L409.23 278.57 M417.18 278.57 L425.13 278.57 M433.08 278.57 L441.03 278.57 M448.97 278.57 L456.92 278.57 M464.87 278.57 L472.82 278.57 M480.77 278.57 L488.72 278.57",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M290 207.86 L294.31 209.33 L298.61 210.8 L302.92 212.28 L307.22 213.75 L311.53 215.22 L315.83 216.7 L320.14 218.17 L324.44 219.64 L328.75 221.12 L333.06 222.59 L337.36 224.06 L341.67 225.54 L345.97 227.01 L350.28 228.48 L354.58 229.96 L358.89 231.43 L363.19 232.9 L367.5 234.38 L371.81 235.85 L376.11 237.32 L380.42 238.79 L384.72 240.27 L389.03 241.74 L393.33 243.21 L397.64 244.69 L401.94 246.16 L406.25 247.63 L410.56 249.11 L414.86 250.58 L419.17 252.05 L423.47 253.53 L427.78 255 L432.08 256.47 L436.39 257.95 L440.69 259.42 L445 260.89 L449.31 262.37 L453.61 263.84 L457.92 265.31 L462.22 266.79 L466.53 268.26 L470.83 269.73 L475.14 271.21 L479.44 272.68 L483.75 274.15 L488.06 275.63 L492.36 277.1 L496.67 278.57 L500.97 280.04 L505.28 281.52 L509.58 282.99 L513.89 284.46 L518.19 285.94 L522.5 287.41 L526.81 288.88 L531.11 290.36 L535.42 291.83 L539.72 293.3 L544.03 294.78 L548.33 296.25 L552.64 297.72 L556.94 299.2 L561.25 300.67 L565.56 302.14 L569.86 303.62 L574.17 305.09 L578.47 306.56 L582.78 308.04 L587.08 309.51 L591.39 310.98 L595.69 312.46 L600 313.93 L604.31 315.4 L608.61 316.88 L612.92 318.35 L617.22 319.82 L621.53 321.29 L625.83 322.77 L630.14 324.24 L634.44 325.71 L638.75 327.19 L643.06 328.66 L647.36 330.13 L651.67 331.61 L655.97 333.08 L660.28 334.55 L664.58 336.03 L668.89 337.5 L673.19 338.97 L677.5 340.45 L681.81 341.92 L686.11 343.39 L690.42 344.87 L694.72 346.34 L699.03 347.81 L703.33 349.29 L707.64 350.76 L711.94 352.23 L716.25 353.71 L720.56 355.18 L724.86 356.65 L729.17 358.13 L733.47 359.6 L737.78 361.07 L742.08 362.54 L746.39 364.02 L750.69 365.49 L755 366.96 L759.31 368.44 L763.61 369.91 L767.92 371.38 L772.22 372.86 L776.53 374.33 L780.83 375.8 L785.14 377.28 L789.44 378.75 L793.75 380.22 L798.06 381.7 L802.36 383.17 L806.67 384.64 L810.97 386.12 L815.28 387.59 L819.58 389.06 L823.89 390.54 L828.19 392.01 L832.5 393.48 L836.81 394.96 L841.11 396.43 L845.42 397.9 L849.72 399.38 L854.03 400.85 L858.33 402.32 L862.64 403.79 L866.94 405.27 L871.25 406.74 L875.56 408.21 L879.86 409.69 L884.17 411.16 L888.47 412.63 L892.78 414.11 L897.08 415.58 L901.39 417.05 L905.69 418.53 L910 420",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 278.57,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "A product held constant",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 16,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "\\frac{d}{dx}(y^2)=2y\\,y'",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 18,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M448.20000000000005 556 Q600 550 751.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 15,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/second.mp3",
+    "durationMs": 8530,
+    "wordStartsMs": [
+     30,
+     300,
+     663,
+     840,
+     1111,
+     1241,
+     1790,
+     3010,
+     3275,
+     3815,
+     4190,
+     4620,
+     4940,
+     5205,
+     5745,
+     6230,
+     6935,
+     7145,
+     7410,
+     7785
+    ],
+    "textHash": "306346f6e08f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Check that the point lies on the relation. Then isolate the derivative before inserting its coordinates.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Check that the point lies on the relation.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 8,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "\\frac{d}{dx}(y^2)=2y\\,y'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/exam.mp3",
+    "durationMs": 6255,
+    "wordStartsMs": [
+     40,
+     282,
+     489,
+     661,
+     903,
+     1110,
+     1246,
+     1417,
+     2600,
+     2884,
+     3314,
+     3549,
+     4125,
+     4506,
+     5034,
+     5269
+    ],
+    "textHash": "fe209ce47b57",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The tangent line is y equals five. The slope is negative x over y, which is zero at the top point.",
+    "criteria": [
+     "The tangent line is y equals five.",
+     "The slope is negative x over y, which is zero at the top point."
+    ]
+   },
+   "say": "On the same radius five circle, find and justify the tangent at zero comma five. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "On the same radius five circle, find and justify the tangent at zero comma five. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/transfer.mp3",
+    "durationMs": 7441,
+    "wordStartsMs": [
+     30,
+     236,
+     496,
+     810,
+     1233,
+     1547,
+     2126,
+     2440,
+     2700,
+     3177,
+     3437,
+     3913,
+     4119,
+     4433,
+     4801,
+     6410,
+     6623,
+     6835
+    ],
+    "textHash": "22f286c2cca3",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The tangent line is y equals five. The slope is negative x over y, which is zero at the top point.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 7,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The tangent line is y equals five.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 7,
+      "untilWord": 21,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The slope is negative x over y, which is zero at the top point.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/3-2-implicit-differentiation/transfer-reveal.mp3",
+     "durationMs": 6944,
+     "wordStartsMs": [
+      40,
+      265,
+      677,
+      949,
+      1127,
+      1258,
+      1624,
+      2780,
+      3022,
+      3365,
+      3556,
+      4050,
+      4191,
+      4483,
+      4771,
+      5114,
+      5305,
+      5598,
+      5789,
+      6031,
+      6274
+     ],
+     "textHash": "61f856ad8a57",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Treat y as a local function of x. Differentiate both sides, attach the chain factor to each function of y, then collect all terms containing the derivative. What happens to a tangent when you reflect its graph across the diagonal?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "\\frac{d}{dx}(y^2)=2y\\,y'",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 27,
+     "untilWord": 40,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "What happens to a tangent when you reflect its graph across the diagonal?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-2-implicit-differentiation/recap.mp3",
+    "durationMs": 14340,
+    "wordStartsMs": [
+     50,
+     355,
+     480,
+     651,
+     777,
+     1081,
+     1520,
+     1690,
+     2710,
+     3417,
+     3694,
+     4158,
+     4530,
+     4760,
+     5085,
+     5458,
+     5640,
+     5917,
+     6386,
+     6568,
+     6841,
+     7118,
+     7538,
+     7768,
+     8093,
+     8657,
+     8886,
+     10410,
+     10665,
+     11052,
+     11220,
+     11344,
+     11731,
+     11986,
+     12197,
+     12584,
+     12796,
+     13095,
+     13438,
+     13650
+    ],
+    "textHash": "f6fd8630f237",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

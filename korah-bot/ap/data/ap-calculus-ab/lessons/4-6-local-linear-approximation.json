@@ -1,0 +1,1704 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "4-6-local-linear-approximation",
+ "title": "Local linear approximation",
+ "topic": "4.6",
+ "unit": 4,
+ "objectives": [
+  {
+   "code": "4.6",
+   "statement": "Approximate the square root of nine point three using the tangent at nine. Justify the direction of error."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Local linear approximation",
+   "say": "Can a tangent line estimate a square root before you reach for a calculator? Choose four as a nearby perfect square for the square root of four point one. Work with a step of one tenth.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Can a tangent line estimate a square root before you reach for a calculator?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 14,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "f(x)=\\sqrt x,\\quad a=4,\\ x=4.1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/opening.mp3",
+    "durationMs": 10465,
+    "wordStartsMs": [
+     30,
+     209,
+     314,
+     643,
+     859,
+     1225,
+     1330,
+     1621,
+     1838,
+     2129,
+     2308,
+     2562,
+     2742,
+     2847,
+     4250,
+     4555,
+     4781,
+     4930,
+     5040,
+     5344,
+     5688,
+     5992,
+     6180,
+     6368,
+     6672,
+     6899,
+     7048,
+     7274,
+     7540,
+     8710,
+     8956,
+     9202,
+     9321,
+     9567,
+     9728,
+     9931
+    ],
+    "textHash": "95e043822e6f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "The line touches the square root curve at four. Follow them a little to the right. The graph bends below its tangent, so the estimate is high.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "1.7",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "3.4",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 397.12 L298.61 387.65 L302.92 380.38 L307.22 374.25 L311.53 368.85 L315.83 363.96 L320.14 359.47 L324.44 355.29 L328.75 351.37 L333.06 347.66 L337.36 344.13 L341.67 340.75 L345.97 337.52 L350.28 334.4 L354.58 331.4 L358.89 328.49 L363.19 325.68 L367.5 322.94 L371.81 320.28 L376.11 317.69 L380.42 315.16 L384.72 312.7 L389.03 310.29 L393.33 307.93 L397.64 305.62 L401.94 303.35 L406.25 301.13 L410.56 298.95 L414.86 296.8 L419.17 294.7 L423.47 292.63 L427.78 290.59 L432.08 288.58 L436.39 286.61 L440.69 284.66 L445 282.74 L449.31 280.84 L453.61 278.98 L457.92 277.13 L462.22 275.31 L466.53 273.52 L470.83 271.74 L475.14 269.99 L479.44 268.25 L483.75 266.54 L488.06 264.84 L492.36 263.16 L496.67 261.5 L500.97 259.86 L505.28 258.24 L509.58 256.63 L513.89 255.03 L518.19 253.45 L522.5 251.89 L526.81 250.34 L531.11 248.8 L535.42 247.28 L539.72 245.77 L544.03 244.28 L548.33 242.8 L552.64 241.33 L556.94 239.87 L561.25 238.42 L565.56 236.98 L569.86 235.56 L574.17 234.15 L578.47 232.74 L582.78 231.35 L587.08 229.97 L591.39 228.6 L595.69 227.24 L600 225.88 L604.31 224.54 L608.61 223.2 L612.92 221.88 L617.22 220.56 L621.53 219.26 L625.83 217.96 L630.14 216.66 L634.44 215.38 L638.75 214.11 L643.06 212.84 L647.36 211.58 L651.67 210.33 L655.97 209.08 L660.28 207.85 L664.58 206.62 L668.89 205.39 L673.19 204.18 L677.5 202.97 L681.81 201.77 L686.11 200.57 L690.42 199.38 L694.72 198.2 L699.03 197.02 L703.33 195.85 L707.64 194.69 L711.94 193.53 L716.25 192.38 L720.56 191.23 L724.86 190.09 L729.17 188.95 L733.47 187.82 L737.78 186.7 L742.08 185.58 L746.39 184.47 L750.69 183.36 L755 182.26 L759.31 181.16 L763.61 180.06 L767.92 178.98 L772.22 177.89 L776.53 176.81 L780.83 175.74 L785.14 174.67 L789.44 173.61 L793.75 172.55 L798.06 171.49 L802.36 170.44 L806.67 169.4 L810.97 168.35 L815.28 167.32 L819.58 166.28 L823.89 165.25 L828.19 164.23 L832.5 163.21 L836.81 162.19 L841.11 161.18 L845.42 160.17 L849.72 159.16 L854.03 158.16 L858.33 157.16 L862.64 156.17 L866.94 155.18 L871.25 154.19 L875.56 153.21 L879.86 152.23 L884.17 151.26 L888.47 150.28 L892.78 149.32 L897.08 148.35 L901.39 147.39 L905.69 146.43 L910 145.48",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M290 322.94 L294.31 321.59 L298.61 320.25 L302.92 318.9 L307.22 317.55 L311.53 316.2 L315.83 314.85 L320.14 313.5 L324.44 312.16 L328.75 310.81 L333.06 309.46 L337.36 308.11 L341.67 306.76 L345.97 305.42 L350.28 304.07 L354.58 302.72 L358.89 301.37 L363.19 300.02 L367.5 298.68 L371.81 297.33 L376.11 295.98 L380.42 294.63 L384.72 293.28 L389.03 291.94 L393.33 290.59 L397.64 289.24 L401.94 287.89 L406.25 286.54 L410.56 285.2 L414.86 283.85 L419.17 282.5 L423.47 281.15 L427.78 279.8 L432.08 278.46 L436.39 277.11 L440.69 275.76 L445 274.41 L449.31 273.06 L453.61 271.72 L457.92 270.37 L462.22 269.02 L466.53 267.67 L470.83 266.32 L475.14 264.98 L479.44 263.63 L483.75 262.28 L488.06 260.93 L492.36 259.58 L496.67 258.24 L500.97 256.89 L505.28 255.54 L509.58 254.19 L513.89 252.84 L518.19 251.5 L522.5 250.15 L526.81 248.8 L531.11 247.45 L535.42 246.1 L539.72 244.75 L544.03 243.41 L548.33 242.06 L552.64 240.71 L556.94 239.36 L561.25 238.01 L565.56 236.67 L569.86 235.32 L574.17 233.97 L578.47 232.62 L582.78 231.27 L587.08 229.93 L591.39 228.58 L595.69 227.23 L600 225.88 L604.31 224.53 L608.61 223.19 L612.92 221.84 L617.22 220.49 L621.53 219.14 L625.83 217.79 L630.14 216.45 L634.44 215.1 L638.75 213.75 L643.06 212.4 L647.36 211.05 L651.67 209.71 L655.97 208.36 L660.28 207.01 L664.58 205.66 L668.89 204.31 L673.19 202.97 L677.5 201.62 L681.81 200.27 L686.11 198.92 L690.42 197.57 L694.72 196.23 L699.03 194.88 L703.33 193.53 L707.64 192.18 L711.94 190.83 L716.25 189.49 L720.56 188.14 L724.86 186.79 L729.17 185.44 L733.47 184.09 L737.78 182.75 L742.08 181.4 L746.39 180.05 L750.69 178.7 L755 177.35 L759.31 176 L763.61 174.66 L767.92 173.31 L772.22 171.96 L776.53 170.61 L780.83 169.26 L785.14 167.92 L789.44 166.57 L793.75 165.22 L798.06 163.87 L802.36 162.52 L806.67 161.18 L810.97 159.83 L815.28 158.48 L819.58 157.13 L823.89 155.78 L828.19 154.44 L832.5 153.09 L836.81 151.74 L841.11 150.39 L845.42 149.04 L849.72 147.7 L854.03 146.35 L858.33 145 L862.64 143.65 L866.94 142.3 L871.25 140.96 L875.56 139.61 L879.86 138.26 L884.17 136.91 L888.47 135.56 L892.78 134.22 L897.08 132.87 L901.39 131.52 L905.69 130.17 L910 128.82",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 225.88,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 412.53 M600 405.07 L600 397.6 M600 390.14 L600 382.67 M600 375.2 L600 367.74 M600 360.27 L600 352.81 M600 345.34 L600 337.87 M600 330.41 L600 322.94 M600 315.48 L600 308.01 M600 300.54 L600 293.08 M600 285.61 L600 278.14 M600 270.68 L600 263.21 M600 255.75 L600 248.28 M600 240.81 L600 233.35",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M832.5 163.21 L832.5 162.82 M832.5 162.43 L832.5 162.04 M832.5 161.65 L832.5 161.26 M832.5 160.87 L832.5 160.48 M832.5 160.09 L832.5 159.7 M832.5 159.31 L832.5 158.93 M832.5 158.54 L832.5 158.15 M832.5 157.76 L832.5 157.37 M832.5 156.98 L832.5 156.59 M832.5 156.2 L832.5 155.81 M832.5 155.42 L832.5 155.03 M832.5 154.64 L832.5 154.26 M832.5 153.87 L832.5 153.48",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "The tangent is a local model",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "L(x)=f(a)+f'(a)(x-a)",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 25,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M415.20000000000005 556 Q600 550 784.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/visual.mp3",
+    "durationMs": 8655,
+    "wordStartsMs": [
+     10,
+     200,
+     430,
+     778,
+     968,
+     1276,
+     1506,
+     1775,
+     1925,
+     3010,
+     3249,
+     3426,
+     3513,
+     3751,
+     3868,
+     4015,
+     5160,
+     5374,
+     5677,
+     5980,
+     6283,
+     6498,
+     7019,
+     7189,
+     7403,
+     7839,
+     8009
+    ],
+    "textHash": "e8096504f113",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Choose a nearby point whose value and slope are easy to compute. Add slope times the input change. Concavity determines which side of the curve the tangent occupies.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Choose a nearby point whose value and slope are easy to compute.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 12,
+     "untilWord": 28,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "L(x)=f(a)+f'(a)(x-a)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/principle.mp3",
+    "durationMs": 9762,
+    "wordStartsMs": [
+     0,
+     323,
+     440,
+     764,
+     1046,
+     1328,
+     1610,
+     1809,
+     2091,
+     2291,
+     2531,
+     2689,
+     3980,
+     4192,
+     4493,
+     4793,
+     5005,
+     5305,
+     6520,
+     6955,
+     7430,
+     7704,
+     7937,
+     8091,
+     8284,
+     8558,
+     8752,
+     9106
+    ],
+    "textHash": "1598985fd132",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "The tangent rises one quarter per unit. Move a tenth to the right. Concave down means this estimate sits slightly above the root.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "f(x)=\\sqrt x,\\quad a=4,\\ x=4.1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 7,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "2+\\frac14(0.1)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 15,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "2.025",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/worked.mp3",
+    "durationMs": 8499,
+    "wordStartsMs": [
+     40,
+     245,
+     619,
+     908,
+     1113,
+     1487,
+     1692,
+     2810,
+     3020,
+     3121,
+     3367,
+     3504,
+     3678,
+     4760,
+     5194,
+     5480,
+     5815,
+     6101,
+     6584,
+     6870,
+     7353,
+     7689,
+     7926
+    ],
+    "textHash": "1322fdfcdbc4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "A distant zero",
+      "misconception": "The linear change is slope times the signed input step.",
+      "audio": {
+       "url": "audio/4-6-local-linear-approximation/concept-hint-0.mp3",
+       "durationMs": 5406,
+       "wordStartsMs": [
+        30,
+        285,
+        698,
+        1112,
+        1314,
+        1674,
+        2035,
+        2290,
+        2703,
+        3064,
+        4330,
+        4520,
+        4867
+       ],
+       "textHash": "170910e0d0f8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "A horizontal asymptote",
+      "misconception": "Concavity determines which side of the curve the tangent occupies.",
+      "audio": {
+       "url": "audio/4-6-local-linear-approximation/concept-hint-1.mp3",
+       "durationMs": 6047,
+       "wordStartsMs": [
+        30,
+        582,
+        1184,
+        1532,
+        1828,
+        2023,
+        2269,
+        2616,
+        2862,
+        3311,
+        4950,
+        5145,
+        5502
+       ],
+       "textHash": "4419999a4943",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "A nearby anchor with known slope"
+     },
+     {
+      "text": "A large step from the anchor",
+      "misconception": "The tangent line drifts away from the curve as you move further. Stay close to the anchor.",
+      "audio": {
+       "url": "audio/4-6-local-linear-approximation/concept-hint-3.mp3",
+       "durationMs": 6991,
+       "wordStartsMs": [
+        40,
+        234,
+        590,
+        825,
+        1141,
+        1376,
+        1611,
+        1805,
+        2080,
+        2234,
+        2429,
+        2664,
+        3870,
+        4089,
+        4346,
+        4489,
+        4671,
+        5800,
+        6011,
+        6398
+       ],
+       "textHash": "a4292742cccf",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "What makes a local approximation most useful?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What makes a local approximation most useful?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/concept.mp3",
+    "durationMs": 3903,
+    "wordStartsMs": [
+     20,
+     421,
+     890,
+     1085,
+     1554,
+     2575,
+     2976
+    ],
+    "textHash": "e9fd3fdda2c9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "A nearby anchor with known slope. Choose a nearby point whose value and slope are easy to compute.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 18,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "A nearby anchor with known slope",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-6-local-linear-approximation/concept-reveal.mp3",
+     "durationMs": 7084,
+     "wordStartsMs": [
+      30,
+      179,
+      594,
+      1009,
+      1317,
+      1679,
+      3230,
+      3604,
+      3739,
+      4112,
+      4438,
+      4764,
+      5090,
+      5321,
+      5647,
+      5877,
+      6155,
+      6338
+     ],
+     "textHash": "534718de9f16",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "The linear change is slope times the signed input step. Keep the starting value too. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "The linear change is slope times the signed input step. Keep the starting value too.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 15,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/pitfall.mp3",
+    "durationMs": 8656,
+    "wordStartsMs": [
+     30,
+     261,
+     636,
+     1010,
+     1193,
+     1520,
+     1847,
+     2078,
+     2453,
+     2780,
+     3960,
+     4178,
+     4359,
+     4728,
+     4984,
+     6110,
+     6313,
+     6812,
+     7015,
+     7513,
+     7674,
+     7919,
+     8123
+    ],
+    "textHash": "8ecd38a416d2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(1.1\\)",
+      "misconception": "The new input is to the left of zero. Use a negative step.",
+      "audio": {
+       "url": "audio/4-6-local-linear-approximation/practice-hint-0.mp3",
+       "durationMs": 6055,
+       "wordStartsMs": [
+        60,
+        279,
+        497,
+        806,
+        980,
+        1153,
+        1371,
+        1635,
+        1809,
+        2960,
+        3139,
+        3244,
+        3610,
+        4880,
+        5090,
+        5475
+       ],
+       "textHash": "dd4225ed84fc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(0.9\\)"
+     },
+     {
+      "text": "\\(-0.1\\)",
+      "misconception": "That is only the linear change. Include the starting height of the exponential.",
+      "audio": {
+       "url": "audio/4-6-local-linear-approximation/practice-hint-2.mp3",
+       "durationMs": 6810,
+       "wordStartsMs": [
+        50,
+        331,
+        516,
+        797,
+        1030,
+        1408,
+        2670,
+        2991,
+        3167,
+        3525,
+        3810,
+        3949,
+        4124,
+        5510,
+        5743,
+        6169
+       ],
+       "textHash": "1cc339f6d786",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(1\\)",
+      "misconception": "One is the value at the anchor. Add the slope times the step of negative one tenth.",
+      "audio": {
+       "url": "audio/4-6-local-linear-approximation/practice-hint-3.mp3",
+       "durationMs": 7084,
+       "wordStartsMs": [
+        20,
+        205,
+        352,
+        537,
+        799,
+        945,
+        1130,
+        2280,
+        2498,
+        2717,
+        3026,
+        3335,
+        3553,
+        3817,
+        3990,
+        4435,
+        4654,
+        6080,
+        6254,
+        6572
+       ],
+       "textHash": "4e89fdf2fc0d",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 1
+   },
+   "say": "Approximate the exponential at negative one tenth using the tangent at zero.",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "f(x)=e^x,\\ a=0,\\ x=-0.1",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Approximate the exponential at negative one tenth using the tangent at zero.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/practice.mp3",
+    "durationMs": 5653,
+    "wordStartsMs": [
+     30,
+     808,
+     1100,
+     1879,
+     2110,
+     2706,
+     2999,
+     3412,
+     3826,
+     4119,
+     4654,
+     4886
+    ],
+    "textHash": "880e2c314ba7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The input step is negative. Because the exponential is concave up, its tangent gives an underestimate.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 5,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "f(x)=e^x,\\ a=0,\\ x=-0.1",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 5,
+      "untilWord": 10,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "1+1(-0.1)",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 10,
+      "untilWord": 16,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "0.9",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 13,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "url": "audio/4-6-local-linear-approximation/practice-reveal.mp3",
+     "durationMs": 7799,
+     "wordStartsMs": [
+      50,
+      252,
+      537,
+      781,
+      941,
+      2230,
+      2770,
+      3065,
+      3849,
+      4083,
+      4622,
+      5034,
+      5329,
+      5868,
+      6286,
+      6519
+     ],
+     "textHash": "73a4ac8b849e",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "The line sits below the exponential on each side of zero. At a small negative input it is a close underestimate.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M594 90 L606 90 M597 117.5 L603 117.5 M594 145 L606 145 M597 172.5 L603 172.5 M594 200 L606 200 M597 227.5 L603 227.5 M594 255 L606 255 M597 282.5 L603 282.5 M594 310 L606 310 M597 337.5 L603 337.5 M594 365 L606 365 M597 392.5 L603 392.5 M594 420 L606 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 600,
+      "y1": 426,
+      "x2": 600,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M594 88 L600 74 L606 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "x",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 25,
+      "text": "y",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "-1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "1",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 379.53 L294.31 378.97 L298.61 378.39 L302.92 377.81 L307.22 377.22 L311.53 376.62 L315.83 376.02 L320.14 375.4 L324.44 374.78 L328.75 374.15 L333.06 373.5 L337.36 372.85 L341.67 372.19 L345.97 371.53 L350.28 370.85 L354.58 370.16 L358.89 369.46 L363.19 368.76 L367.5 368.04 L371.81 367.31 L376.11 366.58 L380.42 365.83 L384.72 365.07 L389.03 364.3 L393.33 363.52 L397.64 362.73 L401.94 361.93 L406.25 361.12 L410.56 360.3 L414.86 359.46 L419.17 358.62 L423.47 357.76 L427.78 356.89 L432.08 356 L436.39 355.11 L440.69 354.2 L445 353.28 L449.31 352.35 L453.61 351.4 L457.92 350.44 L462.22 349.47 L466.53 348.48 L470.83 347.48 L475.14 346.47 L479.44 345.44 L483.75 344.4 L488.06 343.34 L492.36 342.27 L496.67 341.18 L500.97 340.08 L505.28 338.96 L509.58 337.83 L513.89 336.68 L518.19 335.51 L522.5 334.33 L526.81 333.13 L531.11 331.92 L535.42 330.69 L539.72 329.44 L544.03 328.17 L548.33 326.89 L552.64 325.58 L556.94 324.26 L561.25 322.93 L565.56 321.57 L569.86 320.19 L574.17 318.8 L578.47 317.38 L582.78 315.94 L587.08 314.49 L591.39 313.01 L595.69 311.52 L600 310 L604.31 308.46 L608.61 306.9 L612.92 305.32 L617.22 303.72 L621.53 302.09 L625.83 300.44 L630.14 298.77 L634.44 297.07 L638.75 295.35 L643.06 293.61 L647.36 291.84 L651.67 290.05 L655.97 288.23 L660.28 286.39 L664.58 284.52 L668.89 282.63 L673.19 280.71 L677.5 278.76 L681.81 276.78 L686.11 274.78 L690.42 272.75 L694.72 270.69 L699.03 268.6 L703.33 266.48 L707.64 264.34 L711.94 262.16 L716.25 259.95 L720.56 257.71 L724.86 255.44 L729.17 253.14 L733.47 250.81 L737.78 248.44 L742.08 246.04 L746.39 243.61 L750.69 241.14 L755 238.64 L759.31 236.1 L763.61 233.53 L767.92 230.92 L772.22 228.28 L776.53 225.6 L780.83 222.88 L785.14 220.12 L789.44 217.33 L793.75 214.49 L798.06 211.62 L802.36 208.7 L806.67 205.75 L810.97 202.75 L815.28 199.71 L819.58 196.63 L823.89 193.51 L828.19 190.34 L832.5 187.13 L836.81 183.87 L841.11 180.57 L845.42 177.22 L849.72 173.83 L854.03 170.38 L858.33 166.89 L862.64 163.35 L866.94 159.76 L871.25 156.12 L875.56 152.43 L879.86 148.69 L884.17 144.9 L888.47 141.05 L892.78 137.15 L897.08 133.19 L901.39 129.18 L905.69 125.11 L910 120.99",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 415.77 M600 411.54 L600 407.31 M600 403.08 L600 398.85 M600 394.62 L600 390.38 M600 386.15 L600 381.92 M600 377.69 L600 373.46 M600 369.23 L600 365 M600 360.77 L600 356.54 M600 352.31 L600 348.08 M600 343.85 L600 339.62 M600 335.38 L600 331.15 M600 326.92 L600 322.69 M600 318.46 L600 314.23",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M290 310 L301.92 310 M313.85 310 L325.77 310 M337.69 310 L349.62 310 M361.54 310 L373.46 310 M385.38 310 L397.31 310 M409.23 310 L421.15 310 M433.08 310 L445 310 M456.92 310 L468.85 310 M480.77 310 L492.69 310 M504.62 310 L516.54 310 M528.46 310 L540.38 310 M552.31 310 L564.23 310 M576.15 310 L588.08 310",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 418.47 L298.61 416.94 L302.92 415.42 L307.22 413.89 L311.53 412.36 L315.83 410.83 L320.14 409.31 L324.44 407.78 L328.75 406.25 L333.06 404.72 L337.36 403.19 L341.67 401.67 L345.97 400.14 L350.28 398.61 L354.58 397.08 L358.89 395.56 L363.19 394.03 L367.5 392.5 L371.81 390.97 L376.11 389.44 L380.42 387.92 L384.72 386.39 L389.03 384.86 L393.33 383.33 L397.64 381.81 L401.94 380.28 L406.25 378.75 L410.56 377.22 L414.86 375.69 L419.17 374.17 L423.47 372.64 L427.78 371.11 L432.08 369.58 L436.39 368.06 L440.69 366.53 L445 365 L449.31 363.47 L453.61 361.94 L457.92 360.42 L462.22 358.89 L466.53 357.36 L470.83 355.83 L475.14 354.31 L479.44 352.78 L483.75 351.25 L488.06 349.72 L492.36 348.19 L496.67 346.67 L500.97 345.14 L505.28 343.61 L509.58 342.08 L513.89 340.56 L518.19 339.03 L522.5 337.5 L526.81 335.97 L531.11 334.44 L535.42 332.92 L539.72 331.39 L544.03 329.86 L548.33 328.33 L552.64 326.81 L556.94 325.28 L561.25 323.75 L565.56 322.22 L569.86 320.69 L574.17 319.17 L578.47 317.64 L582.78 316.11 L587.08 314.58 L591.39 313.06 L595.69 311.53 L600 310 L604.31 308.47 L608.61 306.94 L612.92 305.42 L617.22 303.89 L621.53 302.36 L625.83 300.83 L630.14 299.31 L634.44 297.78 L638.75 296.25 L643.06 294.72 L647.36 293.19 L651.67 291.67 L655.97 290.14 L660.28 288.61 L664.58 287.08 L668.89 285.56 L673.19 284.03 L677.5 282.5 L681.81 280.97 L686.11 279.44 L690.42 277.92 L694.72 276.39 L699.03 274.86 L703.33 273.33 L707.64 271.81 L711.94 270.28 L716.25 268.75 L720.56 267.22 L724.86 265.69 L729.17 264.17 L733.47 262.64 L737.78 261.11 L742.08 259.58 L746.39 258.06 L750.69 256.53 L755 255 L759.31 253.47 L763.61 251.94 L767.92 250.42 L772.22 248.89 L776.53 247.36 L780.83 245.83 L785.14 244.31 L789.44 242.78 L793.75 241.25 L798.06 239.72 L802.36 238.19 L806.67 236.67 L810.97 235.14 L815.28 233.61 L819.58 232.08 L823.89 230.56 L828.19 229.03 L832.5 227.5 L836.81 225.97 L841.11 224.44 L845.42 222.92 L849.72 221.39 L854.03 219.86 L858.33 218.33 L862.64 216.81 L866.94 215.28 L871.25 213.75 L875.56 212.22 L879.86 210.69 L884.17 209.17 L888.47 207.64 L892.78 206.11 L897.08 204.58 L901.39 203.06 L905.69 201.53 L910 200",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 310,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "A tangent below a convex curve",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "L(x)=f(a)+f'(a)(x-a)",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 19,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M402 556 Q600 550 798 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/second.mp3",
+    "durationMs": 7690,
+    "wordStartsMs": [
+     50,
+     300,
+     602,
+     904,
+     1258,
+     1509,
+     2174,
+     2372,
+     2674,
+     2976,
+     3175,
+     4530,
+     4704,
+     4833,
+     5145,
+     5593,
+     5905,
+     6079,
+     6254,
+     6382,
+     6694
+    ],
+    "textHash": "d3aaaf6b03ec",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "Name the anchor, write the tangent equation and use the sign of the second derivative near it to justify the error direction. Point to the part of your work that justifies this step.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "Name the anchor, write the tangent equation and use the sign of the second derivative near it to justify the error direction.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 22,
+     "untilWord": 33,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "L(x)=f(a)+f'(a)(x-a)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/exam.mp3",
+    "durationMs": 10376,
+    "wordStartsMs": [
+     10,
+     275,
+     495,
+     985,
+     1296,
+     1516,
+     1918,
+     2366,
+     2586,
+     2805,
+     3025,
+     3291,
+     3465,
+     3685,
+     4041,
+     4581,
+     4846,
+     5020,
+     5194,
+     5597,
+     5817,
+     6128,
+     7760,
+     8013,
+     8155,
+     8334,
+     8550,
+     8692,
+     8908,
+     9124,
+     9340,
+     9742,
+     9958
+    ],
+    "textHash": "d4aa384a2204",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The estimate is three point zero five and is high. The slope is one sixth, the step is point three, and the square root is concave down.",
+    "criteria": [
+     "The estimate is three point zero five and is high.",
+     "The slope is one sixth, the step is point three, and the square root is concave down."
+    ]
+   },
+   "say": "Approximate the square root of nine point three using the tangent at nine. Justify the direction of error. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Approximate the square root of nine point three using the tangent at nine. Justify the direction of error. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/transfer.mp3",
+    "durationMs": 7969,
+    "wordStartsMs": [
+     40,
+     680,
+     920,
+     1310,
+     1600,
+     1791,
+     2081,
+     2421,
+     2761,
+     3101,
+     3342,
+     3782,
+     3972,
+     4535,
+     4975,
+     5215,
+     5755,
+     5945,
+     6558,
+     6848,
+     7138
+    ],
+    "textHash": "552cfafd4622",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The estimate is three point zero five and is high. The slope is one sixth, the step is point three, and the square root is concave down.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 10,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "The estimate is three point zero five and is high.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 10,
+      "untilWord": 27,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The slope is one sixth, the step is point three, and the square root is concave down.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-6-local-linear-approximation/transfer-reveal.mp3",
+     "durationMs": 7853,
+     "wordStartsMs": [
+      40,
+      232,
+      622,
+      774,
+      1045,
+      1316,
+      1547,
+      1778,
+      1970,
+      2122,
+      3200,
+      3407,
+      3699,
+      3863,
+      4070,
+      4487,
+      4693,
+      4943,
+      5107,
+      5399,
+      5816,
+      6023,
+      6230,
+      6565,
+      6815,
+      6978,
+      7357
+     ],
+     "textHash": "3aadb55d77d6",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Choose a nearby point whose value and slope are easy to compute. Add slope times the input change. Concavity determines which side of the curve the tangent occupies. Why does the ratio of two tiny changes sometimes equal a ratio of slopes?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 28,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "L(x)=f(a)+f'(a)(x-a)",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 28,
+     "untilWord": 42,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Why does the ratio of two tiny changes sometimes equal a ratio of slopes?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-6-local-linear-approximation/recap.mp3",
+    "durationMs": 15216,
+    "wordStartsMs": [
+     40,
+     358,
+     472,
+     790,
+     1067,
+     1344,
+     1620,
+     1816,
+     2093,
+     2289,
+     2525,
+     2680,
+     3900,
+     4113,
+     4415,
+     4717,
+     4930,
+     5232,
+     6460,
+     6915,
+     7412,
+     7699,
+     7944,
+     8104,
+     8307,
+     8594,
+     8797,
+     9168,
+     10500,
+     10750,
+     11052,
+     11303,
+     11657,
+     11855,
+     12105,
+     12408,
+     12866,
+     13428,
+     13782,
+     13928,
+     14282,
+     14481
+    ],
+    "textHash": "d9e721392ba2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

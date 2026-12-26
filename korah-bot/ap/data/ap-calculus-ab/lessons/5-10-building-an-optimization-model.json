@@ -1,0 +1,1810 @@
+{
+ "formatVersion": 1,
+ "course": "ap-calculus-ab",
+ "slug": "5-10-building-an-optimization-model",
+ "title": "Building an optimization model",
+ "topic": "5.10",
+ "unit": 5,
+ "objectives": [
+  {
+   "code": "5.10",
+   "statement": "Write the area and feasible width interval for a three-sided pen with thirty meters of fence and two equal widths."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "kind": "teach",
+   "role": "hook",
+   "title": "Building an optimization model",
+   "say": "Which rectangle encloses the largest area with twenty meters of fencing? A rectangle has twenty meters of fencing. Let x name one side and y the adjacent side.",
+   "draw": [
+    {
+     "id": "hook",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Which rectangle encloses the largest area with twenty meters of fencing?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "model",
+     "atWord": 11,
+     "untilWord": 28,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 216,
+      "latex": "P=20,\\quad y=10-x",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/opening.mp3",
+    "durationMs": 11237,
+    "wordStartsMs": [
+     10,
+     331,
+     840,
+     1302,
+     1529,
+     1944,
+     2218,
+     2492,
+     2860,
+     3228,
+     3408,
+     4860,
+     4974,
+     5411,
+     5606,
+     5922,
+     6238,
+     6393,
+     7610,
+     7912,
+     8088,
+     8453,
+     8754,
+     9119,
+     9421,
+     9597,
+     9899,
+     10514
+    ],
+    "textHash": "c51751019ca7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "visual",
+   "kind": "teach",
+   "role": "idea",
+   "title": "Follow the drawing",
+   "say": "Walk all the way around this pen. Two lengths and two widths share the same fence budget. Increase one dimension and the other must shrink.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M337 112 L863 112 L863 388 L337 388Z",
+      "color": "green",
+      "width": 3,
+      "fill": "green",
+      "paint": "fern"
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 222,
+      "text": "Area",
+      "color": "green",
+      "size": 31,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 5,
+     "untilWord": 10,
+     "el": {
+      "type": "line",
+      "x1": 337,
+      "y1": 112,
+      "x2": 863,
+      "y2": 112,
+      "color": "amber",
+      "width": 7
+     }
+    },
+    {
+     "id": "layer-1-1",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 58,
+      "text": "length",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "line",
+      "x1": 337,
+      "y1": 112,
+      "x2": 337,
+      "y2": 388,
+      "color": "amber",
+      "width": 7
+     }
+    },
+    {
+     "id": "layer-2-1",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "line",
+      "x1": 337,
+      "y1": 388,
+      "x2": 863,
+      "y2": 388,
+      "color": "amber",
+      "width": 7
+     }
+    },
+    {
+     "id": "layer-2-2",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "line",
+      "x1": 863,
+      "y1": 112,
+      "x2": 863,
+      "y2": 388,
+      "color": "amber",
+      "width": 7
+     }
+    },
+    {
+     "id": "layer-2-3",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 269,
+      "y": 227,
+      "text": "width",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-2-4",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 931,
+      "y": 227,
+      "text": "width",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-2-5",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 413,
+      "text": "length",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M331 388 C331 380.02 343 380.02 343 388 C343 395.98 331 395.98 331 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M396.75 388 C396.75 380.02 408.75 380.02 408.75 388 C408.75 395.98 396.75 395.98 396.75 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-2",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M462.5 388 C462.5 380.02 474.5 380.02 474.5 388 C474.5 395.98 462.5 395.98 462.5 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-3",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M528.25 388 C528.25 380.02 540.25 380.02 540.25 388 C540.25 395.98 528.25 395.98 528.25 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-4",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M594 388 C594 380.02 606 380.02 606 388 C606 395.98 594 395.98 594 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-5",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M659.75 388 C659.75 380.02 671.75 380.02 671.75 388 C671.75 395.98 659.75 395.98 659.75 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-6",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M725.5 388 C725.5 380.02 737.5 380.02 737.5 388 C737.5 395.98 725.5 395.98 725.5 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-7",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M791.25 388 C791.25 380.02 803.25 380.02 803.25 388 C803.25 395.98 791.25 395.98 791.25 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-8",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M857 388 C857 380.02 869 380.02 869 388 C869 395.98 857 395.98 857 388Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-9",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M331 112 C331 104.02 343 104.02 343 112 C343 119.98 331 119.98 331 112Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-10",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M857 112 C857 104.02 869 104.02 869 112 C869 119.98 857 119.98 857 112Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-11",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M331 167 C331 159.02 343 159.02 343 167 C343 174.98 331 174.98 331 167Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-12",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M857 167 C857 159.02 869 159.02 869 167 C869 174.98 857 174.98 857 167Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-13",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M331 222 C331 214.02 343 214.02 343 222 C343 229.98 331 229.98 331 222Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-14",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M857 222 C857 214.02 869 214.02 869 222 C869 229.98 857 229.98 857 222Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-15",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M331 277 C331 269.02 343 269.02 343 277 C343 284.98 331 284.98 331 277Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-16",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M857 277 C857 269.02 869 269.02 869 277 C869 284.98 857 284.98 857 277Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-17",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M331 332 C331 324.02 343 324.02 343 332 C343 339.98 331 339.98 331 332Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "layer-3-18",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M857 332 C857 324.02 869 324.02 869 332 C869 339.98 857 339.98 857 332Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "honey"
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Four fenced sides",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "A=xy,\\quad 2x+2y=P",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 23,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M487.8 556 Q600 550 712.2 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "layer-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/visual.mp3",
+    "durationMs": 8118,
+    "wordStartsMs": [
+     20,
+     221,
+     388,
+     555,
+     722,
+     993,
+     1194,
+     2190,
+     2395,
+     2770,
+     2975,
+     3180,
+     3513,
+     3803,
+     4008,
+     4255,
+     4545,
+     5760,
+     6130,
+     6312,
+     6720,
+     6901,
+     7083,
+     7340,
+     7560
+    ],
+    "textHash": "666aa931c0e8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "principle",
+   "kind": "teach",
+   "role": "idea",
+   "title": "The key idea",
+   "say": "Name the quantity to optimize and the constraint separately. Eliminate one variable and determine the allowed interval before differentiating.",
+   "draw": [
+    {
+     "id": "idea",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 42,
+      "text": "Name the quantity to optimize and the constraint separately.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 9,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 218,
+      "latex": "A=xy,\\quad 2x+2y=P",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/principle.mp3",
+    "durationMs": 8576,
+    "wordStartsMs": [
+     50,
+     312,
+     529,
+     971,
+     1143,
+     1586,
+     1803,
+     2020,
+     2552,
+     4180,
+     4682,
+     4905,
+     5361,
+     5584,
+     6086,
+     6310,
+     6719,
+     7174,
+     7537
+    ],
+    "textHash": "422b9ef65999",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "worked",
+   "kind": "teach",
+   "role": "example",
+   "title": "Work through the first case",
+   "say": "Each pair of equal sides uses part of the perimeter. Substitute for the other side to get one variable. The slope vanishes at five.",
+   "draw": [
+    {
+     "id": "given",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 35,
+      "latex": "P=20,\\quad y=10-x",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "step",
+     "atWord": 8,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 210,
+      "latex": "A=x(10-x),\\quad 0<x<10",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "result",
+     "atWord": 16,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 400,
+      "latex": "A'=10-2x",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "result"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/worked.mp3",
+    "durationMs": 8233,
+    "wordStartsMs": [
+     20,
+     263,
+     506,
+     665,
+     950,
+     1234,
+     1477,
+     1720,
+     1880,
+     2081,
+     3390,
+     3894,
+     4100,
+     4305,
+     4596,
+     4844,
+     5007,
+     5213,
+     5418,
+     6700,
+     6898,
+     7178,
+     7581,
+     7737
+    ],
+    "textHash": "cbc268ed5309",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "All real inputs work",
+      "misconception": "An algebraic formula still gives outputs for negative lengths.",
+      "audio": {
+       "url": "audio/5-10-building-an-optimization-model/concept-hint-0.mp3",
+       "durationMs": 5964,
+       "wordStartsMs": [
+        60,
+        249,
+        784,
+        1220,
+        1557,
+        1894,
+        2330,
+        2569,
+        3054,
+        4740,
+        4958,
+        5358
+       ],
+       "textHash": "aebea1b49a21",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The area derivative must be positive",
+      "misconception": "Eliminate one variable and determine the allowed interval before differentiating.",
+      "audio": {
+       "url": "audio/5-10-building-an-optimization-model/concept-hint-1.mp3",
+       "durationMs": 6885,
+       "wordStartsMs": [
+        30,
+        546,
+        775,
+        1243,
+        1473,
+        1988,
+        2218,
+        2638,
+        3106,
+        3479,
+        5540,
+        5778,
+        6214
+       ],
+       "textHash": "7f9741d42f63",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The perimeter must be positive",
+      "misconception": "The fence length is fixed already. Each side length must be positive, which restricts x.",
+      "audio": {
+       "url": "audio/5-10-building-an-optimization-model/concept-hint-2.mp3",
+       "durationMs": 7430,
+       "wordStartsMs": [
+        0,
+        229,
+        553,
+        925,
+        1107,
+        1431,
+        2740,
+        3002,
+        3264,
+        3616,
+        3878,
+        4050,
+        4623,
+        4930,
+        5417,
+        6430,
+        6605,
+        6927
+       ],
+       "textHash": "fa3858c52598",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Both side lengths must be positive"
+     }
+    ],
+    "answerIndex": 3
+   },
+   "say": "What sets the domain for a real rectangle?",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "What sets the domain for a real rectangle?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/concept.mp3",
+    "durationMs": 3579,
+    "wordStartsMs": [
+     0,
+     386,
+     771,
+     1091,
+     1609,
+     1928,
+     2115,
+     2500
+    ],
+    "textHash": "588b57ab52e5",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Both side lengths must be positive. Name the quantity to optimize and the constraint separately.",
+    "draw": [
+     {
+      "id": "key",
+      "atWord": 0,
+      "untilWord": 15,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 48,
+       "text": "Both side lengths must be positive",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-10-building-an-optimization-model/concept-reveal.mp3",
+     "durationMs": 6327,
+     "wordStartsMs": [
+      20,
+      296,
+      572,
+      989,
+      1265,
+      1446,
+      2950,
+      3214,
+      3432,
+      3877,
+      4050,
+      4495,
+      4713,
+      4932,
+      5467
+     ],
+     "textHash": "a300904560f0",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "pitfall",
+   "kind": "teach",
+   "role": "mistake",
+   "title": "A useful distinction",
+   "say": "An algebraic formula still gives outputs for negative lengths. Check the physical constraint first. Try describing the difference in your own words.",
+   "draw": [
+    {
+     "id": "clue",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "An algebraic formula still gives outputs for negative lengths. Check the physical constraint first.",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 14,
+     "point": "clue"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/pitfall.mp3",
+    "durationMs": 9550,
+    "wordStartsMs": [
+     60,
+     239,
+     745,
+     1157,
+     1476,
+     1795,
+     2208,
+     2433,
+     2892,
+     4200,
+     4402,
+     4545,
+     4836,
+     5186,
+     5900,
+     6187,
+     6893,
+     7180,
+     7885,
+     8113,
+     8460,
+     8748
+    ],
+    "textHash": "e35b24246f40",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Try the next case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "\\(A=10x-x^2\\)",
+      "misconception": "That model charges for both lengths. One length borders the river.",
+      "audio": {
+       "url": "audio/5-10-building-an-optimization-model/practice-hint-0.mp3",
+       "durationMs": 6198,
+       "wordStartsMs": [
+        50,
+        331,
+        661,
+        1087,
+        1319,
+        1600,
+        2920,
+        3110,
+        3418,
+        3766,
+        3956,
+        5070,
+        5269,
+        5633
+       ],
+       "textHash": "cd980c898585",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(A=20x-x^2\\)",
+      "misconception": "There are two sides of width x to subtract from the available fence.",
+      "audio": {
+       "url": "audio/5-10-building-an-optimization-model/practice-hint-1.mp3",
+       "durationMs": 5604,
+       "wordStartsMs": [
+        10,
+        309,
+        521,
+        732,
+        1031,
+        1199,
+        1498,
+        1622,
+        1789,
+        2220,
+        2475,
+        2687,
+        3161,
+        4370,
+        4590,
+        4993
+       ],
+       "textHash": "65fa5676bb92",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "\\(A=20x-2x^2\\)"
+     },
+     {
+      "text": "\\(A=2x+y\\)",
+      "misconception": "That is the fence length, not the area. Area multiplies the width by the length.",
+      "audio": {
+       "url": "audio/5-10-building-an-optimization-model/practice-hint-3.mp3",
+       "durationMs": 6885,
+       "wordStartsMs": [
+        10,
+        196,
+        318,
+        472,
+        689,
+        1032,
+        1186,
+        1340,
+        2040,
+        2371,
+        3043,
+        3317,
+        3704,
+        3921,
+        4195,
+        5870,
+        6047,
+        6372
+       ],
+       "textHash": "af48e16b1b3f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Which area model uses just three fenced sides?",
+   "draw": [
+    {
+     "id": "case",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 191,
+      "latex": "2x+y=20,\\quad A=xy",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "ask",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 38,
+      "text": "Which area model uses just three fenced sides?",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/practice.mp3",
+    "durationMs": 4217,
+    "wordStartsMs": [
+     40,
+     493,
+     879,
+     1331,
+     1718,
+     2104,
+     2556,
+     3075
+    ],
+    "textHash": "2ff9711b152d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Against a river one edge needs no fence. Two widths and one length use the available twenty meters.",
+    "draw": [
+     {
+      "id": "given",
+      "atWord": 0,
+      "untilWord": 6,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 35,
+       "latex": "2x+y=20,\\quad A=xy",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "step",
+      "atWord": 6,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 210,
+       "latex": "y=20-2x",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "ink"
+      }
+     },
+     {
+      "id": "result",
+      "atWord": 12,
+      "untilWord": 18,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 400,
+       "latex": "A=20x-2x^2",
+       "size": 37,
+       "anchor": "middle",
+       "w": 1080,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 15,
+      "point": "result"
+     }
+    ],
+    "audio": {
+     "url": "audio/5-10-building-an-optimization-model/practice-reveal.mp3",
+     "durationMs": 7285,
+     "wordStartsMs": [
+      30,
+      574,
+      748,
+      1169,
+      1467,
+      1826,
+      2247,
+      2482,
+      3880,
+      4102,
+      4462,
+      4684,
+      4906,
+      5266,
+      5488,
+      5710,
+      6208,
+      6569
+     ],
+     "textHash": "beb205792cfc",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "second",
+   "kind": "teach",
+   "role": "example",
+   "title": "See the second case",
+   "say": "For the river pen the area collapses near either endpoint. The graph peaks where another unit of width no longer improves area.",
+   "draw": [
+    {
+     "id": "layer-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "layer-0-1",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "layer-0-2",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-3",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-0-4",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-0-5",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "width",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-6",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "area",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-7",
+     "atWord": 1,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-8",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-9",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "10",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-10",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-11",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "30",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-0-12",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "60",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "layer-1-0",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 412.41 L298.61 404.93 L302.92 397.56 L307.22 390.29 L311.53 383.13 L315.83 376.08 L320.14 369.13 L324.44 362.28 L328.75 355.55 L333.06 348.92 L337.36 342.39 L341.67 335.97 L345.97 329.66 L350.28 323.45 L354.58 317.35 L358.89 311.36 L363.19 305.47 L367.5 299.69 L371.81 294.01 L376.11 288.44 L380.42 282.98 L384.72 277.62 L389.03 272.37 L393.33 267.22 L397.64 262.18 L401.94 257.25 L406.25 252.42 L410.56 247.7 L414.86 243.09 L419.17 238.58 L423.47 234.17 L427.78 229.88 L432.08 225.69 L436.39 221.6 L440.69 217.62 L445 213.75 L449.31 209.98 L453.61 206.32 L457.92 202.77 L462.22 199.32 L466.53 195.98 L470.83 192.74 L475.14 189.61 L479.44 186.59 L483.75 183.67 L488.06 180.86 L492.36 178.15 L496.67 175.56 L500.97 173.06 L505.28 170.68 L509.58 168.39 L513.89 166.22 L518.19 164.15 L522.5 162.19 L526.81 160.33 L531.11 158.58 L535.42 156.94 L539.72 155.4 L544.03 153.97 L548.33 152.64 L552.64 151.42 L556.94 150.3 L561.25 149.3 L565.56 148.4 L569.86 147.6 L574.17 146.91 L578.47 146.33 L582.78 145.85 L587.08 145.48 L591.39 145.21 L595.69 145.05 L600 145 L604.31 145.05 L608.61 145.21 L612.92 145.48 L617.22 145.85 L621.53 146.33 L625.83 146.91 L630.14 147.6 L634.44 148.4 L638.75 149.3 L643.06 150.3 L647.36 151.42 L651.67 152.64 L655.97 153.97 L660.28 155.4 L664.58 156.94 L668.89 158.58 L673.19 160.33 L677.5 162.19 L681.81 164.15 L686.11 166.22 L690.42 168.39 L694.72 170.68 L699.03 173.06 L703.33 175.56 L707.64 178.15 L711.94 180.86 L716.25 183.67 L720.56 186.59 L724.86 189.61 L729.17 192.74 L733.47 195.98 L737.78 199.32 L742.08 202.77 L746.39 206.32 L750.69 209.98 L755 213.75 L759.31 217.62 L763.61 221.6 L767.92 225.69 L772.22 229.88 L776.53 234.17 L780.83 238.58 L785.14 243.09 L789.44 247.7 L793.75 252.42 L798.06 257.25 L802.36 262.18 L806.67 267.22 L810.97 272.37 L815.28 277.62 L819.58 282.98 L823.89 288.44 L828.19 294.01 L832.5 299.69 L836.81 305.47 L841.11 311.36 L845.42 317.35 L849.72 323.45 L854.03 329.66 L858.33 335.97 L862.64 342.39 L866.94 348.92 L871.25 355.55 L875.56 362.28 L879.86 369.13 L884.17 376.08 L888.47 383.13 L892.78 390.29 L897.08 397.56 L901.39 404.93 L905.69 412.41 L910 420",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "layer-2-0",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M600 420 L600 409.42 M600 398.85 L600 388.27 M600 377.69 L600 367.12 M600 356.54 L600 345.96 M600 335.38 L600 324.81 M600 314.23 L600 303.65 M600 293.08 L600 282.5 M600 271.92 L600 261.35 M600 250.77 L600 240.19 M600 229.62 L600 219.04 M600 208.46 L600 197.88 M600 187.31 L600 176.73 M600 166.15 L600 155.58",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-3-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M290 145 L301.92 145 M313.85 145 L325.77 145 M337.69 145 L349.62 145 M361.54 145 L373.46 145 M385.38 145 L397.31 145 M409.23 145 L421.15 145 M433.08 145 L445 145 M456.92 145 L468.85 145 M480.77 145 L492.69 145 M504.62 145 L516.54 145 M528.46 145 L540.38 145 M552.31 145 L564.23 145 M576.15 145 L588.08 145",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "layer-4-0",
+     "atWord": 13,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M290 145 L294.31 145 L298.61 145 L302.92 145 L307.22 145 L311.53 145 L315.83 145 L320.14 145 L324.44 145 L328.75 145 L333.06 145 L337.36 145 L341.67 145 L345.97 145 L350.28 145 L354.58 145 L358.89 145 L363.19 145 L367.5 145 L371.81 145 L376.11 145 L380.42 145 L384.72 145 L389.03 145 L393.33 145 L397.64 145 L401.94 145 L406.25 145 L410.56 145 L414.86 145 L419.17 145 L423.47 145 L427.78 145 L432.08 145 L436.39 145 L440.69 145 L445 145 L449.31 145 L453.61 145 L457.92 145 L462.22 145 L466.53 145 L470.83 145 L475.14 145 L479.44 145 L483.75 145 L488.06 145 L492.36 145 L496.67 145 L500.97 145 L505.28 145 L509.58 145 L513.89 145 L518.19 145 L522.5 145 L526.81 145 L531.11 145 L535.42 145 L539.72 145 L544.03 145 L548.33 145 L552.64 145 L556.94 145 L561.25 145 L565.56 145 L569.86 145 L574.17 145 L578.47 145 L582.78 145 L587.08 145 L591.39 145 L595.69 145 L600 145 L604.31 145 L608.61 145 L612.92 145 L617.22 145 L621.53 145 L625.83 145 L630.14 145 L634.44 145 L638.75 145 L643.06 145 L647.36 145 L651.67 145 L655.97 145 L660.28 145 L664.58 145 L668.89 145 L673.19 145 L677.5 145 L681.81 145 L686.11 145 L690.42 145 L694.72 145 L699.03 145 L703.33 145 L707.64 145 L711.94 145 L716.25 145 L720.56 145 L724.86 145 L729.17 145 L733.47 145 L737.78 145 L742.08 145 L746.39 145 L750.69 145 L755 145 L759.31 145 L763.61 145 L767.92 145 L772.22 145 L776.53 145 L780.83 145 L785.14 145 L789.44 145 L793.75 145 L798.06 145 L802.36 145 L806.67 145 L810.97 145 L815.28 145 L819.58 145 L823.89 145 L828.19 145 L832.5 145 L836.81 145 L841.11 145 L845.42 145 L849.72 145 L854.03 145 L858.33 145 L862.64 145 L866.94 145 L871.25 145 L875.56 145 L879.86 145 L884.17 145 L888.47 145 L892.78 145 L897.08 145 L901.39 145 L905.69 145 L910 145",
+      "color": "red",
+      "width": 3
+     }
+    },
+    {
+     "id": "layer-4-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "dot",
+      "x": 600,
+      "y": 145,
+      "color": "red",
+      "open": false
+     }
+    },
+    {
+     "id": "label",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 505,
+      "text": "Area with three fenced sides",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 27,
+      "w": 1030
+     }
+    },
+    {
+     "id": "relationship",
+     "atWord": 18,
+     "untilWord": 22,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 588,
+      "latex": "A=xy,\\quad 2x+2y=P",
+      "size": 29,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "underline",
+     "atWord": 20,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M415.20000000000005 556 Q600 550 784.8 556",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "layer-4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/second.mp3",
+    "durationMs": 8157,
+    "wordStartsMs": [
+     90,
+     298,
+     506,
+     800,
+     1008,
+     1215,
+     1466,
+     1933,
+     2184,
+     2521,
+     3810,
+     4061,
+     4416,
+     4772,
+     5127,
+     5587,
+     5890,
+     6089,
+     6444,
+     6643,
+     7051,
+     7562
+    ],
+    "textHash": "bbd956c015bd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "exam",
+   "kind": "teach",
+   "role": "exam-tip",
+   "title": "Make your reasoning visible",
+   "say": "List the constraint and objective separately. Write the permitted domain beside the single-variable formula before solving.",
+   "draw": [
+    {
+     "id": "tip",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 35,
+      "text": "List the constraint and objective separately.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    },
+    {
+     "id": "rule",
+     "atWord": 6,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 208,
+      "latex": "A=xy,\\quad 2x+2y=P",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/exam.mp3",
+    "durationMs": 8052,
+    "wordStartsMs": [
+     30,
+     313,
+     547,
+     1121,
+     1355,
+     1881,
+     3540,
+     3882,
+     4124,
+     4667,
+     5060,
+     5452,
+     5694,
+     6488,
+     6931,
+     7323
+    ],
+    "textHash": "0aaf1ddcb904",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "kind": "check",
+   "role": "idea",
+   "title": "Explain your reasoning",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Area equals x times thirty minus twice x, with width between zero and fifteen excluded. The third side is thirty minus twice the width and both lengths must be positive.",
+    "criteria": [
+     "Area equals x times thirty minus twice x, with width between zero and fifteen excluded.",
+     "The third side is thirty minus twice the width and both lengths must be positive."
+    ]
+   },
+   "say": "Write the area and feasible width interval for a three-sided pen with thirty meters of fence and two equal widths. Show your reasoning.",
+   "draw": [
+    {
+     "id": "question",
+     "atWord": 0,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 50,
+      "text": "Write the area and feasible width interval for a three-sided pen with thirty meters of fence and two equal widths. Show your reasoning.",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/transfer.mp3",
+    "durationMs": 9252,
+    "wordStartsMs": [
+     20,
+     406,
+     679,
+     1008,
+     1281,
+     1836,
+     2222,
+     2778,
+     3051,
+     3210,
+     3879,
+     4152,
+     4481,
+     4923,
+     5366,
+     5582,
+     5968,
+     6241,
+     6513,
+     6899,
+     7650,
+     7980,
+     8309
+    ],
+    "textHash": "cf22045489cc",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Area equals x times thirty minus twice x, with width between zero and fifteen excluded. The third side is thirty minus twice the width and both lengths must be positive.",
+    "draw": [
+     {
+      "id": "claim",
+      "atWord": 0,
+      "untilWord": 15,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 34,
+       "text": "Area equals x times thirty minus twice x, with width between zero and fifteen excluded.",
+       "anchor": "middle",
+       "color": "green",
+       "size": 28,
+       "w": 1030
+      }
+     },
+     {
+      "id": "why",
+      "atWord": 15,
+      "untilWord": 30,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 212,
+       "text": "The third side is thirty minus twice the width and both lengths must be positive.",
+       "anchor": "middle",
+       "color": "blue",
+       "size": 26,
+       "w": 1030
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-10-building-an-optimization-model/transfer-reveal.mp3",
+     "durationMs": 11746,
+     "wordStartsMs": [
+      20,
+      350,
+      794,
+      953,
+      1340,
+      1784,
+      2171,
+      2557,
+      2882,
+      3212,
+      3599,
+      4099,
+      4429,
+      4703,
+      5203,
+      6069,
+      6343,
+      6729,
+      7060,
+      7276,
+      7720,
+      8106,
+      8493,
+      8767,
+      9153,
+      9427,
+      9757,
+      10257,
+      10587,
+      10804
+     ],
+     "textHash": "ac73e8f9e0ec",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "kind": "teach",
+   "role": "recap",
+   "title": "Connect the ideas",
+   "say": "Name the quantity to optimize and the constraint separately. Eliminate one variable and determine the allowed interval before differentiating. Does the best river pen have the same shape as the four-sided one?",
+   "draw": [
+    {
+     "id": "rule",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 45,
+      "latex": "A=xy,\\quad 2x+2y=P",
+      "size": 37,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "next",
+     "atWord": 19,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 235,
+      "text": "Does the best river pen have the same shape as the four-sided one?",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28,
+      "w": 1030
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "rule"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-10-building-an-optimization-model/recap.mp3",
+    "durationMs": 12079,
+    "wordStartsMs": [
+     20,
+     248,
+     436,
+     821,
+     970,
+     1354,
+     1543,
+     1731,
+     2194,
+     3510,
+     4002,
+     4220,
+     4667,
+     4886,
+     5377,
+     5596,
+     5997,
+     6443,
+     6798,
+     8690,
+     8933,
+     9133,
+     9376,
+     9660,
+     9861,
+     10103,
+     10304,
+     10547,
+     10831,
+     10990,
+     11191,
+     11642
+    ],
+    "textHash": "33542944e1f4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-1-center-of-mass",
+"Systems and Center of Mass",
+"Last time a single ball traced a parabola. Suppose the ball splits into two pieces in flight.",
+"Which point could still follow the original path if air resistance is negligible?",
+["Freeze two fragments along an axis. Choose both pieces as the system so their mutual forces are internal.",ground,ball(260,306,32),ball(860,281,57,V),txt(260,206,'1 kg'),txt(860,166,'3 kg')],
+["Mark their centers at zero and eight meters. Heavier pieces count more in the weighted average.",txt(260,383,'0 m'),txt(860,383,'8 m'),p('M260 306 L860 281',M,null,2)],
+["The balance point lies three quarters of the way across, at six meters. The center can lie in empty space.",o(710,287,8,8,V,'teal'),arc(560,165,700,279),txt(538,107,'Center of mass',V),txt(710,383,'6 m')],
+"Weight each position by mass",
+"Multiply each position by its mass and divide the total by the combined mass.|With uniform gravity alone acting externally, the system’s center follows the same projectile motion even as fragments separate.",
+"x_{cm}=\\frac{m_1x_1+m_2x_2}{m_1+m_2}",
+"Should we simply pick the midpoint?|Equal distances work for equal masses. Unequal masses pull the average toward the heavier side.",
+"A kilogram at zero and three at eight meters. Where is the center?",
+"Three times eight divided by four gives six meters. That puts us closer to the heavier fragment.|Closer to the larger mass",
+[["6 m"],["4 m","That ignores unequal masses."],["8 m","The lighter mass still counts."],["24 m","Divide the weighted sum by total mass."]],
+"Gap (m)|Center (m)|m|m",
+[4,3,6,9],
+"Repeat the snapshot at a smaller separation. Keep one kilogram at the origin and three kilograms four meters away.|x_{cm}=(0+3\\cdot4)/4=3\\,\\mathrm m|Three meters is inside the gap, just one meter from the larger mass.",
+"Move the larger piece out to eight meters again. Keep the smaller one fixed at zero.|x_{cm}=(0+3\\cdot8)/4=6\\,\\mathrm m|The gap doubled. The center coordinate also doubled because the mass fraction stayed fixed.",
+"One kilogram at zero, three at twelve meters. Locate the center.|36 kg m divided by 4 kg gives 9 m.|The larger mass contributes thirty six kilogram meters. Divide by four kilograms for nine meters from the origin.");

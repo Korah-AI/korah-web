@@ -1,0 +1,2277 @@
+{
+ "formatVersion": 1,
+ "course": "ap-precalculus",
+ "slug": "3-10-trigonometric-equations-and-inequalities",
+ "unit": 3,
+ "topic": "3.10",
+ "title": "Trigonometric Equations and Inequalities",
+ "objectives": [
+  {
+   "code": "3.10",
+   "statement": "Solve the boundary equation first, recover all solutions in the interval, then test the regions between them."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "role": "hook",
+   "title": "Start with a prediction",
+   "kind": "teach",
+   "say": "Inverse sine returned just pi over six. Where did the other angle with height one half go? Mark the height one half on a unit circle. A horizontal line finds two angles in one turn. For strictly greater heights, trace only the upper arc between the crossings. Leave both endpoints out.",
+   "draw": [
+    {
+     "id": "art-0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 36,
+      "text": "Find the whole solution set",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 30
+     }
+    },
+    {
+     "id": "art-1-1",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M105  228 H375 M240  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-1-0",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M144  228  C144  100.3  336  100.3  336  228  C336  355.7  144  355.7  144  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-2",
+     "atWord": 18,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M367  222  L375  228  L367  234  M234  126  L240  118  L246  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-1-3",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M327 ,228 L336 ,228  M315 ,185 L323 ,180  M284 ,153 L288 ,145  M240 ,141 L240 ,132  M197 ,153 L192 ,145  M165 ,185 L157 ,180  M153 ,228 L144 ,228  M165 ,271 L157 ,276  M196 ,303 L192 ,311  M240 ,315 L240 ,324  M284 ,303 L288 ,311  M315 ,272 L323 ,276 ",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-1-5",
+     "atWord": 20,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M317  180  C317  172  329  172  329  180  C329  188  317  188  317  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-1-4",
+     "atWord": 20,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M240  228 L323  180 ",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-1-6",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M128  180  H352",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "art-1-7",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "label",
+      "x": 240,
+      "y": 380,
+      "text": "Set the threshold",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-2-1",
+     "atWord": 26,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M465  228 H735 M600  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-2-0",
+     "atWord": 26,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M504  228  C504  100.3  696  100.3  696  228  C696  355.7  504  355.7  504  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-3",
+     "atWord": 27,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M687 ,228 L696 ,228  M675 ,185 L683 ,180  M644 ,153 L648 ,145  M600 ,141 L600 ,132  M557 ,153 L552 ,145  M525 ,185 L517 ,180  M513 ,228 L504 ,228  M525 ,271 L517 ,276  M556 ,303 L552 ,311  M600 ,315 L600 ,324  M644 ,303 L648 ,311  M675 ,272 L683 ,276 ",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-2-2",
+     "atWord": 27,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M727  222  L735  228  L727  234  M594  126  L600  118  L606  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-2-4",
+     "atWord": 28,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M600  228 L517  180 ",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-2-6",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M488  180 H712",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "art-2-5",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M511  180  C511  172  523  172  523  180  C523  188  511  188  511  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-2-8",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M677  180  C677  172  689  172  689  180  C689  188  677  188  677  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-2-7",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M511  180  C511  172  523  172  523  180  C523  188  511  188  511  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-2-9",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 380,
+      "text": "Equality",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-0",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M825  228 H1095 M960  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-3-1",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M1087  222  L1095  228  L1087  234  M954  126  L960  118  L966  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-3-2",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M864  228  C864  100.3  1056  100.3  1056  228  C1056  355.7  864  355.7  864  228 Z",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-3-3",
+     "atWord": 39,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M1043 ,180  L1042 ,178  L1041 ,176  L1039 ,174  L1038 ,172  L1036 ,170  L1035 ,168  L1033 ,166  L1031 ,164  L1030 ,162  L1028 ,160  L1026 ,158  L1024 ,157  L1022 ,155  L1020 ,153  L1018 ,152  L1016 ,150  L1014 ,149  L1012 ,147  L1010 ,146  L1008 ,145  L1006 ,144  L1004 ,142  L1001 ,141  L999 ,140  L997 ,139  L994 ,138  L992 ,138  L990 ,137  L987 ,136  L985 ,135  L982 ,135  L980 ,134  L977 ,134  L975 ,133  L973 ,133  L970 ,133  L968 ,132  L965 ,132  L963 ,132  L960 ,132  L957 ,132  L955 ,132  L952 ,132  L950 ,133  L947 ,133  L945 ,133  L943 ,134  L940 ,134  L938 ,135  L935 ,135  L933 ,136  L930 ,137  L928 ,138  L926 ,138  L923 ,139  L921 ,140  L919 ,141  L916 ,142  L914 ,144  L912 ,145  L910 ,146  L908 ,147  L906 ,149  L904 ,150  L902 ,152  L900 ,153  L898 ,155  L896 ,157  L894 ,158  L892 ,160  L890 ,162  L889 ,164  L887 ,166  L885 ,168  L884 ,170  L882 ,172  L881 ,174  L879 ,176  L878 ,178  L877 ,180 ",
+      "color": "green",
+      "width": 7
+     }
+    },
+    {
+     "id": "art-3-4",
+     "atWord": 40,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M870  180  C870  170.7  884  170.7  884  180  C884  189.3  870  189.3  870  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-3-5",
+     "atWord": 42,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M1036  180  C1036  170.7  1050  170.7  1050  180  C1050  189.3  1036  189.3  1036  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-3-6",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "label",
+      "x": 960,
+      "y": 380,
+      "text": "Strict inequality",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-7",
+     "atWord": 45,
+     "untilWord": 49,
+     "el": {
+      "type": "arrow",
+      "x1": 758,
+      "y1": 120,
+      "x2": 815,
+      "y2": 166,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "art-3-8",
+     "atWord": 46,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M819 425 Q960 419 1101 425",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 49,
+     "point": "art-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/opening.mp3",
+    "durationMs": 17955,
+    "wordStartsMs": [
+     70,
+     486,
+     761,
+     1225,
+     1500,
+     1680,
+     1955,
+     3070,
+     3300,
+     3463,
+     3626,
+     3856,
+     4087,
+     4283,
+     4547,
+     4710,
+     4907,
+     5980,
+     6171,
+     6329,
+     6586,
+     6744,
+     6935,
+     7061,
+     7153,
+     7344,
+     8790,
+     8913,
+     9429,
+     9682,
+     9980,
+     10190,
+     10531,
+     10698,
+     10908,
+     12030,
+     12238,
+     12661,
+     13041,
+     13547,
+     13841,
+     14091,
+     14299,
+     14593,
+     14801,
+     15181,
+     15389,
+     16720,
+     16967,
+     17177,
+     17568
+    ],
+    "textHash": "97e8754ba633",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "example",
+   "title": "Read the first model",
+   "kind": "teach",
+   "say": "Draw a horizontal threshold at one half over one turn. The first intersection is pi over six. Reflect across pi over two to obtain five pi over six. The peak at pi over two lies above our threshold. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. Sine exceeds one half strictly between those intersections. Equality would include both endpoints. Keep that reading handy for a moment.",
+   "draw": [
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=\\sin x",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M596 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "1.571",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "3.142",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "4.712",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "6.283",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−0.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "0.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 17,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M596 250 L597.26 246.95 L598.52 243.89 L599.78 240.84 L601.04 237.79 L602.31 234.75 L603.57 231.71 L604.83 228.67 L606.09 225.64 L607.35 222.62 L608.61 219.61 L609.87 216.61 L611.13 213.62 L612.39 210.63 L613.66 207.66 L614.92 204.71 L616.18 201.76 L617.44 198.83 L618.7 195.92 L619.96 193.03 L621.22 190.15 L622.48 187.29 L623.74 184.44 L625.01 181.62 L626.27 178.82 L627.53 176.04 L628.79 173.29 L630.05 170.55 L631.31 167.84 L632.57 165.16 L633.83 162.5 L635.09 159.87 L636.36 157.26 L637.62 154.69 L638.88 152.14 L640.14 149.62 L641.4 147.14 L642.66 144.68 L643.92 142.26 L645.18 139.87 L646.44 137.51 L647.71 135.19 L648.97 132.9 L650.23 130.65 L651.49 128.43 L652.75 126.26 L654.01 124.12 L655.27 122.01 L656.53 119.95 L657.79 117.93 L659.06 115.94 L660.32 114 L661.58 112.1 L662.84 110.24 L664.1 108.42 L665.36 106.65 L666.62 104.92 L667.88 103.23 L669.14 101.59 L670.41 100 L671.67 98.45 L672.93 96.94 L674.19 95.48 L675.45 94.07 L676.71 92.71 L677.97 91.4 L679.23 90.13 L680.49 88.91 L681.76 87.74 L683.02 86.62 L684.28 85.55 L685.54 84.53 L686.8 83.57 L688.06 82.65 L689.32 81.78 L690.58 80.96 L691.84 80.2 L693.11 79.49 L694.37 78.82 L695.63 78.22 L696.89 77.66 L698.15 77.15 L699.41 76.7 L700.67 76.3 L701.93 75.96 L703.19 75.67 L704.46 75.43 L705.72 75.24 L706.98 75.11 L708.24 75.03 L709.5 75 L710.76 75.03 L712.02 75.11 L713.28 75.24 L714.54 75.43 L715.81 75.67 L717.07 75.96 L718.33 76.3 L719.59 76.7 L720.85 77.15 L722.11 77.66 L723.37 78.22 L724.63 78.82 L725.89 79.49 L727.16 80.2 L728.42 80.96 L729.68 81.78 L730.94 82.65 L732.2 83.57 L733.46 84.53 L734.72 85.55 L735.98 86.62 L737.24 87.74 L738.51 88.91 L739.77 90.13 L741.03 91.4 L742.29 92.71 L743.55 94.07 L744.81 95.48 L746.07 96.94 L747.33 98.45 L748.59 100 L749.86 101.59 L751.12 103.23 L752.38 104.92 L753.64 106.65 L754.9 108.42 L756.16 110.24 L757.42 112.1 L758.68 114 L759.94 115.94 L761.21 117.93 L762.47 119.95 L763.73 122.01 L764.99 124.12 L766.25 126.26 L767.51 128.43 L768.77 130.65 L770.03 132.9 L771.29 135.19 L772.56 137.51 L773.82 139.87 L775.08 142.26 L776.34 144.68 L777.6 147.14 L778.86 149.62 L780.12 152.14 L781.38 154.69 L782.64 157.26 L783.91 159.87 L785.17 162.5 L786.43 165.16 L787.69 167.84 L788.95 170.55 L790.21 173.29 L791.47 176.04 L792.73 178.82 L793.99 181.62 L795.26 184.44 L796.52 187.29 L797.78 190.15 L799.04 193.03 L800.3 195.92 L801.56 198.83 L802.82 201.76 L804.08 204.71 L805.34 207.66 L806.61 210.63 L807.87 213.62 L809.13 216.61 L810.39 219.61 L811.65 222.62 L812.91 225.64 L814.17 228.67 L815.43 231.71 L816.69 234.75 L817.96 237.79 L819.22 240.84 L820.48 243.89 L821.74 246.95 L823 250 L824.26 253.05 L825.52 256.11 L826.78 259.16 L828.04 262.21 L829.31 265.25 L830.57 268.29 L831.83 271.33 L833.09 274.36 L834.35 277.38 L835.61 280.39 L836.87 283.39 L838.13 286.38 L839.39 289.37 L840.66 292.34 L841.92 295.29 L843.18 298.24 L844.44 301.17 L845.7 304.08 L846.96 306.97 L848.22 309.85 L849.48 312.71 L850.74 315.56 L852.01 318.38 L853.27 321.18 L854.53 323.96 L855.79 326.71 L857.05 329.45 L858.31 332.16 L859.57 334.84 L860.83 337.5 L862.09 340.13 L863.36 342.74 L864.62 345.31 L865.88 347.86 L867.14 350.38 L868.4 352.86 L869.66 355.32 L870.92 357.74 L872.18 360.13 L873.44 362.49 L874.71 364.81 L875.97 367.1 L877.23 369.35 L878.49 371.57 L879.75 373.74 L881.01 375.88 L882.27 377.99 L883.53 380.05 L884.79 382.07 L886.06 384.06 L887.32 386 L888.58 387.9 L889.84 389.76 L891.1 391.58 L892.36 393.35 L893.62 395.08 L894.88 396.77 L896.14 398.41 L897.41 400 L898.67 401.55 L899.93 403.06 L901.19 404.52 L902.45 405.93 L903.71 407.29 L904.97 408.6 L906.23 409.87 L907.49 411.09 L908.76 412.26 L910.02 413.38 L911.28 414.45 L912.54 415.47 L913.8 416.43 L915.06 417.35 L916.32 418.22 L917.58 419.04 L918.84 419.8 L920.11 420.51 L921.37 421.18 L922.63 421.78 L923.89 422.34 L925.15 422.85 L926.41 423.3 L927.67 423.7 L928.93 424.04 L930.19 424.33 L931.46 424.57 L932.72 424.76 L933.98 424.89 L935.24 424.97 L936.5 425 L937.76 424.97 L939.02 424.89 L940.28 424.76 L941.54 424.57 L942.81 424.33 L944.07 424.04 L945.33 423.7 L946.59 423.3 L947.85 422.85 L949.11 422.34 L950.37 421.78 L951.63 421.18 L952.89 420.51 L954.16 419.8 L955.42 419.04 L956.68 418.22 L957.94 417.35 L959.2 416.43 L960.46 415.47 L961.72 414.45 L962.98 413.38 L964.24 412.26 L965.51 411.09 L966.77 409.87 L968.03 408.6 L969.29 407.29 L970.55 405.93 L971.81 404.52 L973.07 403.06 L974.33 401.55 L975.59 400 L976.86 398.41 L978.12 396.77 L979.38 395.08 L980.64 393.35 L981.9 391.58 L983.16 389.76 L984.42 387.9 L985.68 386 L986.94 384.06 L988.21 382.07 L989.47 380.05 L990.73 377.99 L991.99 375.88 L993.25 373.74 L994.51 371.57 L995.77 369.35 L997.03 367.1 L998.29 364.81 L999.56 362.49 L1000.82 360.13 L1002.08 357.74 L1003.34 355.32 L1004.6 352.86 L1005.86 350.38 L1007.12 347.86 L1008.38 345.31 L1009.64 342.74 L1010.91 340.13 L1012.17 337.5 L1013.43 334.84 L1014.69 332.16 L1015.95 329.45 L1017.21 326.71 L1018.47 323.96 L1019.73 321.18 L1020.99 318.38 L1022.26 315.56 L1023.52 312.71 L1024.78 309.85 L1026.04 306.97 L1027.3 304.08 L1028.56 301.17 L1029.82 298.24 L1031.08 295.29 L1032.34 292.34 L1033.61 289.37 L1034.87 286.38 L1036.13 283.39 L1037.39 280.39 L1038.65 277.38 L1039.91 274.36 L1041.17 271.33 L1042.43 268.29 L1043.69 265.25 L1044.96 262.21 L1046.22 259.16 L1047.48 256.11 L1048.74 253.05 L1050 250 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "d1-1",
+     "atWord": 26,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M596 162.5 L597.26 162.5 L598.52 162.5 L599.78 162.5 L601.04 162.5 L602.31 162.5 L603.57 162.5 L604.83 162.5 L606.09 162.5 L607.35 162.5 L608.61 162.5 L609.87 162.5 L611.13 162.5 L612.39 162.5 L613.66 162.5 L614.92 162.5 L616.18 162.5 L617.44 162.5 L618.7 162.5 L619.96 162.5 L621.22 162.5 L622.48 162.5 L623.74 162.5 L625.01 162.5 L626.27 162.5 L627.53 162.5 L628.79 162.5 L630.05 162.5 L631.31 162.5 L632.57 162.5 L633.83 162.5 L635.09 162.5 L636.36 162.5 L637.62 162.5 L638.88 162.5 L640.14 162.5 L641.4 162.5 L642.66 162.5 L643.92 162.5 L645.18 162.5 L646.44 162.5 L647.71 162.5 L648.97 162.5 L650.23 162.5 L651.49 162.5 L652.75 162.5 L654.01 162.5 L655.27 162.5 L656.53 162.5 L657.79 162.5 L659.06 162.5 L660.32 162.5 L661.58 162.5 L662.84 162.5 L664.1 162.5 L665.36 162.5 L666.62 162.5 L667.88 162.5 L669.14 162.5 L670.41 162.5 L671.67 162.5 L672.93 162.5 L674.19 162.5 L675.45 162.5 L676.71 162.5 L677.97 162.5 L679.23 162.5 L680.49 162.5 L681.76 162.5 L683.02 162.5 L684.28 162.5 L685.54 162.5 L686.8 162.5 L688.06 162.5 L689.32 162.5 L690.58 162.5 L691.84 162.5 L693.11 162.5 L694.37 162.5 L695.63 162.5 L696.89 162.5 L698.15 162.5 L699.41 162.5 L700.67 162.5 L701.93 162.5 L703.19 162.5 L704.46 162.5 L705.72 162.5 L706.98 162.5 L708.24 162.5 L709.5 162.5 L710.76 162.5 L712.02 162.5 L713.28 162.5 L714.54 162.5 L715.81 162.5 L717.07 162.5 L718.33 162.5 L719.59 162.5 L720.85 162.5 L722.11 162.5 L723.37 162.5 L724.63 162.5 L725.89 162.5 L727.16 162.5 L728.42 162.5 L729.68 162.5 L730.94 162.5 L732.2 162.5 L733.46 162.5 L734.72 162.5 L735.98 162.5 L737.24 162.5 L738.51 162.5 L739.77 162.5 L741.03 162.5 L742.29 162.5 L743.55 162.5 L744.81 162.5 L746.07 162.5 L747.33 162.5 L748.59 162.5 L749.86 162.5 L751.12 162.5 L752.38 162.5 L753.64 162.5 L754.9 162.5 L756.16 162.5 L757.42 162.5 L758.68 162.5 L759.94 162.5 L761.21 162.5 L762.47 162.5 L763.73 162.5 L764.99 162.5 L766.25 162.5 L767.51 162.5 L768.77 162.5 L770.03 162.5 L771.29 162.5 L772.56 162.5 L773.82 162.5 L775.08 162.5 L776.34 162.5 L777.6 162.5 L778.86 162.5 L780.12 162.5 L781.38 162.5 L782.64 162.5 L783.91 162.5 L785.17 162.5 L786.43 162.5 L787.69 162.5 L788.95 162.5 L790.21 162.5 L791.47 162.5 L792.73 162.5 L793.99 162.5 L795.26 162.5 L796.52 162.5 L797.78 162.5 L799.04 162.5 L800.3 162.5 L801.56 162.5 L802.82 162.5 L804.08 162.5 L805.34 162.5 L806.61 162.5 L807.87 162.5 L809.13 162.5 L810.39 162.5 L811.65 162.5 L812.91 162.5 L814.17 162.5 L815.43 162.5 L816.69 162.5 L817.96 162.5 L819.22 162.5 L820.48 162.5 L821.74 162.5 L823 162.5 L824.26 162.5 L825.52 162.5 L826.78 162.5 L828.04 162.5 L829.31 162.5 L830.57 162.5 L831.83 162.5 L833.09 162.5 L834.35 162.5 L835.61 162.5 L836.87 162.5 L838.13 162.5 L839.39 162.5 L840.66 162.5 L841.92 162.5 L843.18 162.5 L844.44 162.5 L845.7 162.5 L846.96 162.5 L848.22 162.5 L849.48 162.5 L850.74 162.5 L852.01 162.5 L853.27 162.5 L854.53 162.5 L855.79 162.5 L857.05 162.5 L858.31 162.5 L859.57 162.5 L860.83 162.5 L862.09 162.5 L863.36 162.5 L864.62 162.5 L865.88 162.5 L867.14 162.5 L868.4 162.5 L869.66 162.5 L870.92 162.5 L872.18 162.5 L873.44 162.5 L874.71 162.5 L875.97 162.5 L877.23 162.5 L878.49 162.5 L879.75 162.5 L881.01 162.5 L882.27 162.5 L883.53 162.5 L884.79 162.5 L886.06 162.5 L887.32 162.5 L888.58 162.5 L889.84 162.5 L891.1 162.5 L892.36 162.5 L893.62 162.5 L894.88 162.5 L896.14 162.5 L897.41 162.5 L898.67 162.5 L899.93 162.5 L901.19 162.5 L902.45 162.5 L903.71 162.5 L904.97 162.5 L906.23 162.5 L907.49 162.5 L908.76 162.5 L910.02 162.5 L911.28 162.5 L912.54 162.5 L913.8 162.5 L915.06 162.5 L916.32 162.5 L917.58 162.5 L918.84 162.5 L920.11 162.5 L921.37 162.5 L922.63 162.5 L923.89 162.5 L925.15 162.5 L926.41 162.5 L927.67 162.5 L928.93 162.5 L930.19 162.5 L931.46 162.5 L932.72 162.5 L933.98 162.5 L935.24 162.5 L936.5 162.5 L937.76 162.5 L939.02 162.5 L940.28 162.5 L941.54 162.5 L942.81 162.5 L944.07 162.5 L945.33 162.5 L946.59 162.5 L947.85 162.5 L949.11 162.5 L950.37 162.5 L951.63 162.5 L952.89 162.5 L954.16 162.5 L955.42 162.5 L956.68 162.5 L957.94 162.5 L959.2 162.5 L960.46 162.5 L961.72 162.5 L962.98 162.5 L964.24 162.5 L965.51 162.5 L966.77 162.5 L968.03 162.5 L969.29 162.5 L970.55 162.5 L971.81 162.5 L973.07 162.5 L974.33 162.5 L975.59 162.5 L976.86 162.5 L978.12 162.5 L979.38 162.5 L980.64 162.5 L981.9 162.5 L983.16 162.5 L984.42 162.5 L985.68 162.5 L986.94 162.5 L988.21 162.5 L989.47 162.5 L990.73 162.5 L991.99 162.5 L993.25 162.5 L994.51 162.5 L995.77 162.5 L997.03 162.5 L998.29 162.5 L999.56 162.5 L1000.82 162.5 L1002.08 162.5 L1003.34 162.5 L1004.6 162.5 L1005.86 162.5 L1007.12 162.5 L1008.38 162.5 L1009.64 162.5 L1010.91 162.5 L1012.17 162.5 L1013.43 162.5 L1014.69 162.5 L1015.95 162.5 L1017.21 162.5 L1018.47 162.5 L1019.73 162.5 L1020.99 162.5 L1022.26 162.5 L1023.52 162.5 L1024.78 162.5 L1026.04 162.5 L1027.3 162.5 L1028.56 162.5 L1029.82 162.5 L1031.08 162.5 L1032.34 162.5 L1033.61 162.5 L1034.87 162.5 L1036.13 162.5 L1037.39 162.5 L1038.65 162.5 L1039.91 162.5 L1041.17 162.5 L1042.43 162.5 L1043.69 162.5 L1044.96 162.5 L1046.22 162.5 L1047.48 162.5 L1048.74 162.5 L1050 162.5 ",
+      "color": "green",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 38,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M596 162.5 H633.83 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 42,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M627.83 162.5 C627.83 154.52 639.83 154.52 639.83 162.5 C639.83 170.48 627.83 170.48 627.83 162.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 47,
+     "untilWord": 54,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=0.524\\quad y\\approx 0.5",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 55,
+     "untilWord": 63,
+     "el": {
+      "type": "arrow",
+      "x1": 728.83,
+      "y1": 252.5,
+      "x2": 633.83,
+      "y2": 162.5,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 60,
+     "untilWord": 68,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Read the evidence",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 68,
+     "untilWord": 75,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 67,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/model.mp3",
+    "durationMs": 28767,
+    "wordStartsMs": [
+     0,
+     273,
+     405,
+     959,
+     1466,
+     1645,
+     1870,
+     2143,
+     2416,
+     2642,
+     3800,
+     4028,
+     4351,
+     5006,
+     5187,
+     5368,
+     5643,
+     6770,
+     7154,
+     7494,
+     7660,
+     7914,
+     8123,
+     8290,
+     8630,
+     8883,
+     9050,
+     9303,
+     10380,
+     10562,
+     10782,
+     10927,
+     11071,
+     11292,
+     11474,
+     11694,
+     11952,
+     12134,
+     13390,
+     13630,
+     13800,
+     14252,
+     14492,
+     14698,
+     14832,
+     15002,
+     16110,
+     16375,
+     16561,
+     16826,
+     17168,
+     17433,
+     17736,
+     18078,
+     18265,
+     19420,
+     19677,
+     20067,
+     20280,
+     20538,
+     20972,
+     21362,
+     21663,
+     23200,
+     23584,
+     23851,
+     24196,
+     24423,
+     25700,
+     26061,
+     26422,
+     26969,
+     27392,
+     27691,
+     27866
+    ],
+    "textHash": "b5ca8e54b493",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "reason",
+   "role": "idea",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "Find the term that controls the feature you just saw. Solve the boundary equation first, recover all solutions in the interval, then test the regions between them.",
+   "draw": [
+    {
+     "id": "s430-0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\sin x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s430-1-0",
+     "atWord": 10,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Look for the structure.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s430-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/reason.mp3",
+    "durationMs": 10673,
+    "wordStartsMs": [
+     70,
+     321,
+     530,
+     781,
+     1033,
+     1457,
+     1665,
+     2046,
+     2255,
+     2506,
+     3590,
+     3953,
+     4209,
+     4731,
+     5253,
+     5771,
+     6240,
+     6496,
+     7071,
+     7274,
+     7530,
+     8207,
+     8517,
+     8826,
+     9082,
+     9551,
+     10020
+    ],
+    "textHash": "3557bcd4f61a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "test",
+   "title": "Make a prediction",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "2"
+     },
+     {
+      "text": "1",
+      "misconception": "Count zero itself.",
+      "audio": {
+       "url": "audio/3-10-trigonometric-equations-and-inequalities/test-hint-1.mp3",
+       "durationMs": 3925,
+       "wordStartsMs": [
+        30,
+        532,
+        961,
+        1938,
+        2293,
+        2942
+       ],
+       "textHash": "4bddce558438",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "3",
+      "misconception": "Exclude the last endpoint.",
+      "audio": {
+       "url": "audio/3-10-trigonometric-equations-and-inequalities/test-hint-2.mp3",
+       "durationMs": 3716,
+       "wordStartsMs": [
+        30,
+        464,
+        701,
+        988,
+        2430,
+        2660,
+        3082
+       ],
+       "textHash": "6101aa851f29",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4",
+      "misconception": "Only axis crossings count.",
+      "audio": {
+       "url": "audio/3-10-trigonometric-equations-and-inequalities/test-hint-3.mp3",
+       "durationMs": 4042,
+       "wordStartsMs": [
+        30,
+        405,
+        779,
+        1476,
+        2267,
+        2577,
+        3145
+       ],
+       "textHash": "7615f2c55e7d",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "How many times does sine equal zero from zero included to two pi excluded?",
+   "draw": [
+    {
+     "id": "s431-0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "How many times does sine equal zero from zero included to two pi excluded?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s431-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/test.mp3",
+    "durationMs": 5895,
+    "wordStartsMs": [
+     10,
+     318,
+     690,
+     1126,
+     1497,
+     1869,
+     2305,
+     2677,
+     3049,
+     3420,
+     4048,
+     4292,
+     4600,
+     4844
+    ],
+    "textHash": "57e92c93271b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Solve the boundary equation first, recover all solutions in the interval, then test the regions between them. The choice that fits is 2. If you spotted that connection, you’re on track.",
+    "draw": [
+     {
+      "id": "s432-0-0",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "Use the defining property.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s432-1-0",
+      "atWord": 17,
+      "untilWord": 31,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "2",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 30,
+      "point": "s432-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-10-trigonometric-equations-and-inequalities/test-reveal.mp3",
+     "durationMs": 12613,
+     "wordStartsMs": [
+      30,
+      376,
+      620,
+      1117,
+      1615,
+      2108,
+      2555,
+      2799,
+      3348,
+      3541,
+      3786,
+      4431,
+      4726,
+      5020,
+      5265,
+      5712,
+      6159,
+      7380,
+      7620,
+      8009,
+      8299,
+      8588,
+      8778,
+      9830,
+      10001,
+      10217,
+      10612,
+      10873,
+      11533,
+      11839,
+      12010
+     ],
+     "textHash": "f2b2008ffe40",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check the assumption",
+   "kind": "teach",
+   "say": "Restricting the inner angle to one turn too soon loses solutions. Scale the interval before solving. If that caught you, go back to the original expression. Find the step where your prediction first changed.",
+   "draw": [
+    {
+     "id": "s433-0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What could go wrong?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s433-1-0",
+     "atWord": 16,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=\\sin x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 33,
+     "point": "s433-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/trap.mp3",
+    "durationMs": 11562,
+    "wordStartsMs": [
+     60,
+     510,
+     679,
+     919,
+     1158,
+     1292,
+     1462,
+     1666,
+     1835,
+     2040,
+     2279,
+     2851,
+     3090,
+     3259,
+     3604,
+     3879,
+     5010,
+     5210,
+     5515,
+     5925,
+     6331,
+     6531,
+     6836,
+     7036,
+     7289,
+     7804,
+     9350,
+     9549,
+     9714,
+     9913,
+     10146,
+     10345,
+     10749,
+     10982
+    ],
+    "textHash": "08b3a1cd325c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Solve cosine of twice x equals zero for one full turn of x, starting at zero and stopping before two pi. The inner angle covers two turns. Its zeros are the odd multiples of pi over two through seven pi over two. Divide all four by two. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. The solutions are pi over four, three pi over four, five pi over four and seven pi over four. Does the marked value agree with your prediction?",
+   "draw": [
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=\\cos(2x)",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M596 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "1.571",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "3.142",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "4.712",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "6.283",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−0.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "0.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 21,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M596 75 L597.26 75.11 L598.52 75.43 L599.78 75.96 L601.04 76.7 L602.31 77.66 L603.57 78.82 L604.83 80.2 L606.09 81.78 L607.35 83.57 L608.61 85.55 L609.87 87.74 L611.13 90.13 L612.39 92.71 L613.66 95.48 L614.92 98.45 L616.18 101.59 L617.44 104.92 L618.7 108.42 L619.96 112.1 L621.22 115.94 L622.48 119.95 L623.74 124.12 L625.01 128.43 L626.27 132.9 L627.53 137.51 L628.79 142.26 L630.05 147.14 L631.31 152.14 L632.57 157.26 L633.83 162.5 L635.09 167.84 L636.36 173.29 L637.62 178.82 L638.88 184.44 L640.14 190.15 L641.4 195.92 L642.66 201.76 L643.92 207.66 L645.18 213.62 L646.44 219.61 L647.71 225.64 L648.97 231.71 L650.23 237.79 L651.49 243.89 L652.75 250 L654.01 256.11 L655.27 262.21 L656.53 268.29 L657.79 274.36 L659.06 280.39 L660.32 286.38 L661.58 292.34 L662.84 298.24 L664.1 304.08 L665.36 309.85 L666.62 315.56 L667.88 321.18 L669.14 326.71 L670.41 332.16 L671.67 337.5 L672.93 342.74 L674.19 347.86 L675.45 352.86 L676.71 357.74 L677.97 362.49 L679.23 367.1 L680.49 371.57 L681.76 375.88 L683.02 380.05 L684.28 384.06 L685.54 387.9 L686.8 391.58 L688.06 395.08 L689.32 398.41 L690.58 401.55 L691.84 404.52 L693.11 407.29 L694.37 409.87 L695.63 412.26 L696.89 414.45 L698.15 416.43 L699.41 418.22 L700.67 419.8 L701.93 421.18 L703.19 422.34 L704.46 423.3 L705.72 424.04 L706.98 424.57 L708.24 424.89 L709.5 425 L710.76 424.89 L712.02 424.57 L713.28 424.04 L714.54 423.3 L715.81 422.34 L717.07 421.18 L718.33 419.8 L719.59 418.22 L720.85 416.43 L722.11 414.45 L723.37 412.26 L724.63 409.87 L725.89 407.29 L727.16 404.52 L728.42 401.55 L729.68 398.41 L730.94 395.08 L732.2 391.58 L733.46 387.9 L734.72 384.06 L735.98 380.05 L737.24 375.88 L738.51 371.57 L739.77 367.1 L741.03 362.49 L742.29 357.74 L743.55 352.86 L744.81 347.86 L746.07 342.74 L747.33 337.5 L748.59 332.16 L749.86 326.71 L751.12 321.18 L752.38 315.56 L753.64 309.85 L754.9 304.08 L756.16 298.24 L757.42 292.34 L758.68 286.38 L759.94 280.39 L761.21 274.36 L762.47 268.29 L763.73 262.21 L764.99 256.11 L766.25 250 L767.51 243.89 L768.77 237.79 L770.03 231.71 L771.29 225.64 L772.56 219.61 L773.82 213.62 L775.08 207.66 L776.34 201.76 L777.6 195.92 L778.86 190.15 L780.12 184.44 L781.38 178.82 L782.64 173.29 L783.91 167.84 L785.17 162.5 L786.43 157.26 L787.69 152.14 L788.95 147.14 L790.21 142.26 L791.47 137.51 L792.73 132.9 L793.99 128.43 L795.26 124.12 L796.52 119.95 L797.78 115.94 L799.04 112.1 L800.3 108.42 L801.56 104.92 L802.82 101.59 L804.08 98.45 L805.34 95.48 L806.61 92.71 L807.87 90.13 L809.13 87.74 L810.39 85.55 L811.65 83.57 L812.91 81.78 L814.17 80.2 L815.43 78.82 L816.69 77.66 L817.96 76.7 L819.22 75.96 L820.48 75.43 L821.74 75.11 L823 75 L824.26 75.11 L825.52 75.43 L826.78 75.96 L828.04 76.7 L829.31 77.66 L830.57 78.82 L831.83 80.2 L833.09 81.78 L834.35 83.57 L835.61 85.55 L836.87 87.74 L838.13 90.13 L839.39 92.71 L840.66 95.48 L841.92 98.45 L843.18 101.59 L844.44 104.92 L845.7 108.42 L846.96 112.1 L848.22 115.94 L849.48 119.95 L850.74 124.12 L852.01 128.43 L853.27 132.9 L854.53 137.51 L855.79 142.26 L857.05 147.14 L858.31 152.14 L859.57 157.26 L860.83 162.5 L862.09 167.84 L863.36 173.29 L864.62 178.82 L865.88 184.44 L867.14 190.15 L868.4 195.92 L869.66 201.76 L870.92 207.66 L872.18 213.62 L873.44 219.61 L874.71 225.64 L875.97 231.71 L877.23 237.79 L878.49 243.89 L879.75 250 L881.01 256.11 L882.27 262.21 L883.53 268.29 L884.79 274.36 L886.06 280.39 L887.32 286.38 L888.58 292.34 L889.84 298.24 L891.1 304.08 L892.36 309.85 L893.62 315.56 L894.88 321.18 L896.14 326.71 L897.41 332.16 L898.67 337.5 L899.93 342.74 L901.19 347.86 L902.45 352.86 L903.71 357.74 L904.97 362.49 L906.23 367.1 L907.49 371.57 L908.76 375.88 L910.02 380.05 L911.28 384.06 L912.54 387.9 L913.8 391.58 L915.06 395.08 L916.32 398.41 L917.58 401.55 L918.84 404.52 L920.11 407.29 L921.37 409.87 L922.63 412.26 L923.89 414.45 L925.15 416.43 L926.41 418.22 L927.67 419.8 L928.93 421.18 L930.19 422.34 L931.46 423.3 L932.72 424.04 L933.98 424.57 L935.24 424.89 L936.5 425 L937.76 424.89 L939.02 424.57 L940.28 424.04 L941.54 423.3 L942.81 422.34 L944.07 421.18 L945.33 419.8 L946.59 418.22 L947.85 416.43 L949.11 414.45 L950.37 412.26 L951.63 409.87 L952.89 407.29 L954.16 404.52 L955.42 401.55 L956.68 398.41 L957.94 395.08 L959.2 391.58 L960.46 387.9 L961.72 384.06 L962.98 380.05 L964.24 375.88 L965.51 371.57 L966.77 367.1 L968.03 362.49 L969.29 357.74 L970.55 352.86 L971.81 347.86 L973.07 342.74 L974.33 337.5 L975.59 332.16 L976.86 326.71 L978.12 321.18 L979.38 315.56 L980.64 309.85 L981.9 304.08 L983.16 298.24 L984.42 292.34 L985.68 286.38 L986.94 280.39 L988.21 274.36 L989.47 268.29 L990.73 262.21 L991.99 256.11 L993.25 250 L994.51 243.89 L995.77 237.79 L997.03 231.71 L998.29 225.64 L999.56 219.61 L1000.82 213.62 L1002.08 207.66 L1003.34 201.76 L1004.6 195.92 L1005.86 190.15 L1007.12 184.44 L1008.38 178.82 L1009.64 173.29 L1010.91 167.84 L1012.17 162.5 L1013.43 157.26 L1014.69 152.14 L1015.95 147.14 L1017.21 142.26 L1018.47 137.51 L1019.73 132.9 L1020.99 128.43 L1022.26 124.12 L1023.52 119.95 L1024.78 115.94 L1026.04 112.1 L1027.3 108.42 L1028.56 104.92 L1029.82 101.59 L1031.08 98.45 L1032.34 95.48 L1033.61 92.71 L1034.87 90.13 L1036.13 87.74 L1037.39 85.55 L1038.65 83.57 L1039.91 81.78 L1041.17 80.2 L1042.43 78.82 L1043.69 77.66 L1044.96 76.7 L1046.22 75.96 L1047.48 75.43 L1048.74 75.11 L1050 75 ",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 47,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H652.75 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 51,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M646.75 250 C646.75 242.02 658.75 242.02 658.75 250 C658.75 257.98 646.75 257.98 646.75 250Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 56,
+     "untilWord": 63,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=0.785\\quad y\\approx 0",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 64,
+     "untilWord": 75,
+     "el": {
+      "type": "arrow",
+      "x1": 747.75,
+      "y1": 340,
+      "x2": 652.75,
+      "y2": 250,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 72,
+     "untilWord": 83,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Check the prediction",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 83,
+     "untilWord": 91,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 82,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/transfer.mp3",
+    "durationMs": 30996,
+    "wordStartsMs": [
+     0,
+     316,
+     677,
+     854,
+     1170,
+     1300,
+     1662,
+     1931,
+     2154,
+     2377,
+     2647,
+     2916,
+     3093,
+     3358,
+     3812,
+     3989,
+     4258,
+     4481,
+     4936,
+     5298,
+     5521,
+     6440,
+     6651,
+     6950,
+     7249,
+     7591,
+     7802,
+     8980,
+     9232,
+     9588,
+     9839,
+     10091,
+     10343,
+     10908,
+     11107,
+     11307,
+     11610,
+     11862,
+     12323,
+     12679,
+     12878,
+     13182,
+     13719,
+     14127,
+     14379,
+     14683,
+     14882,
+     15418,
+     15775,
+     16026,
+     16696,
+     17052,
+     17356,
+     17555,
+     17807,
+     19120,
+     19374,
+     19553,
+     19806,
+     20135,
+     20388,
+     20679,
+     21007,
+     21186,
+     22320,
+     22542,
+     23042,
+     23264,
+     23441,
+     23709,
+     24112,
+     24427,
+     24603,
+     24872,
+     25275,
+     25544,
+     25720,
+     25989,
+     26257,
+     26480,
+     26795,
+     26971,
+     27240,
+     28590,
+     28818,
+     29007,
+     29313,
+     29580,
+     29847,
+     30075,
+     30303
+    ],
+    "textHash": "c91d2d1b39f9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "contrast",
+   "role": "idea",
+   "title": "Explain the change",
+   "kind": "teach",
+   "say": "Before trying another input, check which operations come first. Try covering the graph and explaining that feature to a friend. Which part of the expression would you point to?",
+   "draw": [
+    {
+     "id": "s434-0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\cos(2x)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s434-1-0",
+     "atWord": 9,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Identify the decisive term.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s434-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/contrast.mp3",
+    "durationMs": 10592,
+    "wordStartsMs": [
+     10,
+     442,
+     873,
+     1360,
+     1897,
+     2273,
+     2649,
+     3302,
+     3623,
+     4940,
+     5127,
+     5509,
+     5696,
+     5961,
+     6148,
+     6608,
+     6834,
+     7176,
+     7325,
+     7434,
+     8590,
+     8814,
+     9006,
+     9131,
+     9290,
+     9678,
+     9902,
+     10061,
+     10285
+    ],
+    "textHash": "3c6c1bca0d93",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Use the rule",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "−1"
+     },
+     {
+      "text": "0",
+      "misconception": "This lands one unit too high. Check the last operation.",
+      "audio": {
+       "url": "audio/3-10-trigonometric-equations-and-inequalities/verify-hint-1.mp3",
+       "durationMs": 5537,
+       "wordStartsMs": [
+        40,
+        313,
+        634,
+        860,
+        1134,
+        1360,
+        2540,
+        2799,
+        2982,
+        3202,
+        4460,
+        4652,
+        5002
+       ],
+       "textHash": "8ac2d970c8ba",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "−2",
+      "misconception": "That is one unit too low. Check the constant and any signs.",
+      "audio": {
+       "url": "audio/3-10-trigonometric-equations-and-inequalities/verify-hint-2.mp3",
+       "durationMs": 6300,
+       "wordStartsMs": [
+        50,
+        368,
+        576,
+        839,
+        1156,
+        1419,
+        2620,
+        2906,
+        3108,
+        3520,
+        3723,
+        3925,
+        5140,
+        5348,
+        5728
+       ],
+       "textHash": "71ea5af85ee6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "1",
+      "misconception": "Trace the expression from the inside out. This overshoots by two.",
+      "audio": {
+       "url": "audio/3-10-trigonometric-equations-and-inequalities/verify-hint-3.mp3",
+       "durationMs": 7036,
+       "wordStartsMs": [
+        40,
+        364,
+        593,
+        1155,
+        1431,
+        1660,
+        2032,
+        3170,
+        3476,
+        4098,
+        4299,
+        5640,
+        5887,
+        6339
+       ],
+       "textHash": "e549c9fc36a3",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "Try a fresh input on that second rule. Round to three decimal places if needed. Which result do you get?",
+   "draw": [
+    {
+     "id": "s428-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\cos(2x)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s428-1-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Find the given rule’s output at x = 1.571.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s428-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/verify.mp3",
+    "durationMs": 6884,
+    "wordStartsMs": [
+     50,
+     264,
+     389,
+     692,
+     995,
+     1164,
+     1422,
+     1769,
+     2900,
+     3213,
+     3388,
+     3701,
+     4106,
+     4465,
+     4640,
+     5250,
+     5563,
+     5922,
+     6097,
+     6318
+    ],
+    "textHash": "648debaeaaeb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Substitute into the same rule before rounding. The output is approximately −1. If you kept all the digits until the last step, that’s a good habit to carry forward.",
+    "draw": [
+     {
+      "id": "s429-0-0",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "1.571  →  −1",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s429-1-0",
+      "atWord": 12,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Round at the end",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 28,
+      "point": "s429-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-10-trigonometric-equations-and-inequalities/verify-reveal.mp3",
+     "durationMs": 11075,
+     "wordStartsMs": [
+      0,
+      548,
+      817,
+      1041,
+      1310,
+      1580,
+      1942,
+      3290,
+      3549,
+      3968,
+      4173,
+      4968,
+      5412,
+      5617,
+      5875,
+      6187,
+      6446,
+      6704,
+      7124,
+      7490,
+      7748,
+      8060,
+      8529,
+      8894,
+      9046,
+      9358,
+      9724,
+      9928,
+      10294
+     ],
+     "textHash": "cc0de0344df4",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "role": "exam-tip",
+   "title": "Support the claim",
+   "kind": "teach",
+   "say": "In a written solution, connect a calculation to a feature. Here’s one piece of evidence you can use. The expression and your written conclusion should tell the same story. State the feature, then give a number or argument that supports it.",
+   "draw": [
+    {
+     "id": "s435-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\cos(2x)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s435-1-0",
+     "atWord": 18,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Claim plus evidence",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s435-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/tip.mp3",
+    "durationMs": 13903,
+    "wordStartsMs": [
+     20,
+     194,
+     322,
+     724,
+     1304,
+     1705,
+     1834,
+     2418,
+     2592,
+     2720,
+     4010,
+     4245,
+     4411,
+     4645,
+     4777,
+     5115,
+     5281,
+     5446,
+     6440,
+     6616,
+     7047,
+     7222,
+     7435,
+     7756,
+     8187,
+     8472,
+     8685,
+     8860,
+     9072,
+     10160,
+     10456,
+     10665,
+     11173,
+     11425,
+     11678,
+     11800,
+     12139,
+     12304,
+     12730,
+     12982,
+     13408
+    ],
+    "textHash": "19fbdcc0a4c2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "explain",
+   "title": "Make your case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The inner angle covers two turns. Its zeros are the odd multiples of pi over two through seven pi over two. Divide all four by two. Justifies the claim with relevant evidence or equivalent reasoning. Reference: Solve cosine of twice x equals zero for one full turn of x, starting at zero and stopping before two pi.",
+    "criteria": [
+     "The inner angle covers two turns. Its zeros are the odd multiples of pi over two through seven pi over two. Divide all four by two.",
+     "Justifies the claim with relevant evidence or equivalent reasoning. Reference: Solve cosine of twice x equals zero for one full turn of x, starting at zero and stopping before two pi."
+    ]
+   },
+   "say": "Find all the zeros of cosine of twice x from zero up to but excluding two pi. Why are there four?",
+   "draw": [
+    {
+     "id": "s436-0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "Find all the zeros of cosine of twice x from zero up to but excluding two pi. Why are there four?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "s436-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/explain.mp3",
+    "durationMs": 6718,
+    "wordStartsMs": [
+     160,
+     465,
+     717,
+     970,
+     1327,
+     1527,
+     1936,
+     2136,
+     2493,
+     2641,
+     2946,
+     3250,
+     3450,
+     3650,
+     3903,
+     4470,
+     4722,
+     5208,
+     5460,
+     5712,
+     6070
+    ],
+    "textHash": "61c9ad97f0f6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The inner angle covers two turns. Its zeros are the odd multiples of pi over two through seven pi over two. Divide all four by two. Solve cosine of twice x equals zero for one full turn of x, starting at zero and stopping before two pi.",
+    "draw": [
+     {
+      "id": "s437-0-0",
+      "atWord": 0,
+      "untilWord": 26,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "y=\\cos(2x)",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s437-1-0",
+      "atWord": 26,
+      "untilWord": 47,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Explain the calculation.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 46,
+      "point": "s437-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-10-trigonometric-equations-and-inequalities/explain-reveal.mp3",
+     "durationMs": 16652,
+     "wordStartsMs": [
+      20,
+      268,
+      618,
+      969,
+      1371,
+      1619,
+      2890,
+      3120,
+      3447,
+      3677,
+      3908,
+      4138,
+      4656,
+      4838,
+      5021,
+      5299,
+      5530,
+      5951,
+      6278,
+      6460,
+      6739,
+      7870,
+      8182,
+      8375,
+      8607,
+      8760,
+      9800,
+      10162,
+      10578,
+      10781,
+      11143,
+      11293,
+      11708,
+      12017,
+      12273,
+      12529,
+      12838,
+      13147,
+      13350,
+      13655,
+      14176,
+      14379,
+      14688,
+      14944,
+      15466,
+      15881,
+      16137
+     ],
+     "textHash": "c86a6cc16dff",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Carry it forward",
+   "kind": "teach",
+   "say": "Solve the boundary equation first, recover all solutions in the interval, then test the regions between them. Keep the second example in mind. The inner angle covers two turns. Its zeros are the odd multiples of pi over two through seven pi over two. Divide all four by two.",
+   "draw": [
+    {
+     "id": "s438-0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What to remember",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s438-1-0",
+     "atWord": 17,
+     "untilWord": 49,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=\\cos(2x)",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 48,
+     "point": "s438-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-10-trigonometric-equations-and-inequalities/recap.mp3",
+    "durationMs": 18185,
+    "wordStartsMs": [
+     0,
+     326,
+     556,
+     1026,
+     1495,
+     1960,
+     2382,
+     2612,
+     3130,
+     3312,
+     3543,
+     4151,
+     4429,
+     4707,
+     4938,
+     5359,
+     5781,
+     6950,
+     7159,
+     7332,
+     7612,
+     7929,
+     8066,
+     9110,
+     9324,
+     9628,
+     9931,
+     10279,
+     10494,
+     11680,
+     11898,
+     12207,
+     12425,
+     12644,
+     12862,
+     13352,
+     13525,
+     13698,
+     13962,
+     14180,
+     14579,
+     14888,
+     15061,
+     15325,
+     16430,
+     16848,
+     17106,
+     17417,
+     17621
+    ],
+    "textHash": "b3075568107c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

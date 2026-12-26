@@ -4,6 +4,7 @@
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
 import { loadApClasses, saveApClasses } from './ap-classes-store.js';
 import { showLearn, setsLearned } from './ap-learn.js';
+import { LESSON_COURSES, LESSON_PILOTS } from './lesson-format.js';
 
 const EXAM_START = new Date(2027, 4, 3);
 const COURSE_ICONS = { 'ap-calculus-ab': 'calculate', 'ap-us-history': 'history_edu', 'ap-physics-1': 'speed', 'ap-biology': 'biotech', 'ap-physics-c-mechanics': 'bolt', 'ap-physics-2': 'waves', 'ap-psychology': 'psychology', 'ap-precalculus': 'functions', 'ap-chemistry': 'science', 'ap-environmental-science': 'eco', 'ap-us-government': 'account_balance' };
@@ -401,7 +402,7 @@ function ensureBank(slug) {
 // ── Tabs ──
 function showTab(name) {
   tab = name;
-  $('courseTabs').querySelectorAll('.ap-tab').forEach(b => {
+  $('courseTabs').querySelectorAll('[data-tab]').forEach(b => {
     const on = b.dataset.tab === name;
     b.classList.toggle('is-on', on);
     b.setAttribute('aria-selected', on);
@@ -419,7 +420,7 @@ function goTab(name) {
   history.replaceState(null, '', `#${state.course}${name === 'questions' ? '' : `/${name}`}`);
   showTab(name);
 }
-$('courseTabs').addEventListener('click', e => { const b = e.target.closest('.ap-tab'); if (b) goTab(b.dataset.tab); });
+$('courseTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
 $('courseTabs').addEventListener('keydown', e => {
   const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (!step) return;
@@ -441,7 +442,11 @@ function route() {
   else { state.course = null; state.units = []; renderPill(); maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
   hide.hidden = true;
   show.hidden = false;
-  if (isCourse) showTab(hashTab);
+  if (isCourse) {
+    showTab(hashTab);
+    $('lessonsLink').hidden = !LESSON_COURSES.includes(slug) || LESSON_PILOTS.includes(slug);
+    $('lessonsLink').href = `./lessons.html?course=${encodeURIComponent(slug)}`;
+  }
   show.classList.remove('is-entering');
   void show.offsetWidth;
   show.classList.add('is-entering');
