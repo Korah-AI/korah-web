@@ -2586,16 +2586,16 @@ ${FORMAT_INSTRUCTIONS}`.trim();
   }
   // ──────────────────────────────────────────────────────────────────────────
 
-  sendBtn.addEventListener("click", () => sendMessage());
+  sendBtn?.addEventListener("click", () => sendMessage());
 
-  input.addEventListener("keydown", (event) => {
+  input?.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       sendMessage();
     }
   });
 
-  input.addEventListener("input", () => {
+  input?.addEventListener("input", () => {
     if (input.value.length > MAX_CHARS) {
       input.value = input.value.slice(0, MAX_CHARS);
     }
@@ -2617,7 +2617,7 @@ ${FORMAT_INSTRUCTIONS}`.trim();
   quickPromptButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const prompt = btn.getAttribute("data-prompt");
-      if (!prompt) return;
+      if (!prompt || !input) return;
       if (toolsMenu) toolsMenu.classList.remove("show");
       input.value = prompt;
       resizeInput();
@@ -2734,12 +2734,12 @@ ${FORMAT_INSTRUCTIONS}`.trim();
     deleteModalCallback = null;
   }
 
-  deleteModalCancel.addEventListener("click", hideDeleteModal);
-  deleteModalConfirm.addEventListener("click", () => {
+  deleteModalCancel?.addEventListener("click", hideDeleteModal);
+  deleteModalConfirm?.addEventListener("click", () => {
     if (deleteModalCallback) deleteModalCallback();
     hideDeleteModal();
   });
-  deleteModal.addEventListener("click", (e) => {
+  deleteModal?.addEventListener("click", (e) => {
     if (e.target === deleteModal) hideDeleteModal();
   });
 
@@ -2796,6 +2796,8 @@ ${FORMAT_INSTRUCTIONS}`.trim();
   // Called once window.KorahDB is ready (after Firebase Auth resolves).
 
   async function initApp() {
+    // Shared pages load the chat script for sidebar actions without a chat pane.
+    if (!messagesList) return;
     // 1. Load from cache immediately (synchronous, no await)
     const cachedSessions = Storage.getCachedSessions();
     const cachedStudyItems = Storage.getCachedStudyItems();
