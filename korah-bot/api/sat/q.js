@@ -9,6 +9,10 @@ import {
   resolveDomainCodes,
   shuffleArray,
 } from "../_lib/collegeboard.js";
+import {
+  datasetFilters, filterDatasetQuestions, findPublishedQuestions, loadDataset,
+  respondDatasetError, selectDatasetFromQuery,
+} from "../_lib/sat-datasets.js";
 
 export const config = {
   maxDuration: 60,
@@ -105,7 +109,8 @@ async function pooledMap(items, concurrency, worker) {
   return results;
 }
 
-export default async function handler(req, res) {
+export function createQuestionListHandler({ load = loadDataset } = {}) {
+return async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -114,6 +119,32 @@ export default async function handler(req, res) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  // Fixed collections are always resolved locally and never fall back to the live bank.
+  try {
+    const dataset = selectDatasetFromQuery(req.query);
+    if (dataset) {
+      const collection = await load(dataset);
+      const filters = datasetFilters(req.query);
+      const questions = filterDatasetQuestions(collection.questions, filters);
+      const requested = filters.questionIds
+        ? [...new Set(String(filters.questionIds).split(",").map(id => id.trim()).filter(Boolean))]
+        : [];
+      const missingIds = requested.filter(id => !collection.byId.has(id));
+      res.setHeader("Cache-Control", "public, s-maxage=300");
+      return res.status(200).json(requested.length
+        ? { count: questions.length, questions, batchSize: questions.length, missingIds }
+        : {
+          sections: normalizeSection(filters.sections),
+          domains: normalizeListParam(filters.domains),
+          skills: normalizeListParam(filters.skills),
+          difficulties: normalizeDifficulties(filters.difficulties),
+          count: questions.length, questions, batchSize: questions.length,
+        });
+    }
+  } catch (error) {
+    return respondDatasetError(res, error);
   }
 
   const sections = normalizeSection(req.query?.sections || req.query?.section);
@@ -131,13 +162,17 @@ export default async function handler(req, res) {
   const questionIdsParam = req.query?.questionIds || req.query?.ids;
   if (questionIdsParam) {
     const ids = [...new Set(String(questionIdsParam).split(",").map(id => id.trim()).filter(Boolean))];
+    const local = await findPublishedQuestions(ids);
     let metaLookup = null;
-    try {
-      metaLookup = await buildQuestionMetaLookup(asmtEventId);
-    } catch (e) {
-      console.warn("Failed to preload question metadata lookup", e);
+    if (ids.some(id => !local.has(id))) {
+      try {
+        metaLookup = await buildQuestionMetaLookup(asmtEventId);
+      } catch (e) {
+        console.warn("Failed to preload question metadata lookup", e);
+      }
     }
     const details = await pooledMap(ids, DETAIL_CONCURRENCY, async (id) => {
+      if (local.has(id)) return local.get(id);
       try {
         const cachedMeta = findCachedQuestionMeta(id);
         const resolvedMeta = cachedMeta || metaLookup?.get(id) || null;
@@ -281,4 +316,7 @@ export default async function handler(req, res) {
     count: allQuestions.length,
     questions: allQuestions,
   });
+};
 }
+
+export default createQuestionListHandler();

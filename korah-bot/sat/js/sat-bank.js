@@ -1,8 +1,8 @@
 (() => {
   const { OPENSAT_CATALOG, buildOpenSatV1QuestionUrl } = window.KorahSAT;
 
-  const since = window.KorahSATBankConfig?.since ?? null;
-  const isLatest = since !== null;
+  const dataset = window.KorahSATBankConfig?.dataset || null;
+  const isLatest = Boolean(dataset);
 
   const state = {
     sections: [],
@@ -13,6 +13,7 @@
     limit: null,
     random: false,
     globalStats: null,
+    statsStatus: "loading",
     skillProgress: null, // skillCd -> { attempts, correct, byDifficulty }
     // Selections for filters not yet wired to data — see docs/sat-bank-filters.md.
     placeholders: { timespent: "any", saved: "all", completed: "all", result: "all" },
@@ -38,6 +39,9 @@
   const pillCountLabel = document.getElementById("pillCountLabel");
   const pillRandomize = document.getElementById("pillRandomize");
   const pillStart = document.getElementById("pillStart");
+  const datasetNotice = document.getElementById("datasetNotice");
+  const retryDatasetStats = document.getElementById("retryDatasetStats");
+  const questionCountLabel = count => count.toLocaleString() + " question" + (count === 1 ? "" : "s");
 
   // ── SVG icons for the filter buttons (Feather-style stroke icons) ──
   const SVG = (body, extra = "") =>
@@ -176,11 +180,15 @@
       pillCountLabel.textContent = n > 0
         ? `${n} topic${n === 1 ? "" : "s"} selected`
         : "All topics in this section";
+      if (isLatest && state.statsStatus === "ready") {
+        pillCountLabel.textContent += " · " + questionCountLabel(selectedCount());
+      }
     } else {
       selectionPill.setAttribute("hidden", "");
     }
     pillRandomize.classList.toggle("is-active", state.random);
     pillRandomize.setAttribute("aria-pressed", state.random ? "true" : "false");
+    if (isLatest) pillStart.disabled = state.statsStatus !== "ready" || selectedCount() === 0;
   }
 
   // ── Filter dropdown open/close ──
@@ -246,6 +254,18 @@
     return state.difficulties.reduce((sum, d) => sum + (bucket[d] || 0), 0);
   }
 
+  // Match the same section, domain, skill and difficulty intersection as /api/sat/q.
+  function selectedCount(wholeSection = false) {
+    const section = OPENSAT_CATALOG.sections.find(s => s.key === state.openSection);
+    if (!section || state.statsStatus !== "ready") return 0;
+    return section.domains.reduce((total, domain) => {
+      if (!wholeSection && state.domains.length && !state.domains.includes(domain.key)) return total;
+      if (wholeSection || !state.skills.length) return total + countDomain(domain.code);
+      return total + domain.skills.filter(skill => state.skills.includes(skill.code))
+        .reduce((sum, skill) => sum + countSkill(skill.code), 0);
+    }, 0);
+  }
+
   // User's practice progress per skill, difficulty-filtered to match counts.
   function skillProg(code) {
     const p = (state.skillProgress || {})[code];
@@ -299,11 +319,13 @@
         );
         const pct = total > 0 ? Math.min(100, Math.round((solved / total) * 100)) : 0;
 
-        // The latest-questions page has no bank-wide counts (the stats endpoint
-        // ignores the release cutoff), so its tiles carry no numbers.
-        let meta = `<span>Fresh College Board uploads</span>`;
+        let meta = "";
         let track = "";
-        if (!isLatest) {
+        if (isLatest) {
+          meta = state.statsStatus === "ready"
+            ? `<span>${questionCountLabel(total)}</span>`
+            : `<span>${state.statsStatus === "error" ? "Counts unavailable" : "Loading question counts…"}</span>`;
+        } else {
           meta = total > 0
             ? `<span>${solved.toLocaleString()} of ${total.toLocaleString()} solved</span><span>${pct}%</span>`
             : `<span>Loading question counts…</span>`;
@@ -347,11 +369,12 @@
 
     // The section card's own header is hidden in the modal, so its question
     // count moves into the Practice-all line.
-    const total = section.domains.reduce((sum, d) => sum + countDomain(d.code), 0);
     sectionModalTitle.textContent = section.label;
-    practiceAllDesc.textContent = total > 0
-      ? `Start practicing all ${skillCodes.size} skills in ${section.label} (${total.toLocaleString()} questions).`
-      : `Start practicing all ${skillCodes.size} skills in ${section.label}.`;
+    if (!isLatest) {
+      const total = section.domains.reduce((sum, d) => sum + countDomain(d.code), 0);
+      practiceAllDesc.textContent = "Start practicing all " + skillCodes.size + " skills in " +
+        section.label + " (" + total.toLocaleString() + " questions).";
+    }
     sectionModal.removeAttribute("hidden");
     document.body.classList.add("sat-modal-open");
     renderAll();
@@ -396,7 +419,8 @@
 
         // Calculate section total count (respecting difficulty filter)
         const sectionTotal = section.domains.reduce((sum, d) => sum + countDomain(d.code), 0);
-        const sectionCountLabel = sectionTotal > 0 ? ` — ${sectionTotal} Questions` : "";
+        const sectionCountLabel = isLatest && state.statsStatus === "ready"
+          ? ` — ${sectionTotal} Questions` : sectionTotal > 0 ? ` — ${sectionTotal} Questions` : "";
 
         return `
           <article class="sat-section-card is-${section.key}">
@@ -439,7 +463,7 @@
                       return `
                         <div class="sat-topic-row">
                           <button class="sat-check ${skillSelected ? "is-active" : ""}" type="button" data-select-skill="${section.key}::${domain.key}::${skill.code}" aria-label="Select ${skill.key}"></button>
-                          <span class="sat-topic-heading">${skill.key}</span>
+                          <span class="sat-topic-heading">${skill.key}${isLatest && state.statsStatus === "ready" ? " (" + totalQ + ")" : ""}</span>
                           ${isLatest ? "" : `<div class="sat-topic-progress">${progressCol}</div>`}
                           ${isLatest ? "" : `<div class="sat-topic-accuracy">${accuracyCol}</div>`}
                         </div>
@@ -452,7 +476,7 @@
                       <div class="sat-domain-row">
                         <button class="sat-check ${selected ? "is-active" : ""}" type="button" data-select-domain="${section.key}::${domain.key}" aria-label="Select ${domain.key}"></button>
                         <button class="sat-domain-heading" type="button" data-select-domain="${section.key}::${domain.key}">
-                          <strong class="sat-domain-name">${domain.key}</strong>
+                          <strong class="sat-domain-name">${domain.key}${isLatest && state.statsStatus === "ready" ? " (" + countDomain(domain.code) + ")" : ""}</strong>
                         </button>
                       </div>
                       ${skillHtml ? `<div class="sat-topic-list">${skillHtml}</div>` : (domain.description ? `<div class="sat-topic-list"><div class="sat-topic-row"><span class="sat-topic-heading">${domain.description}</span></div></div>` : "")}
@@ -524,9 +548,11 @@
   }
 
   function navigate() {
+    if (isLatest && (state.statsStatus !== "ready" || selectedCount() === 0)) return;
     const nextState = {
-      since,
-      sections: state.sections.length > 0 ? state.sections : ["any"],
+      dataset,
+      sections: isLatest && state.openSection ? [state.openSection] :
+        state.sections.length > 0 ? state.sections : ["any"],
       domains: state.domains.length > 0 ? state.domains : ["any"],
       skills: state.skills.length > 0 ? state.skills : ["any"],
       difficulties: state.difficulties.length > 0 ? state.difficulties : ["any"],
@@ -630,6 +656,9 @@
 
     if (state.skills.includes(skillCode)) {
       state.skills = state.skills.filter((s) => s !== skillCode);
+      if (!domain.skills.some(sk => state.skills.includes(sk.code))) {
+        state.domains = state.domains.filter(d => d !== domainKey);
+      }
     } else {
       state.skills = [...state.skills, skillCode];
     }
@@ -638,7 +667,7 @@
 
   function resetFilters() {
     const hadAssessment = state.assessment !== "SAT";
-    state.sections = [];
+    state.sections = state.openSection ? [state.openSection] : [];
     state.domains = [];
     state.skills = [];
     state.difficulties = [];
@@ -659,27 +688,43 @@
     renderSections();
     updateFilterUI();
     renderPill();
+    if (isLatest && state.openSection) {
+      const count = selectedCount(true);
+      practiceAllDesc.textContent = state.statsStatus === "ready"
+        ? "Practice all topics in this section (" + questionCountLabel(count) + ")."
+        : state.statsStatus === "error" ? "Question collection unavailable." : "Loading question counts…";
+      practiceAllBtn.disabled = state.statsStatus !== "ready" || count === 0;
+    }
   }
 
+  let statsRequest = 0;
   async function fetchGlobalStats() {
-    // The stats endpoint is bank-wide and does not support the release cutoff.
-    if (isLatest) return;
+    const request = ++statsRequest;
+    state.statsStatus = "loading";
+    if (datasetNotice) datasetNotice.hidden = true;
     try {
-      const assessmentParam = state.assessment && state.assessment !== "SAT"
-        ? `?assessment=${encodeURIComponent(state.assessment)}`
-        : "";
-      const response = await fetch(`/api/sat/s${assessmentParam}`, {
+      const params = new URLSearchParams();
+      if (dataset) params.set("dataset", dataset);
+      if (state.assessment && state.assessment !== "SAT") params.set("assessment", state.assessment);
+      const response = await fetch("/api/sat/s" + (params.size ? "?" + params : ""), {
         method: "GET",
         headers: { Accept: "application/json" },
       });
-      if (response.ok) {
-        state.globalStats = await response.json();
-        renderSections();
-        renderEntries();
-      }
+      if (!response.ok) throw new Error("status " + response.status);
+      const body = await response.json();
+      if (!body?.data?.stats) throw new Error("Invalid statistics");
+      if (request !== statsRequest) return;
+      state.globalStats = body;
+      state.statsStatus = "ready";
     } catch (err) {
+      if (request !== statsRequest) return;
+      state.globalStats = null;
+      state.statsStatus = "error";
+      if (datasetNotice) datasetNotice.hidden = false;
       console.error("Failed to fetch global stats:", err);
     }
+    renderAll();
+    renderEntries();
   }
 
   sectionColumns.addEventListener("click", (event) => {
@@ -786,6 +831,7 @@
     renderPill();
   });
   pillStart.addEventListener("click", () => navigate());
+  if (retryDatasetStats) retryDatasetStats.addEventListener("click", fetchGlobalStats);
 
   renderFilters();
   if (!isLatest) loadUserProgress();

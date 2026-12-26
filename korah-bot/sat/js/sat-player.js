@@ -12,7 +12,8 @@
   } = window.KorahSAT;
   const query = parseOpenSatV1Query();
   // AP's player page sets this so "Back to bank" lands on the AP hub.
-  const PLAYER_HOME = window.KORAH_PLAYER_HOME || "./index.html";
+  const PLAYER_HOME = window.KORAH_PLAYER_HOME ||
+    (query.dataset === "november-2026" ? "./latest-questions.html" : "./index.html");
 
   const sanitizeHtml = (html, options) => window.KorahQuestionContent.html(html, options);
 
@@ -460,7 +461,7 @@
         questionStemTitle.classList.remove("is-hidden");
       }
       setPassage("");
-      questionStem.textContent = "Fetching your session from the Official College Board Question Bank.";
+      questionStem.textContent = "Fetching your practice questions.";
       answerChoices.innerHTML = "";
       feedbackPanel.className = "sat-feedback-panel is-hidden";
       feedbackPanel.innerHTML = "";
@@ -480,7 +481,7 @@
       if (questionNumberEl) questionNumberEl.textContent = "!";
       setDomainLabel("");
       if (questionStemTitle) {
-        questionStemTitle.textContent = "College Board connection issue";
+        questionStemTitle.textContent = "Could not load practice";
         questionStemTitle.classList.remove("is-hidden");
       }
       setPassage("");
@@ -511,7 +512,7 @@
         questionStemTitle.classList.remove("is-hidden");
       }
       setPassage("");
-      questionStem.textContent = "Try another domain or lower the question limit.";
+      questionStem.textContent = "Return to the bank to change your filters.";
       answerChoices.innerHTML = `<a class="sat-button sat-button-primary" href="${PLAYER_HOME}">Back to bank</a>`;
       feedbackPanel.className = "sat-feedback-panel is-hidden";
       feedbackPanel.innerHTML = "";
@@ -546,7 +547,7 @@
       setPassage("");
       questionStem.textContent = current._loadError
         ? "Skip to the next one, or try again."
-        : "Fetching question from the College Board question bank.";
+        : "Fetching question details.";
       answerChoices.innerHTML = current._loadError
         ? `<button class="sat-button sat-button-primary" type="button" id="retryDetailBtn">Retry</button>`
         : "";
@@ -803,12 +804,18 @@
 
     const promise = (async () => {
       try {
-        const resp = await fetch(`/api/sat/qi?id=${encodeURIComponent(detailKey)}`, {
+        const params = new URLSearchParams({ id: detailKey });
+        if (query.dataset) params.set("dataset", query.dataset);
+        const resp = await fetch("/api/sat/qi?" + params.toString(), {
           method: "GET",
           headers: { Accept: "application/json" },
         });
         if (!resp.ok) throw new Error(`status ${resp.status}`);
         const body = await resp.json();
+        if (query.dataset && (!body.stem || !body.explanation || !body.correctAnswer ||
+            (body.type !== "spr" && (!Array.isArray(body.options) || body.options.length < 2)))) {
+          throw new Error("Incomplete question details");
+        }
         // Merge detail fields into the existing stub so id/section/domain etc. survive.
         Object.assign(questions[index], {
           type: body.type || q.type,
@@ -1282,6 +1289,7 @@
     if (query.since !== null && query.since !== undefined) {
       params.set("since", String(query.since));
     }
+    if (query.dataset) params.set("dataset", query.dataset);
     if (query.questionIds && query.questionIds.length > 0) {
       params.set("questionIds", query.questionIds.join(","));
     }
@@ -1301,7 +1309,7 @@
       });
     } catch (err) {
       const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-      if (isLocal) {
+      if (isLocal && !query.dataset) {
         questions = DEMO_QUESTIONS;
         loadState = questions.length ? "success" : "empty";
         state.currentIndex = 0;
@@ -1312,7 +1320,7 @@
         return;
       }
       loadState = "error";
-      loadError = "Could not reach the Korah SAT adapter.";
+      loadError = "Could not reach the question service. Please retry.";
       console.error(err);
       renderHeader();
       renderQuestion();
@@ -1321,7 +1329,7 @@
 
     if (!response.ok) {
       const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-      if (isLocal) {
+      if (isLocal && !query.dataset) {
         questions = DEMO_QUESTIONS;
         loadState = questions.length ? "success" : "empty";
         state.currentIndex = 0;
@@ -1332,7 +1340,7 @@
         return;
       }
       loadState = "error";
-      loadError = `Adapter error (${response.status}).`;
+      loadError = "Could not load this collection (" + response.status + "). Please retry or return to the bank.";
       renderHeader();
       renderQuestion();
       return;
