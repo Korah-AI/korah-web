@@ -159,8 +159,6 @@
       startAuthGuard(auth, '../index.html');
     });
 
-    // sidebar.html is fetched asynchronously, so #logout-btn does not exist
-    // when this module runs. Delegate instead of binding to a missing node.
     document.addEventListener('click', (event) => {
       if (!event.target.closest('#logout-btn')) return;
       window.confirmLogout?.(async () => {
