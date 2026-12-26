@@ -2,7 +2,7 @@
 
 > **Status: implemented** as a self-contained section (not by extending the
 > existing player). Files added: `sat/rush.html`, `sat/js/sat-rush.js`,
-> `sat/css/sat-rush.css`, plus a **Practice Rush** link in `sidebar.html`. It reuses
+> `sat/css/sat-rush.css`, plus a **Practice Rush** link in the shared sidebar. It reuses
 > the existing `/api/sat/q?limit=none` + `/api/sat/qi` routes and
 > `window.KorahSATAnalytics.recordAttempt` for XP/skill stats, and renders a
 > MySATPrep-style onboarding wizard → Duolingo answer loop (streak, success

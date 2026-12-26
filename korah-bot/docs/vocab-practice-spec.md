@@ -111,7 +111,7 @@ vocab/
 ```
 
 Touched files:
-- `sidebar.html` — add one nav link: `/vocab/practice.html`, label "Vocab", material icon `menu_book` (place near Study / Question Bank group).
+- Shared React sidebar navigation — add one nav link: `/vocab/practice.html`, label "Vocab", material icon `menu_book` (place near Study / Question Bank group).
 
 Both pages carry `sat/rush.html`'s Firebase bootstrap verbatim (initializeApp, onAuthStateChanged, `setupKorahDB`, `startAuthGuard`, logout wiring), with `initVocabSync` in the slot `initSatAnalytics` occupies there. Unauthenticated visitors are redirected to `../../landing/index.html`, same as every other signed-in page.
 
