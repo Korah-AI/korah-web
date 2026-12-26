@@ -654,7 +654,7 @@ that personalization will improve as more skills receive attempts.
 | `sat/js/sat-shared.js` | Parse and emit the restricted `mode=tailored` query parameter |
 | `sat/js/sat-player.js` | Pass `tailored` to `recordAttempt()` when launched from Tailored Practice |
 | `sat/dashboard.html` | Add the main Tailored Practice entry point |
-| `sidebar.html` | Add Tailored Practice to shared SAT navigation if approved |
+| Shared React sidebar navigation | Add Tailored Practice to shared SAT navigation if approved |
 | `docs/tailored-practice-spec.md` | This diagnosis and implementation specification |
 
 No changes are planned for `/api/sat/q`, `/api/sat/qi`, Firestore structure, or

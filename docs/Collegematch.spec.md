@@ -156,7 +156,7 @@ scripts/sync-scorecard.js           # run by hand when a new Scorecard year land
 ```
 
 Touched files:
-- `sidebar.html` — one nav link (§13).
+- Shared sidebar navigation — one nav link (§13).
 - `README.md` — add a row to the API Route Map table (§14).
 
 Page boilerplate copies `sat/rush.html`'s head exactly: page-transitions pair, theme bootstrap, fonts, Material Icons, Alpine defer, `sidebar-loader.js` defer, Tailwind CDN, `../app/korah-chat.css` (results in `../app/korah-chat.css` since the page is one level deeper than `rush.html`), then `../css/sat.css`, then `./college.css`. Body uses `sidebar-root` injection + `<main id="main-content" class="main-content">` + `chat-topbar` header. Navigation between pages only via `KorahTransitions.go()`. Firebase bootstrap mirrors `rush.html`'s module block, with `initSatAnalytics(app, uid)` initialized so `KorahSATAnalytics.getProfile()` is available.
@@ -332,7 +332,7 @@ You are **not** expected to make Firebase or the route work locally, and you mus
 
 ## 13 · Navigation & route map
 
-**Sidebar.** One new link in the shared `sidebar.html`, under the SAT group (next to Dashboard):
+**Sidebar.** One new link in the shared sidebar, under the SAT group (next to Dashboard):
 ```html
 <a href="/sat/college%20match/index.html" class="sidebar-nav-link t-btn"><span class="material-icons-round" style="font-size: 1.25rem;">school</span> <span class="nav-text">College Match</span></a>
 ```

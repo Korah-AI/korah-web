@@ -33,7 +33,7 @@ Landing page
 
 Most authenticated pages initialize Firebase in the browser and expose the
 shared Firestore adapter as `window.KorahDB`. Shared navigation is provided by
-`sidebar.html` and `sidebar-loader.js`.
+`app/sidebar-react.js` and loaded by `sidebar-loader.js`.
 
 ---
 
@@ -295,7 +295,7 @@ korah-bot/
 |   |-- generate-study-item.js
 |   |-- sat/                 SAT list, detail, and statistics functions
 |   `-- _lib/                Shared backend helpers
-|-- sidebar.html             Shared application navigation
+|-- app/sidebar-react.js     Shared application navigation
 |-- sidebar-loader.js        Sidebar loading behavior
 |-- guest-gate.js            Guest browsing, auth wall, and read-only DB stub
 `-- auth-guard.js            Shared authentication guard

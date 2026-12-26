@@ -13,8 +13,8 @@ korah-bot/
 ├── home.html                  # Signed-in home dashboard (tabbed: SAT/ACT/AP/College Prep)
 ├── login.html                 # Authentication page
 ├── chat.html                  # Ask Korah (general chat)
-├── sidebar.html               # Shared sidebar (tab selector + nav, loaded via sidebar-loader.js)
-├── sidebar-loader.js          # Fetches & injects sidebar.html
+├── app/sidebar-react.js       # Shared React sidebar (mounted by sidebar-loader.js)
+├── sidebar-loader.js          # Loads the React sidebar bundle and stylesheet
 ├── auth-guard.js              # Polls auth, raises the auth wall if logged out
 ├── guest-gate.js              # Signed-out handling (browse-and-gate / auth wall)
 ├── korah.js                   # Global utilities (transitions, theme, etc.)
@@ -116,8 +116,8 @@ Every authenticated page follows this pattern (see `dashboard.html:587-634`):
 - `startAuthGuard` polls `auth.currentUser` every 10s, redirects on logout
 
 ### 2.2 Sidebar & Navigation
-- `sidebar-loader.js` fetches `sidebar.html` and injects into `#sidebar-root`
-- Rewrites root-relative links (`/sat/...`) to work from any subdirectory
+- `sidebar-loader.js` loads `app/sidebar-react.js` and its stylesheet into `#sidebar-root`
+- The loader derives the site base from its own URL for the bundle and sidebar links
 - Highlights active link by comparing `pathname`
 - Alpine.js manages collapse/mobile state (shared via `x-data` on `<html>`)
 
@@ -129,7 +129,7 @@ Every authenticated page follows this pattern (see `dashboard.html:587-634`):
 - ACT/AP tabs: link to their own coming soon pages (`/act/index.html`, `/ap/index.html`)
 - College Prep tab: shows "Essays" nav link to `/college-prep/index.html`
 - HOME section (Home, Ask Korah, Study) visible for all tabs
-- Selector persists across pages because it lives in `sidebar.html`
+- Selector state is managed by the shared React sidebar
 - Styles in `app/korah-chat.css` (`.sidebar-tab-selector`, `.sidebar-tab-pill`)
 
 ### 2.4 Home Page Tab Content
@@ -445,7 +445,7 @@ korah-bot/sat/my-feature.html
 - Listen for `korahMyFeatureReady` → attach listener
 
 ### 9.3 Add Sidebar Link
-Edit `sidebar.html`:
+Update the shared React sidebar navigation:
 ```html
 <a href="/sat/my-feature.html" class="sidebar-nav-link t-btn">
   <span class="material-icons-round">icon_name</span>
@@ -507,7 +507,7 @@ The Study Planner (`sat/js/study-plan.js` + `sat/study-plan.html`) follows all c
 | Realtime | `onSnapshot` listener → three states |
 | AI | Two `/api/r` calls (score extraction + plan generation) — requires Vercel deployment + `GEMINI_API_KEY` |
 | Styling | Reuses `sat.css` / `korah.css` variables and patterns |
-| Navigation | Added to `sidebar.html` under SAT Practice |
+| Navigation | Added to the shared React sidebar under SAT Practice |
 | Data types | ISO strings, UUIDs, flat sessions array, exact weekday keys |
 | Date input | Three `<select>` dropdowns (Month/Day/Year), class `.sat-date-select` |
 | Date shortcuts | Official College Board 2026–2027 dates, class `.sat-date-btn` |
@@ -523,7 +523,7 @@ The Study Planner (`sat/js/study-plan.js` + `sat/study-plan.html`) follows all c
 | Feature | Main Files |
 |---------|------------|
 | Auth & DB Init | `dashboard.html:587-634`, `app/data/firestore-store.js` |
-| Sidebar | `sidebar.html`, `sidebar-loader.js` |
+| Sidebar | `app/sidebar-react.js`, `sidebar-loader.js` |
 | SAT Analytics | `sat/js/sat-analytics.js`, `sat/dashboard.html` |
 | Question Bank | `sat/index.html`, `sat/js/sat-bank.js`, `sat/js/sat-shared.js` |
 | Question Player | `sat/questions.html`, `sat/js/sat-player.js` |
