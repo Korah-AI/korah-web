@@ -62,8 +62,6 @@ korah-bot/
 │   │   ├── scoring.js         # 6-dimension rubric, score rendering, deltas
 │   │   └── store.js           # Firestore CRUD under users/{uid}/essays
 │   └── data/
-│       ├── schools.json       # School values with weights and sources
-│       ├── prompt-archetypes.json  # Archetype definitions + value reweighting
 │       ├── sample-essay.json  # Placeholder essay for local dev
 │       └── canned-feedback.json  # Saved response blob for local dev
 ├── study/
@@ -328,7 +326,7 @@ const content = data.choices?.[0]?.message?.content;
 - **Anchoring** (`college-prep/js/annotations.js`): Exact string match anchoring, card positioning
 - **Scoring** (`college-prep/js/scoring.js`): 6-dimension rubric (writing, detail, voice, reflection, curiosity, contribution)
 - **Firestore** (`college-prep/js/store.js`): CRUD under `users/{uid}/essays`
-- **School data** (`college-prep/data/schools.js`): School list and a `values` paragraph per school, read by `getSchoolValues()`. `data/schools.json` and `data/prompt-archetypes.json` are from the original plan and are not loaded by any page.
+- **School data** (`college-prep/data/schools.js`): School list and a `values` paragraph per school, read by `getSchoolValues()`.
 - **Local dev** (`college-prep/data/sample-essay.json`, `canned-feedback.json`): Placeholder data
 - Three comment types only: Socratic, Diagnostic, Structural. Never generates replacement prose.
 - Highlights are ProseMirror decorations (outside document text), survive typing automatically
