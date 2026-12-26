@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * sync-scorecard.js — build api/college/data/colleges.js from the U.S.
+ * sync-scorecard.js — build api/college/_data/colleges.js from the U.S.
  * Department of Education College Scorecard (spec §8, Phase 2).
  *
  * Run it by hand when a new Scorecard release lands; the route serves the
@@ -57,7 +57,7 @@ function arg(name, fallback) {
 const YEAR = Number(arg("year", 2024));
 const KEY = arg("key", process.env.SCORECARD_API_KEY || "DEMO_KEY");
 const CSV = arg("csv", null);
-const OUT = path.resolve(HERE, "..", arg("out", "api/college/data/colleges.js"));
+const OUT = path.resolve(HERE, "..", arg("out", "api/college/_data/colleges.js"));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (v) => {
