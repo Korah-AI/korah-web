@@ -1,4 +1,7 @@
 import { normalizeQuestionContent, fetchQuestionDetail } from "../_lib/collegeboard.js";
+import {
+  DatasetError, findPublishedQuestions, loadDataset, respondDatasetError, selectDatasetFromQuery,
+} from "../_lib/sat-datasets.js";
 
 export const config = {
   maxDuration: 30,
@@ -7,7 +10,8 @@ export const config = {
 // On-demand detail fetch for a single question. Used by the frontend's lazy
 // loader as the user navigates into questions that weren't part of the initial
 // "first batch" returned by /api/sat/q.
-export default async function handler(req, res) {
+export function createQuestionDetailHandler({ load = loadDataset } = {}) {
+return async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -21,6 +25,20 @@ export default async function handler(req, res) {
   const id = String(req.query?.id || "").trim();
   if (!id) {
     return res.status(400).json({ error: "Missing id parameter" });
+  }
+
+  try {
+    const name = selectDatasetFromQuery(req.query);
+    const question = name
+      ? (await load(name)).byId.get(id)
+      : (await findPublishedQuestions([id])).get(id);
+    if (question) {
+      res.setHeader("Cache-Control", "public, s-maxage=86400");
+      return res.status(200).json(question);
+    }
+    if (name) throw new DatasetError(404, "Question not found in selected dataset");
+  } catch (error) {
+    return respondDatasetError(res, error);
   }
 
   try {
@@ -52,4 +70,7 @@ export default async function handler(req, res) {
     }
     return res.status(502).json(body);
   }
+};
 }
+
+export default createQuestionDetailHandler();
