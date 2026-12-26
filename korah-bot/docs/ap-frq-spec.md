@@ -658,12 +658,10 @@ korah-bot/ap/
 
 Plus:
 
-- Sidebar addition: new "AP Practice" section in `korah-bot/sidebar.html`
 - Scraping notes: `korah-bot/docs/ap-frq/scraping-notes.md`
 
 ### Sidebar changes
 
-Add to `korah-bot/sidebar.html` inside the `<nav>`:
 
 ```html
 <span class="sidebar-section-label">AP Practice</span>
