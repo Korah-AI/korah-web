@@ -827,7 +827,7 @@ Nodes (9): Gotchas, Phase 0: Read and ask, Phase 1: Find the problem, Phase 2: D
 
 ### Community 135 - "Implementation Plan: Sidebar Selector + Essay Annotator"
 Cohesion: 0.20
-Nodes (9): Changes to `korah-bot/sidebar.html`, Colors per comment type, Coming soon pages (`act/index.html`, `ap/index.html`), Implementation Plan: Sidebar Selector + Essay Annotator, Key patterns (all using existing CSS variables), New directories under `korah-bot/`, Part 10: Sidebar Integration, Part 11: CSS (`college-prep/college-prep.css`) (+1 more)
+Nodes (9): Changes to `app/sidebar-react.js`, Colors per comment type, Coming soon pages (`act/index.html`, `ap/index.html`), Implementation Plan: Sidebar Selector + Essay Annotator, Key patterns (all using existing CSS variables), New directories under `korah-bot/`, Part 10: Sidebar Integration, Part 11: CSS (`college-prep/college-prep.css`) (+1 more)
 
 ### Community 136 - "4. Study Plan Page (`korah-bot/sat/study-plan.html`)"
 Cohesion: 0.20
