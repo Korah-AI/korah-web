@@ -343,7 +343,8 @@
             </template>
           </div>
 
-          <div class="rush-hint" x-show="!canProceed()" x-cloak>Pick a date to continue.</div>
+          <div class="rush-hint" x-show="!officialDates.length" x-cloak>No upcoming test dates yet, check back soon.</div>
+          <div class="rush-hint" x-show="officialDates.length && !canProceed()" x-cloak>Pick a date to continue.</div>
           <div class="rush-btn-row">
             <button class="rush-btn" @click="nextStep()" :disabled="!canProceed()">Continue</button>
             <button class="rush-btn is-ghost" type="button" @click="prevStep()">Back</button>
@@ -385,78 +386,162 @@
     <!-- STATE: HAS PLAN (CALENDAR) -->
     <template x-if="$store.studyPlan.planState === 'hasPlan'">
       <div x-data="calendarView($store.studyPlan.planData)" class="sp-calendar">
-        <!-- Header -->
-        <div class="spc-header">
-          <span class="spc-header-icon material-icons-round">event_note</span>
-          <div class="spc-header-text">
-            <div class="spc-eyebrow">Your Study Plan</div>
-            <p>Plan active · <span x-text="planData.hoursPerWeek"></span> hrs/week · <span x-text="planData.studyDays.join(', ')"></span></p>
+        <!-- Test date has passed: offer a new plan instead of an empty calendar -->
+        <template x-if="testPassed">
+          <div class="spc-card">
+            <h4 class="spc-card-title">Your test date has passed</h4>
+            <button type="button" class="spc-delete-btn" @click="confirmReset()">
+              <span class="material-icons-round">add</span>
+              <span>Make a new plan</span>
+            </button>
           </div>
-          <button type="button" class="spc-view-btn" :class="viewMode === 'week' ? 'tone-blue' : 'tone-teal'" @click="viewMode = viewMode === 'week' ? 'month' : 'week'">
-            <span class="material-icons-round" x-text="viewMode==='week' ? 'date_range' : 'view_week'"></span>
-            <span x-text="viewMode==='week' ? 'Week' : 'Month'"></span>
-          </button>
+        </template>
+
+        <!-- Header: title, countdown, summary, view toggle, progress -->
+        <div class="spc-header" x-show="!testPassed">
+          <div class="spc-header-top">
+            <div class="spc-header-text">
+              <h2 class="spc-title">Your Study Plan</h2>
+              <div class="spc-countdown" x-text="countdownText"></div>
+              <p class="spc-summary" x-text="summaryText"></p>
+            </div>
+            <div class="spc-seg" role="group" aria-label="Calendar view">
+              <button type="button" class="spc-seg-btn" :class="{ 'is-on': viewMode === 'week' }" :aria-pressed="viewMode === 'week'" @click="viewMode = 'week'">
+                <span class="material-icons-round">view_week</span><span>Week</span>
+              </button>
+              <button type="button" class="spc-seg-btn" :class="{ 'is-on': viewMode === 'month' }" :aria-pressed="viewMode === 'month'" @click="viewMode = 'month'">
+                <span class="material-icons-round">calendar_month</span><span>Month</span>
+              </button>
+            </div>
+          </div>
+          <div class="spc-progress" role="progressbar" aria-label="Tasks done" :aria-valuenow="doneCount" aria-valuemin="0" :aria-valuemax="totalCount">
+            <div class="spc-progress-fill" :style="`width: ${progressPct}%`"></div>
+          </div>
+          <div class="spc-progress-label" x-text="`${doneCount} of ${totalCount} tasks done`"></div>
         </div>
 
         <!-- Feedback banner -->
-        <div class="spc-feedback tone-cyan">
+        <div class="spc-feedback tone-cyan" x-show="!testPassed">
           <span class="material-icons-round">lightbulb</span>
           <div x-text="$store.studyPlan.planData.feedback?.headline"></div>
         </div>
 
-        <!-- Weekly view -->
-        <template x-if="viewMode === 'week'">
-          <template x-for="(week, wi) in weeks" :key="week.label">
-            <div class="spc-card" :class="toneAt(wi)">
-              <h4 class="spc-card-title" x-text="week.label"></h4>
-              <template x-for="session in week.sessions" :key="session.id">
-                <div class="spc-session" :class="[subjectTone(session.subject), session.completed ? 'is-done' : '']">
-                  <button type="button" class="spc-check" :class="{ 'is-done': session.completed }" @click="toggleSession(session.id, !session.completed)" :aria-pressed="session.completed" aria-label="Mark session complete">
-                    <span class="material-icons-round">check</span>
-                  </button>
-                  <div class="spc-session-body">
-                    <div class="spc-session-head">
-                      <strong x-text="session.skillName"></strong>
-                      <span class="spc-subject-chip" x-text="session.subject === 'math' ? 'Math' : 'Reading and Writing'"></span>
-                      <span class="spc-session-activity" x-text="session.activity"></span>
-                    </div>
-                    <div class="spc-session-meta">
-                      <span x-text="formatTime(session.start) + ' · ' + session.durationMin + ' min'"></span>
-                      <span x-text="session.date"></span>
-                    </div>
+        <!-- The .spc-daycard markup appears in both views below. Keep the two copies in step. -->
+
+        <!-- Week view: one week at a time, each day its own card -->
+        <template x-if="!testPassed && viewMode === 'week' && currentWeekView">
+          <div class="spc-card">
+            <div class="spc-nav">
+              <button type="button" class="spc-nav-btn" @click="weekIndex--" :disabled="weekIndex <= 0" aria-label="Previous week">
+                <span class="material-icons-round">chevron_left</span>
+              </button>
+              <div class="spc-nav-label">
+                <span x-text="currentWeekView.label"></span>
+                <span class="spc-week-count" x-text="weekCountText(currentWeekView)"></span>
+              </div>
+              <button type="button" class="spc-nav-btn" @click="weekIndex++" :disabled="weekIndex >= allWeeks.length - 1" aria-label="Next week">
+                <span class="material-icons-round">chevron_right</span>
+              </button>
+            </div>
+            <div class="spc-days">
+              <template x-for="day in currentWeekView.days" :key="day.iso">
+                <div class="spc-daycard" :class="'is-' + day.state">
+                  <div class="spc-daycard-head">
+                    <span class="spc-day-name" x-text="day.name"></span>
+                    <template x-if="stateBadge(day.state)">
+                      <span class="spc-badge">
+                        <span class="material-icons-round" x-show="stateBadge(day.state).icon" x-text="stateBadge(day.state).icon"></span>
+                        <span x-text="stateBadge(day.state).text"></span>
+                      </span>
+                    </template>
                   </div>
+                  <template x-if="day.state === 'test'">
+                    <div class="spc-testday">SAT Test Day</div>
+                  </template>
+                  <template x-for="s in day.sessions" :key="s.id">
+                    <div class="spc-task" :class="[subjectTone(s.subject), s.completed ? 'is-done' : '']">
+                      <button type="button" class="spc-check" :class="{ 'is-done': s.completed }" @click="toggleSession(s.id, !s.completed)" :aria-pressed="s.completed" :aria-label="(s.completed ? 'Mark not done: ' : 'Mark done: ') + s.skillName">
+                        <span class="material-icons-round">check</span>
+                      </button>
+                      <div class="spc-task-body">
+                        <div class="spc-task-name" x-text="s.skillName"></div>
+                        <div class="spc-task-meta">
+                          <span class="spc-subject" x-text="s.subject === 'math' ? 'Math' : 'Reading and Writing'"></span>
+                          <span x-text="taskMeta(s)"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                  <p class="spc-notasks" x-show="!day.sessions.length && day.state !== 'test'">No tasks</p>
                 </div>
               </template>
             </div>
-          </template>
+          </div>
         </template>
 
-        <!-- Monthly view -->
-        <template x-if="viewMode === 'month'">
-          <template x-for="(month, mi) in months" :key="month.key">
-            <div class="spc-card" :class="toneAt(mi)">
-              <h4 class="spc-card-title" x-text="month.label"></h4>
-              <div class="spc-month-grid">
-                <template x-for="(d, di) in weekdayLabels" :key="d">
-                  <div class="spc-dow" :class="weekdayTone(di)" x-text="d"></div>
-                </template>
-                <template x-for="day in month.days" :key="day.date">
-                  <div class="spc-day" :class="[weekdayTone(day.date.getDay() === 0 ? 6 : day.date.getDay() - 1), day.otherMonth ? 'is-other-month' : '', day.sessions.length > 0 ? 'has-sessions' : '']">
-                    <span class="spc-day-num" x-text="day.date.getDate()"></span>
-                    <template x-for="s in day.sessions" :key="s.id">
-                      <div class="spc-day-session" @click="toggleSession(s.id, !s.completed)" :class="[subjectTone(s.subject), s.completed ? 'is-done' : '']" x-text="s.skillName"></div>
-                    </template>
-                    <template x-if="!day.sessions.length">
-                      <span class="spc-day-empty">—</span>
-                    </template>
-                  </div>
-                </template>
-              </div>
+        <!-- Month view: one card per week, open a card to see its days -->
+        <template x-if="!testPassed && viewMode === 'month' && currentMonthView">
+          <div>
+            <div class="spc-nav spc-month-nav">
+              <button type="button" class="spc-nav-btn" @click="monthIndex--" :disabled="monthIndex <= 0" aria-label="Previous month">
+                <span class="material-icons-round">chevron_left</span>
+              </button>
+              <div class="spc-nav-label" x-text="currentMonthView.label"></div>
+              <button type="button" class="spc-nav-btn" @click="monthIndex++" :disabled="monthIndex >= allMonths.length - 1" aria-label="Next month">
+                <span class="material-icons-round">chevron_right</span>
+              </button>
             </div>
-          </template>
+            <template x-for="week in currentMonthView.weeks" :key="week.key">
+              <div class="spc-week" :class="{ 'is-open': isOpen(week.key), 'is-current': week.isCurrent }">
+                <button type="button" class="spc-week-head" @click="toggleWeek(week.key)" :aria-expanded="isOpen(week.key)">
+                  <span class="spc-week-dates" x-text="week.label"></span>
+                  <span class="spc-week-tag" x-show="week.isCurrent">This week</span>
+                  <span class="spc-week-tag is-test" x-show="week.hasTest">SAT</span>
+                  <span class="spc-week-count" :class="{ 'is-complete': week.total && week.done === week.total }">
+                    <span class="material-icons-round" x-show="week.total && week.done === week.total">check</span>
+                    <span x-text="weekCountText(week)"></span>
+                  </span>
+                  <span class="material-icons-round spc-caret">expand_more</span>
+                </button>
+                <div class="spc-days" x-show="isOpen(week.key)">
+                  <template x-for="day in week.days" :key="day.iso">
+                    <div class="spc-daycard" :class="'is-' + day.state">
+                      <div class="spc-daycard-head">
+                        <span class="spc-day-name" x-text="day.name"></span>
+                        <template x-if="stateBadge(day.state)">
+                          <span class="spc-badge">
+                            <span class="material-icons-round" x-show="stateBadge(day.state).icon" x-text="stateBadge(day.state).icon"></span>
+                            <span x-text="stateBadge(day.state).text"></span>
+                          </span>
+                        </template>
+                      </div>
+                      <template x-if="day.state === 'test'">
+                        <div class="spc-testday">SAT Test Day</div>
+                      </template>
+                      <template x-for="s in day.sessions" :key="s.id">
+                        <div class="spc-task" :class="[subjectTone(s.subject), s.completed ? 'is-done' : '']">
+                          <button type="button" class="spc-check" :class="{ 'is-done': s.completed }" @click="toggleSession(s.id, !s.completed)" :aria-pressed="s.completed" :aria-label="(s.completed ? 'Mark not done: ' : 'Mark done: ') + s.skillName">
+                            <span class="material-icons-round">check</span>
+                          </button>
+                          <div class="spc-task-body">
+                            <div class="spc-task-name" x-text="s.skillName"></div>
+                            <div class="spc-task-meta">
+                              <span class="spc-subject" x-text="s.subject === 'math' ? 'Math' : 'Reading and Writing'"></span>
+                              <span x-text="taskMeta(s)"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </template>
+                      <p class="spc-notasks" x-show="!day.sessions.length && day.state !== 'test'">No tasks</p>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
         </template>
 
-        <div class="spc-reset-row">
+        <div class="spc-reset-row" x-show="!testPassed">
           <button type="button" class="spc-delete-btn" @click="confirmReset()">
             <span class="material-icons-round">delete</span>
             <span>Delete plan</span>
@@ -472,6 +557,13 @@
 
 <!-- Alpine components -->
 <script>
+  // Official SAT test dates, as "yyyy-MM-dd". Update this list each season
+  // from the College Board website (satsuite.collegeboard.org/sat/dates-deadlines).
+  // Past dates hide themselves, so old ones can stay until the next update.
+  const SAT_TEST_DATES = [
+    "2027-03-06", "2027-05-01", "2027-06-05"
+  ];
+
   // Wizard component
   function wizard() {
     return {
@@ -565,10 +657,9 @@
         { key: "fri", label: "Fri", tone: "tone-teal" }, { key: "sat", label: "Sat", tone: "tone-blue" },
         { key: "sun", label: "Sun", tone: "tone-pink" }
       ],
-      officialDates: [
-        "2026-09-12", "2026-10-03", "2026-11-07", "2026-12-05",
-        "2027-03-06", "2027-05-01", "2027-06-05"
-      ],
+      // Only dates after today. localDay() is midnight of that day, so a test
+      // today is already behind the current time and drops out.
+      get officialDates() { return SAT_TEST_DATES.filter(d => localDay(d) > new Date()); },
       get todayISO() { return new Date().toISOString().split('T')[0]; },
 
       canProceed() {
@@ -578,7 +669,7 @@
           const allKeys = [...this.mathDomains, ...this.rwDomains].map(d => d.key);
           return allKeys.every(k => this.intake.confidenceRatings[k] >= 1 && this.intake.confidenceRatings[k] <= 3);
         }
-        if (this.step === 3) return !!this.intake.testDate && new Date(this.intake.testDate) > new Date();
+        if (this.step === 3) return !!this.intake.testDate && localDay(this.intake.testDate) > new Date();
         if (this.step === 4) return this.intake.studyDays.length >= 2 && this.intake.hoursPerWeek >= 2;
         return false;
       },
@@ -740,69 +831,136 @@
   // Calendar view component
   function calendarView(plan) {
     const today = new Date();
-    const testDate = new Date(plan.testDate);
+    const testDate = localDay(plan.testDate);
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const todayISO = localDayString(todayStart);
+    const testISO = localDayString(testDate);
+
+    const addDays = (date, n) => { const d = new Date(date); d.setDate(d.getDate() + n); return d; };
+    const mondayOf = (date) => addDays(date, -((date.getDay() + 6) % 7));
+    const shortDate = (date, opts) => date.toLocaleDateString('en-US', opts);
 
     return {
       planData: plan,
       viewMode: 'month',
-      // Color blocking, same system as the wizard: tones cycle by index where
-      // they only need to differ, and carry meaning where one exists.
-      tones: ["tone-red", "tone-orange", "tone-amber", "tone-green", "tone-teal", "tone-blue", "tone-pink"],
-      toneAt(i) { return this.tones[i % this.tones.length]; },
+      // Test day itself still counts as upcoming; the day after, it has passed.
+      testPassed: testDate < todayStart,
+      weekIndex: 0,
+      monthIndex: 0,
+      openWeeks: [],
+      init() {
+        // Start both views on the current week, with its card open.
+        const key = localDayString(mondayOf(todayStart));
+        this.weekIndex = Math.max(0, this.allWeeks.findIndex(w => w.key === key));
+        this.monthIndex = Math.max(0, this.allMonths.findIndex(m => m.key === todayISO.slice(0, 7)));
+        this.openWeeks = [key];
+      },
+      // x-data only reads the plan once, so read the live store copy here or
+      // a checked-off task would not show until the page reloads.
+      get sessions() { return (this.$store.studyPlan.planData || plan).sessions || []; },
       subjectTone(subject) { return subject === 'math' ? 'tone-blue' : 'tone-pink'; },
-      weekdayLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-      weekdayTone(i) { return this.tones[i]; },
-      get weeks() {
-        const out = [];
-        const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); // Monday
-        for (let w = 0; w < 10; w++) {
-          const weekStart = new Date(start);
-          const weekSessions = (plan.sessions || []).filter(s => {
-            const d = localDay(s.date);
-            return d >= weekStart && d < new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000);
-          }).sort((a,b) => new Date(a.date) - new Date(b.date));
-          if (weekSessions.length > 0) {
-            out.push({
-              weekStart,
-              label: `Week of ${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
-              sessions: weekSessions
-            });
-          }
-          start.setDate(start.getDate() + 7);
-        }
-        return out;
+
+      // Header
+      get daysLeft() { return Math.round((testDate - todayStart) / 86400000); },
+      get countdownText() {
+        const n = this.daysLeft;
+        if (n === 0) return 'Your SAT is today';
+        return n === 1 ? '1 day until your SAT' : `${n} days until your SAT`;
       },
-      get months() {
+      get summaryText() {
+        const days = (this.planData.studyDays || []).map(d => d.charAt(0).toUpperCase() + d.slice(1)).join(', ');
+        return [shortDate(testDate, { weekday: 'short', month: 'short', day: 'numeric' }), `${this.planData.hoursPerWeek} hrs/week`, days]
+          .filter(Boolean).join(' · ');
+      },
+      get doneCount() { return this.sessions.filter(s => s.completed).length; },
+      get totalCount() { return this.sessions.length; },
+      get progressPct() { return this.totalCount ? Math.round(this.doneCount / this.totalCount * 100) : 0; },
+
+      // Weeks run Monday to Sunday, from the earliest of this week and the
+      // first task, through the week of the test.
+      get allWeeks() {
+        const byDay = {};
+        this.sessions.forEach(s => { (byDay[s.date] = byDay[s.date] || []).push(s); });
+        Object.values(byDay).forEach(list => list.sort((a, b) => String(a.start).localeCompare(String(b.start))));
+        const firstTask = Object.keys(byDay).sort()[0];
+        let start = mondayOf(todayStart);
+        if (firstTask && localDay(firstTask) < start) start = mondayOf(localDay(firstTask));
+        const last = mondayOf(testDate);
         const out = [];
-        const start = new Date(today.getFullYear(), today.getMonth(), 1);
-        const end = new Date(testDate.getFullYear(), testDate.getMonth() + 1, 0);
-        let cur = new Date(start);
-        while (cur <= end) {
-          const monthStart = new Date(cur);
-          const monthEnd = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
+        for (let monday = start; monday <= last; monday = addDays(monday, 7)) {
           const days = [];
-          let d = new Date(monthStart);
-          d.setDate(d.getDate() - d.getDay() + 1); // Monday
-          for (let i = 0; i < 42; i++) {
-            const sessions = (plan.sessions || []).filter(s => s.date === localDayString(d));
-            days.push({
-              date: new Date(d),
-              otherMonth: d.getMonth() !== cur.getMonth(),
-              sessions
-            });
-            d.setDate(d.getDate() + 1);
+          for (let i = 0; i < 7; i++) {
+            const date = addDays(monday, i);
+            const iso = localDayString(date);
+            const sessions = byDay[iso] || [];
+            days.push({ iso, date, sessions, state: this.dayState(iso, date, sessions),
+              name: shortDate(date, { weekday: 'short', month: 'short', day: 'numeric' }) });
           }
+          const tasks = days.flatMap(d => d.sessions);
+          const sunday = days[6].date;
+          const end = sunday.getMonth() === monday.getMonth()
+            ? sunday.getDate()
+            : shortDate(sunday, { month: 'short', day: 'numeric' });
           out.push({
-            key: cur.toISOString(),
-            label: cur.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
-            days
+            key: localDayString(monday),
+            start: monday, end: sunday, days,
+            label: `${shortDate(monday, { month: 'short', day: 'numeric' })} – ${end}`,
+            isCurrent: todayStart >= monday && todayStart <= sunday,
+            hasTest: days.some(d => d.iso === testISO),
+            done: tasks.filter(s => s.completed).length,
+            total: tasks.length
           });
-          cur.setMonth(cur.getMonth() + 1);
         }
         return out;
       },
-      formatTime(t) { return t; },
+      // Every month any week touches. A week that spans two months shows in both.
+      get allMonths() {
+        const weeks = this.allWeeks;
+        const out = [];
+        weeks.forEach(w => [w.start, w.end].forEach(d => {
+          const key = localDayString(d).slice(0, 7);
+          if (!out.some(m => m.key === key)) {
+            out.push({ key, label: shortDate(d, { month: 'long', year: 'numeric' }),
+              weeks: weeks.filter(x => localDayString(x.start).slice(0, 7) === key || localDayString(x.end).slice(0, 7) === key) });
+          }
+        }));
+        return out;
+      },
+      get currentWeekView() { return this.allWeeks[this.weekIndex]; },
+      get currentMonthView() { return this.allMonths[this.monthIndex]; },
+      isOpen(key) { return this.openWeeks.includes(key); },
+      toggleWeek(key) {
+        this.openWeeks = this.isOpen(key) ? this.openWeeks.filter(k => k !== key) : [...this.openWeeks, key];
+      },
+      weekCountText(week) { return week.total ? `${week.done} of ${week.total} done` : 'No tasks'; },
+
+      // Day states: test, today, done, missed (past with tasks left), past (no
+      // tasks), upcoming.
+      dayState(iso, date, sessions) {
+        if (iso === testISO) return 'test';
+        if (iso === todayISO) return 'today';
+        const allDone = sessions.length > 0 && sessions.every(s => s.completed);
+        if (date < todayStart) return !sessions.length ? 'past' : allDone ? 'done' : 'missed';
+        return allDone ? 'done' : 'upcoming';
+      },
+      stateBadge(state) {
+        return {
+          today: { icon: '', text: 'Today' },
+          test: { icon: '', text: 'SAT' },
+          done: { icon: 'check_circle', text: 'Done' },
+          missed: { icon: 'warning', text: 'Missed' }
+        }[state] || null;
+      },
+      // "16:00" -> "4:00 PM"
+      formatTime(t) {
+        if (!t) return '';
+        const [h, m] = String(t).split(':').map(Number);
+        if (isNaN(h)) return t;
+        return new Date(2000, 0, 1, h, m || 0).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      },
+      taskMeta(s) {
+        return [this.formatTime(s.start), s.durationMin ? `${s.durationMin} min` : '', s.activity].filter(Boolean).join(' · ');
+      },
       async toggleSession(id, completed) {
         try {
           if (!window.KorahStudyPlan) throw new Error("You need to be signed in to update a session.");
@@ -1110,27 +1268,37 @@
   .sp-calendar .tone-blue   { --acc: var(--tone-blue); }
   .sp-calendar .tone-pink   { --acc: var(--tone-pink); }
 
-  /* Header */
+  /* Header: title, countdown, summary, Week / Month toggle, progress bar. */
   .spc-header {
-    display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
-    margin: 0 0 1.25rem; padding: 1rem 1.25rem;
+    margin: 0 0 1.25rem; padding: 1.25rem 1.35rem;
     border-radius: 1rem;
     background: var(--sf); border: 0.0625rem solid var(--bd);
   }
-  .spc-header-icon { color: var(--tone-teal); font-size: 1.6rem; }
-  .spc-header-text { min-width: 0; }
-  .spc-header-text p { margin: 0.2rem 0 0; font-size: 0.875rem; color: var(--tx2); font-weight: 500; }
-  .spc-eyebrow { font-size: 0.875rem; font-weight: 700; color: var(--tone-teal); }
-  .spc-view-btn {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.5rem 0.9rem; border-radius: 0.5rem; cursor: pointer;
-    font-size: 0.8125rem; font-weight: 600;
-    color: #fff; border: none; background: var(--acc);
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .16s ease;
+  .spc-header-top { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .spc-header-text { min-width: 0; flex: 1 1 14rem; }
+  .spc-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--tx2); letter-spacing: -0.02em; }
+  .spc-countdown { margin-top: 0.15rem; font-size: 1.6rem; font-weight: 700; color: var(--tx); letter-spacing: -0.03em; }
+  .spc-summary { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 500; color: var(--tx2); }
+  .spc-progress { margin-top: 1.1rem; height: 0.5rem; border-radius: 1rem; background: var(--sf2); overflow: hidden; }
+  .spc-progress-fill { height: 100%; border-radius: inherit; background: var(--tone-blue); transition: width 0.3s cubic-bezier(.23, 1, .32, 1); }
+  .spc-progress-label { margin-top: 0.4rem; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
+
+  /* Segmented Week / Month toggle: neutral track, the active side lifts to --sf. */
+  .spc-seg {
+    display: inline-flex; gap: 0.2rem; padding: 0.2rem;
+    border-radius: 0.625rem; background: var(--sf2); border: 0.0625rem solid var(--bd);
   }
-  .spc-view-btn .material-icons-round { font-size: 1rem; }
-  .spc-view-btn:hover { transform: scale(1.03); }
-  .spc-view-btn:active { transform: scale(0.97); }
+  .spc-seg-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.45rem 0.8rem; border-radius: 0.5rem; cursor: pointer;
+    font: inherit; font-size: 0.8125rem; font-weight: 600;
+    color: var(--tx2); background: transparent; border: 0.0625rem solid transparent;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .16s ease, color .16s ease;
+  }
+  .spc-seg-btn .material-icons-round { font-size: 1rem; }
+  .spc-seg-btn:hover { color: var(--tx); transform: scale(1.03); }
+  .spc-seg-btn:active { transform: scale(0.97); }
+  .spc-seg-btn.is-on { color: var(--tx); background: var(--sf); border-color: var(--bd); }
 
   /* Feedback banner: flat surface, the tone only on the icon. */
   .spc-feedback {
@@ -1142,7 +1310,6 @@
   }
   .spc-feedback .material-icons-round { color: var(--acc); font-size: 1.5rem; }
 
-  /* Week / month cards */
   .sp-calendar .spc-card {
     margin-bottom: 1rem; padding: 1.15rem 1.25rem;
     border-radius: 1rem;
@@ -1151,47 +1318,106 @@
   }
   .spc-card-title { margin: 0 0 0.875rem; font-size: 0.875rem; font-weight: 700; color: var(--acc); }
 
-  /* Session rows: flat with the subject tone on the left edge, solid green
-     fill when done. */
-  .spc-session {
-    display: flex; align-items: center; gap: 1rem;
-    padding: 0.85rem 1rem; margin-bottom: 0.5rem;
-    border-radius: 0.75rem; color: var(--tx);
-    background: var(--sf2);
-    border: 0.0625rem solid var(--bd);
+  /* Previous / next row for a week or a month. */
+  .spc-nav { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .spc-nav-label { flex: 1; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; font-size: 1.05rem; font-weight: 700; color: var(--tx); letter-spacing: -0.02em; }
+  .spc-nav-btn {
+    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
+    border-radius: 0.5rem; cursor: pointer; color: var(--tx);
+    background: transparent; border: 0.0625rem solid var(--bd);
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .16s ease;
+  }
+  .spc-nav-btn:hover:not(:disabled) { background: var(--cu); transform: scale(1.05); }
+  .spc-nav-btn:active:not(:disabled) { transform: scale(0.97); }
+  .spc-nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* Week cards (month view). Closed: dates and count. Open: the day cards. */
+  .spc-week {
+    margin-bottom: 0.75rem; border-radius: 1rem;
+    background: var(--sf); border: 0.0625rem solid var(--bd);
+    animation: riseIn 0.25s cubic-bezier(.23,1,.32,1) both;
+  }
+  .spc-week-head {
+    width: 100%; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    padding: 1rem 1.15rem; cursor: pointer; text-align: left;
+    font: inherit; color: var(--tx); background: transparent; border: none; border-radius: 1rem;
+  }
+  .spc-week-head:hover { background: var(--cu); }
+  .spc-week-dates { font-size: 0.95rem; font-weight: 700; }
+  .spc-week-tag {
+    font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 0.5rem;
+    color: var(--tx2); background: var(--sf2); border: 0.0625rem solid var(--bd);
+  }
+  .spc-week-tag.is-test { color: #fff; background: var(--tone-blue); border-color: var(--tone-blue); }
+  .spc-week-count { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
+  .spc-week-head .spc-week-count { margin-left: auto; }
+  .spc-week-count .material-icons-round { font-size: 1rem; color: var(--tone-green); }
+  .spc-caret { font-size: 1.25rem; color: var(--tx2); transition: transform .2s ease; }
+  .spc-week.is-open .spc-caret { transform: rotate(180deg); }
+  .spc-week .spc-days { padding: 0 1.15rem 1.15rem; }
+
+  /* Day cards: neutral by default, state shown by colour plus a label or icon. */
+  .spc-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0.75rem; align-items: start; }
+  .spc-daycard {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    padding: 0.85rem 0.95rem; border-radius: 0.75rem;
+    background: var(--sf2); border: 0.0625rem solid var(--bd);
+    color: var(--tx);
+  }
+  .spc-daycard-head { display: flex; align-items: center; gap: 0.5rem; }
+  .spc-day-name { font-size: 0.875rem; font-weight: 700; }
+  .spc-badge {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 0.2rem;
+    font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 0.5rem;
+  }
+  .spc-badge .material-icons-round { font-size: 0.95rem; }
+  .spc-notasks { margin: 0; font-size: 0.8125rem; font-style: italic; color: var(--tx3); }
+
+  /* Today: blue outline, the date in a solid pill, a "Today" label. */
+  .spc-daycard.is-today { border: 0.125rem solid var(--tone-blue); }
+  .spc-daycard.is-today .spc-day-name { padding: 0.1rem 0.55rem; border-radius: 1rem; background: var(--tx); color: var(--bg); }
+  .spc-daycard.is-today .spc-badge { color: #fff; background: var(--tone-blue); }
+  /* Test day: solid blue fill, white text, "SAT" label. */
+  .spc-daycard.is-test {
+    --tx: #fff; --tx2: rgba(255,255,255,.85); --tx3: rgba(255,255,255,.75);
+    background: var(--tone-blue); border-color: var(--tone-blue);
+  }
+  .spc-daycard.is-test .spc-badge { color: var(--tone-blue); background: #fff; }
+  .spc-testday { font-size: 1.15rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+  /* Completed: faded with a green check. */
+  .spc-daycard.is-done { opacity: 0.6; }
+  .spc-daycard.is-done .spc-badge { color: var(--tone-green); padding: 0; }
+  /* Past with tasks left: a small amber warning. */
+  .spc-daycard.is-missed { border-color: color-mix(in srgb, var(--tone-amber) 45%, var(--bd)); }
+  .spc-daycard.is-missed .spc-badge { color: var(--tone-amber); padding: 0; }
+  /* Past with no tasks: just quieter. */
+  .spc-daycard.is-past { opacity: 0.6; }
+
+  /* Tasks: subject colour on the left edge and the subject name. Done is quiet. */
+  .spc-task {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    padding: 0.6rem 0.7rem; border-radius: 0.625rem;
+    background: var(--sf); border: 0.0625rem solid var(--bd);
     border-left: 0.1875rem solid var(--acc);
-    transition: border-color 0.16s ease, background 0.16s ease;
   }
-  .spc-session.is-done {
-    color: #fff;
-    border-color: var(--tone-green);
-    background: var(--tone-green);
-  }
-  .spc-session.is-done .spc-session-body strong { text-decoration: line-through; }
-  .spc-session-body { flex: 1; min-width: 0; }
-  .spc-session-head { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-  .spc-session-head strong { font-weight: 600; }
-  .spc-session-activity { font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
-  .spc-session-meta { font-size: 0.8125rem; font-weight: 500; color: var(--tx2); margin-top: 0.3rem; display: flex; gap: 1rem; flex-wrap: wrap; }
-  .spc-session.is-done .spc-session-activity,
-  .spc-session.is-done .spc-session-meta { color: rgba(255,255,255,.85); }
-  /* Subject chip is pure identity, so it is always filled. */
-  .spc-subject-chip {
-    font-size: 0.75rem; font-weight: 600;
-    padding: 0.15rem 0.55rem; border-radius: 0.5rem;
-    color: #fff; background: var(--acc);
-  }
-  .spc-session.is-done .spc-subject-chip { background: rgba(0,0,0,0.28); }
+  .spc-daycard.is-test .spc-task { --sf: rgba(255,255,255,.14); --bd: rgba(255,255,255,.25); }
+  .spc-task-body { flex: 1; min-width: 0; }
+  .spc-task-name { font-size: 0.875rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .spc-task-meta { margin-top: 0.2rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 500; color: var(--tx2); }
+  .spc-subject { font-weight: 600; color: var(--acc); }
+  .spc-task.is-done { opacity: 0.55; border-left-color: var(--bd); }
+  .spc-task.is-done .spc-task-name { text-decoration: line-through; }
+  .spc-task.is-done .spc-subject { color: var(--tx2); }
   .spc-check {
-    flex-shrink: 0; width: 1.6rem; height: 1.6rem; padding: 0; cursor: pointer;
+    flex-shrink: 0; width: 1.75rem; height: 1.75rem; padding: 0; cursor: pointer;
     display: grid; place-items: center; border-radius: 0.5rem;
     background: transparent; border: 0.125rem solid var(--tx3); color: transparent;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), background 0.15s ease, border-color 0.15s ease;
   }
-  .spc-check .material-icons-round { font-size: 1.05rem; }
-  .spc-check:hover { background: color-mix(in srgb, var(--tx) 12%, transparent); transform: scale(1.08); }
+  .spc-check .material-icons-round { font-size: 1.1rem; }
+  .spc-check:hover { background: var(--cu); border-color: var(--tx2); color: var(--tx3); transform: scale(1.08); }
   .spc-check:active { transform: scale(0.95); }
-  .spc-check.is-done { background: #fff; border-color: #fff; color: var(--tone-green); }
+  .spc-check.is-done { background: var(--tx3); border-color: var(--tx3); color: var(--sf); }
 
   .spc-reset-row { display: flex; justify-content: center; margin-top: 1.25rem; }
   .spc-delete-btn {
@@ -1205,39 +1431,11 @@
   .spc-delete-btn:hover { transform: scale(1.03); background: var(--tone-red); border-color: var(--tone-red); color: #fff; }
   .spc-delete-btn:active { transform: scale(0.97); }
 
-  /* Month grid */
-  .spc-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.375rem; }
-  .spc-dow {
-    text-align: center; font-size: 0.6875rem; font-weight: 700;
-    padding: 0.4rem 0.25rem;
-    border-radius: 0.5rem 0.5rem 0 0;
-    color: #fff; background: var(--acc);
-  }
-  .spc-day {
-    min-height: 5.5rem; padding: 0.375rem 0.3rem;
-    border-radius: 0 0 0.5rem 0.5rem;
-    display: flex; flex-direction: column; gap: 0.2rem;
-    background: var(--sf2);
-    border: 0.0625rem solid var(--bd); border-top: none;
-  }
-  .spc-day.is-other-month { opacity: 0.45; }
-  .spc-day.has-sessions { border-color: color-mix(in srgb, var(--acc) 55%, var(--bd)); }
-  .spc-day-num { font-weight: 600; font-size: 0.8125rem; text-align: right; padding-right: 0.15rem; color: var(--tx); }
-  .spc-day-empty { flex: 1; display: grid; place-items: center; font-size: 0.75rem; color: var(--tx3); }
-  .spc-day-session {
-    font-size: 0.65rem; font-weight: 600; line-height: 1.25;
-    padding: 0.2rem 0.35rem; border-radius: 0.375rem; cursor: pointer;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    color: #fff; background: var(--acc);
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1);
-  }
-  .spc-day-session:hover { transform: scale(1.03); }
-  .spc-day-session:active { transform: scale(0.97); }
-  .spc-day-session.is-done { background: var(--tone-green); text-decoration: line-through; }
-
   @media (max-width: 40rem) {
-    .spc-day { min-height: 4rem; }
-    .spc-day-session { font-size: 0.55rem; }
+    .spc-countdown { font-size: 1.35rem; }
+    .spc-days { grid-template-columns: minmax(0, 1fr); }
+    .spc-week-head .spc-week-count { margin-left: 0; }
+    .spc-week-head .spc-caret { margin-left: auto; }
   }
 
   /* Error / confirm popup: flat card, scale-in, plain dark backdrop. */
@@ -1261,10 +1459,10 @@
   .sat-spinner { width:1.15rem;height:1.15rem;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite; }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel-card, .sp-calendar .spc-card, .sp-wizard .rush-stagger > *, .sp-drag-overlay-inner,
+    .panel-card, .sp-calendar .spc-card, .spc-week, .sp-wizard .rush-stagger > *, .sp-drag-overlay-inner,
     #plan-modal .delete-modal-content { animation: none; }
-    .sp-wizard .rush-card, .sp-wizard .rush-diff, .sp-wizard .rush-btn, .spc-view-btn,
-    .spc-delete-btn, .spc-check, .spc-day-session { transition: none; }
+    .sp-wizard .rush-card, .sp-wizard .rush-diff, .sp-wizard .rush-btn, .spc-seg-btn, .spc-nav-btn,
+    .spc-delete-btn, .spc-check, .spc-progress-fill, .spc-caret { transition: none; }
   }
 </style>
 
