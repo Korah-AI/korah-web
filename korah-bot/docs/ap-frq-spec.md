@@ -662,6 +662,7 @@ Plus:
 
 ### Sidebar changes
 
+Add to the shared React sidebar navigation:
 
 ```html
 <span class="sidebar-section-label">AP Practice</span>
