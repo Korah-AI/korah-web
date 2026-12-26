@@ -44,7 +44,7 @@ reuses:
 - `app/timer-manager.js` for timestamp-based timing that survives navigation
 - `korah.css` and `sat.css` for design tokens, card patterns, and button styles
 - `guest-gate.js` for signed-out handling and the `korahReady` event pattern
-- `sidebar.html` for navigation (add AP Practice section)
+- The shared React sidebar for navigation (add AP Practice section)
 - The Firestore pattern from `sat/js/sat-analytics.js` under `users/{uid}/`
 
 It does not reuse or modify the SAT question player, analytics, or XP system.
