@@ -13,7 +13,7 @@
   "landing.ai-tutor": "tutor de IA",
   "landing.study-buddy": "compañero de estudio",
   "landing.study-planner": "planificador de estudio",
-  "landing.dream-score": "Tu puntaje ideal",
+  "landing.dream-score": "puntaje ideal",
   "landing.the-sat": "el SAT.",
   "landing.unlimited-practice": "práctica ilimitada.",
   "landing.every-question": "cada pregunta.",
