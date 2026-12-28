@@ -26,7 +26,7 @@
 <script src="transitions/page-transitions.js"></script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Korah AI — Home</title>
+<title data-i18n="home.title">Korah AI — Home</title>
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('korah_theme') || 'dark');</script>
 <link rel="icon" type="image/png" href="logo-images/newlogo0.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -466,6 +466,7 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 </style>
+  <link rel="stylesheet" href="app/i18n.css">
 </head>
 
 <body class="korah-grey">
@@ -518,9 +519,12 @@
     window._korahReadyFired = detail;
     window.dispatchEvent(new CustomEvent('korahReady', { detail }));
 
-    const firstName = (localStorage.getItem('korah_first_name') || user.displayName || user.email?.split('@')[0] || 'there').toLowerCase();
+    const firstName = (localStorage.getItem('korah_first_name') || user.displayName || user.email?.split('@')[0] || window.KorahLocale?.t('home.guest') || 'guest').toLowerCase();
     const nameEl = document.getElementById('greeting-name');
-    if (nameEl) nameEl.textContent = firstName;
+    if (nameEl) {
+      nameEl.textContent = firstName;
+      nameEl.removeAttribute('data-i18n');
+    }
     startAuthGuard(auth, 'index.html');
   });
 
@@ -545,7 +549,7 @@
 <div id="settings-modal" class="settings-modal">
   <div class="settings-modal-content">
     <div class="settings-header">
-      <h2 class="settings-title">Settings</h2>
+      <h2 class="settings-title"><span data-i18n="home.settings">Settings</span></h2>
       <button class="settings-close" id="settings-close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"/>
@@ -555,32 +559,32 @@
     </div>
     <div class="settings-body">
       <div class="settings-section">
-        <h3 class="settings-section-title">Appearance</h3>
+        <h3 class="settings-section-title"><span data-i18n="home.appearance">Appearance</span></h3>
         <div class="settings-item">
-          <div class="settings-item-label">Theme</div>
+          <div class="settings-item-label"><span data-i18n="home.theme">Theme</span></div>
           <div class="settings-item-control">
             <div class="settings-custom-select" id="settings-theme-custom-select">
               <div class="settings-select-trigger" id="settings-theme-trigger">
                 <div class="flex items-center gap-2">
                   <span class="material-icons-round trigger-icon">dark_mode</span>
-                  <span class="trigger-text">Dark Mode</span>
+                  <span class="trigger-text"><span data-i18n="home.dark-mode">Dark Mode</span></span>
                 </div>
                 <span class="material-icons-round">expand_more</span>
               </div>
               <div class="settings-select-menu" id="settings-theme-menu">
                 <div class="settings-select-option" data-value="dark">
                   <span class="material-icons-round">dark_mode</span>
-                  <span>Dark Mode</span>
+                  <span><span data-i18n="home.dark-mode">Dark Mode</span></span>
                   <span class="material-icons-round check-icon">check</span>
                 </div>
                 <div class="settings-select-option" data-value="light">
                   <span class="material-icons-round">light_mode</span>
-                  <span>Light Mode</span>
+                  <span><span data-i18n="home.light-mode">Light Mode</span></span>
                   <span class="material-icons-round check-icon">check</span>
                 </div>
                 <div class="settings-select-option" data-value="system">
                   <span class="material-icons-round">settings_suggest</span>
-                  <span>System</span>
+                  <span><span data-i18n="home.system">System</span></span>
                   <span class="material-icons-round check-icon">check</span>
                 </div>
               </div>
@@ -588,27 +592,37 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="settings-section">
-        <h3 class="settings-section-title">Profile</h3>
+
         <div class="settings-item">
-          <div class="settings-item-label">Display Name</div>
+          <label class="settings-item-label" for="korah-locale-select"><span data-i18n="home.language">Language</span></label>
           <div class="settings-item-control">
-            <input type="text" id="settings-name-input" class="settings-input" placeholder="Your name">
+            <select class="settings-select" id="korah-locale-select" data-korah-locale-selector data-i18n-aria-label="shared.language" aria-label="Language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
           </div>
         </div>
       </div>
       <div class="settings-section">
-        <h3 class="settings-section-title">Data</h3>
+        <h3 class="settings-section-title"><span data-i18n="home.profile">Profile</span></h3>
         <div class="settings-item">
-          <div class="settings-item-label">Clear All Data</div>
+          <div class="settings-item-label"><span data-i18n="home.display-name">Display Name</span></div>
           <div class="settings-item-control">
-            <button id="settings-clear-data" class="settings-btn danger">Clear Data</button>
+            <input type="text" id="settings-name-input" class="settings-input" placeholder="Your name" data-i18n-placeholder="home.your-name">
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title"><span data-i18n="home.data">Data</span></h3>
+        <div class="settings-item">
+          <div class="settings-item-label"><span data-i18n="home.clear-all-data">Clear All Data</span></div>
+          <div class="settings-item-control">
+            <button id="settings-clear-data" class="settings-btn danger"><span data-i18n="home.clear-data">Clear Data</span></button>
           </div>
         </div>
       </div>
       <div class="settings-actions">
-        <button id="settings-save" class="settings-btn primary">Save Settings</button>
+        <button id="settings-save" class="settings-btn primary"><span data-i18n="home.save-settings">Save Settings</span></button>
       </div>
     </div>
   </div>
@@ -620,14 +634,14 @@
 
   <!-- Top bar -->
   <header class="chat-topbar bg-sf glass-sm t-theme bd" style="opacity: 0.95;">
-    <button id="sidebar-toggle" @click="toggleSidebar()" class="sidebar-toggle-btn t-btn tx2" aria-label="Toggle sidebar">
+    <button id="sidebar-toggle" @click="toggleSidebar()" class="sidebar-toggle-btn t-btn tx2" aria-label="Toggle sidebar" data-i18n-aria-label="home.toggleSidebar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
     </button>
     <div class="chat-title-area">
       <div class="korah-status-dot"></div>
-      <span class="font-semibold tx text-sm">Home</span>
+      <span class="font-semibold tx text-sm"><span data-i18n="home.home">Home</span></span>
     </div>
   </header>
 
@@ -639,8 +653,8 @@
     <!-- Hero -->
     <section class="home-hero">
       <div>
-        <h1 class="greeting-title"><span id="greeting-prefix">Good morning,</span> <span class="name" id="greeting-name">guest</span></h1>
-        <p class="greeting-sub"> <strong> "Is it better to cook, or to get cooked?" </strong> - Korah, 2026</p>
+        <h1 class="greeting-title"><span id="greeting-prefix"><span data-i18n="home.greeting.morning">Good morning,</span></span> <span class="name" id="greeting-name" data-i18n="home.guest">guest</span></h1>
+        <p class="greeting-sub"><span data-i18n="home.quote">"Is it better to cook, or to get cooked?" - Korah, 2026</span></p>
         <!-- Replaced by the AP Question Bank banner below.
         <div class="opportunities-banner" style="margin-top: 0.875rem;">
           <div class="banner-icon"><img src="logo-images/newlogo10.png" alt="Korah" style="width: 100%; height: 100%; object-fit: contain;"/></div>
@@ -654,21 +668,21 @@
         <div class="opportunities-banner" style="margin-top: 0.875rem;">
           <div class="banner-icon"><img src="logo-images/newlogo10.png" alt="Korah" style="width: 100%; height: 100%; object-fit: contain;"/></div>
           <div class="banner-text">
-            <strong>New:</strong> <span>We just dropped the AP Question Bank. Go check it out now!</span>
+            <strong><span data-i18n="home.new">New:</span></strong> <span><span data-i18n="home.we-just-dropped-the-ap-question-bank-go-check-it-out-now">We just dropped the AP Question Bank. Go check it out now!</span></span>
           </div>
-          <a href="ap/home.html" class="banner-cta opportunities-cta">Check it out</a>
+          <a href="ap/home.html" class="banner-cta opportunities-cta"><span data-i18n="home.check-it-out">Check it out</span></a>
         </div>
       </div>
 
       <div class="countdown-card">
-        <div class="label">Time left to SAT exam</div>
+        <div class="label"><span data-i18n="home.time-left-to-sat-exam">Time left to SAT exam</span></div>
         <div class="countdown-grid">
-          <div><span class="countdown-num" id="cd-days">—</span><span class="countdown-unit">days</span></div>
-          <div><span class="countdown-num" id="cd-hours">—</span><span class="countdown-unit">hrs</span></div>
-          <div><span class="countdown-num" id="cd-mins">—</span><span class="countdown-unit">min</span></div>
-          <div><span class="countdown-num" id="cd-secs">—</span><span class="countdown-unit">sec</span></div>
+          <div><span class="countdown-num" id="cd-days">—</span><span class="countdown-unit"><span data-i18n="home.days">days</span></span></div>
+          <div><span class="countdown-num" id="cd-hours">—</span><span class="countdown-unit"><span data-i18n="home.hrs">hrs</span></span></div>
+          <div><span class="countdown-num" id="cd-mins">—</span><span class="countdown-unit"><span data-i18n="home.min">min</span></span></div>
+          <div><span class="countdown-num" id="cd-secs">—</span><span class="countdown-unit"><span data-i18n="home.sec">sec</span></span></div>
         </div>
-        <div class="countdown-date" id="cd-date">Set an exam date</div>
+        <div class="countdown-date" id="cd-date"><span data-i18n="home.set-an-exam-date">Set an exam date</span></div>
         <span class="card-watermark material-icons-round">schedule</span>
       </div>
     </section>
@@ -676,28 +690,28 @@
 
     <!-- My Stats -->
 
-    <h2 class="home-section-head"><span class="material-icons-round">insert_chart_outlined</span> My Stats</h2>
+    <h2 class="home-section-head"><span class="material-icons-round">insert_chart_outlined</span> <span data-i18n="home.my-stats">My Stats</span></h2>
     <section class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">Questions Attempted</div>
+        <div class="stat-label"><span data-i18n="home.questions-attempted">Questions Attempted</span></div>
         <div class="stat-value" id="stat-attempted">0</div>
         <span class="card-watermark material-icons-round">check_circle</span>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Current Accuracy</div>
+        <div class="stat-label"><span data-i18n="home.current-accuracy">Current Accuracy</span></div>
         <div class="stat-value" id="stat-accuracy">—</div>
         <span class="card-watermark material-icons-round">bar_chart</span>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Saved Questions</div>
+        <div class="stat-label"><span data-i18n="home.saved-questions">Saved Questions</span></div>
         <div class="stat-value" id="stat-saved">0</div>
-        <a id="stat-saved-link" class="stat-action ghost" href="sat/dashboard.html#saved">View Saved</a>
+        <a id="stat-saved-link" class="stat-action ghost" href="sat/dashboard.html#saved"><span data-i18n="home.view-saved">View Saved</span></a>
         <span class="card-watermark material-icons-round">bookmark</span>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Recent Errors</div>
+        <div class="stat-label"><span data-i18n="home.recent-errors">Recent Errors</span></div>
         <div class="stat-value" id="stat-errors">0</div>
-        <a class="stat-action danger" href="sat/dashboard.html">Start Review</a>
+        <a class="stat-action danger" href="sat/dashboard.html"><span data-i18n="home.start-review">Start Review</span></a>
         <span class="card-watermark material-icons-round">error_outline</span>
       </div>
     </section>
@@ -709,8 +723,8 @@
             <img src="logo-images/newlogo2.png" style="height: 10rem;">
           </div>
         </div>
-        <h3>Learn how to use Desmos</h3>
-        <p>Get started in <strong>Desmos Chat</strong> to get that math score up, fast. </p>
+        <h3><span data-i18n="home.learn-how-to-use-desmos">Learn how to use Desmos</span></h3>
+        <p><span data-i18n="home.get-started-in">Get started in</span> <strong>Desmos Chat</strong> <span data-i18n="home.to-get-that-math-score-up-fast">to get that math score up, fast.</span> </p>
       </a>
 
       <!-- Replaced by the flat score tracks below (gradient bars with glow and shimmer).
@@ -730,7 +744,7 @@
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.375rem;">
-              <span style="font-size:0.75rem; font-weight:700; color:var(--tx); text-transform:uppercase; letter-spacing:.0.5rem;">Math</span>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--tx); text-transform:uppercase; letter-spacing:.0.5rem;" data-i18n="home.math">Math</span>
               <span style="font-size:0.8125rem; font-weight:700; color:var(--tx); font-variant-numeric:tabular-nums;" id="plan-math-label">— / —</span>
             </div>
             <div style="height:1.75rem; background:var(--kg-sf2); border-radius:0.75rem; overflow:hidden; position:relative;">
@@ -744,29 +758,29 @@
       </div>
       -->
       <div class="plan-side" style="gap: 1.125rem;">
-        <div class="plan-stat-label">Score Journey</div>
+        <div class="plan-stat-label"><span data-i18n="home.score-journey">Score Journey</span></div>
         <div style="width:100%; display:flex; flex-direction:column; gap:1rem;">
           <div>
             <div class="score-row">
-              <span class="score-name">Reading &amp; Writing</span>
+              <span class="score-name"><span data-i18n="home.reading-writing">Reading &amp; Writing</span></span>
               <span class="score-val" id="plan-english-label">— / —</span>
             </div>
             <div class="score-track"><div class="score-fill blue" id="plan-english-bar"></div></div>
           </div>
           <div>
             <div class="score-row">
-              <span class="score-name">Math</span>
+              <span class="score-name" data-i18n="home.math">Math</span>
               <span class="score-val" id="plan-math-label">— / —</span>
             </div>
             <div class="score-track"><div class="score-fill green" id="plan-math-bar"></div></div>
           </div>
         </div>
-        <div class="score-sub" id="plan-score-sub" style="margin-top:0;">Set a goal to track your progress.</div>
+        <div class="score-sub" id="plan-score-sub" style="margin-top:0;"><span data-i18n="home.set-a-goal-to-track-your-progress">Set a goal to track your progress.</span></div>
       </div>
     </section>
 
     <!-- Full-Length Practice Test -->
-    <h2 class="home-section-head" style="margin-top: 2.5rem"><span class="material-icons-round">timer</span> Full-Length Practice Test</h2>
+    <h2 class="home-section-head" style="margin-top: 2.5rem"><span class="material-icons-round">timer</span> <span data-i18n="home.full-length-practice-test">Full-Length Practice Test</span></h2>
     <section class="pt-widget-grid" id="pt-widgets">
 
       <!-- Continue Practice Test (shown when a test is in progress) -->
@@ -774,11 +788,11 @@
         <div class="pt-card-top">
           <div class="pt-card-icon"><span class="material-icons-round">play_circle</span></div>
           <div>
-            <div class="pt-card-title">Resume Your Practice Test</div>
-            <div class="pt-card-sub" id="pt-continue-detail">Pick up right where you left off.</div>
+            <div class="pt-card-title"><span data-i18n="home.resume-your-practice-test">Resume Your Practice Test</span></div>
+            <div class="pt-card-sub" id="pt-continue-detail"><span data-i18n="home.pick-up-right-where-you-left-off">Pick up right where you left off.</span></div>
           </div>
         </div>
-        <a class="pt-card-btn" id="pt-continue-link" href="sat/practice-test/index.html">Continue Test →</a>
+        <a class="pt-card-btn" id="pt-continue-link" href="sat/practice-test/index.html"><span data-i18n="home.continue-test">Continue Test →</span></a>
       </div>
 
       <!-- Most Recent Performance (shown after finishing a test) -->
@@ -786,25 +800,25 @@
         <div class="pt-card-top">
           <div class="pt-card-icon"><span class="material-icons-round">insights</span></div>
           <div>
-            <div class="pt-card-title">Most Recent Score</div>
-            <div class="pt-card-sub" id="pt-result-date">Your last full-length practice test.</div>
+            <div class="pt-card-title"><span data-i18n="home.most-recent-score">Most Recent Score</span></div>
+            <div class="pt-card-sub" id="pt-result-date"><span data-i18n="home.your-last-full-length-practice-test">Your last full-length practice test.</span></div>
           </div>
         </div>
         <div class="pt-result-scores" id="pt-result-scores">
           <div class="pt-score-block">
             <div class="pt-score-value" id="pt-result-total">—</div>
-            <div class="pt-score-label">Total</div>
+            <div class="pt-score-label"><span data-i18n="home.total">Total</span></div>
           </div>
           <div class="pt-score-block">
             <div class="pt-score-value" id="pt-result-rw">—</div>
-            <div class="pt-score-label">Reading &amp; Writing</div>
+            <div class="pt-score-label"><span data-i18n="home.reading-writing">Reading &amp; Writing</span></div>
           </div>
           <div class="pt-score-block">
             <div class="pt-score-value" id="pt-result-math">—</div>
-            <div class="pt-score-label">Math</div>
+            <div class="pt-score-label" data-i18n="home.math">Math</div>
           </div>
         </div>
-        <a class="pt-card-btn" href="sat/practice-test/index.html">Start New Test →</a>
+        <a class="pt-card-btn" href="sat/practice-test/index.html"><span data-i18n="home.start-new-test">Start New Test →</span></a>
       </div>
 
       <!-- Empty state (shown when no test has ever been started) -->
@@ -812,62 +826,62 @@
         <div class="pt-card-top">
           <div class="pt-card-icon"><span class="material-icons-round">flag</span></div>
           <div>
-            <div class="pt-card-title">Ready to take your first practice test?</div>
-            <div class="pt-card-sub">Looks like you haven't taken a practice test yet — it's the best way to eliminate mistakes!</div>
+            <div class="pt-card-title"><span data-i18n="home.ready-to-take-your-first-practice-test">Ready to take your first practice test?</span></div>
+            <div class="pt-card-sub"><span data-i18n="home.looks-like-you-haven-t-taken-a-practice-test-yet-it-s-the-best-way-to-eliminate-mistakes">Looks like you haven't taken a practice test yet — it's the best way to eliminate mistakes!</span></div>
           </div>
         </div>
-        <a class="pt-card-btn" href="sat/practice-test/index.html">Choose a Practice Test →</a>
+        <a class="pt-card-btn" href="sat/practice-test/index.html"><span data-i18n="home.choose-a-practice-test">Choose a Practice Test →</span></a>
       </div>
 
     </section>
 
     <!-- Today's Focus -->
-    <h2 class="home-section-head" style = "margin-top: 2.5rem"><span class="material-icons-round" >my_location</span> Today's Focus</h2>
+    <h2 class="home-section-head" style = "margin-top: 2.5rem"><span class="material-icons-round" >my_location</span> <span data-i18n="home.today-s-focus">Today's Focus</span></h2>
     <section class="two-col-grid" >
       <!-- Weakness Targeted Card -->
       <div class="weakness-card" id="weakness-card-container">
         <div>
-          <div class="stat-label">#1 Weakness to Fix</div>
-          <div class="weakness-skill" id="weakness-skill">Start practicing</div>
-          <div class="weakness-acc" id="weakness-acc">Answer a few questions to see your weaknesses</div>
+          <div class="stat-label"><span data-i18n="home.1-weakness-to-fix">#1 Weakness to Fix</span></div>
+          <div class="weakness-skill" id="weakness-skill" data-i18n="home.startPracticing">Start practicing</div>
+          <div class="weakness-acc" id="weakness-acc"><span data-i18n="home.answer-a-few-questions-to-see-your-weaknesses">Answer a few questions to see your weaknesses</span></div>
         </div>
-        <a class="fix-btn" id="weakness-btn" href="sat/questions.html?limit=10">Start Practicing →</a>
+        <a class="fix-btn" id="weakness-btn" href="sat/questions.html?limit=10"><span data-i18n="home.start-practicing">Start Practicing →</span></a>
         <span class="card-watermark material-icons-round">my_location</span>
       </div>
 
       <!-- Today's Momentum Card -->
       <div class="gauge-card">
         <div class="gauge-header">
-          <div class="stat-label" style = "font-size: 1.25rem;">Today's Momentum</div>
+          <div class="stat-label" style = "font-size: 1.25rem;"><span data-i18n="home.today-s-momentum">Today's Momentum</span></div>
           <div class="gauge-streak" id="streak-emoji"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#3b82f6;"><path d="M12 2c1.6 1.5 2 3 2 5 0 2-1 4-3 5 1 .5 2 1 2.5 2 1 2 .5 4-.5 6-1 2-3 3-5 3s-4-1-5-3c-1-2-1.5-4-.5-6 .5-1 1.5-1.5 2.5-2-2-1-3-3-3-5 0-2 .4-3.5 2-5z"/></svg></div>
         </div>
         <div class="momentum-row">
           <div class="momentum-stat">
             <div class="momentum-stat-num" id="today-questions">0</div>
-            <div class="momentum-stat-label">Questions</div>
+            <div class="momentum-stat-label"><span data-i18n="home.questions">Questions</span></div>
           </div>
           <div class="momentum-stat">
             <div class="momentum-stat-num" id="today-xp">0</div>
-            <div class="momentum-stat-label">XP Earned</div>
+            <div class="momentum-stat-label"><span data-i18n="home.xp-earned">XP Earned</span></div>
           </div>
         </div>
         <div class="momentum-bar"><div class="momentum-bar-fill" id="momentum-fill" style="width: 0%;"></div></div>
-        <div class="gauge-sub" id="gauge-sub">Keep the momentum going!</div>
+        <div class="gauge-sub" id="gauge-sub"><span data-i18n="home.keep-the-momentum-going">Keep the momentum going!</span></div>
         <span class="card-watermark material-icons-round">bolt</span>
       </div>
     </section>
 
     <!-- Learn & Prep -->
-    <h2 class="home-section-head"><span class="material-icons-round">lightbulb</span> Learn & Prep</h2>
+    <h2 class="home-section-head"><span class="material-icons-round">lightbulb</span> <span data-i18n="home.learn-prep">Learn & Prep</span></h2>
     <section class="two-col-grid">
       <!-- SAT Strategy Tip -->
       <div class="tip-card" id="tipCard">
-        <div class="tip-icon" id="tipIcon"><span class="material-icons-round" style="color: var(--tx2); font-size: 1.25rem;" aria-label="ruler">straighten</span></div>
-        <div class="tip-label" id="tipLabel">Math Strategy</div>
+        <div class="tip-icon" id="tipIcon"><span class="material-icons-round" style="color: var(--tx2); font-size: 1.25rem;" aria-label="ruler" data-i18n-aria-label="home.icon.ruler">straighten</span></div>
+        <div class="tip-label" id="tipLabel"><span data-i18n="home.math-strategy">Math Strategy</span></div>
         <div class="tip-text" id="tipText">If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.</div>
         <div class="tip-nav">
           <div id="tipDots"></div>
-          <button class="tip-next-btn" onclick="nextTip()">Next tip →</button>
+          <button class="tip-next-btn" onclick="nextTip()"><span data-i18n="home.next-tip">Next tip →</span></button>
         </div>
         <span class="card-watermark material-icons-round">lightbulb</span>
       </div>
@@ -877,21 +891,21 @@
         <div class="flashcard-wrapper">
           <div class="flashcard" id="flashcard" onclick="flipCard()">
             <div class="flashcard-face flashcard-front">
-              <div class="fc-badge">Word of the Day</div>
+              <div class="fc-badge"><span data-i18n="home.word-of-the-day">Word of the Day</span></div>
               <div class="fc-word" id="fc-word">Pragmatic</div>
               <div class="fc-pos" id="fc-pos">adjective</div>
-              <div class="fc-hint"><strong>Tap to reveal definition</strong> →</div>
+              <div class="fc-hint"><strong><span data-i18n="home.tap-to-reveal-definition">Tap to reveal definition</span></strong> →</div>
             </div>
             <div class="flashcard-face flashcard-back">
-              <div class="fc-def" id="fc-def">Dealing with things realistically, based on practical rather than theoretical considerations.</div>
+              <div class="fc-def" id="fc-def"><span data-i18n="home.dealing-with-things-realistically-based-on-practical-rather-than-theoretical-considerations">Dealing with things realistically, based on practical rather than theoretical considerations.</span></div>
               <div class="fc-ex" id="fc-ex">"A pragmatic approach helped solve the budget crisis."</div>
             </div>
           </div>
         </div>
         <div class="flashcard-nav">
-          <button class="fc-btn" onclick="prevCard()">← Prev</button>
+          <button class="fc-btn" onclick="prevCard()"><span data-i18n="home.prev">← Prev</span></button>
           <span class="fc-counter" id="fc-counter">1 / 6</span>
-          <button class="fc-btn" onclick="nextCard()">Next →</button>
+          <button class="fc-btn" onclick="nextCard()"><span data-i18n="home.nextCard">Next →</span></button>
         </div>
       </div>
     </section>
@@ -902,26 +916,26 @@
   <div class="home-page" x-show="activeTab === 'college-prep'">
     <section class="home-hero" style="margin-bottom: 2rem;">
       <div>
-        <h1 class="greeting-title">College Prep</h1>
-        <p class="greeting-sub">Tools to help you craft standout college applications.</p>
+        <h1 class="greeting-title"><span data-i18n="home.college-prep">College Prep</span></h1>
+        <p class="greeting-sub"><span data-i18n="home.tools-to-help-you-craft-standout-college-applications">Tools to help you craft standout college applications.</span></p>
       </div>
     </section>
 
-    <h2 class="home-section-head"><span class="material-icons-round">article</span> Essay Annotator</h2>
+    <h2 class="home-section-head"><span class="material-icons-round">article</span> <span data-i18n="home.essay-annotator">Essay Annotator</span></h2>
     <section class="two-col-grid">
       <div class="tip-card" style="cursor: pointer;" onclick="window.location.href='college-prep/index.html'">
         <div class="tip-icon"><span class="material-icons-round" style="color: var(--p4); font-size: 1.25rem;">edit_note</span></div>
-        <div class="tip-label">Essay Annotator</div>
-        <div class="tip-text">Get AI-powered feedback on your college essays. Highlights weak spots, scores your writing, and helps you polish your personal statement and supplemental essays.</div>
+        <div class="tip-label"><span data-i18n="home.essay-annotator">Essay Annotator</span></div>
+        <div class="tip-text"><span data-i18n="home.get-ai-powered-feedback-on-your-college-essays-highlights-weak-spots-scores-your-writing-and-helps-you-polish-your-personal-statement-and-supplemental-essays">Get AI-powered feedback on your college essays. Highlights weak spots, scores your writing, and helps you polish your personal statement and supplemental essays.</span></div>
         <div class="tip-nav">
-          <a href="college-prep/index.html" class="cta-primary" style="text-decoration: none;">Open Essay Annotator &rarr;</a>
+          <a href="college-prep/index.html" class="cta-primary" style="text-decoration: none;"><span data-i18n="home.open-essay-annotator">Open Essay Annotator &rarr;</span></a>
         </div>
       </div>
 
       <div class="tip-card" style="opacity: 0.5;">
         <div class="tip-icon"><span class="material-icons-round" style="color: var(--tx2); font-size: 1.25rem;">construction</span></div>
-        <div class="tip-label">More Tools Coming Soon</div>
-        <div class="tip-text">College list builders, deadline trackers, and recommendation letter helpers are on the way.</div>
+        <div class="tip-label"><span data-i18n="home.more-tools-coming-soon">More Tools Coming Soon</span></div>
+        <div class="tip-text"><span data-i18n="home.college-list-builders-deadline-trackers-and-recommendation-letter-helpers-are-on-the-way">College list builders, deadline trackers, and recommendation letter helpers are on the way.</span></div>
       </div>
     </section>
   </div>
@@ -930,15 +944,15 @@
   <div class="home-page" x-show="activeTab === 'ap'">
     <section class="home-hero" style="margin-bottom: 2rem;">
       <div>
-        <h1 class="greeting-title">AP Practice</h1>
-        <p class="greeting-sub">AP exam prep tools are on the way.</p>
+        <h1 class="greeting-title"><span data-i18n="home.ap-practice">AP Practice</span></h1>
+        <p class="greeting-sub"><span data-i18n="home.ap-exam-prep-tools-are-on-the-way">AP exam prep tools are on the way.</span></p>
       </div>
     </section>
     <div style="display: flex; align-items: center; justify-content: center; min-height: 20rem;">
       <div class="tip-card" style="text-align: center; max-width: 28rem;">
         <div class="tip-icon" style="justify-content: center;"><span class="material-icons-round" style="color: var(--tx2); font-size: 2.5rem;">school</span></div>
-        <div class="tip-label" style="font-size: 1.125rem;">Coming Soon</div>
-        <div class="tip-text">AP subject practice, exam simulations, and topic-specific drills are under development. Stay tuned.</div>
+        <div class="tip-label" style="font-size: 1.125rem;"><span data-i18n="home.coming-soon">Coming Soon</span></div>
+        <div class="tip-text"><span data-i18n="home.ap-subject-practice-exam-simulations-and-topic-specific-drills-are-under-development-stay-tuned">AP subject practice, exam simulations, and topic-specific drills are under development. Stay tuned.</span></div>
       </div>
     </div>
   </div>
@@ -948,9 +962,9 @@
   <!-- Drag & Drop Overlay -->
   <div id="drag-overlay" class="drag-overlay">
     <div class="drag-overlay-inner">
-      <span class="drag-overlay-icon"><span class="material-icons-round" style="color: var(--tx3); font-size: 1.25rem;" aria-label="document">article</span></span>
-      <span class="drag-overlay-text">Drop files here</span>
-      <span class="drag-overlay-hint">Images, PDFs, text files</span>
+      <span class="drag-overlay-icon"><span class="material-icons-round" style="color: var(--tx3); font-size: 1.25rem;" aria-label="document" data-i18n-aria-label="home.icon.document">article</span></span>
+      <span class="drag-overlay-text"><span data-i18n="home.drop-files-here">Drop files here</span></span>
+      <span class="drag-overlay-hint"><span data-i18n="home.images-pdfs-text-files">Images, PDFs, text files</span></span>
     </div>
   </div>
 </main>
@@ -968,9 +982,9 @@
       <div class="onboard-slide active" data-slide="0">
         <div class="onboard-hero-layout">
           <div class="onboard-hero-text">
-            <h2 class="onboard-hero-title">Welcome to Korah!</h2>
-            <p class="onboard-desc">Your personal SAT coach — AI tutoring, 3,500+ College Board questions, and analytics that keep your score moving up.</p>
-            <p class="onboard-desc" style="font-size:0.875rem; margin-top:0.125rem;"> <strong>Let's get you set up. This only takes a minute. </strong></p>
+            <h2 class="onboard-hero-title"><span data-i18n="home.welcome-to-korah">Welcome to Korah!</span></h2>
+            <p class="onboard-desc"><span data-i18n="home.your-personal-sat-coach-ai-tutoring-3-500-college-board-questions-and-analytics-that-keep-your-score-moving-up">Your personal SAT coach — AI tutoring, 3,500+ College Board questions, and analytics that keep your score moving up.</span></p>
+            <p class="onboard-desc" style="font-size:0.875rem; margin-top:0.125rem;"> <strong><span data-i18n="home.let-s-get-you-set-up-this-only-takes-a-minute">Let's get you set up. This only takes a minute.</span> </strong></p>
           </div>
           <img src="logo-images/newlogo11.png" class="onboard-hero-img" alt="Korah"/>
         </div>
@@ -979,45 +993,45 @@
       <!-- Slide 1: SAT Goals -->
       <div class="onboard-slide" data-slide="1">
         <img src="logo-images/newlogo0.png" class="onboard-logo" alt="Korah"/>
-        <h2 class="onboard-title">Set Your SAT Goals</h2>
-        <p class="onboard-desc">Set your current and goal scores by section. You can update these anytime.</p>
+        <h2 class="onboard-title"><span data-i18n="home.set-your-sat-goals">Set Your SAT Goals</span></h2>
+        <p class="onboard-desc"><span data-i18n="home.set-your-current-and-goal-scores-by-section-you-can-update-these-anytime">Set your current and goal scores by section. You can update these anytime.</span></p>
         <div class="onboard-form" id="onboard-score-form">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.625rem;">
             <div class="onboard-field">
-              <label>Math — Current</label>
-              <input id="ob-math-score" type="number" min="200" max="800" step="10" placeholder="e.g. 620"/>
-              <span class="ob-field-error" id="ob-math-err">200–800, multiples of 10</span>
+              <label><span data-i18n="home.math-current">Math — Current</span></label>
+              <input id="ob-math-score" type="number" min="200" max="800" step="10" placeholder="e.g. 620" data-i18n-placeholder="home.exampleScore"/>
+              <span class="ob-field-error" id="ob-math-err"><span data-i18n="home.200-800-multiples-of-10">200–800, multiples of 10</span></span>
             </div>
             <div class="onboard-field">
-              <label>Math — Goal</label>
-              <input id="ob-math-goal" type="number" min="200" max="800" step="10" placeholder="e.g. 750"/>
-              <span class="ob-field-error" id="ob-math-goal-err">200–800, multiples of 10</span>
+              <label><span data-i18n="home.math-goal">Math — Goal</span></label>
+              <input id="ob-math-goal" type="number" min="200" max="800" step="10" placeholder="e.g. 750" data-i18n-placeholder="home.example750"/>
+              <span class="ob-field-error" id="ob-math-goal-err"><span data-i18n="home.200-800-multiples-of-10">200–800, multiples of 10</span></span>
             </div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.625rem;">
             <div class="onboard-field">
-              <label>R&amp;W — Current</label>
-              <input id="ob-rw-score" type="number" min="200" max="800" step="10" placeholder="e.g. 660"/>
-              <span class="ob-field-error" id="ob-rw-err">200–800, multiples of 10</span>
+              <label><span data-i18n="home.r-w-current">R&amp;W — Current</span></label>
+              <input id="ob-rw-score" type="number" min="200" max="800" step="10" placeholder="e.g. 660" data-i18n-placeholder="home.example660"/>
+              <span class="ob-field-error" id="ob-rw-err"><span data-i18n="home.200-800-multiples-of-10">200–800, multiples of 10</span></span>
             </div>
             <div class="onboard-field">
-              <label>R&amp;W — Goal</label>
-              <input id="ob-rw-goal" type="number" min="200" max="800" step="10" placeholder="e.g. 750"/>
-              <span class="ob-field-error" id="ob-rw-goal-err">200–800, multiples of 10</span>
+              <label><span data-i18n="home.r-w-goal">R&amp;W — Goal</span></label>
+              <input id="ob-rw-goal" type="number" min="200" max="800" step="10" placeholder="e.g. 750" data-i18n-placeholder="home.example750"/>
+              <span class="ob-field-error" id="ob-rw-goal-err"><span data-i18n="home.200-800-multiples-of-10">200–800, multiples of 10</span></span>
             </div>
           </div>
           <div class="onboard-total-row">
-            <span class="onboard-total-label">Current Total</span>
+            <span class="onboard-total-label"><span data-i18n="home.current-total">Current Total</span></span>
             <span class="onboard-total-value" id="ob-total">— / 1600</span>
           </div>
         </div>
-        <span class="onboard-skip" id="onboard-skip-scores"><strong>Skip for now</strong></span>
+        <span class="onboard-skip" id="onboard-skip-scores"><strong><span data-i18n="home.skip-for-now">Skip for now</span></strong></span>
       </div>
 
       <!-- Slide 2: Question Bank -->
       <div class="onboard-slide" data-slide="2">
         <img src="logo-images/newlogo2.png" class="onboard-logo" alt="Korah"/>
-        <h2 class="onboard-title">3,500+ Practice Questions</h2>
+        <h2 class="onboard-title"><span data-i18n="home.3-500-practice-questions">3,500+ Practice Questions</span></h2>
         <!-- Replaced by the .kd-qb demo below.
         <img src="logo-images/questionbankdemo.png" alt="Question Bank screenshot" style="width:100%;aspect-ratio:16/9;border-radius:0.875rem;object-fit:contain;background:var(--sf2);">
         -->
@@ -1029,8 +1043,8 @@
           <div class="kd-qb-card">
             <span class="kd-qb-tags">
               <b class="kd-qb-no">5</b>
-              <span class="kd-qb-domain">Geometry and Trigonometry</span>
-              <span class="kd-qb-hard">Hard</span>
+              <span class="kd-qb-domain"><span data-i18n="home.geometry-and-trigonometry">Geometry and Trigonometry</span></span>
+              <span class="kd-qb-hard"><span data-i18n="home.hard">Hard</span></span>
             </span>
             <div class="kd-qb-body">
               <svg class="kd-qb-fig" viewBox="0 0 120 50">
@@ -1045,14 +1059,14 @@
           </div>
           <div class="kd-qb-answer">
             <span class="kd-qb-val">54</span>
-            <span class="kd-qb-correct">Correct</span>
+            <span class="kd-qb-correct"><span data-i18n="home.correct">Correct</span></span>
           </div>
           <div class="kd-qb-foot">
-            <span>Question 5 of 124</span>
-            <span class="kd-qb-check">Check Answer</span>
+            <span><span data-i18n="home.question-5-of-124">Question 5 of 124</span></span>
+            <span class="kd-qb-check"><span data-i18n="home.check-answer">Check Answer</span></span>
           </div>
         </div>
-        <p class="onboard-desc">College Board-sourced questions across Math and Reading &amp; Writing. Every answer is tracked, so Korah always knows where you stand.</p>
+        <p class="onboard-desc"><span data-i18n="home.college-board-sourced-questions-across-math-and-reading-writing-every-answer-is-tracked-so-korah-always-knows-where-you-stand">College Board-sourced questions across Math and Reading &amp; Writing. Every answer is tracked, so Korah always knows where you stand.</span></p>
       </div>
 
       <!-- Slide 3: Math Chat -->
@@ -1087,65 +1101,65 @@
           </div>
           <div class="kd-chat">
             <div class="kd-thread">
-              <span class="kd-ask">Teach me regressions</span>
+              <span class="kd-ask"><span data-i18n="home.teach-me-regressions">Teach me regressions</span></span>
               <div class="kd-answer">
                 <span class="kd-answer-head"><img src="logo-images/newlogo0.png" alt=""/>Korah</span>
                 <span class="kd-answer-body">
-                  <span class="kd-think">Cooking...</span>
+                  <span class="kd-think"><span data-i18n="home.cooking">Cooking...</span></span>
                   <span class="kd-reply">
-                    <span>Put both points in a table.</span>
-                    <span>Then fit <i>y</i><sub>2</sub> ~ <i>mx</i><sub>2</sub> + <i>b</i> and read <i>m</i> and <i>b</i> off it.</span>
+                    <span><span data-i18n="home.put-both-points-in-a-table">Put both points in a table.</span></span>
+                    <span><span data-i18n="home.then-fit">Then fit</span> <i>y</i><sub>2</sub> ~ <i>mx</i><sub>2</sub> + <i>b</i> <span data-i18n="home.and-read">and read</span> <i>m</i> <span data-i18n="home.and">and</span> <i>b</i> <span data-i18n="home.off-it">off it.</span></span>
                   </span>
                 </span>
               </div>
             </div>
             <div class="kd-composer">
-              <span class="kd-typed" data-text="Teach me regressions"><span class="kd-typed-in">Teach me regressions</span></span>
+              <span class="kd-typed" data-text="Teach me regressions"><span class="kd-typed-in"><span data-i18n="home.teach-me-regressions">Teach me regressions</span></span></span>
               <span class="kd-send">
                 <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </span>
             </div>
           </div>
         </div>
-        <p class="onboard-desc">Korah actively updates the Desmos graph to teach you how to use it. Learn regression tricks, visualize functions, and solve problems faster than ever.</p>
+        <p class="onboard-desc"><span data-i18n="home.korah-actively-updates-the-desmos-graph-to-teach-you-how-to-use-it-learn-regression-tricks-visualize-functions-and-solve-problems-faster-than-ever">Korah actively updates the Desmos graph to teach you how to use it. Learn regression tricks, visualize functions, and solve problems faster than ever.</span></p>
       </div>
 
       <!-- Slide 4: Weakness Tracking -->
       <div class="onboard-slide" data-slide="4">
         <img src="logo-images/newlogo10.png" class="onboard-logo" alt="Korah"/>
-        <h2 class="onboard-title">Korah Finds Your Weak Spots</h2>
+        <h2 class="onboard-title"><span data-i18n="home.korah-finds-your-weak-spots">Korah Finds Your Weak Spots</span></h2>
         <!-- Replaced by the .kd-home demo below.
         <img src="logo-images/desmosdemo0.png" alt="Weakness tracker screenshot" style="max-width:100%;border-radius:0.875rem;display:block;">
         -->
         <div class="kdemo kd-home" aria-hidden="true">
-          <span class="kd-home-label">My Stats</span>
+          <span class="kd-home-label"><span data-i18n="home.my-stats">My Stats</span></span>
           <div class="kd-tiles">
-            <span class="kd-tile is-attempted"><i>Attempted</i><b>2058</b></span>
-            <span class="kd-tile is-accuracy"><i>Accuracy</i><b>90%</b></span>
-            <span class="kd-tile is-saved"><i>Saved</i><b>67</b></span>
-            <span class="kd-tile is-errors"><i>Errors</i><b>32</b></span>
+            <span class="kd-tile is-attempted"><i><span data-i18n="home.attempted">Attempted</span></i><b>2058</b></span>
+            <span class="kd-tile is-accuracy"><i><span data-i18n="home.accuracy">Accuracy</span></i><b>90%</b></span>
+            <span class="kd-tile is-saved"><i><span data-i18n="home.saved">Saved</span></i><b>67</b></span>
+            <span class="kd-tile is-errors"><i><span data-i18n="home.errors">Errors</span></i><b>32</b></span>
           </div>
           <div class="kd-journey">
-            <span class="kd-journey-title">Score Journey</span>
+            <span class="kd-journey-title"><span data-i18n="home.score-journey">Score Journey</span></span>
             <div class="kd-bar is-rw">
-              <span class="kd-bar-top">Reading &amp; Writing <b>750 / 770</b></span>
+              <span class="kd-bar-top"><span data-i18n="home.reading-writing">Reading &amp; Writing</span> <b>750 / 770</b></span>
               <span class="kd-bar-track"><i style="--w:97%"></i></span>
             </div>
             <div class="kd-bar is-math">
-              <span class="kd-bar-top">Math <b>720 / 750</b></span>
+              <span class="kd-bar-top"><span data-i18n="home.math">Math</span> <b>720 / 750</b></span>
               <span class="kd-bar-track"><i style="--w:96%"></i></span>
             </div>
           </div>
         </div>
-        <p class="onboard-desc">After you practice, Korah identifies your lowest-accuracy skills and surfaces targeted drills on your home page every single day.</p>
+        <p class="onboard-desc"><span data-i18n="home.after-you-practice-korah-identifies-your-lowest-accuracy-skills-and-surfaces-targeted-drills-on-your-home-page-every-single-day">After you practice, Korah identifies your lowest-accuracy skills and surfaces targeted drills on your home page every single day.</span></p>
       </div>
 
       <!-- Slide 5: All Set -->
       <div class="onboard-slide" data-slide="5">
         <div class="onboard-hero-layout">
           <div class="onboard-hero-text">
-            <h2 class="onboard-hero-title">You're All Set! <span class="material-icons-round" style="color: var(--ac); font-size: 1.5rem; vertical-align: middle;" aria-label="celebration">celebration</span></h2>
-            <p class="onboard-desc">Start practicing to build your momentum. Your first question is waiting, let's get that score moving!</p>
+            <h2 class="onboard-hero-title"><span data-i18n="home.you-re-all-set">You're All Set!</span> <span class="material-icons-round" style="color: var(--ac); font-size: 1.5rem; vertical-align: middle;" aria-label="celebration" data-i18n-aria-label="home.icon.celebration">celebration</span></h2>
+            <p class="onboard-desc"><span data-i18n="home.start-practicing-to-build-your-momentum-your-first-question-is-waiting-let-s-get-that-score-moving">Start practicing to build your momentum. Your first question is waiting, let's get that score moving!</span></p>
             <!-- temporary comment out, i don't like the button -->
             <!-- <a href="sat/index.html" class="cta-primary" style="margin-top:0.25rem; align-self:flex-start;" id="onboard-cta-btn">
               <span class="material-icons-round" style="font-size:1rem;">assignment</span>
@@ -1167,8 +1181,8 @@
     </div>
 
     <div class="onboard-actions">
-      <button class="onboard-btn secondary" id="onboard-prev-btn" style="visibility:hidden;">Back</button>
-      <button class="onboard-btn primary" id="onboard-next-btn">Next</button>
+      <button class="onboard-btn secondary" id="onboard-prev-btn" style="visibility:hidden;"><span data-i18n="home.back">Back</span></button>
+      <button class="onboard-btn primary" id="onboard-next-btn"><span data-i18n="home.next">Next</span></button>
     </div>
   </div>
 </div>
@@ -1176,19 +1190,19 @@
 <!-- SAT Sub-Mode Modal -->
 <div id="sat-sub-modal" class="delete-modal">
   <div class="delete-modal-content" style="max-width: 26.25rem;">
-    <div class="delete-modal-icon"><span class="material-icons-round" style="color: var(--p4); font-size: 1.25rem;" aria-label="memo">description</span></div>
-    <h3 class="delete-modal-title">SAT Mode</h3>
-    <p class="delete-modal-desc" style="margin-bottom: 1rem;">Which section are you working on?</p>
+    <div class="delete-modal-icon"><span class="material-icons-round" style="color: var(--p4); font-size: 1.25rem;" aria-label="memo" data-i18n-aria-label="home.icon.memo">description</span></div>
+    <h3 class="delete-modal-title"><span data-i18n="home.sat-mode">SAT Mode</span></h3>
+    <p class="delete-modal-desc" style="margin-bottom: 1rem;"><span data-i18n="home.which-section-are-you-working-on">Which section are you working on?</span></p>
     <div style="display: flex; gap: 0.75rem; width: 100%;">
       <button id="sat-math-btn" class="sat-sub-btn" style="flex:1; padding: 1rem; border-radius: 0.75rem; border: 0.125rem solid rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); cursor: pointer; text-align: center; transition: all 0.2s;">
-        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;"><span class="material-icons-round" style="color: var(--p4); font-size: 1.5rem;" aria-label="memo">description</span></div>
-        <div style="font-weight: 700; font-size: 0.95rem; color: var(--tx);">Math</div>
-        <div style="font-size: 0.75rem; color: var(--tx3); margin-top: 0.25rem;">Regressions, algebra, geometry</div>
+        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;"><span class="material-icons-round" style="color: var(--p4); font-size: 1.5rem;" aria-label="memo" data-i18n-aria-label="home.icon.memo">description</span></div>
+        <div style="font-weight: 700; font-size: 0.95rem; color: var(--tx);" data-i18n="home.math">Math</div>
+        <div style="font-size: 0.75rem; color: var(--tx3); margin-top: 0.25rem;"><span data-i18n="home.regressions-algebra-geometry">Regressions, algebra, geometry</span></div>
       </button>
       <button id="sat-english-btn" class="sat-sub-btn" style="flex:1; padding: 1rem; border-radius: 0.75rem; border: 0.125rem solid rgba(99,102,241,0.3); background: rgba(99,102,241,0.08); cursor: pointer; text-align: center; transition: all 0.2s;">
-        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;"><span class="material-icons-round" style="color: var(--p4); font-size: 1.5rem;" aria-label="book">auto_stories</span></div>
-        <div style="font-weight: 700; font-size: 0.95rem; color: var(--tx);">English</div>
-        <div style="font-size: 0.75rem; color: var(--tx3); margin-top: 0.25rem;">Reading & Writing</div>
+        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;"><span class="material-icons-round" style="color: var(--p4); font-size: 1.5rem;" aria-label="book" data-i18n-aria-label="home.icon.book">auto_stories</span></div>
+        <div style="font-weight: 700; font-size: 0.95rem; color: var(--tx);"><span data-i18n="home.english">English</span></div>
+        <div style="font-size: 0.75rem; color: var(--tx3); margin-top: 0.25rem;"><span data-i18n="home.reading-writing">Reading & Writing</span></div>
       </button>
     </div>
   </div>
@@ -1199,10 +1213,15 @@
   (function () {
     const h = new Date().getHours();
     let g = 'Good evening,';
-    if (h < 12) g = 'Good morning,';
-    else if (h < 18) g = 'Good afternoon,';
+    let key = 'home.greeting.evening';
+    if (h < 12) { g = 'Good morning,'; key = 'home.greeting.morning'; }
+    else if (h < 18) { g = 'Good afternoon,'; key = 'home.greeting.afternoon'; }
     const el = document.getElementById('greeting-prefix');
-    if (el) el.textContent = g;
+    if (el) {
+      el.dataset.i18n = key;
+      if (window.KorahLocale) window.KorahLocale.apply(el);
+      else el.textContent = g;
+    }
   })();
 
   // Rotating SAT exam countdown
@@ -1239,7 +1258,10 @@
     function tick() {
       const target = getNextDate();
       if (!target) {
-        if (dateEl) dateEl.textContent = 'No upcoming dates';
+        if (dateEl) {
+          dateEl.dataset.i18n = 'home.exam.noUpcoming';
+          dateEl.textContent = window.KorahLocale?.t('home.exam.noUpcoming') || 'No upcoming dates';
+        }
         if (daysEl) daysEl.textContent = '—';
         if (hrsEl) hrsEl.textContent = '—';
         if (minsEl) minsEl.textContent = '—';
@@ -1261,7 +1283,10 @@
       if (minsEl) minsEl.textContent = mn;
       if (secsEl) secsEl.textContent = sec;
       if (planDaysEl) planDaysEl.textContent = day;
-      if (dateEl) dateEl.textContent = target.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+      if (dateEl) {
+        dateEl.removeAttribute('data-i18n');
+        dateEl.textContent = target.toLocaleDateString(window.KorahLocale?.locale, { weekday: 'long', month: 'long', day: 'numeric' });
+      }
     }
 
     tick();
@@ -1272,6 +1297,7 @@
   async function hydrateStats() {
     const a = window.KorahSATAnalytics;
     if (!a) return;
+    const t = (key, values) => window.KorahLocale?.t(key, values) || key;
 
     try {
       const [profile, totals, missedIds, bookmarks, suggestions, recent] = await Promise.all([
@@ -1301,7 +1327,7 @@
       if (savedLink && savedCount > 0) {
         const ids = bookmarks.map(b => b.questionId).slice(0, 50).join(',');
         savedLink.href = `sat/questions.html?questionIds=${ids}`;
-        savedLink.textContent = 'Practice Saved';
+        savedLink.textContent = t('home.stats.practiceSaved');
       }
 
       const reviewBtn = document.querySelector('.stat-action.danger');
@@ -1310,24 +1336,33 @@
           const params = new URLSearchParams();
           params.set("questionIds", missedIds.join(","));
           reviewBtn.href = `sat/questions.html?${params.toString()}`;
-          reviewBtn.textContent = "Start Review";
+          reviewBtn.textContent = t('home.stats.startReview');
         } else {
           reviewBtn.href = "sat/dashboard.html";
-          reviewBtn.textContent = "View Stats";
+          reviewBtn.textContent = t('home.stats.viewStats');
         }
       }
 
       // Weakness card
       const top = suggestions?.[0];
       if (top) {
-        const SECTION_LABEL = { english: 'Reading & Writing', math: 'Math' };
+        const SECTION_LABEL = {
+          english: t('home.progress.readingWriting'),
+          math: t('home.progress.math')
+        };
         const sectionStr = SECTION_LABEL[top.section] || top.section || '';
-        document.getElementById('weakness-skill').textContent = top.skillName;
+        const weaknessSkill = document.getElementById('weakness-skill');
+        weaknessSkill.textContent = top.skillName;
+        weaknessSkill.removeAttribute('data-i18n');
         if (top.attempts > 0) {
-          document.getElementById('weakness-acc').textContent =
-            `${pct(top.accuracy)}% accuracy · ${top.attempts} attempt${top.attempts === 1 ? '' : 's'} · ${sectionStr}`;
+          const key = top.attempts === 1 ? 'home.weakness.oneAttempt' : 'home.weakness.attempts';
+          document.getElementById('weakness-acc').textContent = t(key, {
+            percent: pct(top.accuracy),
+            attempts: top.attempts,
+            section: sectionStr
+          });
         } else {
-          document.getElementById('weakness-acc').textContent = `Not yet practiced · ${sectionStr}`;
+          document.getElementById('weakness-acc').textContent = t('home.weakness.notPracticed', { section: sectionStr });
         }
         const weakBtn = document.getElementById('weakness-btn');
         const skillMissed = recent.filter(r => !r.correct && r.skillCd === top.skillCd).map(r => r.questionId);
@@ -1335,14 +1370,14 @@
           const params = new URLSearchParams();
           params.set('questionIds', skillMissed.join(','));
           weakBtn.href = `sat/questions.html?${params.toString()}`;
-          weakBtn.textContent = 'Review Mistakes →';
+          weakBtn.textContent = t('home.weakness.reviewMistakes');
         } else {
           const wp = new URLSearchParams();
           if (top.domain) wp.set('domains', top.domain);
           if (top.skillCd) wp.set('skills', top.skillCd);
           wp.set('limit', '10');
           weakBtn.href = `sat/questions.html?${wp.toString()}`;
-          weakBtn.textContent = top.attempts > 0 ? 'Fix This →' : 'Start Practicing →';
+          weakBtn.textContent = t(top.attempts > 0 ? 'home.weakness.fixThis' : 'home.weakness.startPracticing');
         }
       }
 
@@ -1361,9 +1396,10 @@
       const momentumGoal = 10;
       const momentumPct = Math.min(1, todayQCount / momentumGoal);
       document.getElementById('momentum-fill').style.width = `${momentumPct * 100}%`;
-      const momentumMsg = todayQCount === 0 ? "Start practicing to build momentum!"
-        : todayQCount < momentumGoal ? `${momentumGoal - todayQCount} more to daily goal`
-        : "Daily goal crushed! <span class=\"material-icons-round\" style=\"color: var(--ac); font-size: 1.125rem; vertical-align: middle;\" aria-label=\"celebration\">celebration</span>";
+      const remaining = momentumGoal - todayQCount;
+      const momentumMsg = todayQCount === 0 ? t('home.momentum.start')
+        : todayQCount < momentumGoal ? t(remaining === 1 ? 'home.momentum.oneRemaining' : 'home.momentum.remaining', { count: remaining })
+        : t('home.momentum.complete');
       document.getElementById('gauge-sub').textContent = momentumMsg;
       const streakIcon = todayQCount === 0 ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#3b82f6;"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>' : todayQCount < 5 ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:#3b82f6;"><path d="M12 1c.8 0 1.6.4 2 1l7 11c.4.6.4 1.4 0 2l-7 11c-.4.6-1.2 1-2 1s-1.6-.4-2-1l-7-11c-.4-.6-.4-1.4 0-2l7-11c.4-.6 1.2-1 2-1zm0 3.5L6.5 13l5.5 8.5 5.5-8.5-5.5-8.5z"/></svg>' : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#3b82f6;"><path d="M12 2c1.6 1.5 2 3 2 5 0 2-1 4-3 5 1 .5 2 1 2.5 2 1 2 .5 4-.5 6-1 2-3 3-5 3s-4-1-5-3c-1-2-1.5-4-.5-6 .5-1 1.5-1.5 2.5-2-2-1-3-3-3-5 0-2 .4-3.5 2-5z"/></svg>';
       document.getElementById('streak-emoji').innerHTML = streakIcon;
@@ -1400,13 +1436,16 @@
         const enLeft = enGoal - enCur;
         const maLeft = maGoal - maCur;
         const total  = enLeft + maLeft;
+        const sections = [];
+        if (enLeft > 0) sections.push(`+${enLeft} ${t('home.progress.readingWriting')}`);
+        if (maLeft > 0) sections.push(`+${maLeft} ${t('home.progress.math')}`);
         subEl2.textContent = total > 0
-          ? `${enLeft > 0 ? `+${enLeft} R&W` : ''}${enLeft > 0 && maLeft > 0 ? ' · ' : ''}${maLeft > 0 ? `+${maLeft} Math` : ''} to go`
-          : "Both goals reached! Set new ones.";
+          ? t('home.progress.toGoSuffix', { sections: sections.join(' · ') })
+          : t('home.progress.bothGoalsReached');
       } else if (enGoal || maGoal) {
-        subEl2.textContent = "Log a score to track section progress.";
+        subEl2.textContent = t('home.progress.logScoreToTrack');
       } else {
-        subEl2.textContent = "Set a goal to track your progress.";
+        subEl2.textContent = t('home.progress.setGoalToTrack');
       }
 
     } catch (e) {
@@ -1438,9 +1477,14 @@
 
     if (inProgress && continued) {
       continued.classList.remove('is-hidden');
-      const MOD = ['Reading & Writing · Module 1', 'Reading & Writing · Module 2', 'Math · Module 1', 'Math · Module 2'][mIdx] || 'your test';
+      const MOD = [
+        window.KorahLocale?.t('home.practice.moduleReading1') || 'Reading & Writing · Module 1',
+        window.KorahLocale?.t('home.practice.moduleReading2') || 'Reading & Writing · Module 2',
+        window.KorahLocale?.t('home.practice.moduleMath1') || 'Math · Module 1',
+        window.KorahLocale?.t('home.practice.moduleMath2') || 'Math · Module 2'
+      ][mIdx] || 'your test';
       const detail = document.getElementById('pt-continue-detail');
-      if (detail) detail.textContent = `Pick up where you left off — Test ${testId} · ${MOD}.`;
+      if (detail) detail.textContent = window.KorahLocale?.t('home.practice.pickUp', { testId: testId, module: MOD }) || `Pick up where you left off — Test ${testId} · ${MOD}.`;
       const link = document.getElementById('pt-continue-link');
       if (link) link.href = `sat/practice-test/player.html?test=${encodeURIComponent(testId)}`;
     } else if (continued) {
@@ -1460,7 +1504,10 @@
       const dateEl = document.getElementById('pt-result-date');
       if (dateEl && last.finishedAt) {
         const d = new Date(last.finishedAt);
-        dateEl.textContent = `Last completed ${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} at ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+        dateEl.textContent = window.KorahLocale?.t('home.practice.lastCompleted', {
+          date: d.toLocaleDateString(window.KorahLocale.locale, { month: 'short', day: 'numeric' }),
+          time: d.toLocaleTimeString(window.KorahLocale.locale, { hour: 'numeric', minute: '2-digit' })
+        }) || `Last completed ${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} at ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
       }
     } else if (resultCard) {
       resultCard.classList.add('is-hidden');
@@ -1492,20 +1539,34 @@
 <script>
   // SAT Strategy Tips
   const SAT_TIPS = [
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M3 21h18M3 3h18M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>', label: 'Math Strategy', text: 'If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>', label: 'Time Strategy', text: 'Skip hard questions and come back later. Every question is worth the same point — don\'t spend 5 minutes on one.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', label: 'Reading Strategy', text: 'Read the question before the passage. Know exactly what you\'re looking for before you start reading.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>', label: 'Process of Elimination', text: 'Eliminate answers with extreme language ("never", "always") first. The SAT rarely deals in absolutes.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 9h6M9 15h6"/></svg>', label: 'Calculator Tip', text: 'For Module 1, practice without a calculator. It trains you to recognize patterns and mental math tricks faster.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', label: 'Grammar Tip', text: 'When two answers seem similar, pick the shorter, more concise one — the SAT consistently rewards clarity and brevity.' },
+    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M3 21h18M3 3h18M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>', label: 'Math Strategy', key: 'home.tip.math', text: 'If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.' },
+    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>', label: 'Time Strategy', key: 'home.tip.time', text: 'Skip hard questions and come back later. Every question is worth the same point — don\'t spend 5 minutes on one.' },
+    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', label: 'Reading Strategy', key: 'home.tip.reading', text: 'Read the question before the passage. Know exactly what you\'re looking for before you start reading.' },
+    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>', label: 'Process of Elimination', key: 'home.tip.elimination', text: 'Eliminate answers with extreme language ("never", "always") first. The SAT rarely deals in absolutes.' },
+    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 9h6M9 15h6"/></svg>', label: 'Calculator Tip', key: 'home.tip.calculator', text: 'For Module 1, practice without a calculator. It trains you to recognize patterns and mental math tricks faster.' },
+    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', label: 'Grammar Tip', key: 'home.tip.grammar', text: 'When two answers seem similar, pick the shorter, more concise one — the SAT consistently rewards clarity and brevity.' },
   ];
 
   let tipIdx = 0;
   function renderTip(idx) {
     const t = SAT_TIPS[idx];
     document.getElementById('tipIcon').innerHTML = t.icon;
-    document.getElementById('tipLabel').textContent = t.label;
-    document.getElementById('tipText').textContent = t.text;
+    const tipLabelKeys = {
+      'Math Strategy': 'home.math-strategy',
+      'Time Strategy': 'home.time-strategy',
+      'Reading Strategy': 'home.reading-strategy',
+      'Process of Elimination': 'home.process-of-elimination',
+      'Calculator Tip': 'home.calculator-tip',
+      'Grammar Tip': 'home.grammar-tip'
+    };
+    const label = document.getElementById('tipLabel');
+    label.dataset.i18n = tipLabelKeys[t.label] || 'home.math-strategy';
+    if (window.KorahLocale) window.KorahLocale.apply(label);
+    else label.textContent = t.label;
+    const tipText = document.getElementById('tipText');
+    tipText.dataset.i18n = t.key;
+    tipText.textContent = t.text;
+    if (window.KorahLocale) window.KorahLocale.apply(tipText);
     const dots = document.getElementById('tipDots');
     dots.innerHTML = SAT_TIPS.map((_, i) =>
       `<span class="tip-dot${i === idx ? ' active' : ''}" onclick="setTip(${i})"></span>`
@@ -1655,7 +1716,9 @@
       slides.forEach((s, i) => s.classList.toggle('active', i === current));
       dots.forEach((d, i)   => d.classList.toggle('active', i === current));
       prevBtn.style.visibility = current === 0 ? 'hidden' : 'visible';
-      nextBtn.textContent = current === TOTAL_SLIDES - 1 ? 'Done' : 'Next';
+      nextBtn.dataset.i18n = current === TOTAL_SLIDES - 1 ? 'home.onboarding.done' : 'home.next';
+      if (window.KorahLocale) window.KorahLocale.apply(nextBtn);
+      else nextBtn.textContent = current === TOTAL_SLIDES - 1 ? 'Done' : 'Next';
     }
 
     function scoreFormValid() {
@@ -1747,7 +1810,7 @@
 
 <!-- Removed with the flat cards: spotlight glow and cursor tilt.
  Spotlight glow + cursor tilt (see ui-components/SPOTLIGHT-TILT-CARDS.md).
-     One delegated handler drives the glow (CSS vars on the ::before) and the tilt. 
+     One delegated handler drives the glow (CSS vars on the ::before) and the tilt.
 <script>
   (function () {
     var SPOTLIGHT_SELECTOR = ".countdown-card, .stat-card, .plan-card, .plan-side, .weakness-card, .gauge-card, .tip-card";
@@ -1816,10 +1879,10 @@
 <a id="qb-drop-toast" class="k-toast k-toast--info" href="sat/latest-questions.html">
   <img class="k-toast__logo" src="logo-images/newlogo12.png" alt="Korah"/>
   <span class="k-toast__body qb-drop-body">
-    <span class="k-toast__title qb-drop-header">300+ new SAT problems</span>
-    <span class="k-toast__desc qb-drop-text"><span class="k-toast__link qb-drop-link">Click here to study them now!</span></span>
+    <span class="k-toast__title qb-drop-header"><span data-i18n="home.300-new-sat-problems">300+ new SAT problems</span></span>
+    <span class="k-toast__desc qb-drop-text"><span class="k-toast__link qb-drop-link"><span data-i18n="home.click-here-to-study-them-now">Click here to study them now!</span></span></span>
   </span>
-  <button type="button" class="k-toast__close qb-drop-close" aria-label="Dismiss"><span class="material-icons-round">close</span></button>
+  <button type="button" class="k-toast__close qb-drop-close" aria-label="Dismiss" data-i18n-aria-label="home.dismiss"><span class="material-icons-round">close</span></button>
 </a>
 <script>
 (function () {
@@ -1871,6 +1934,25 @@
     }
   }
 })();
+</script>
+<script src="app/i18n/en.js"></script>
+<script src="app/i18n/es.js"></script>
+<script src="app/i18n.js"></script>
+<script>
+  document.addEventListener('korah:localechange', function () {
+    const hour = new Date().getHours();
+    const greetingKey = hour < 12 ? 'home.greeting.morning' : hour < 18 ? 'home.greeting.afternoon' : 'home.greeting.evening';
+    const greeting = document.getElementById('greeting-prefix');
+    if (greeting) {
+      greeting.dataset.i18n = greetingKey;
+      window.KorahLocale.apply(greeting);
+    }
+    const examDate = document.getElementById('cd-date');
+    if (examDate?.dataset.i18n === 'home.exam.noUpcoming') window.KorahLocale.apply(examDate);
+    if (window.KorahSATAnalytics && typeof hydrateStats === 'function') hydrateStats();
+    if (typeof hydratePTWidgets === 'function') hydratePTWidgets();
+    if (typeof renderTip === 'function') renderTip(tipIdx);
+  });
 </script>
 </body>
 </html>
