@@ -5,6 +5,7 @@
 // or, for ?mode=saved|errors, from every course's bank.
 import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
 import { formatTime } from './ap-time.js';
+import { closeDialog } from './ap-motion.js';
 
 const $ = id => document.getElementById(id);
 const playerSplit = $('playerSplit'), passagePanel = $('passagePanel'), questionParagraph = $('questionParagraph');
@@ -188,10 +189,11 @@ resultsBtn.addEventListener('click', openResults);
 resultsDialog.addEventListener('click', e => {
   const target = e.target.closest('[data-result]')?.dataset.result;
   if (!target) return;
-  resultsDialog.close();
-  if (target === 'leave') leave();
-  else if (target !== 'close') goTo(Number(target));
+  if (target === 'leave') return leave();
+  if (target !== 'close') goTo(Number(target));
+  closeDialog(resultsDialog);
 });
+resultsDialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(resultsDialog); });  // Esc
 
 // ── Footer question navigator ──
 const nav = (() => {
