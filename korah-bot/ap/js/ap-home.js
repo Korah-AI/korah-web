@@ -3,7 +3,8 @@
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
 import { loadApClasses, saveApClasses } from './ap-classes-store.js';
-import { showLearn, setsLearned } from './ap-learn.js';
+import { showLearn, leaveStudy, setsLearned } from './ap-learn.js';
+import { EASE, SLIDE_MS, noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 import { LESSON_COURSES, LESSON_PILOTS } from './lesson-format.js';
 
 const EXAM_START = new Date(2027, 4, 3);
@@ -61,15 +62,20 @@ function renderHub() {
 // show under "My classes", the rest under "All other classes".
 const QUESTIONS = [
   { key: 'feel', label: 'How do you feel about this class?', options: ['Lost', 'Getting there', 'Confident'] },
-  { key: 'how', label: 'What helps you learn it best?', options: ['Reading notes', 'Flashcards', 'Practice questions', 'A mix'] },
-  { key: 'goal', label: 'What score do you want?', options: ['3', '4', '5'] },
+  { key: 'how', label: 'What helps you learn it best?', options: ['Reading notes', 'Flashcards', 'Practice questions'] },
+];
+const SUBJECTS = [
+  { name: 'History and social sciences', slugs: ['ap-us-history', 'ap-us-government', 'ap-psychology'] },
+  { name: 'Math', slugs: ['ap-precalculus', 'ap-calculus-ab'] },
+  { name: 'Sciences', slugs: ['ap-biology', 'ap-chemistry', 'ap-environmental-science', 'ap-physics-1', 'ap-physics-2', 'ap-physics-c-mechanics'] },
 ];
 const classesDialog = $('classesDialog');
+const inPopup = selector => classesDialog.querySelector(selector);
 let saved = null;       // last saved choices; null until loaded
-let draft = null;       // the open popup: { editing, step: 'pick' | 'ask', index, courses, answers, hint, done }
+let draft = null;       // the open popup: { editing, step: 'pick' | 'ask' | 'end', index, courses, answers, done, opener }
 let autoOpened = false;
 
-const isAnswered = a => !!a && QUESTIONS.every(q => a[q.key]);
+const isAnswered = a => !!a && QUESTIONS.every(q => q.options.some(o => a[q.key]?.includes(o)));
 // Only fully answered classes that are still picked get saved.
 const answeredOnly = (courses, answers) => Object.fromEntries(courses.filter(s => isAnswered(answers[s])).map(s => [s, answers[s]]));
 
@@ -98,7 +104,7 @@ function openClasses(opener = null) {
   if (!saved || classesDialog.open) return;
   const courses = saved.courses.filter(s => getCourse(s));
   // Editing starts from the saved picks and answers; Cancel throws the draft away.
-  draft = { editing: saved.seen, step: 'pick', index: 0, courses, answers: structuredClone(saved.answers), hint: '', done: false, opener };
+  draft = { editing: saved.seen, step: 'pick', index: 0, courses, answers: structuredClone(saved.answers), done: false, opener };
   renderClasses();
   classesDialog.showModal();
 }
@@ -119,88 +125,155 @@ function maybeAutoOpen() {
   watch.observe(html, { attributes: true, attributeFilter: ['class'] });
 }
 
-function renderClasses() {
-  const d = draft, asking = d.step === 'ask';
-  const steps = 1 + Math.max(1, d.courses.length), at = asking ? d.index + 1 : 0;
-  const dots = Array.from({ length: steps }, (_, i) => `<i class="${i === at ? 'is-on' : i < at ? 'is-done' : ''}"></i>`).join('');
-  let head, body, actions;
-  if (!asking) {
-    head = `<h2 id="clsTitle" tabindex="-1">Which AP classes are you taking?</h2><p class="ap-cls-sub">Pick all of them. You can change this later.</p>`;
-    body = `<div class="ap-cls-grid">${COURSES.map(c => {
+// ── The popup's slides: pick classes, one slide of questions per class, then a closing slide ──
+const courseIcon = slug => `<span class="material-icons-round" aria-hidden="true">${COURSE_ICONS[slug]}</span>`;
+function classesSlide() {
+  const d = draft;
+  if (d.step === 'pick') return `<h2 id="clsTitle" tabindex="-1" autofocus>Which AP classes are you taking?</h2><p class="ap-cls-sub">Pick all of them. You can change this later.</p>
+    <div class="ap-cls-search"><span class="material-icons-round" aria-hidden="true">search</span><input id="clsSearch" type="search" placeholder="Search AP classes" aria-label="Search AP classes" autocomplete="off"></div>
+    ${SUBJECTS.map((g, i) => `<div class="ap-cls-group" role="group" aria-labelledby="clsGroup${i}"><h3 id="clsGroup${i}">${g.name}</h3><div class="ap-cls-grid">${g.slugs.map(getCourse).map(c => {
       const on = d.courses.includes(c.slug);
       return `<button class="ap-cls-tile tone-${c.tone}${on ? ' is-on' : ''}" type="button" data-pick="${c.slug}" aria-pressed="${on}">
-        <span class="material-icons-round" aria-hidden="true">${on ? 'check_circle' : COURSE_ICONS[c.slug]}</span><span class="ap-cls-tile-name">${c.name}</span>
+        <span class="ap-cls-tile-name">${c.name}</span><span class="ap-cls-tick material-icons-round" aria-hidden="true">check</span>${courseIcon(c.slug)}
       </button>`;
-    }).join('')}</div>`;
-    actions = `<button class="ap-cls-btn ghost" type="button" data-act="close">${d.editing ? 'Cancel' : 'Skip for now'}</button>
-      <button class="ap-cls-btn" type="button" data-act="continue">Continue</button>`;
-  } else {
-    const slug = d.courses[d.index], a = d.answers[slug] || {}, last = d.index === d.courses.length - 1;
-    head = `<p class="ap-cls-count">Class ${d.index + 1} of ${d.courses.length}</p>
-      <h2 id="clsTitle" tabindex="-1">${getCourse(slug).name}</h2><p class="ap-cls-sub">Three quick questions so we know how to help you.</p>`;
-    body = QUESTIONS.map((q, i) => `
-      <div class="ap-cls-q" role="group" aria-labelledby="clsQ${i}">
+    }).join('')}</div></div>`).join('')}
+    <p class="ap-cls-none" role="status"></p>`;
+  if (d.step === 'ask') {
+    const slug = d.courses[d.index], a = d.answers[slug] || {};
+    return `<p class="ap-cls-count">Class ${d.index + 1} of ${d.courses.length}</p>
+      <h2 id="clsTitle" tabindex="-1">${getCourse(slug).name}</h2><p class="ap-cls-sub">Two quick questions. Pick all the answers that fit.</p>
+      ${QUESTIONS.map((q, i) => `<div class="ap-cls-q" role="group" aria-labelledby="clsQ${i}">
         <h3 id="clsQ${i}">${q.label}</h3>
-        <div class="ap-cls-chips">${q.options.map(o => `<button class="ap-cls-chip${a[q.key] === o ? ' is-on' : ''}" type="button" data-answer="${q.key}" data-value="${o}" aria-pressed="${a[q.key] === o}">${o}</button>`).join('')}</div>
-      </div>`).join('');
-    actions = `<button class="ap-cls-btn ghost" type="button" data-act="back">Back</button>
-      <button class="ap-cls-btn" type="button" data-act="next">${!last ? 'Next class' : d.editing ? 'Save' : 'Go to my AP hub'}</button>`;
+        <div class="ap-cls-chips">${q.options.map(o => { const on = !!a[q.key]?.includes(o); return `<button class="ap-cls-chip${on ? ' is-on' : ''}" type="button" data-answer="${q.key}" data-value="${o}" aria-pressed="${on}">${o}</button>`; }).join('')}</div>
+      </div>`).join('')}`;
   }
+  return `<div class="ap-cls-end"><span class="ap-cls-end-icon material-icons-round" aria-hidden="true">check</span>
+    <h2 id="clsTitle" tabindex="-1">${d.editing ? 'Your classes are updated' : "You're all set"}</h2><p class="ap-cls-sub">You'll find ${d.courses.length === 1 ? 'this class' : 'these classes'} at the top of your AP hub.</p>
+    <ul>${d.courses.map(getCourse).map((c, i) => `<li class="ap-cls-tile tone-${c.tone}" style="--i:${i}"><span class="ap-cls-tile-name">${c.name}</span>${courseIcon(c.slug)}</li>`).join('')}</ul></div>`;
+}
+function classesActions() {
+  const d = draft, btn = (act, label, ghost) => `<button class="ap-cls-btn${ghost ? ' ghost' : ''}" type="button" data-act="${act}">${label}</button>`;
+  if (d.step === 'pick') {
+    // Editing with nothing new to ask can save right away.
+    const canSave = d.editing && d.courses.length && d.courses.every(s => isAnswered(d.answers[s]));
+    return btn('close', d.editing ? 'Cancel' : 'Skip for now', true) + `<span>${canSave ? btn('answers', 'Change answers', true) + btn('save', 'Save') : btn('continue', 'Continue')}</span>`;
+  }
+  if (d.step === 'ask') return btn('back', 'Back', true) + btn('next', d.index < d.courses.length - 1 ? 'Next class' : d.editing ? 'Save' : 'Finish');
+  return `<span></span>${btn('close', d.editing ? 'Done' : 'Go to my AP hub')}`;
+}
+// The progress bar and the buttons. The bar keeps its elements so CSS can animate them.
+function updateClasses() {
+  const d = draft, dots = inPopup('.ap-cls-dots');
+  const steps = Math.max(1, d.courses.length) + 2, at = d.step === 'pick' ? 0 : d.step === 'ask' ? d.index + 1 : steps - 1;
+  while (dots.children.length > steps) dots.lastChild.remove();
+  while (dots.children.length < steps) dots.append(document.createElement('i'));
+  void dots.offsetWidth;
+  [...dots.children].forEach((dot, i) => dot.classList.toggle('is-on', i <= at));
+  const html = classesActions(), actions = inPopup('.ap-cls-actions');
+  if (draft.actions !== html) { draft.actions = html; actions.innerHTML = html; }
+}
+function renderClasses() {
   classesDialog.innerHTML = `
     <div class="ap-cls-top">
-      <div class="ap-cls-dots" aria-hidden="true">${dots}</div>
+      <div class="ap-cls-dots" aria-hidden="true"></div>
       <button class="ap-cls-x" type="button" data-act="close" aria-label="Close"><span class="material-icons-round" aria-hidden="true">close</span></button>
     </div>
-    <div class="ap-cls-body">
-      ${head}
-      ${body}
-      ${d.hint ? `<p class="ap-cls-hint" role="alert">${d.hint}</p>` : ''}
-    </div>
-    <div class="ap-cls-actions">${actions}</div>`;
+    <div class="ap-cls-body"><div class="ap-cls-slide">${classesSlide()}</div></div>
+    <div class="ap-cls-fold"><div><p class="ap-cls-hint" role="alert"></p></div></div>
+    <div class="ap-cls-actions"></div>`;
+  updateClasses();
 }
+// Moves to another slide: the old one leaves, the new one follows it in, and the
+// popup eases to its new height. dir is 1 for forward and -1 for back.
+function slideTo(change, dir) {
+  const body = inPopup('.ap-cls-body'), height = body.offsetHeight;
+  body.getAnimations().forEach(a => a.cancel());
+  body.querySelectorAll('.is-leaving').forEach(el => el.remove());  // a quick second click
+  const old = body.firstElementChild, next = document.createElement('div');
+  Object.assign(draft, change);
+  hint('');
+  old.classList.add('is-leaving');
+  old.inert = true;
+  old.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  next.className = 'ap-cls-slide';
+  next.innerHTML = classesSlide();
+  body.append(next);
+  updateClasses();
+  inPopup('#clsTitle').focus({ preventScroll: true });
+  if (noMotion.matches) return old.remove();
+  const to = body.offsetHeight, timing = { duration: SLIDE_MS, easing: EASE };
+  old.style.height = `${height}px`;
+  next.style.flex = `0 0 ${to}px`;
+  old.animate({ opacity: [1, 0], transform: ['none', `translateX(${dir * -3}rem)`] }, { ...timing, fill: 'forwards' }).onfinish = () => old.remove();
+  next.animate({ opacity: [0, 1], transform: [`translateX(${dir * 3}rem)`, 'none'] }, timing);
+  body.animate({ height: [`${height}px`, `${to}px`] }, timing).onfinish = () => { next.style.flex = ''; };
+}
+// Folds the message open, then fills it like a cooldown (see .ap-cls-fold in ap.css). When full, it folds away.
+function hint(text) {
+  const fold = inPopup('.ap-cls-fold');
+  fold.classList.toggle('is-open', !!text);
+  if (text) fold.querySelector('.ap-cls-hint').innerHTML = `<i></i><span>${text}</span>`;
+}
+classesDialog.addEventListener('animationend', e => { if (e.target.matches('.ap-cls-hint i')) hint(''); });
 
-// Redraw, then put keyboard focus back on the control that was pressed (or the new step's title).
-function redraw(focus) {
-  renderClasses();
-  classesDialog.querySelector(focus)?.focus({ preventScroll: true });
+function toggle(btn, on) {
+  btn.classList.toggle('is-on', on);
+  btn.setAttribute('aria-pressed', on);
+  hint('');
+  updateClasses();
 }
+function saveClasses() {
+  const { courses, answers } = draft;
+  return saveApClasses({ courses, answers: answeredOnly(courses, answers) }).then(data => { saved = data; renderCourses(); });
+}
+const closeClasses = () => closeDialog(classesDialog);
+classesDialog.addEventListener('cancel', e => { e.preventDefault(); closeClasses(); });  // Esc
 
 classesDialog.addEventListener('click', e => {
   const d = draft;
-  if (!d) return;
+  if (!d || classesDialog.classList.contains('is-closing')) return;
   const pick = e.target.closest('[data-pick]'), chip = e.target.closest('[data-answer]'), act = e.target.closest('[data-act]')?.dataset.act;
   if (pick) {
-    const slug = pick.dataset.pick;
-    d.courses = d.courses.includes(slug) ? d.courses.filter(s => s !== slug) : [...d.courses, slug];
-    d.hint = '';
-    return redraw(`[data-pick="${slug}"]`);
+    const slug = pick.dataset.pick, on = !d.courses.includes(slug);
+    d.courses = on ? [...d.courses, slug] : d.courses.filter(s => s !== slug);
+    return toggle(pick, on);
   }
   if (chip) {
     const slug = d.courses[d.index], { answer, value } = chip.dataset;
-    d.answers[slug] = { ...d.answers[slug], [answer]: value };
-    d.hint = '';
-    return redraw(`[data-answer="${answer}"][data-value="${value}"]`);
+    const chosen = d.answers[slug]?.[answer] || [], on = !chosen.includes(value);
+    d.answers[slug] = { ...d.answers[slug], [answer]: QUESTIONS.find(q => q.key === answer).options.filter(o => o === value ? on : chosen.includes(o)) };
+    return toggle(chip, on);
   }
-  if (act === 'close') return classesDialog.close();
+  if (act === 'close') return closeClasses();
+  if (act === 'save') { d.done = true; saveClasses(); return closeClasses(); }
+  if (act === 'answers') return slideTo({ step: 'ask', index: 0 }, 1);
   if (act === 'continue') {
-    if (!d.courses.length) { d.hint = 'Pick at least one class, or skip for now.'; return redraw('[data-act="continue"]'); }
-    Object.assign(d, { step: 'ask', index: 0, hint: '' });
-    return redraw('#clsTitle');
+    if (!d.courses.length) return hint(`Pick at least one class, or ${d.editing ? 'cancel' : 'skip for now'}.`);
+    // Editing goes straight to the first class that has no answers yet.
+    return slideTo({ step: 'ask', index: d.editing ? d.courses.findIndex(s => !isAnswered(d.answers[s])) : 0 }, 1);
   }
-  if (act === 'back') {
-    d.hint = '';
-    if (d.index > 0) d.index--; else d.step = 'pick';
-    return redraw('#clsTitle');
-  }
+  if (act === 'back') return slideTo(d.index > 0 ? { index: d.index - 1 } : { step: 'pick' }, -1);
   if (act === 'next') {
-    if (!isAnswered(d.answers[d.courses[d.index]])) { d.hint = 'Answer all three questions to keep going.'; return redraw('[data-act="next"]'); }
-    if (d.index < d.courses.length - 1) { d.index++; d.hint = ''; return redraw('#clsTitle'); }
-    d.done = true;
-    classesDialog.close();  // the close handler saves
+    if (!isAnswered(d.answers[d.courses[d.index]])) return hint('Answer both questions to keep going.');
+    if (d.index < d.courses.length - 1) return slideTo({ index: d.index + 1 }, 1);
+    slideTo({ step: 'end', done: true }, 1);
+    saveClasses();
   }
 });
+classesDialog.addEventListener('input', e => {
+  if (e.target.id !== 'clsSearch') return;
+  const slide = e.target.closest('.ap-cls-slide'), words = e.target.value.trim().toLowerCase();
+  slide.style.minHeight ||= `${slide.offsetHeight}px`;  // keeps the popup from jumping while typing
+  const plain = s => s.toLowerCase().replace(/\./g, '');
+  slide.querySelectorAll('.ap-cls-group').forEach(group => {
+    const tiles = [...group.querySelectorAll('.ap-cls-tile')], subject = plain(group.querySelector('h3').textContent);
+    tiles.forEach(t => { t.hidden = !`${plain(t.textContent)} ${subject}`.includes(plain(words)); });
+    group.hidden = tiles.every(t => t.hidden);
+  });
+  slide.querySelector('.ap-cls-none').textContent = slide.querySelector('.ap-cls-group:not([hidden])') ? '' : 'No classes match your search.';
+});
 
-// Fires for Esc, the close button, Cancel / Skip for now, leaving for a course, and the finished flow.
+// Fires however the popup closes. Finishing has already saved.
 // Editing: anything but finishing keeps the old choices. First time: the popup
 // counts as seen, and classes confirmed with Continue are kept even if the
 // questions were not finished.
@@ -212,11 +285,8 @@ classesDialog.addEventListener('close', () => {
   // so focus goes back by hand: to the opener if it is still there, else to Edit classes.
   const refocus = () => { if (d?.opener && !d.routedAway) (d.opener.isConnected ? d.opener : $('hubEditClasses')).focus(); };
   if (!d) return;
+  if (d.done) return refocus();
   if (d.routedAway) { if (!d.editing) autoOpened = false; return; }  // first time, left for a course: open again on the hub
-  if (d.done) {
-    saveApClasses({ courses: d.courses, answers: answeredOnly(d.courses, d.answers) }).then(data => { saved = data; renderCourses(); refocus(); });
-    return;
-  }
   if (d.editing) return refocus();
   const courses = d.step === 'ask' ? d.courses : [];
   saveApClasses({ courses, answers: answeredOnly(courses, d.answers) }).then(data => { saved = data; renderCourses(); refocus(); });
@@ -401,6 +471,7 @@ function ensureBank(slug) {
 
 // ── Tabs ──
 function showTab(name) {
+  leaveStudy();
   tab = name;
   $('courseTabs').querySelectorAll('[data-tab]').forEach(b => {
     const on = b.dataset.tab === name;
@@ -418,7 +489,13 @@ function showTab(name) {
 // Replaces the hash without a hashchange, so the picked units stay and Back returns to the hub.
 function goTab(name) {
   history.replaceState(null, '', `#${state.course}${name === 'questions' ? '' : `/${name}`}`);
-  showTab(name);
+  const dir = Math.sign(TABS.indexOf(name) - TABS.indexOf(tab));
+  if (!dir) return showTab(name);
+  const panelFor = t => $(t === 'questions' ? 'questionsPanel' : 'learnPanel'), was = $(`tab-${tab}`).getBoundingClientRect();
+  swap($('courseView'), panelFor(tab), () => { showTab(name); return panelFor(name); }, slide(dir));
+  // The line under the tabs slides over from the old tab.
+  const now = $(`tab-${name}`).getBoundingClientRect();
+  if (!noMotion.matches) $(`tab-${name}`).animate({ transform: [`translateX(${was.left - now.left}px) scaleX(${was.width / now.width})`, 'none'] }, { duration: SLIDE_MS, easing: EASE, pseudoElement: '::after' });
 }
 $('courseTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
 $('courseTabs').addEventListener('keydown', e => {
@@ -430,25 +507,31 @@ $('courseTabs').addEventListener('keydown', e => {
 });
 window.addEventListener('korahApTab', e => goTab(e.detail));
 
-// Swap views immediately and let the incoming one rise in. The bank loads
-// behind it (see openCourse), so nothing waits.
+// Slides between the hub and a course. The bank loads behind it (see
+// openCourse), so nothing waits. The first page load has nothing to slide from.
+let shown = null, hubScroll = 0;  // the view on screen, and how far down the hub was
 function route() {
   const { slug, tab: hashTab } = readHash();
-  const isCourse = !!getCourse(slug);
-  const show = $(isCourse ? 'courseView' : 'hubView');
-  const hide = $(isCourse ? 'hubView' : 'courseView');
-  // Back/forward to a course while the popup is open closes it without counting as a skip.
-  if (isCourse) { openCourse(slug); if (classesDialog.open) { draft.routedAway = true; classesDialog.close(); } }
-  else { state.course = null; state.units = []; renderPill(); maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
-  hide.hidden = true;
-  show.hidden = false;
-  if (isCourse) {
-    showTab(hashTab);
-    $('lessonsLink').hidden = !LESSON_COURSES.includes(slug) || LESSON_PILOTS.includes(slug);
-    $('lessonsLink').href = `./lessons.html?course=${encodeURIComponent(slug)}`;
-  }
-  show.classList.remove('is-entering');
-  void show.offsetWidth;
+  const isCourse = !!getCourse(slug), scroller = document.querySelector('.ap-page');
+  const old = shown, show = $(isCourse ? 'courseView' : 'hubView'), hide = $(isCourse ? 'hubView' : 'courseView');
+  const update = () => {
+    if (old === $('hubView') && isCourse) hubScroll = scroller.scrollTop;
+    // Back/forward to a course while the popup is open closes it without counting as a skip.
+    if (isCourse) { openCourse(slug); if (classesDialog.open) { draft.routedAway = true; classesDialog.close(); } }
+    else { leaveStudy(); state.course = null; state.units = []; renderPill(); maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
+    hide.hidden = true;
+    show.hidden = false;
+    if (isCourse) {
+      showTab(hashTab);
+      $('lessonsLink').hidden = !LESSON_COURSES.includes(slug) || LESSON_PILOTS.includes(slug);
+      $('lessonsLink').href = `./lessons.html?course=${encodeURIComponent(slug)}`;
+    }
+    if (old) scroller.scrollTop = isCourse ? 0 : hubScroll;
+    return show;
+  };
+  shown = show;
+  if (old) { show.classList.remove('is-entering'); return swap(show.parentElement, old, update, slide(isCourse ? 1 : -1)); }
+  update();
   show.classList.add('is-entering');
 }
 
@@ -478,9 +561,9 @@ limitToggle.addEventListener('click', () => {
   if (willOpen) { closeMenus(); setTimeout(() => limitInput.focus(), 50); }
 });
 filtersToggle.addEventListener('click', () => {
-  const willOpen = filterRow.hasAttribute('hidden');
+  const willOpen = !filtersToggle.classList.contains('is-open');
   closeLimitMenu();
-  if (willOpen) filterRow.removeAttribute('hidden'); else { filterRow.setAttribute('hidden', ''); closeMenus(); }
+  if (willOpen) { filterRow.hidden = false; roll(filterRow); } else { closeMenus(); roll(filterRow, false, () => { filterRow.hidden = true; }); }
   filtersToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   filtersToggle.classList.toggle('is-open', willOpen);
 });

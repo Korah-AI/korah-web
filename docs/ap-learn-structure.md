@@ -18,6 +18,7 @@ korah-bot/ap/
     ap-home.js                 Hub, class picker popup, course page tabs
     ap-learn.js                Study guides, Flashcards and Make your own tabs
     mcq-player.js              Questions, timer, results popup
+    ap-motion.js               Slides, fades and roll-open animations the pages share
     ap-time.js                 Turns seconds into "2 min 5 sec"
     ap-classes-store.js        SAVING: class picks and "how you learn" answers
     ap-sets-store.js           SAVING: flashcard sets and study guides students make
@@ -52,10 +53,10 @@ that return Promises, so the pages can keep calling them the same way with Fireb
 
 ```js
 {
-  version: 1,
+  version: 2,
   seen: true,                 // the first popup was already shown
   courses: ['ap-biology'],
-  answers: { 'ap-biology': { feel: 'Getting there', how: 'Flashcards', goal: '5' } },
+  answers: { 'ap-biology': { feel: ['Getting there'], how: ['Flashcards', 'Reading notes'] } },
   updatedAt: 1766400000000
 }
 ```
