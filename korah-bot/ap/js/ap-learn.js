@@ -4,6 +4,7 @@
 import { unitLabel } from './mcq-bank.js';
 import { loadApSets, saveApSets } from './ap-sets-store.js';
 import { formatTime } from './ap-time.js';
+import { noMotion, slide, swap, roll } from './ap-motion.js';
 
 const TYPES = {
   cards: { tab: 'flashcards', name: 'Flashcards', one: 'flashcard set', icon: 'style' },
@@ -69,8 +70,8 @@ function setRow(s) {
   return `
     <div class="ap-learn-set">
       <button class="ap-learn-set-name" type="button" data-do="study" data-id="${esc(s.id)}">${icon(TYPES[s.type].icon)}<span>${esc(s.title)}<small>${countLabel(s)}${s.seconds ? ` · ${formatTime(s.seconds)} studied` : ''}${s.learned ? ' · Learned' : ''}</small></span></button>
-      <button class="ap-cls-x" type="button" data-do="edit" data-id="${esc(s.id)}" aria-label="Edit ${esc(s.title)}">${icon('edit')}</button>
-      <button class="ap-cls-x" type="button" data-do="ask" data-id="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">${icon('delete')}</button>
+      <button class="ap-cls-btn ghost" type="button" data-do="edit" data-id="${esc(s.id)}" aria-label="Edit ${esc(s.title)}">${icon('edit')}Edit</button>
+      <button class="ap-cls-btn ghost" type="button" data-do="ask" data-id="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">${icon('delete')}Delete</button>
     </div>`;
 }
 function unitsView(type) {
@@ -139,12 +140,26 @@ function clock() {
 }
 document.addEventListener('visibilitychange', clock);
 
-async function endStudy() {
+// Adds the study time not saved yet to the set. extra: other fields to change with it.
+let saving = null;
+function saveTime(extra = {}) {
   clock();
-  const s = study, learned = s.cards.every(c => c.known);  // true for guides, which have no cards
-  s.done = true;
-  render('#learnStudyTitle');
-  await commit(sets.map(x => x.id === s.set.id ? { ...x, seconds: Math.round((x.seconds || 0) + s.ms / 1000), learned: learned && !s.partial ? Date.now() : x.learned || 0 } : x), () => {});
+  const { set, ms, savedMs = 0 } = study;
+  study.savedMs = ms;
+  saving = commit(sets.map(s => s.id === set.id ? { ...s, seconds: Math.round((s.seconds || 0) + (ms - savedMs) / 1000), ...extra } : s), () => {});
+  return saving;
+}
+// Closes the open set, keeping its time. ap-home.js calls this when the tab or page changes.
+export function leaveStudy() {
+  if (study && !study.done) saveTime();
+  study = null;
+}
+
+async function endStudy() {
+  const learned = study.cards.every(c => c.known) && !study.partial;  // true for guides, which have no cards
+  const saved = saveTime(learned ? { learned: Date.now() } : {});
+  screen(1, () => { study.done = true; render('#learnStudyTitle'); });
+  await saved;
 }
 
 const stat = (value, label) => `<div><b>${value}</b>${label}</div>`;
@@ -179,11 +194,37 @@ function render(focus) {
   panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
   if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });
 }
+// Slides to another screen inside the tab: a set, its results, or back to the list.
+const screen = (dir, update) => swap(panel.parentElement, panel, () => { update(); return panel; }, slide(dir));
+
+// The next flashcard fades in slowly while the last one slides away: right if they knew it, left if not.
+const nextCard = knew => ({
+  out: [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${knew ? 5 : -5}rem)`, offset: 0.4 }, { opacity: 0 }],
+  in: [{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 0, transform: 'scale(0.96)', offset: 0.25 }, { opacity: 1, transform: 'none' }],
+  timing: { duration: 600, easing: 'cubic-bezier(.33, 1, .68, 1)' },
+});
+const tilt = deg => `perspective(160rem) rotateX(${deg}deg)`;
+const FLIP = {
+  out: [{ opacity: 1, transform: tilt(0) }, { opacity: 1, transform: tilt(-90), offset: 0.5 }, { opacity: 0, transform: tilt(-90), offset: 0.5 }, { opacity: 0, transform: tilt(-90) }],
+  in: [{ opacity: 0, transform: tilt(90) }, { opacity: 0, transform: tilt(90), offset: 0.5 }, { opacity: 1, transform: tilt(90), offset: 0.5 }, { opacity: 1, transform: tilt(0) }],
+  timing: { duration: 420, easing: 'ease-in-out' },
+};
+function changeCard(motion) {
+  const bar = () => panel.querySelector('.sat-progress-fill'), was = bar().style.width;
+  swap(panel, panel.querySelector('.ap-learn-card'), () => { render('[data-do="flip"]'); return panel.querySelector('.ap-learn-card'); }, motion);
+  if (!noMotion.matches && bar().style.width !== was) bar().animate({ width: [was, bar().style.width] }, { duration: 400, easing: 'ease-out' });
+}
+const setBox = selector => panel.querySelector(selector)?.closest('.ap-learn-set');
+const fadeIn = el => { if (!noMotion.matches) el?.animate({ opacity: [0, 1] }, { duration: 220, easing: 'ease-out' }); };
+// Redraws the form with its message rolling open.
+function showHint(focus) { render(focus); roll(panel.querySelector('.ap-cls-hint')); }
+
 export async function showLearn(nextCourse, nextTab) {
   if (course !== nextCourse) { open = new Set([1]); form = blankForm(); }
-  course = nextCourse; tab = nextTab; study = null; asking = '';
+  course = nextCourse; tab = nextTab; asking = '';
   if (form.id) form = blankForm();  // leaving an edit drops it
   await ready;
+  await saving;
   if (course !== nextCourse || tab !== nextTab) return;
   render(focusNext);
   focusNext = '';
@@ -201,7 +242,7 @@ async function submit() {
   form.hint = !title ? 'Give it a title.' : !form.text.trim() ? 'Add your notes or upload a file.'
     : type === 'cards' && !parseCards(form.text).cards.length ? 'No cards found. Put each card on its own line, like: term - definition'
     : type === 'guide' && !parseGuide(form.text).length ? 'Add some notes first.' : '';
-  if (form.hint) return render(!title ? '#learnTitle' : '#learnText');
+  if (form.hint) return showHint(!title ? '#learnTitle' : '#learnText');
   // Changing the notes makes the set new again; a new title or unit does not.
   const old = sets.find(s => s.id === form.id);
   const learned = old && old.type === type && old.text === form.text ? old.learned || 0 : 0;
@@ -214,21 +255,41 @@ async function submit() {
     focusNext = `[data-do="study"][data-id="${set.id}"]`;
     goTab(TYPES[type].tab);
   });
-  if (!ok) { form.hint = "Your browser couldn't save this. Delete an old set and try again."; render('[data-do="submit"]'); }
+  if (!ok) { form.hint = "Your browser couldn't save this. Delete an old set and try again."; showHint('[data-do="submit"]'); }
 }
 
 const ACTIONS = {
-  unit(id) { const u = Number(id); open.has(u) ? open.delete(u) : open.add(u); asking = ''; render(`[data-do="unit"][data-id="${id}"]`); },
+  unit(id) {
+    const u = Number(id), button = `[data-do="unit"][data-id="${id}"]`, box = () => panel.querySelector(button).closest('.ap-hub-unit');
+    asking = '';
+    if (open.delete(u)) {
+      box().classList.remove('is-open');
+      panel.querySelector(button).setAttribute('aria-expanded', 'false');
+      const body = box().querySelector('.ap-learn-unit-body');
+      body.inert = true;
+      return roll(body, false, () => body.remove());
+    }
+    open.add(u);
+    render(button);
+    roll(box().querySelector('.ap-learn-unit-body'));
+    if (!noMotion.matches) box().querySelector('.ap-learn-caret').animate({ transform: ['none', 'rotate(180deg)'] }, { duration: 200, easing: 'ease' });
+  },
   new(id) { const [type, unit] = id.split('|'); form = { ...blankForm(type, Number(unit)), text: form.text, title: form.title }; focusNext = '#learnTitle'; goTab('make'); },
   set(id) { const [key, value] = id.split('|'); form[key] = key === 'unit' ? Number(value) : value; form.hint = ''; render(`[data-do="set"][data-id="${id}"]`); },
   edit(id) { const s = sets.find(x => x.id === id); focusNext = '#learnTitle'; goTab('make'); form = { id, type: s.type, unit: s.unit, title: s.title, text: s.text, hint: '' }; panel.scrollIntoView(); },
-  cancel() { form = blankForm(); render('#learnTitle'); },
-  ask(id) { asking = id; render(`[data-do="keep"]`); },
-  keep(id) { asking = ''; render(`[data-do="ask"][data-id="${id}"]`); },
-  delete(id) { asking = ''; if (form.id === id) form = blankForm(); commit(sets.filter(s => s.id !== id), () => render('button')); },
-  study(id) { const s = sets.find(x => x.id === id); startStudy(s, s.type === 'cards' ? parseCards(s.text).cards : []); render('#learnStudyTitle'); },
-  exit() { const { id } = study.set; study = null; render(`[data-do="study"][data-id="${id}"]`); },
-  flip() { study.flipped = !study.flipped; render('[data-do="flip"]'); },
+  cancel() { screen(-1, () => { form = blankForm(); render('#learnTitle'); }); },
+  ask(id) { asking = id; render('[data-do="keep"]'); fadeIn(setBox('[data-do="keep"]')); },
+  keep(id) { asking = ''; render(`[data-do="ask"][data-id="${id}"]`); fadeIn(setBox(`[data-do="ask"][data-id="${id}"]`)); },
+  delete(id) {
+    asking = '';
+    if (form.id === id) form = blankForm();
+    const box = setBox(`[data-do="delete"][data-id="${id}"]`);
+    box.inert = true;
+    commit(sets.filter(s => s.id !== id), () => roll(box, false, () => { if (box.isConnected) render('button'); }));
+  },
+  study(id) { const s = sets.find(x => x.id === id); screen(1, () => { startStudy(s, s.type === 'cards' ? parseCards(s.text).cards : []); render('#learnStudyTitle'); }); },
+  async exit() { const { id } = study.set; leaveStudy(); await saving; screen(-1, () => render(`[data-do="study"][data-id="${id}"]`)); },
+  flip() { study.flipped = !study.flipped; changeCard(FLIP); },
   rate(id) {
     clock();
     const card = study.queue.shift();
@@ -237,16 +298,18 @@ const ACTIONS = {
     if (!card.known) study.queue.push(card);
     study.flipped = false;
     if (!study.queue.length) return endStudy();
-    render('[data-do="flip"]');
+    changeCard(nextCard(card.known));
   },
   finish: endStudy,
   restart() { ACTIONS.study(study.set.id); },
   // Only some of the cards, so finishing them does not mark the whole set as learned.
   tricky() {
     const wholeSetKnown = study.cards.every(c => c.known) && !study.partial;
-    startStudy(study.set, study.cards.filter(c => c.tries > 1 || (c.tries && !c.known)));
-    study.partial = !wholeSetKnown;
-    render('[data-do="flip"]');
+    screen(1, () => {
+      startStudy(study.set, study.cards.filter(c => c.tries > 1 || (c.tries && !c.known)));
+      study.partial = !wholeSetKnown;
+      render('[data-do="flip"]');
+    });
   },
 };
 panel.addEventListener('click', e => {
@@ -276,7 +339,7 @@ async function readFile(file) {
     form.text = form.text.trim() ? `${form.text.trimEnd()}\n${text}` : text;
     if (!form.title.trim()) form.title = file.name.replace(/\.[^.]+$/, '').slice(0, 80);
   }
-  render('#learnText');
+  showHint('#learnText');
 }
 panel.addEventListener('change', e => { if (e.target.id === 'learnFile') readFile(e.target.files[0]); });
 ['dragover', 'dragleave', 'drop'].forEach(type => panel.addEventListener(type, e => {

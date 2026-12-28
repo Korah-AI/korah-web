@@ -929,6 +929,11 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 .ap-hub-view.is-entering { animation: apHubIn .2s cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes apHubIn { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ap-hub-view.is-entering { animation: none; } }
+/* The old screen on its way out (swap() in ap-motion.js). */
+.ap-page-inner, .ap-hub-view, #learnPanel { position: relative; }
+.ap-ghost { position: absolute !important; z-index: 1; box-sizing: border-box; max-width: none !important; margin: 0 !important; pointer-events: none; }
+.ap-ghost, .ap-ghost * { animation: none !important; transition: none !important; }
+.ap-page:has(.ap-ghost) { overflow-x: hidden; }
 .ap-hub-skel-check { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; }
 
 .ap-hub-crumb { display: flex; align-items: center; gap: 0.375rem; max-width: 52rem; margin: 0 auto 0.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--tx); }
@@ -1120,7 +1125,6 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 button.ap-learn-set-name { cursor: pointer; }
 .ap-learn-set-name .material-icons-round { color: var(--tone-blue); }
 .ap-learn-set-name small { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
-.ap-learn-set .ap-cls-x .material-icons-round { font-size: 1.25rem; }
 .ap-cls-btn.danger { background: #b91c1c; border-color: #b91c1c; }
 .ap-cls-btn.success { background: #15803d; border-color: #15803d; }
 
@@ -1146,7 +1150,6 @@ textarea.ap-learn-input { margin: 0.75rem 0 0.5rem; resize: vertical; }
 .ap-learn-card {
     display: grid; align-content: space-between; justify-items: center; gap: 1rem; width: 100%; min-height: 18rem; padding: 1.5rem;
     border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf2); color: var(--tx); font: inherit; text-align: center; cursor: pointer;
-    animation: apFade .2s ease;
 }
 .ap-learn-card span { max-width: 100%; font-size: 1.5rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .ap-learn-card.is-flipped span { font-size: 1.25rem; font-weight: 500; }
