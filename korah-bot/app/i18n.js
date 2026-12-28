@@ -1,0 +1,202 @@
+(function () {
+  'use strict';
+
+  const storageKey = 'korah.locale';
+  const messages = window.KorahLocaleMessages || {};
+  const dynamicValues = new WeakMap();
+  let activeLocale = 'en';
+
+  function supportedLocale(value) {
+    if (typeof value !== 'string') return null;
+    let normalized = value.trim().replace(/_/g, '-');
+    if (typeof Intl !== 'undefined' && typeof Intl.getCanonicalLocales === 'function') {
+      try {
+        normalized = Intl.getCanonicalLocales(normalized)[0];
+      } catch (_) {
+        return null;
+      }
+    } else if (!/^(?:en|es)(?:-[a-z0-9]{1,8})*$/i.test(normalized)) {
+      return null;
+    }
+    normalized = normalized.toLowerCase();
+    if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
+    if (normalized === 'es' || normalized.startsWith('es-')) return 'es';
+    return null;
+  }
+
+  function readSavedLocale() {
+    try {
+      return window.localStorage.getItem(storageKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function initialLocale() {
+    const saved = readSavedLocale();
+    if (saved !== null) return supportedLocale(saved) || 'en';
+
+    const preferred = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages[0]
+      : navigator.language;
+    return supportedLocale(preferred) || 'en';
+  }
+
+  function interpolate(message, values) {
+    if (!values) return message;
+    return message.replace(/\{\{\s*([\w]+)\s*\}\}/g, function (match, name) {
+      return Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match;
+    });
+  }
+
+  function translate(key, values) {
+    const message = messages[activeLocale]?.[key] ?? messages.en?.[key];
+    if (message === undefined) {
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        console.warn('[Korah i18n] Missing translation key:', key);
+      }
+      return key;
+    }
+    return interpolate(message, values);
+  }
+
+  function elementsWithin(root, selector) {
+    const elements = [];
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector)) elements.push(root);
+    if (typeof root.querySelectorAll === 'function') elements.push(...root.querySelectorAll(selector));
+    return elements;
+  }
+
+  const sidebarLabels = Object.freeze({
+    'Home': 'sidebar.home', 'AP Hub': 'sidebar.apHub', 'Ask Korah Tutor': 'sidebar.askTutor',
+    'Problem of the Day': 'sidebar.problemOfTheDay', 'Practice': 'sidebar.practice',
+    'Question Bank': 'sidebar.questionBank', 'Latest Questions': 'sidebar.latestQuestions',
+    'Tailored Practice': 'sidebar.tailoredPractice', 'Practice Rush': 'sidebar.practiceRush',
+    'Study': 'sidebar.study', 'Practice Tests': 'sidebar.practiceTests', 'Dashboard': 'sidebar.dashboard',
+    'Vocab': 'sidebar.vocab', 'Tools': 'sidebar.tools', 'Desmos Chat': 'sidebar.desmosChat',
+    'Study Plan': 'sidebar.studyPlan', 'AP practice': 'sidebar.apPractice',
+    'FRQ Practice': 'sidebar.frqPractice', 'Mock Exams': 'sidebar.mockExams',
+    'AP Progress': 'sidebar.apProgress', 'College prep': 'sidebar.collegePrep',
+    'Essays': 'sidebar.essays', 'College Match': 'sidebar.collegeMatch', 'SAT': 'sidebar.sat',
+    'AP': 'sidebar.ap', 'College Prep': 'sidebar.collegePrepTab', 'Recent chats': 'sidebar.recentChats',
+    'Korah navigation': 'sidebar.navigation', 'Section': 'sidebar.section',
+    'Korah AI home': 'sidebar.korahHome', 'Toggle theme': 'sidebar.toggleTheme',
+    'Log out': 'sidebar.logOut', 'Settings': 'sidebar.settings',
+    'Select all': 'sidebar.selectAll', 'Deselect all': 'sidebar.deselectAll',
+    'Delete selected': 'sidebar.deleteSelected'
+  });
+
+  function localizeSidebarElement(element) {
+    if (!element || typeof element.closest !== 'function') return;
+    const safeRegion = element.closest?.('.ksb-label, .ksb-nav, .ksb-tab, .ksb-icon-btn, .select-bar-btn, .select-bar-count, .ksb nav[aria-label], .ksb a[aria-label], #settings-btn, #logout-btn');
+    if (!safeRegion) return;
+    const walker = document.createTreeWalker(safeRegion, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walker.nextNode())) {
+      const value = textNode.nodeValue.trim();
+      const selectionCount = value.match(/^(\d+)\s+(?:selected|seleccionados?)$/);
+      if (selectionCount) {
+        const count = Number(selectionCount[1]);
+        const key = count === 1 ? 'sidebar.oneSelected' : 'sidebar.selected';
+        textNode.nodeValue = textNode.nodeValue.replace(value, translate(key, { count: count }));
+        continue;
+      }
+      const entry = Object.entries(sidebarLabels).find(function ([source, messageKey]) {
+        return value === source || value === messages.es?.[messageKey];
+      });
+      if (entry) textNode.nodeValue = textNode.nodeValue.replace(value, translate(entry[1]));
+    }
+
+    ['aria-label', 'title'].forEach(function (attribute) {
+      const value = safeRegion.getAttribute(attribute);
+      const entry = Object.entries(sidebarLabels).find(function ([source, messageKey]) {
+        return value === source || value === messages.es?.[messageKey];
+      });
+      if (entry) safeRegion.setAttribute(attribute, translate(entry[1]));
+    });
+  }
+
+  function applySidebar(root) {
+    const target = root || document;
+    if (target.nodeType === Node.ELEMENT_NODE) localizeSidebarElement(target);
+    if (typeof target.querySelectorAll === 'function') {
+      target.querySelectorAll('.ksb-label, .ksb-nav, .ksb-tab, .ksb-icon-btn, .select-bar-btn, .select-bar-count, .ksb nav[aria-label], .ksb a[aria-label], #settings-btn, #logout-btn')
+        .forEach(localizeSidebarElement);
+    }
+  }
+
+  function apply(root) {
+    const target = root || document;
+    document.documentElement.lang = activeLocale;
+
+    elementsWithin(target, '[data-i18n]').forEach(function (element) {
+      element.textContent = translate(element.dataset.i18n, dynamicValues.get(element));
+    });
+
+    ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (attribute) {
+      const marker = 'data-i18n-' + attribute;
+      elementsWithin(target, '[' + marker + ']').forEach(function (element) {
+        element.setAttribute(attribute, translate(element.getAttribute(marker)));
+      });
+    });
+
+    elementsWithin(target, '[data-korah-locale-selector]').forEach(function (select) {
+      select.value = activeLocale;
+    });
+    applySidebar(target);
+  }
+
+  function setText(element, key, values) {
+    if (!element) return;
+    element.setAttribute('data-i18n', key);
+    if (values) dynamicValues.set(element, values);
+    else dynamicValues.delete(element);
+    apply(element);
+  }
+
+  function setLocale(value, persist) {
+    activeLocale = supportedLocale(value) || 'en';
+    if (persist !== false) {
+      try {
+        window.localStorage.setItem(storageKey, activeLocale);
+      } catch (_) {
+        // Language switching still works for the current page without storage.
+      }
+    }
+
+    apply(document);
+    document.dispatchEvent(new CustomEvent('korah:localechange', {
+      detail: { locale: activeLocale }
+    }));
+  }
+
+  activeLocale = initialLocale();
+  window.KorahLocale = Object.freeze({
+    get locale() { return activeLocale; },
+    t: translate,
+    apply: apply,
+    setText: setText,
+    setLocale: setLocale
+  });
+
+  document.addEventListener('change', function (event) {
+    if (event.target.matches('[data-korah-locale-selector]')) {
+      setLocale(event.target.value);
+    }
+  });
+
+  apply(document);
+
+  if (typeof MutationObserver === 'function' && document.body) {
+    const observer = new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) {
+          if (node.nodeType === Node.ELEMENT_NODE) apply(node);
+          else if (node.nodeType === Node.TEXT_NODE) localizeSidebarElement(node.parentElement);
+        });
+        if (record.type === 'characterData') localizeSidebarElement(record.target.parentElement);
+      });
+    });
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+  }
+})();
