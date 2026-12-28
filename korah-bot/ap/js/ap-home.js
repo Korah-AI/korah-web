@@ -39,12 +39,14 @@ const filtersToggle = $('filtersToggle'), filtersBadge = $('filtersBadge'), filt
 const hubPill = $('hubPill'), hubPillCount = $('hubPillCount'), hubPillRandomize = $('hubPillRandomize');
 
 // "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means Questions.
-const TABS = ['questions', 'guides', 'flashcards', 'make'];
+const TABS = ['questions', 'guides', 'flashcards', 'cheatsheets', 'make'];
 let tab = 'questions';
 // One page that lists every class, for each of these. Only the words change.
 const SUBJECT_PAGES = {
   guides: { title: 'Study guides', desc: 'Short guides for every subunit, with examples and tips. Pick a class to start reading.' },
+  lessons: { title: 'Lessons', desc: 'Short lessons that teach each subunit step by step. Pick a class to start learning.', link: c => `./lessons.html?course=${c.slug}` },
   flashcards: { title: 'Flashcards', desc: 'Learn the key terms and skills for every subunit. Pick a class to start practicing.' },
+  cheatsheets: { title: 'Cheatsheets', desc: 'One-page summaries of every subunit for quick review. Pick a class to see them.' },
 };
 const VIEWS = { hub: 'hubView', subjects: 'subjectsView', course: 'courseView', guide: 'guideView' };  // from the top level down
 // The address: #guides, #ap-biology, #ap-biology/flashcards or #ap-biology/guides/1.1
@@ -89,8 +91,8 @@ const isAnswered = a => !!a && QUESTIONS.every(q => q.options.some(o => a[q.key]
 // Only fully answered classes that are still picked get saved.
 const answeredOnly = (courses, answers) => Object.fromEntries(courses.filter(s => isAnswered(answers[s])).map(s => [s, answers[s]]));
 
-const courseCard = (c, page = '') => `
-    <a class="ap-hub-course tone-${c.tone}" href="#${c.slug}${page && `/${page}`}">
+const courseCard = (c, link = `#${c.slug}`) => `
+    <a class="ap-hub-course tone-${c.tone}" href="${link}">
       <div class="ap-hub-course-top">
         <span class="material-icons-round ap-hub-course-icon">${COURSE_ICONS[c.slug]}</span>
         <div class="ap-hub-course-name">${c.name}</div>
@@ -499,6 +501,7 @@ function showTab(name) {
 // Replaces the hash without a hashchange, so the picked units stay and Back returns to the hub.
 function goTab(name) {
   history.replaceState(null, '', `#${state.course}${name === 'questions' ? '' : `/${name}`}`);
+  tellSidebar();
   const dir = Math.sign(TABS.indexOf(name) - TABS.indexOf(tab));
   if (!dir) return showTab(name);
   const panelFor = t => $(t === 'questions' ? 'questionsPanel' : 'learnPanel'), was = $(`tab-${tab}`).getBoundingClientRect();
@@ -520,7 +523,10 @@ window.addEventListener('korahApTab', e => goTab(e.detail));
 // Slides between the hub and a course. The bank loads behind it (see
 // openCourse), so nothing waits. The first page load has nothing to slide from.
 let shown = null, scrolls = {};  // the view on screen, and how far down the others were
+// Tells the sidebar which Learn page is open; changing the address by code sends no event.
+const tellSidebar = () => window.dispatchEvent(new Event('korahApRoute'));
 function route() {
+  tellSidebar();
   const { view, slug, topic, tab: hashTab } = readHash();
   const scroller = document.querySelector('.ap-page'), from = shown, show = $(VIEWS[view]);
   if (from === 'guide' && view === 'guide') return showGuide(getCourse(slug), topic);  // slides on its own
@@ -536,7 +542,7 @@ function route() {
     if (view === 'subjects') {
       $('subjectsCrumb').textContent = $('subjectsTitle').textContent = SUBJECT_PAGES[slug].title;
       $('subjectsDesc').textContent = SUBJECT_PAGES[slug].desc;
-      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, slug)).join('');
+      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, SUBJECT_PAGES[slug].link?.(c) || `#${c.slug}/${slug}`)).join('');
     }
     if (view === 'course') {
       openCourse(slug);

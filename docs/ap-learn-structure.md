@@ -16,9 +16,9 @@ korah-bot/ap/
 
   js/
     ap-home.js                 Hub, class picker popup, course page tabs
-    ap-learn.js                Study guides, Flashcards and Make your own tabs
+    ap-learn.js                Study guides, Flashcards, Cheatsheets and Make your own tabs
     ap-guide.js                Study guide page, chapter list and Ask Korah panel
-    ap-learn-content.js        CONTENT: loads the guides and decks for a course
+    ap-learn-content.js        CONTENT: loads the guides, decks and cheatsheets for a course
     mcq-player.js              Questions, timer, results popup
     ap-motion.js               Slides, fades and roll-open animations the pages share
     ap-time.js                 Turns seconds into "2 min 5 sec"
@@ -31,6 +31,7 @@ korah-bot/ap/
     mcqs.json                  Questions (already there)
     study-guides.json          Study guides (only a sample in ap-calculus-ab so far)
     flashcards.json            Flashcard decks (only a sample in ap-calculus-ab so far)
+    cheatsheets.json           Cheatsheets (only a sample in ap-calculus-ab so far)
     lessons/index.json         Subunit names come from here (already there for most courses)
 ```
 
@@ -44,7 +45,8 @@ korah-bot/ap/
 | Study guides tab | `ap/home.html#ap-biology/guides` | `ap-learn.js` |
 | Flashcards tab | `ap/home.html#ap-biology/flashcards` | `ap-learn.js` |
 | Study guide page | `ap/home.html#ap-calculus-ab/guides/1.1` | `ap-guide.js` |
-| Class list for study guides or flashcards | `ap/home.html#guides`, `ap/home.html#flashcards` | `ap-home.js` |
+| Cheatsheets tab | `ap/home.html#ap-biology/cheatsheets` | `ap-learn.js` |
+| Class list for one Learn option | `ap/home.html#guides`, `#lessons`, `#flashcards` or `#cheatsheets` | `ap-home.js` |
 | Make your own tab | `ap/home.html#ap-biology/make` | `ap-learn.js` |
 | Flashcard and study guide results | shown in the tab after studying | `ap-learn.js` |
 | Question results | popup in `ap/mcq-player.html` | `mcq-player.js` |
@@ -146,6 +148,10 @@ so say so if something should change before writing a lot of content.
 }
 ```
 
+**`cheatsheets.json`**: one entry per subunit, in a `sheets` list. It uses the same `unit`,
+`topic`, `title` and `sections` as a study guide. Keep it to about four short sections so it
+fits on the small preview.
+
 - `unit` starts at 1 for the first unit in `mcq-bank.js`. `topic` matches `lessons/index.json`.
 - Deck ids must be different within a course and never change, since progress is saved by id.
 - Text can use `**bold**` and math between `\\(` and `\\)`.
@@ -154,7 +160,5 @@ so say so if something should change before writing a lot of content.
 
 ## Not built yet
 
-- Learn group in the sidebar
-- Cheatsheets
 - Subunits for AP Psychology and AP U.S. History (no `lessons/index.json` yet)
 - PDF and Word uploads (only .txt, .md, .csv and .tsv work)

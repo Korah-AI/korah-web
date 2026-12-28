@@ -1,7 +1,7 @@
 // The study guide page: one page for every subunit, filled from the course's
 // study-guides.json. ap-home.js opens it for ap/home.html#<course>/guides/<topic>.
 import { unitLabel } from './mcq-bank.js';
-import { loadContent, esc, icon, rich, typeset } from './ap-learn-content.js';
+import { loadContent, esc, icon, rich, typeset, blocks } from './ap-learn-content.js';
 import { loadApDone, saveApDone } from './ap-sets-store.js';
 import { noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 
@@ -10,21 +10,6 @@ const view = $('guideView'), helper = $('guideHelper'), log = $('helperLog'), ch
 let course = null, topics = [], here = null, wanted = '', finished = false;
 
 // ── Drawing a guide ──
-// One line per block type. A new type of block only needs a new line here.
-const list = (tag, items) => `<${tag}>${items.map(i => `<li>${rich(i)}</li>`).join('')}</${tag}>`;
-const box = (type, name, iconName) => b => `<aside class="ap-guide-box is-${type}"><h4>${icon(iconName)}${name}</h4>${b.title ? `<p><b>${rich(b.title)}</b></p>` : ''}${blocks(b.blocks)}</aside>`;
-const BLOCKS = {
-  text: b => `<p>${rich(b.text)}</p>`,
-  heading: b => `<h3>${rich(b.text)}</h3>`,
-  list: b => list('ul', b.items),
-  steps: b => list('ol', b.items),
-  math: b => `<div class="ap-guide-math">\\[${esc(b.tex)}\\]</div>`,
-  note: box('note', 'Note', 'sticky_note_2'),
-  example: box('example', 'Example', 'info'),
-  tip: box('tip', 'Tip', 'bolt'),
-};
-const blocks = items => (items || []).map(b => BLOCKS[b.type]?.(b) || '').join('');
-
 const doneId = () => `${course.slug}/guide/${here.topic}`;
 const footView = () => finished
   ? `<p class="ap-guide-done">${icon('check_circle')}You finished this guide.</p>`

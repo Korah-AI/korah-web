@@ -1,11 +1,11 @@
-// The Learn tabs on the AP course page: Study guides, Flashcards and Make your
-// own. ap-home.js owns the tab bar and calls showLearn(course, tab).
+// The Learn tabs on the AP course page: Study guides, Flashcards, Cheatsheets and
+// Make your own. ap-home.js owns the tab bar and calls showLearn(course, tab).
 // Frontend only: nothing here calls an API. Sets are saved by ap-sets-store.js.
 import { unitLabel } from './mcq-bank.js';
 import { loadApSets, saveApSets, loadApDone, saveApDone } from './ap-sets-store.js';
-import { loadContent, esc, icon, rich, typeset } from './ap-learn-content.js';
+import { loadContent, esc, icon, rich, typeset, blocks } from './ap-learn-content.js';
 import { formatTime } from './ap-time.js';
-import { noMotion, slide, swap, roll } from './ap-motion.js';
+import { noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 
 const TYPES = {
   cards: { tab: 'flashcards', name: 'Flashcards', one: 'flashcard set', icon: 'style' },
@@ -107,6 +107,24 @@ function unitsView(type) {
   return `<div>${course.units.map((_, i) => row(i + 1)).join('')}${mine.some(s => !s.unit) ? row(0) : ''}</div>`;
 }
 
+// ── Cheatsheets: a grid of small pages per unit; clicking one opens it full size ──
+// The small page and the big one are the same HTML. Its sizes are in em, so it scales with the text.
+const sheetDialog = document.getElementById('sheetDialog');
+const sheetPage = t => `<div class="ap-sheet"><p class="ap-sheet-title"><small>${course.name}</small>${esc(t.topic)} ${rich(t.sheet.title)}</p><div class="ap-sheet-cols">${t.sheet.sections.map(s => `<section><h2>${rich(s.title)}</h2>${blocks(s.blocks)}</section>`).join('')}</div></div>`;
+function sheetsView() {
+  const card = t => {
+    const name = `<span class="ap-sheet-name">${esc(t.topic)} ${rich(t.title)}${t.sheet && t.sample ? '<small>Sample</small>' : ''}</span>`;
+    return t.sheet ? `<button class="ap-sheet-card" type="button" data-do="sheet" data-id="${esc(t.topic)}" aria-label="${esc(t.topic)} ${esc(t.title)}"><span class="ap-sheet-thumb" inert>${sheetPage(t)}</span>${name}</button>`
+      : `<div class="ap-sheet-card"><span class="ap-sheet-thumb is-empty">Coming soon</span>${name}</div>`;
+  };
+  return `<div class="ap-sheets">${course.units.map((_, i) => {
+    const subs = topics.filter(t => t.unit === i + 1);
+    return `<section><h3>${unitLabel(course, i + 1)}</h3>${subs.some(t => t.sheet) ? `<div class="ap-sheet-grid">${subs.map(card).join('')}</div>` : `<p class="ap-learn-note">Cheatsheets for this ${course.noun} are coming soon.</p>`}</section>`;
+  }).join('')}</div>`;
+}
+sheetDialog.addEventListener('click', e => { if (e.target === sheetDialog || e.target.closest('[data-close]')) closeDialog(sheetDialog); });
+sheetDialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(sheetDialog); });
+
 // ── Make your own ──
 const chips = (key, options) => options.map(([value, label]) => {
   const on = form[key] === value;
@@ -166,6 +184,7 @@ function saveTime(extra = {}) {
 export function leaveStudy() {
   if (study && !study.done) saveTime();
   study = null;
+  if (sheetDialog.open) sheetDialog.close();
 }
 
 async function endStudy() {
@@ -205,8 +224,8 @@ function studyView() {
 
 // ── Rendering and events ──
 function render(focus) {
-  panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
-  if (study?.set.korah) typeset(panel);
+  panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : tab === 'cheatsheets' ? sheetsView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
+  if (study?.set.korah || tab === 'cheatsheets') typeset(panel);
   if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });
 }
 // Slides to another screen inside the tab: a set, its results, or back to the list.
@@ -318,6 +337,12 @@ const ACTIONS = {
     study.flipped = false;
     if (!study.queue.length) return endStudy();
     changeCard(nextCard(card.known));
+  },
+  sheet(id) {
+    const t = topics.find(x => x.topic === id);
+    sheetDialog.innerHTML = `<div class="ap-guide-chapters-head"><h2 id="sheetTitle">Cheatsheet</h2><button class="ap-cls-x" type="button" data-close aria-label="Close">${icon('close')}</button></div><div class="ap-sheet-full">${sheetPage(t)}</div>`;
+    typeset(sheetDialog);
+    sheetDialog.showModal();
   },
   finish: endStudy,
   restart() { ACTIONS.study(study.set.id); },
