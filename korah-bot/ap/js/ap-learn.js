@@ -2,7 +2,8 @@
 // own. ap-home.js owns the tab bar and calls showLearn(course, tab).
 // Frontend only: nothing here calls an API. Sets are saved by ap-sets-store.js.
 import { unitLabel } from './mcq-bank.js';
-import { loadApSets, saveApSets } from './ap-sets-store.js';
+import { loadApSets, saveApSets, loadApDone, saveApDone } from './ap-sets-store.js';
+import { loadContent, esc, icon, rich, typeset } from './ap-learn-content.js';
 import { formatTime } from './ap-time.js';
 import { noMotion, slide, swap, roll } from './ap-motion.js';
 
@@ -13,11 +14,10 @@ const TYPES = {
 const MAX_FILE = 500000; // bytes
 
 const panel = document.getElementById('learnPanel');
-const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const icon = name => `<span class="material-icons-round" aria-hidden="true">${name}</span>`;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 let sets = [];
+let topics = [], done = {};  // Korah's subunits for this course, and the student's progress on them
 let course = null, tab = '';
 let open = new Set();   // expanded unit numbers
 let form = null;        // the Make your own form: { id, type, unit, title, text, hint }
@@ -27,7 +27,7 @@ let study = null;       // the open set: { set, cards, queue, flipped, done, ms,
 const ready = loadApSets().then(list => { sets = list; });
 
 // For the "Sets Learned" card on the hub.
-export const setsLearned = () => ready.then(() => sets.filter(s => s.learned).length);
+export const setsLearned = async () => { await ready; await saving; return [...sets, ...Object.values(await loadApDone())].filter(s => s.learned).length; };
 
 const blankForm = (type = 'cards', unit = 0) => ({ id: '', type, unit, title: '', text: '', hint: '' });
 const shortUnit = unit => unit ? `${course.noun[0].toUpperCase()}${course.noun.slice(1)} ${unit + (course.unitOffset || 0)}` : `All ${course.noun}s`;
@@ -74,20 +74,32 @@ function setRow(s) {
       <button class="ap-cls-btn ghost" type="button" data-do="ask" data-id="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">${icon('delete')}Delete</button>
     </div>`;
 }
+// Korah's own content: a guide or some decks per subunit.
+const deckSet = d => { const id = `${course.slug}/cards/${d.id}`; return { id, korah: true, type: 'cards', title: d.title, cards: d.cards, ...done[id] }; };
+const findSet = id => sets.find(s => s.id === id) || topics.flatMap(t => t.decks).map(deckSet).find(s => s.id === id);
+function topicRows(t, type) {
+  const name = `${esc(t.topic)} ${rich(t.title)}`, sample = t.sample ? ' · Sample' : '';
+  const row = (tag, attrs, title, small) => `<div class="ap-learn-set"><${tag} class="ap-learn-set-name" ${attrs}>${icon(TYPES[type].icon)}<span>${title}<small>${small}</small></span></${tag}></div>`;
+  if (type === 'guide' && t.guide) return row('a', `href="#${course.slug}/guides/${esc(t.topic)}"`, name, `${plural(t.guide.sections.length, 'section')}${done[`${course.slug}/guide/${t.topic}`]?.learned ? ' · Finished' : ''}${sample}`);
+  if (type === 'cards' && t.decks.length) return t.decks.map(deckSet).map(s => row('button', `type="button" data-do="study" data-id="${esc(s.id)}"`, rich(s.title), `${name} · ${plural(s.cards.length, 'card')}${s.seconds ? ` · ${formatTime(s.seconds)} studied` : ''}${s.learned ? ' · Learned' : ''}${sample}`)).join('');
+  return `<p class="ap-learn-soon"><span>${name}</span>Coming soon</p>`;
+}
 function unitsView(type) {
   const T = TYPES[type];
   const mine = sets.filter(s => s.course === course.slug && s.type === type);
-  // Korah's own guides and decks will join the student's sets here once the content exists.
   const row = unit => {
-    const items = mine.filter(s => s.unit === unit), on = open.has(unit);
+    const items = mine.filter(s => s.unit === unit), subs = topics.filter(t => t.unit === unit), on = open.has(unit);
+    const total = items.length + subs.reduce((n, t) => n + (type === 'guide' ? +!!t.guide : t.decks.length), 0);
+    const count = [subs.length ? plural(subs.length, 'subunit') : '', total ? plural(total, type === 'guide' ? 'guide' : 'set') : subs.length ? '' : 'None yet'].filter(Boolean).join(' · ');
     return `<div class="ap-hub-unit${on ? ' is-open' : ''}">
       <div class="ap-hub-unit-row"><button class="ap-hub-unit-main ap-learn-unit" type="button" data-do="unit" data-id="${unit}" aria-expanded="${on}">
         <span class="ap-hub-unit-title">${unit ? unitLabel(course, unit) : `All ${course.noun}s`}</span>
-        <span class="ap-learn-count">${items.length ? plural(items.length, 'set') : 'None yet'}</span>
+        <span class="ap-learn-count">${count}</span>
         <span class="material-icons-round ap-hub-unit-caret ap-learn-caret" aria-hidden="true">expand_more</span>
       </button></div>
       ${on ? `<div class="ap-learn-unit-body">
-        ${items.map(setRow).join('') || `<p class="ap-learn-note">No ${T.one}s for this ${unit ? course.noun : 'class'} yet.</p>`}
+        ${subs.map(t => topicRows(t, type)).join('')}
+        ${subs.length && items.length ? '<h3>Made by you</h3>' : ''}${items.map(setRow).join('') || (subs.length ? '' : `<p class="ap-learn-note">No ${T.one}s for this ${unit ? course.noun : 'class'} yet.</p>`)}
         <button class="ap-cls-btn ghost" type="button" data-do="new" data-id="${type}|${unit}">${icon('add')}Make a ${T.one}</button>
       </div>` : ''}
     </div>`;
@@ -146,7 +158,8 @@ function saveTime(extra = {}) {
   clock();
   const { set, ms, savedMs = 0 } = study;
   study.savedMs = ms;
-  saving = commit(sets.map(s => s.id === set.id ? { ...s, seconds: Math.round((s.seconds || 0) + (ms - savedMs) / 1000), ...extra } : s), () => {});
+  study.before ??= done[set.id]?.seconds || 0;  // a Korah deck: the time from earlier visits
+  saving = set.korah ? saveApDone(set.id, { seconds: Math.round(study.before + ms / 1000), ...extra }).then(async ok => { done = await loadApDone(); return ok; }) : commit(sets.map(s => s.id === set.id ? { ...s, seconds: Math.round((s.seconds || 0) + (ms - savedMs) / 1000), ...extra } : s), () => {});
   return saving;
 }
 // Closes the open set, keeping its time. ap-home.js calls this when the tab or page changes.
@@ -156,12 +169,13 @@ export function leaveStudy() {
 }
 
 async function endStudy() {
-  const learned = study.cards.every(c => c.known) && !study.partial;  // true for guides, which have no cards
-  const saved = saveTime(learned ? { learned: Date.now() } : {});
+  const passed = study.cards.every(c => c.known) && !study.partial;  // true for guides, which have no cards
+  const saved = saveTime(passed ? { learned: Date.now() } : {});
   screen(1, () => { study.done = true; render('#learnStudyTitle'); });
   await saved;
 }
 
+const cardText = text => study.set.korah ? rich(text) : esc(text);
 const stat = (value, label) => `<div><b>${value}</b>${label}</div>`;
 function resultsView() {
   const { set, cards, ms } = study;
@@ -170,7 +184,7 @@ function resultsView() {
   const seen = cards.filter(c => c.tries), known = cards.filter(c => c.known), tricky = cards.filter(c => c.tries > 1 || (c.tries && !c.known));
   const note = c => !c.known ? 'Not yet' : c.tries === 1 ? 'First try' : `${c.tries} tries`;
   return `<div class="ap-learn-score">${stat(`${known.length}/${cards.length}`, 'cards known')}${stat(formatTime(ms / 1000), 'time spent')}${stat(formatTime(ms / 1000 / Math.max(1, seen.length)), 'per card')}${stat(seen.filter(c => c.known && c.tries === 1).length, 'known first try')}</div>
-    <div class="ap-learn-mine"><h3>Time on each card</h3>${[...seen].sort((a, b) => b.ms - a.ms).map(c => `<div class="ap-learn-missed ap-learn-timed"><b>${esc(c.front)}</b><span>${note(c)}</span><span>${formatTime(c.ms / 1000)}</span></div>`).join('')}</div>
+    <div class="ap-learn-mine"><h3>Time on each card</h3>${[...seen].sort((a, b) => b.ms - a.ms).map(c => `<div class="ap-learn-missed ap-learn-timed"><b>${cardText(c.front)}</b><span>${note(c)}</span><span>${formatTime(c.ms / 1000)}</span></div>`).join('')}</div>
     <div class="ap-learn-actions"><button class="ap-cls-btn ghost" type="button" data-do="restart">Start over</button>${tricky.length ? '<button class="ap-cls-btn ghost" type="button" data-do="tricky">Practice tricky cards</button>' : ''}<button class="ap-cls-btn" type="button" data-do="exit">Done</button></div>`;
 }
 function studyView() {
@@ -182,7 +196,7 @@ function studyView() {
   const card = queue[0], known = cards.length - queue.length;
   return `${head}
     <div class="ap-learn-progress"><div class="sat-progress-track"><span class="sat-progress-fill" style="width:${known / cards.length * 100}%"></span></div><span>${known} of ${cards.length} known</span></div>
-    <button class="ap-learn-card${flipped ? ' is-flipped' : ''}" type="button" data-do="flip" aria-live="polite"><small>${flipped ? 'Definition' : 'Term'}${card.tries ? ' · Back again' : ''}</small><span>${esc(flipped ? card.back : card.front)}</span><small>${flipped ? 'Tap to see the term' : 'Tap to see the definition'}</small></button>
+    <button class="ap-learn-card${flipped ? ' is-flipped' : ''}" type="button" data-do="flip" aria-live="polite"><small>${flipped ? 'Definition' : 'Term'}${card.tries ? ' · Back again' : ''}</small><span>${cardText(flipped ? card.back : card.front)}</span><small>${flipped ? 'Tap to see the term' : 'Tap to see the definition'}</small></button>
     <div class="ap-learn-ask" role="group" aria-labelledby="learnAsk"><h3 id="learnAsk">Do you know this one?</h3>
       <div class="ap-learn-rate"><button class="ap-cls-btn danger" type="button" data-do="rate" data-id="0">Not yet</button><button class="ap-cls-btn success" type="button" data-do="rate" data-id="1">I know it</button></div>
       <p class="ap-learn-note">Cards you don't know yet will come back around.</p></div>
@@ -192,6 +206,7 @@ function studyView() {
 // ── Rendering and events ──
 function render(focus) {
   panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
+  if (study?.set.korah) typeset(panel);
   if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });
 }
 // Slides to another screen inside the tab: a set, its results, or back to the list.
@@ -220,12 +235,16 @@ const fadeIn = el => { if (!noMotion.matches) el?.animate({ opacity: [0, 1] }, {
 function showHint(focus) { render(focus); roll(panel.querySelector('.ap-cls-hint')); }
 
 export async function showLearn(nextCourse, nextTab) {
-  if (course !== nextCourse) { open = new Set([1]); form = blankForm(); }
+  if (course !== nextCourse) { open = new Set([1]); form = blankForm(); panel.innerHTML = ''; }
   course = nextCourse; tab = nextTab; asking = '';
   if (form.id) form = blankForm();  // leaving an edit drops it
+  const content = loadContent(course.slug), waiting = setTimeout(() => { panel.innerHTML = '<p class="ap-hub-empty">Loading…</p>'; }, 150);
   await ready;
   await saving;
+  const [found, progress] = await Promise.all([content, loadApDone()]);
+  clearTimeout(waiting);
   if (course !== nextCourse || tab !== nextTab) return;
+  topics = found; done = progress;
   render(focusNext);
   focusNext = '';
 }
@@ -287,7 +306,7 @@ const ACTIONS = {
     box.inert = true;
     commit(sets.filter(s => s.id !== id), () => roll(box, false, () => { if (box.isConnected) render('button'); }));
   },
-  study(id) { const s = sets.find(x => x.id === id); screen(1, () => { startStudy(s, s.type === 'cards' ? parseCards(s.text).cards : []); render('#learnStudyTitle'); }); },
+  study(id) { const s = findSet(id); screen(1, () => { startStudy(s, s.cards || (s.type === 'cards' ? parseCards(s.text).cards : [])); render('#learnStudyTitle'); }); },
   async exit() { const { id } = study.set; leaveStudy(); await saving; screen(-1, () => render(`[data-do="study"][data-id="${id}"]`)); },
   flip() { study.flipped = !study.flipped; changeCard(FLIP); },
   rate(id) {

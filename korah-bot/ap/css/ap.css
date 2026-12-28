@@ -1210,6 +1210,89 @@ textarea.ap-learn-input { margin: 0.75rem 0 0.5rem; resize: vertical; }
 #learnPanel .ap-learn-guide h3 { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; }
 .ap-learn-guide p { margin: 0 0 0.75rem; }
 
+/* ── Subunits, the class list pages and the study guide page (ap-guide.js) ── */
+a.ap-learn-set-name { text-decoration: none; }
+.ap-learn-soon { display: flex; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0.25rem 0.875rem; font-size: 0.875rem; color: var(--tx2); }
+#learnPanel .ap-learn-unit-body h3 { margin: 0.5rem 0 0; }
+.ap-learn-tag { width: fit-content; margin: 0 0 1rem; padding: 0.125rem 0.625rem; border: 0.0625rem solid var(--bd); border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--tx2); }
+.ap-hub-learn { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+.ap-hub-learn a { text-decoration: none; }
+#subjectsView > :is(.ap-hub-crumb, .ap-hub-title) { max-width: none; }
+.ap-subjects-desc { margin: 0 0 1.5rem; color: var(--tx2); }
+
+#guideView { position: relative; max-width: 48rem; margin: 0 auto; color: var(--tx); }
+#guideView .ap-hub-title { max-width: none; margin-bottom: 0.75rem; outline: none; overflow-wrap: anywhere; }
+.ap-guide-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.ap-guide-top > * { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--tx2); font: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: color .18s ease; }
+.ap-guide-top > *:hover, .ap-guide-top > [aria-expanded="true"] { color: var(--tx); }
+.ap-guide-top .material-icons-round { font-size: 1.25rem; }
+.ap-guide-contents { margin-bottom: 1.25rem; padding: 0.5rem; border: 0.0625rem solid var(--bd); border-radius: 0.875rem; background: var(--sf); }
+.ap-guide-contents[hidden] { display: none; }
+.ap-guide-contents ol { margin: 0; padding: 0; list-style: none; }
+.ap-guide-contents button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 0.5rem; background: none; color: var(--tx); font: inherit; text-align: left; cursor: pointer; transition: background .18s ease; }
+.ap-guide-contents button:hover { background: var(--cu); }
+.ap-guide-course { margin: 0 0 0.375rem; font-size: 0.9375rem; color: var(--tx2); }
+.ap-guide-body { font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
+.ap-guide-body h2 { margin: 2.25rem 0 0.75rem; font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; outline: none; scroll-margin-top: 1rem; }
+.ap-guide-body h3 { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; font-weight: 700; }
+.ap-guide-body p { margin: 0 0 1rem; }
+.ap-guide-body :is(ul, ol) { display: grid; gap: 0.5rem; margin: 0 0 1rem; padding-left: 1.5rem; }
+.ap-guide-body ul { list-style: disc; }
+.ap-guide-body ol { list-style: decimal; }
+.ap-guide-body li::marker { color: var(--tx2); }
+.ap-guide-math { margin: 0 0 1rem; overflow-x: auto; overflow-y: hidden; }
+.ap-guide-box { margin: 0 0 1.25rem; padding: 1.125rem 1.25rem; border-radius: 0.875rem; background: color-mix(in srgb, var(--box) 12%, var(--sf)); }
+.ap-guide-box.is-note { --box: var(--tone-green); }
+.ap-guide-box.is-example { --box: var(--tone-blue); }
+.ap-guide-box.is-tip { --box: var(--tone-amber); }
+.ap-guide-box h4 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--box); }
+.ap-guide-box > :last-child { margin-bottom: 0; }
+.ap-guide-foot { display: flex; justify-content: center; margin: 2rem 0; }
+.ap-guide-done { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: 0; font-weight: 600; color: var(--tone-green); }
+
+.ap-guide-bar { position: sticky; bottom: -2.5rem; z-index: 2; display: flex; width: fit-content; max-width: 100%; margin: 1.5rem auto 0; padding: 0.25rem; border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf); box-shadow: var(--lift); }
+.ap-guide-bar > * { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 0.75rem; background: none; color: var(--tx); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background .18s ease, opacity .18s ease; }
+.ap-guide-bar > *:hover, .ap-guide-bar > [aria-expanded="true"] { background: var(--cu); }
+.ap-guide-bar > [aria-disabled] { opacity: 0.4; pointer-events: none; }
+.ap-guide-bar .material-icons-round { font-size: 1.25rem; }
+.ap-guide-bar img { object-fit: contain; }
+:is(.ap-guide-bar, .ap-guide-top, .ap-guide-contents) :focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.125rem; }
+
+.ap-guide-chapters-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem 0.75rem 1.5rem; border-bottom: 0.0625rem solid var(--bd); }
+.ap-guide-chapters-head h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.ap-guide-chapters { padding: 0 0.75rem 1rem; overflow-y: auto; }
+.ap-guide-chapters h3 { margin: 1.25rem 0.75rem 0.375rem; font-size: 0.9375rem; font-weight: 700; }
+.ap-guide-chapters > :is(a, div) { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.375rem 0.75rem; border-radius: 0.5rem; color: var(--tx); text-decoration: none; transition: background .18s ease; }
+.ap-guide-chapters > div { color: var(--tx2); }
+.ap-guide-chapters b { flex: none; min-width: 2.25rem; }
+.ap-guide-chapters small { flex: none; margin-left: auto; font-size: 0.8125rem; }
+.ap-guide-chapters a:hover { background: var(--cu); }
+.ap-guide-chapters a[aria-current] { background: color-mix(in srgb, var(--tone-blue) 16%, var(--sf)); }
+
+/* Ask Korah slides in from the right. Wide screens make room for it; small ones are covered. */
+.ap-helper { position: fixed; inset: 0 0 0 auto; z-index: 1100; display: flex; flex-direction: column; width: min(22rem, 100vw); border-left: 0.0625rem solid var(--bd); background: var(--sf); color: var(--tx); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; visibility: hidden; transform: translateX(100%); transition: transform .38s cubic-bezier(.23, 1, .32, 1), visibility 0s .38s; }
+.ap-helper.is-open { visibility: visible; transform: none; transition-delay: 0s; }
+.ap-helper-head { display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem 0.75rem 0.75rem 1.25rem; border-bottom: 0.0625rem solid var(--bd); }
+.ap-helper-head h2 { flex: 1; margin: 0; font-size: 1.0625rem; font-weight: 700; }
+.ap-helper-head img { object-fit: contain; }
+.ap-helper-log { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; overflow-y: auto; }
+.ap-helper-msg { align-self: flex-start; max-width: 90%; margin: 0; padding: 0.625rem 0.875rem; border-radius: 0.875rem; background: var(--sf2); font-size: 0.9375rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.ap-helper-msg.is-mine { align-self: flex-end; background: var(--fill-blue); color: #fff; }
+.ap-helper-form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 0.0625rem solid var(--bd); }
+.ap-helper-form .ap-learn-input { flex: 1; min-width: 0; }
+@media (min-width: 64.01rem) {
+    .ap-page { transition: margin-right .38s cubic-bezier(.23, 1, .32, 1); }
+    .ap-helper-open .ap-page { margin-right: 22rem; }
+}
+@media (max-width: 40rem) {
+    .ap-guide-top { gap: 0.5rem; }
+    .ap-guide-top > * { gap: 0.25rem; font-size: 0.8125rem; white-space: nowrap; }
+    .ap-guide-bar > * { padding: 0 0.625rem; }
+    .ap-guide-bar > a > span:not(.material-icons-round) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ap-helper { width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-helper, .ap-page { transition: none; } }
+
 /* ═══ body.ap-flat: restyle the sat.css components these pages still use ═════
    The pages keep the .sat-grey body class (sat.css hangs checkboxes, filter
    dropdowns and the selection pill off it). Everything here is scoped to

@@ -36,6 +36,7 @@
 <script src="../sidebar-loader.js" defer></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="../study/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
 <link rel="stylesheet" href="../app/korah-chat.css"/>
 <link rel="stylesheet" href="../sat/css/sat.css"/>
 <link rel="stylesheet" href="./css/ap.css"/>
@@ -192,6 +193,11 @@
         <h2 class="ap-hub-section-head"><span class="material-icons-round">push_pin</span> My AP subjects</h2>
         <div class="ap-hub-courses" id="hubCourses"></div>
         -->
+        <h2 class="ap-hub-section-head"><span class="material-icons-round">school</span> Learn</h2>
+        <div class="ap-hub-learn">
+          <a class="ap-cls-btn ghost" href="#guides"><span class="material-icons-round" aria-hidden="true">menu_book</span>Study guides</a>
+          <a class="ap-cls-btn ghost" href="#flashcards"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</a>
+        </div>
         <div class="ap-cls-head">
           <h2 class="ap-hub-section-head"><span class="material-icons-round">push_pin</span> My classes</h2>
           <button class="ap-cls-btn ghost" type="button" id="hubEditClasses"><span class="material-icons-round" aria-hidden="true">edit</span>Edit classes</button>
@@ -310,6 +316,29 @@
         </section>
       </section>
 
+      <!-- Study guides / Flashcards for every class: #guides and #flashcards, filled by ap-home.js -->
+      <section id="subjectsView" class="ap-hub-view" hidden>
+        <nav class="ap-hub-crumb" aria-label="Breadcrumb">
+          <a href="#">AP Hub</a>
+          <span class="material-icons-round">chevron_right</span>
+          <span id="subjectsCrumb"></span>
+        </nav>
+        <h1 class="ap-hub-title" id="subjectsTitle"></h1>
+        <p class="ap-subjects-desc" id="subjectsDesc"></p>
+        <div class="ap-hub-courses" id="subjectsList"></div>
+      </section>
+
+      <!-- Study guide page: #<course>/guides/<topic>, filled by ap-guide.js -->
+      <section id="guideView" class="ap-hub-view" hidden>
+        <article id="guideArticle"></article>
+        <nav class="ap-guide-bar" aria-label="Study guide">
+          <a data-guide="prev"><span class="material-icons-round" aria-hidden="true">chevron_left</span><span>Previous</span></a>
+          <button type="button" data-guide="helper" aria-expanded="false" aria-controls="guideHelper"><img src="../logo-images/newlogo10.png" alt="" width="24" height="24"/><span>Ask Korah</span></button>
+          <button type="button" data-guide="chapters" aria-haspopup="dialog"><span class="material-icons-round" aria-hidden="true">format_list_bulleted</span>Chapters</button>
+          <a data-guide="next"><span>Next</span><span class="material-icons-round" aria-hidden="true">chevron_right</span></a>
+        </nav>
+      </section>
+
     </div>
   </div>
 
@@ -318,6 +347,14 @@
 
 <!-- "Which AP classes are you taking?" popup: built by ap-home.js -->
 <dialog id="classesDialog" class="ap-cls-dialog" aria-labelledby="clsTitle"></dialog>
+
+<!-- Study guide page: chapter list and the Ask Korah panel, run by ap-guide.js -->
+<dialog id="chaptersDialog" class="ap-cls-dialog" aria-labelledby="chaptersTitle"></dialog>
+<aside id="guideHelper" class="ap-helper" aria-label="Ask Korah" inert>
+  <div class="ap-helper-head"><img src="../logo-images/newlogo10.png" alt="" width="28" height="28"/><h2>Ask Korah</h2><button class="ap-cls-x" id="helperClose" type="button" aria-label="Hide Korah"><span class="material-icons-round" aria-hidden="true">close</span></button></div>
+  <div class="ap-helper-log" id="helperLog" aria-live="polite"></div>
+  <form class="ap-helper-form" id="helperForm"><input class="ap-learn-input" id="helperInput" type="text" maxlength="500" autocomplete="off" placeholder="Ask about this guide" aria-label="Your question"/><button class="ap-cls-btn" id="helperSend" type="submit" data-requires-auth>Ask</button></form>
+</aside>
 
 <div id="hubPill" class="sat-selection-pill" hidden>
   <span class="sat-pill-count" id="hubPillCount">0 selected</span>
@@ -347,6 +384,8 @@
 </script>
 
 <!-- <script src="./js/ap-bank.js"></script> -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
 <script type="module" src="./js/ap-home.js"></script>
 
 </body>

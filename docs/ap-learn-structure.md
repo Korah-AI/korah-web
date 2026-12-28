@@ -17,18 +17,21 @@ korah-bot/ap/
   js/
     ap-home.js                 Hub, class picker popup, course page tabs
     ap-learn.js                Study guides, Flashcards and Make your own tabs
+    ap-guide.js                Study guide page, chapter list and Ask Korah panel
+    ap-learn-content.js        CONTENT: loads the guides and decks for a course
     mcq-player.js              Questions, timer, results popup
     ap-motion.js               Slides, fades and roll-open animations the pages share
     ap-time.js                 Turns seconds into "2 min 5 sec"
     ap-classes-store.js        SAVING: class picks and "how you learn" answers
-    ap-sets-store.js           SAVING: flashcard sets and study guides students make
+    ap-sets-store.js           SAVING: sets students make, and progress on Korah's content
     ap-question-analytics.js   Already saves question answers to Firebase (not changed)
     mcq-bank.js                List of courses and units (not changed)
 
   data/<course-slug>/          CONTENT: one folder per course, for example ap-biology
     mcqs.json                  Questions (already there)
-    study-guides.json          Suggested name, not made yet
-    flashcards.json            Suggested name, not made yet
+    study-guides.json          Study guides (only a sample in ap-calculus-ab so far)
+    flashcards.json            Flashcard decks (only a sample in ap-calculus-ab so far)
+    lessons/index.json         Subunit names come from here (already there for most courses)
 ```
 
 ## Screens
@@ -40,6 +43,8 @@ korah-bot/ap/
 | Questions tab | `ap/home.html#ap-biology` | `ap-home.js` |
 | Study guides tab | `ap/home.html#ap-biology/guides` | `ap-learn.js` |
 | Flashcards tab | `ap/home.html#ap-biology/flashcards` | `ap-learn.js` |
+| Study guide page | `ap/home.html#ap-calculus-ab/guides/1.1` | `ap-guide.js` |
+| Class list for study guides or flashcards | `ap/home.html#guides`, `ap/home.html#flashcards` | `ap-home.js` |
 | Make your own tab | `ap/home.html#ap-biology/make` | `ap-learn.js` |
 | Flashcard and study guide results | shown in the tab after studying | `ap-learn.js` |
 | Question results | popup in `ap/mcq-player.html` | `mcq-player.js` |
@@ -82,23 +87,74 @@ that return Promises, so the pages can keep calling them the same way with Fireb
 - Checked questions already save right or wrong and time spent for signed-in users, in
   `ap-question-analytics.js`. The results popup itself is not saved.
 
+**`ap-sets-store.js`** also has `loadApDone()` and `saveApDone(id, fields)` for progress on
+Korah's own content. Seconds are only counted for flashcards.
+
+```js
+{
+  'ap-calculus-ab/guide/1.1': { learned: 1766400000000 },
+  'ap-calculus-ab/cards/1.1-words': { learned: 1766400000000, seconds: 45 }
+}
+```
+
 ## Content (Kaden)
 
-The Study guides and Flashcards tabs list every unit but have no Korah content yet. The
-spot to add it is marked with a comment in `unitsView()` in `ap-learn.js`.
+A new study guide or deck is a new entry in the course's JSON file, never a new page.
+`data/ap-calculus-ab/` has a sample of each file to copy. This shape is a first version,
+so say so if something should change before writing a lot of content.
 
-Each study guide or flashcard set needs:
+**`study-guides.json`**: one entry per subunit.
 
-- the course, using the slug from `mcq-bank.js`, such as `ap-biology`
-- the unit number, starting at 1 for the first unit in `mcq-bank.js`
-- a title
-- for flashcards, a list of terms and definitions
-- for study guides, a list of sections with a heading and text
+```json
+{
+  "version": 1,
+  "course": "ap-calculus-ab",
+  "guides": [{
+    "unit": 1,
+    "topic": "1.2",
+    "title": "What a limit means",
+    "sections": [{
+      "title": "The idea of a limit",
+      "blocks": [
+        { "type": "text", "text": "A **limit** is the number \\(f(x)\\) gets close to." },
+        { "type": "heading", "text": "Step by step" },
+        { "type": "list", "items": ["Bullet one", "Bullet two"] },
+        { "type": "steps", "items": ["Numbered one", "Numbered two"] },
+        { "type": "math", "tex": "\\lim_{x \\to c} f(x) = L" },
+        { "type": "note", "blocks": [{ "type": "text", "text": "Any blocks can go in a box." }] },
+        { "type": "example", "title": "Optional title", "blocks": [] },
+        { "type": "tip", "blocks": [] }
+      ]
+    }]
+  }]
+}
+```
 
-Subunits (issue #89) are not in the frontend yet.
+**`flashcards.json`**: a subunit can have as many decks as it needs.
+
+```json
+{
+  "version": 1,
+  "course": "ap-calculus-ab",
+  "decks": [{
+    "id": "1.2-words",
+    "unit": 1,
+    "topic": "1.2",
+    "title": "Limit words and symbols",
+    "cards": [{ "front": "Limit", "back": "The number a function gets close to" }]
+  }]
+}
+```
+
+- `unit` starts at 1 for the first unit in `mcq-bank.js`. `topic` matches `lessons/index.json`.
+- Deck ids must be different within a course and never change, since progress is saved by id.
+- Text can use `**bold**` and math between `\\(` and `\\)`.
+- `"sample": true` at the top of a file shows a Sample label. Leave it out of real content.
+- Subunits with nothing written yet say "Coming soon".
 
 ## Not built yet
 
 - Learn group in the sidebar
-- Cheatsheets and Lessons
+- Cheatsheets
+- Subunits for AP Psychology and AP U.S. History (no `lessons/index.json` yet)
 - PDF and Word uploads (only .txt, .md, .csv and .tsv work)

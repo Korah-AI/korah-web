@@ -4,6 +4,8 @@
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
 import { loadApClasses, saveApClasses } from './ap-classes-store.js';
 import { showLearn, leaveStudy, setsLearned } from './ap-learn.js';
+import { showGuide, leaveGuide } from './ap-guide.js';
+import { loadContent } from './ap-learn-content.js';
 import { EASE, SLIDE_MS, noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 import { LESSON_COURSES, LESSON_PILOTS } from './lesson-format.js';
 
@@ -39,9 +41,17 @@ const hubPill = $('hubPill'), hubPillCount = $('hubPillCount'), hubPillRandomize
 // "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means Questions.
 const TABS = ['questions', 'guides', 'flashcards', 'make'];
 let tab = 'questions';
+// One page that lists every class, for each of these. Only the words change.
+const SUBJECT_PAGES = {
+  guides: { title: 'Study guides', desc: 'Short guides for every subunit, with examples and tips. Pick a class to start reading.' },
+  flashcards: { title: 'Flashcards', desc: 'Learn the key terms and skills for every subunit. Pick a class to start practicing.' },
+};
+const VIEWS = { hub: 'hubView', subjects: 'subjectsView', course: 'courseView', guide: 'guideView' };  // from the top level down
+// The address: #guides, #ap-biology, #ap-biology/flashcards or #ap-biology/guides/1.1
 function readHash() {
-  const [slug, name] = location.hash.slice(1).split('/');
-  return { slug, tab: TABS.includes(name) ? name : 'questions' };
+  const [slug, name, topic] = location.hash.slice(1).split('/');
+  const view = SUBJECT_PAGES[slug] ? 'subjects' : !getCourse(slug) ? 'hub' : name === 'guides' && topic ? 'guide' : 'course';
+  return { view, slug, topic, tab: TABS.includes(name) ? name : 'questions' };
 }
 
 const activeFilters = () => FILTERS.filter(f => (!f.calculatorOnly || getCourse(state.course)?.hasCalculator) && (!f.kindsOnly || getCourse(state.course)?.hasKinds));
@@ -79,8 +89,8 @@ const isAnswered = a => !!a && QUESTIONS.every(q => q.options.some(o => a[q.key]
 // Only fully answered classes that are still picked get saved.
 const answeredOnly = (courses, answers) => Object.fromEntries(courses.filter(s => isAnswered(answers[s])).map(s => [s, answers[s]]));
 
-const courseCard = c => `
-    <a class="ap-hub-course tone-${c.tone}" href="#${c.slug}">
+const courseCard = (c, page = '') => `
+    <a class="ap-hub-course tone-${c.tone}" href="#${c.slug}${page && `/${page}`}">
       <div class="ap-hub-course-top">
         <span class="material-icons-round ap-hub-course-icon">${COURSE_ICONS[c.slug]}</span>
         <div class="ap-hub-course-name">${c.name}</div>
@@ -90,12 +100,12 @@ const courseCard = c => `
 function renderCourses() {
   const mine = saved.courses.map(getCourse).filter(Boolean);
   const others = COURSES.filter(c => !mine.includes(c));
-  $('hubMine').innerHTML = mine.length ? mine.map(courseCard).join('') : `
+  $('hubMine').innerHTML = mine.length ? mine.map(c => courseCard(c)).join('') : `
     <div class="ap-cls-empty">
       <p>You haven't picked any classes yet.</p>
       <button class="ap-cls-btn" type="button" data-open-classes>Choose classes</button>
     </div>`;
-  $('hubOthers').innerHTML = others.map(courseCard).join('');
+  $('hubOthers').innerHTML = others.map(c => courseCard(c)).join('');
   $('hubOthersWrap').hidden = !others.length;
 }
 
@@ -112,10 +122,10 @@ function openClasses(opener = null) {
 // Opens by itself once, the first time, and only on the hub (not on a #course link).
 // Waits for page-transitions.js to fade the page in, so it never sits on a blank page.
 function maybeAutoOpen() {
-  if (autoOpened || !saved || saved.seen || getCourse(readHash().slug)) return;
+  if (autoOpened || !saved || saved.seen || readHash().view !== 'hub') return;
   autoOpened = true;
   const html = document.documentElement;
-  const open = () => { if (!getCourse(readHash().slug)) openClasses(); else autoOpened = false; };
+  const open = () => { if (readHash().view === 'hub') openClasses(); else autoOpened = false; };
   if (html.classList.contains('korah-page-ready')) return open();
   const watch = new MutationObserver(() => {
     if (!html.classList.contains('korah-page-ready')) return;
@@ -509,28 +519,38 @@ window.addEventListener('korahApTab', e => goTab(e.detail));
 
 // Slides between the hub and a course. The bank loads behind it (see
 // openCourse), so nothing waits. The first page load has nothing to slide from.
-let shown = null, hubScroll = 0;  // the view on screen, and how far down the hub was
+let shown = null, scrolls = {};  // the view on screen, and how far down the others were
 function route() {
-  const { slug, tab: hashTab } = readHash();
-  const isCourse = !!getCourse(slug), scroller = document.querySelector('.ap-page');
-  const old = shown, show = $(isCourse ? 'courseView' : 'hubView'), hide = $(isCourse ? 'hubView' : 'courseView');
+  const { view, slug, topic, tab: hashTab } = readHash();
+  const scroller = document.querySelector('.ap-page'), from = shown, show = $(VIEWS[view]);
+  if (from === 'guide' && view === 'guide') return showGuide(getCourse(slug), topic);  // slides on its own
+  const order = Object.keys(VIEWS), dir = from ? Math.sign(order.indexOf(view) - order.indexOf(from)) || 1 : 0;
   const update = () => {
-    if (old === $('hubView') && isCourse) hubScroll = scroller.scrollTop;
-    // Back/forward to a course while the popup is open closes it without counting as a skip.
-    if (isCourse) { openCourse(slug); if (classesDialog.open) { draft.routedAway = true; classesDialog.close(); } }
-    else { leaveStudy(); state.course = null; state.units = []; renderPill(); maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
-    hide.hidden = true;
-    show.hidden = false;
-    if (isCourse) {
+    if (from) scrolls[from] = scroller.scrollTop;
+    if (from === 'guide') leaveGuide();
+    // Back/forward to another view while the popup is open closes it without counting as a skip.
+    if (view !== 'hub' && classesDialog.open) { draft.routedAway = true; classesDialog.close(); }
+    if (view !== 'course') { leaveStudy(); state.course = null; state.units = []; renderPill(); }
+    order.forEach(v => { $(VIEWS[v]).hidden = v !== view; });
+    if (view === 'hub') { maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
+    if (view === 'subjects') {
+      $('subjectsCrumb').textContent = $('subjectsTitle').textContent = SUBJECT_PAGES[slug].title;
+      $('subjectsDesc').textContent = SUBJECT_PAGES[slug].desc;
+      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, slug)).join('');
+    }
+    if (view === 'course') {
+      openCourse(slug);
+      loadContent(slug);  // so the Learn tabs are ready to slide in
       showTab(hashTab);
       $('lessonsLink').hidden = !LESSON_COURSES.includes(slug) || LESSON_PILOTS.includes(slug);
       $('lessonsLink').href = `./lessons.html?course=${encodeURIComponent(slug)}`;
     }
-    if (old) scroller.scrollTop = isCourse ? 0 : hubScroll;
+    if (view === 'guide') showGuide(getCourse(slug), topic);
+    if (from) scroller.scrollTop = dir < 0 ? scrolls[view] || 0 : 0;
     return show;
   };
-  shown = show;
-  if (old) { show.classList.remove('is-entering'); return swap(show.parentElement, old, update, slide(isCourse ? 1 : -1)); }
+  shown = view;
+  if (from) { show.classList.remove('is-entering'); return swap(show.parentElement, $(VIEWS[from]), update, slide(dir)); }
   update();
   show.classList.add('is-entering');
 }
@@ -593,11 +613,11 @@ $('hubPillStart').addEventListener('click', () => start(state.units));
 
 // A bare "#" link would be treated as a new page by page-transitions.js, so
 // the breadcrumb clears the hash in place instead.
-document.querySelector('.ap-hub-crumb a').addEventListener('click', e => {
+document.querySelectorAll('.ap-hub-crumb a').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   history.pushState(null, '', window.location.pathname + window.location.search);
   route();
-});
+}));
 
 // Returning from the player via the back button restores this page from the
 // back/forward cache, so re-read progress to refresh the unit rows.
