@@ -31,12 +31,20 @@ function build(id){
  let correct=names[k],hints=names.map((s,j)=>j===k?[s]:[s,'That label goes with this observation. '+sentence([a,b,c][j])+' Compare its role with the one the question asks about.']);
  hints.push(['None of these','One of the three stages fits. '+sentence(fix)]);
  const steps=[x,y].sort((a,b)=>b-a), high=steps[0],low=steps[1],scale=high/low;
- const questionType=unitName==='percent'||(i%4===1&&nice(Math.abs(high-2*low))===diff)?3:i%4;
+ const questionType=['percent','decibels','degrees Celsius','degrees','species'].includes(unitName)||(i%4===1&&nice(Math.abs(high-2*low))===diff)?3:i%4;
  const challenge=questionType===0?['How many times as large is the larger measurement?','Divide by the smaller reading.',nice(scale)+' times',[[nice(1/scale)+' times','That reverses the division. Start with the larger reading.'],[nice(scale+1)+' times','You added one whole baseline to the quotient.'],[nice(scale+2)+' times','Try multiplying your result by the smaller reading. Would it reconstruct the larger one?']],'Divide '+high+' by '+low+'. The larger amount is about '+nice(scale)+' times as large.']:
  questionType===1?['Imagine that the smaller value doubles. How far apart are the two values now?',low+' × 2 compared with '+high,nice(Math.abs(high-2*low))+' '+unitName,[[change,'That was the gap before doubling.'],[nice(high+2*low)+' '+unitName,'This is a sum. Find a distance between two values.'],[nice(high+3*low)+' '+unitName,'Only double the smaller reading, then compare.']],'Double '+low+' to get '+nice(2*low)+'. Compare that with '+high+'. The new gap is '+nice(Math.abs(high-2*low))+' '+unitName+'.']:
  questionType===2?['What value lies exactly halfway between these readings?','Find the midpoint.',nice((x+y)/2)+' '+unitName,[[nice(x+y)+' '+unitName,'Divide that sum by two.'],[low+' '+unitName,'That is the lower endpoint. Move halfway up the gap.'],[high+' '+unitName,'That is the upper endpoint. Back up half the gap.']],'Add '+x+' and '+y+' and split that sum in half. The midpoint is '+nice((x+y)/2)+' '+unitName+'.']:
  ['This time work backward from '+after+' to '+before+'. Which description fits?',final+' → '+base,opposite+' of '+change,[[trend,'That describes the original direction. Start on the second bar.'],[opposite+' of '+nice(x+y)+' '+unitName,'That adds both readings. Look for the gap between them.'],['No change','The two readings differ. Try subtracting one from the other.']],'Traveling from '+y+' to '+x+' gives a gap of '+change+' in the opposite direction.'];
  const [prompt,cue,right,wrong,explanation]=challenge;
+ const delta=Math.min(low,Math.max(1,Math.round(diff/4)));
+ const revised=nice(low+delta),newGap=nice(high-revised),which=x<y?before:after;
+ const unitDiff=unitName==='percent'?'percentage points':unitName;
+ const roundTrip=nice(newGap+revised);
+ const example= row('revise','example','A revised observation',
+ ['A second field team has a correction for '+which+'. Their revised reading is '+revised+' '+unitName+'. The other reading stays at '+high+'.',which+'   •   '+low+' → '+revised],
+ ['Before recalculating, notice that the smaller reading moved closer to the other one. Subtract '+revised+' from '+high+'. The new gap is '+newGap+' '+unitDiff+'.',high+' − '+revised+' = '+newGap],
+ ['Let’s check. Add the gap to the revised reading. We recover '+roundTrip+', which is the unchanged measurement.',revised+' + '+newGap+' = '+roundTrip]);
  const why=sentence([a,b,c][k]);
  const frAnswer=response.split('~');
  if(frAnswer.length!==2)throw Error('Need two claims '+id);
@@ -46,12 +54,12 @@ function build(id){
  row('reason','idea','What connects the observations?',['Try describing the middle sketch from memory. Which process or condition does it show?',names[1]],['Now put it between the other two observations. '+sentence(b),names[0]+'   •   '+names[2]]),
  mc('identify','Read the evidence',task,[task],hints,'Yes, '+correct.toLowerCase()+' fits that particular clue. '+why,correct),
  row('trap','mistake','Test a tempting claim',['Someone tells us, “'+trap+'” What might that leave out?','Check this claim',],[sentence(fix)+' If that caught you, compare those two statements once more.','What the evidence supports']),
- teach('field','example',measure,['Here’s an illustrative comparison. Read the common scale in '+unitName+'. Both bars start at zero.',txt(600,21,measure+' ('+unitName+')',V,25),p('M218 93 L218 386 L980 386 M208 386 L228 386',I),txt(181,372,0,I),p(seq(4,j=>'M211 '+(336-j*50)+' L225 '+(336-j*50)).join(' '),M,null,2),txt(163,172,high,I)],
+ teach('field','idea',measure,['Here’s an illustrative comparison. Read the common scale in '+unitName+'. Both bars start at zero.',txt(600,21,measure+' ('+unitName+')',V,25),p('M218 93 L218 386 L980 386 M208 386 L228 386',I),txt(181,372,0,I),p(seq(4,j=>'M211 '+(336-j*50)+' L225 '+(336-j*50)).join(' '),M,null,2),txt(163,172,high,I)],
  ['For '+before+', we record '+base+'. Let’s draw that first value and keep it as our reference.',graph(347,386,x,before,B,art[0])],
  ['For '+after+', the reading is '+final+'. Follow the top of this bar back toward the first one.',graph(748,386,y,after,P,art[2]),arc(910,94,762,386-200*y/Math.max(x,y)+14)],
  ['Which bar is taller? We should know the direction before doing any arithmetic.',note(before+' → '+after,504)],['Hold onto that first prediction.',under(562)]),
  row('compare','example','How large is the change?',['From '+before+' to '+after+', the measurement goes '+(y>x?'up':'down')+'. For the size of the gap, subtract '+low+' from '+high+'.',steps.join(' − ')+' = '+diff],['The difference is '+change+'. Add that back to the smaller measurement and you should recover the larger one.',steps[1]+' + '+diff+' = '+steps[0]]),
- mc('apply','Change the comparison',prompt,[base+'   •   '+final,cue],[[right],...wrong],'You tracked the right comparison. '+explanation,right),
+ mc('apply','Change the comparison',prompt,[base+'   •   '+final,cue],[[right],...wrong],'You tracked the right comparison. '+explanation,right),example,
  row('evidence','exam-tip','Separate evidence and explanation',['If the question asks you to describe the data, name the measured quantity and include its units. Here that’s '+measure.toLowerCase()+' in '+unitName+'.',measure],['If it asks you to explain, connect your result to a process. '+sentence(fix),'Observation → mechanism']),
  fr(q,[q],frAnswer.map(sentence),frAnswer.map(sentence).join(' '),'Check your reasoning'),
  row('recap','recap','Take it into the next case',[sentence(fix),'Return to the mechanism'],[next?'Our two readings were '+x+' and '+y+' '+unitName+'. In our next investigation, watch for '+next.names[0].toLowerCase()+'. '+next.task:'We’ve traced environmental change from a pond to entire ecosystems. Try using this same evidence and mechanism approach on a new case.',next?'Next   •   '+next.names[0]:'Defend your claim with evidence'])

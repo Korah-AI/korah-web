@@ -1,0 +1,1919 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "7-4-energy-of-simple-harmonic-oscillators",
+ "unit": 7,
+ "topic": "7.4",
+ "title": "Energy of Simple Harmonic Oscillators",
+ "objectives": [
+  {
+   "code": "7.4",
+   "statement": "How does a spring store the entire energy of a turning point? Add kinetic and elastic energies. In the absence of dissipation their sum equals the initial spring energy."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Energy of Simple Harmonic Oscillators",
+   "kind": "teach",
+   "say": "At the ends of that four meter track the block stopped for an instant. Its energy was still there. How does a spring store the entire energy of a turning point?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Energy of Simple Harmonic Oscillators",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 31,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Trade speed for extension",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 29,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/start.mp3",
+    "durationMs": 9183,
+    "wordStartsMs": [
+     30,
+     189,
+     391,
+     634,
+     793,
+     1036,
+     1279,
+     1564,
+     1849,
+     2050,
+     2335,
+     2703,
+     2904,
+     3064,
+     4310,
+     4476,
+     4746,
+     4912,
+     5147,
+     6220,
+     6403,
+     6624,
+     6732,
+     7029,
+     7288,
+     7471,
+     7769,
+     8066,
+     8211,
+     8318,
+     8653
+    ],
+    "textHash": "271c62b1fc55",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Trade speed for extension",
+   "kind": "teach",
+   "say": "Choose equilibrium as zero spring potential. Move the block right and keep the spring within its linear range. The distance from equilibrium to the release point sets the amplitude. Let go from rest. Spring force accelerates the block back toward equilibrium. Elastic energy becomes kinetic as the spring relaxes. At equilibrium the speed is greatest because the elastic term vanishes. At a turning point the kinetic term vanishes. Now compare that with your first prediction.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M160 351h880m-880 12h880",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M160 351 v20 M187.5 351 v10 M215 351 v10 M242.5 351 v10 M270 351 v20 M297.5 351 v10 M325 351 v10 M352.5 351 v10 M380 351 v20 M407.5 351 v10 M435 351 v10 M462.5 351 v10 M490 351 v20 M517.5 351 v10 M545 351 v10 M572.5 351 v10 M600 351 v20 M627.5 351 v10 M655 351 v10 M682.5 351 v10 M710 351 v20 M737.5 351 v10 M765 351 v10 M792.5 351 v10 M820 351 v20 M847.5 351 v10 M875 351 v10 M902.5 351 v10 M930 351 v20 M957.5 351 v10 M985 351 v10 M1012.5 351 v10 M1040 351 v20",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M195 84H227V350H195Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M195 94l32 -8 M195 117l32 -8 M195 140l32 -8 M195 163l32 -8 M195 186l32 -8 M195 209l32 -8 M195 232l32 -8 M195 255l32 -8 M195 278l32 -8 M195 301l32 -8 M195 324l32 -8",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M227 303h16L268.44444444444446 281L293.8888888888889 325L319.3333333333333 281L344.77777777777777 325L370.22222222222223 281L395.66666666666663 325L421.1111111111111 281L446.55555555555554 325L472 281L497.44444444444446 325L522.8888888888889 281L548.3333333333333 325L573.7777777777778 281L599.2222222222222 325L624.6666666666667 281L650.1111111111111 325L675.5555555555555 281L701 303h16",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M717 350h109v-92h-109Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M726 341l91 -74 M726 267l91 74",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M724 343h95v-78h-95Z",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M505 179V352",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M505 135L771 135M756.3322798012491 143.5940668004824L771 135L756.3322798012491 126.4059331995176",
+      "color": "blue",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 26,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 648,
+      "y": 75,
+      "text": "Amplitude",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 33,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M771 305L568 305M582.6677201987509 296.4059331995176L568 305L582.6677201987509 313.5940668004824",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 37,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M830 130H991V158H830Z M830 144H991",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 42,
+     "untilWord": 48,
+     "el": {
+      "type": "label",
+      "x": 915,
+      "y": 83,
+      "text": "Energy",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 49,
+     "untilWord": 59,
+     "el": {
+      "type": "arrow",
+      "x1": 480,
+      "y1": 218,
+      "x2": 567,
+      "y2": 305,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 57,
+     "untilWord": 67,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "E=\\tfrac12mv^2+\\tfrac12kx^2=\\tfrac12kA^2",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 68,
+     "untilWord": 75,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 73,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/apparatus.mp3",
+    "durationMs": 29776,
+    "wordStartsMs": [
+     0,
+     342,
+     903,
+     1071,
+     1325,
+     1668,
+     3010,
+     3244,
+     3438,
+     3712,
+     3987,
+     4181,
+     4415,
+     4609,
+     4923,
+     5238,
+     5432,
+     5746,
+     6870,
+     7076,
+     7497,
+     7746,
+     8295,
+     8459,
+     8665,
+     9043,
+     9335,
+     9584,
+     9791,
+     10488,
+     10694,
+     10858,
+     11107,
+     12230,
+     12564,
+     12855,
+     13402,
+     13607,
+     13898,
+     14147,
+     14480,
+     15740,
+     16173,
+     16556,
+     16989,
+     17421,
+     17608,
+     17845,
+     18228,
+     18928,
+     19116,
+     19744,
+     19981,
+     20315,
+     20502,
+     20984,
+     21417,
+     21653,
+     22085,
+     22371,
+     23750,
+     23897,
+     24006,
+     24346,
+     24610,
+     24796,
+     25136,
+     25361,
+     26580,
+     26856,
+     27361,
+     27694,
+     28027,
+     28360,
+     28751
+    ],
+    "textHash": "f037c5dac5ea",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "Add kinetic and elastic energies. In the absence of dissipation their sum equals the initial spring energy. At equilibrium the speed is greatest because the elastic term vanishes. At a turning point the kinetic term vanishes.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "E=\\tfrac12mv^2+\\tfrac12kx^2=\\tfrac12kA^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Trade speed for extension",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 34,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/law.mp3",
+    "durationMs": 13610,
+    "wordStartsMs": [
+     30,
+     230,
+     597,
+     798,
+     1165,
+     2440,
+     2607,
+     2817,
+     3201,
+     3368,
+     3927,
+     4224,
+     4434,
+     4775,
+     4986,
+     5370,
+     5711,
+     6930,
+     7095,
+     7650,
+     7859,
+     8154,
+     8319,
+     8745,
+     9126,
+     9335,
+     9717,
+     9969,
+     11310,
+     11457,
+     11566,
+     11906,
+     12170,
+     12356,
+     12696,
+     12921
+    ],
+    "textHash": "5ccf25741ff6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "Take stiffness two hundred newtons per meter. Release from ten centimeters. One joule becomes entirely kinetic as the block first passes through equilibrium.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "E=100(0.1)^2=1\\,\\mathrm J",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 11,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "0.1 m     →     1 J",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/trial.mp3",
+    "durationMs": 9218,
+    "wordStartsMs": [
+     0,
+     254,
+     726,
+     937,
+     1322,
+     1707,
+     1917,
+     2453,
+     2838,
+     3092,
+     3302,
+     4800,
+     5021,
+     5333,
+     5737,
+     6187,
+     6591,
+     6766,
+     6986,
+     7299,
+     7611,
+     7969,
+     8373
+    ],
+    "textHash": "2eaf14bb6c4f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Three quarters"
+     },
+     {
+      "text": "One quarter",
+      "misconception": "This is the potential fraction.",
+      "audio": {
+       "url": "audio/7-4-energy-of-simple-harmonic-oscillators/predict-hint-1.mp3",
+       "durationMs": 4062,
+       "wordStartsMs": [
+        30,
+        298,
+        474,
+        697,
+        1196,
+        2540,
+        2805,
+        3290
+       ],
+       "textHash": "b2ac6ed3ab76",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "One half",
+      "misconception": "Square the displacement ratio first.",
+      "audio": {
+       "url": "audio/7-4-energy-of-simple-harmonic-oscillators/predict-hint-2.mp3",
+       "durationMs": 4893,
+       "wordStartsMs": [
+        0,
+        367,
+        594,
+        1243,
+        1563,
+        2640,
+        3041,
+        3775
+       ],
+       "textHash": "5dbf618710d6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "All of it",
+      "misconception": "The spring still has extension.",
+      "audio": {
+       "url": "audio/7-4-energy-of-simple-harmonic-oscillators/predict-hint-3.mp3",
+       "durationMs": 4402,
+       "wordStartsMs": [
+        160,
+        405,
+        802,
+        1148,
+        1393,
+        3040,
+        3275,
+        3704
+       ],
+       "textHash": "e015ae78ac6a",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "At half the amplitude, what fraction of energy is kinetic?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At half the amplitude, what fraction of energy is kinetic?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 8,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/predict.mp3",
+    "durationMs": 4111,
+    "wordStartsMs": [
+     10,
+     222,
+     546,
+     814,
+     1577,
+     1901,
+     2447,
+     2659,
+     3094,
+     3306
+    ],
+    "textHash": "60b967ccbfc0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Add kinetic and elastic energies. In the absence of dissipation their sum equals the initial spring energy. At equilibrium the speed is greatest because the elastic term vanishes. At a turning point the kinetic term vanishes.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 37,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Three quarters",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-4-energy-of-simple-harmonic-oscillators/predict-reveal.mp3",
+     "durationMs": 14065,
+     "wordStartsMs": [
+      30,
+      477,
+      687,
+      1071,
+      1281,
+      1665,
+      2970,
+      3132,
+      3337,
+      3712,
+      3874,
+      4418,
+      4708,
+      4913,
+      5245,
+      5449,
+      5824,
+      6156,
+      7320,
+      7488,
+      8054,
+      8267,
+      8567,
+      8736,
+      9169,
+      9558,
+      9771,
+      10160,
+      10416,
+      11720,
+      11874,
+      11988,
+      12344,
+      12619,
+      12813,
+      13169,
+      13404
+     ],
+     "textHash": "15788c83febc",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "If this caught you, pause and revisit the sketch. This is the potential fraction. Spring force accelerates the block back toward equilibrium. Elastic energy becomes kinetic as the spring relaxes.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "One quarter",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "E=\\tfrac12mv^2+\\tfrac12kx^2=\\tfrac12kA^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 14,
+     "untilWord": 30,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Trade speed for extension",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/mistake.mp3",
+    "durationMs": 12195,
+    "wordStartsMs": [
+     20,
+     201,
+     477,
+     847,
+     1213,
+     1536,
+     1765,
+     2183,
+     2411,
+     3670,
+     3875,
+     4010,
+     4180,
+     4561,
+     5730,
+     6045,
+     6320,
+     6836,
+     7030,
+     7305,
+     7539,
+     7854,
+     9230,
+     9626,
+     9977,
+     10373,
+     10770,
+     10941,
+     11158,
+     11509
+    ],
+    "textHash": "ad9d33df9182",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "E (J) against A (m)",
+   "kind": "teach",
+   "say": "Let’s vary the input and keep the rest of the model fixed. Look at both axis labels before reading a slope. Add kinetic and elastic energies. In the absence of dissipation their sum equals the initial spring energy. One joule becomes entirely kinetic as the block first passes through equilibrium. Increase amplitude to twenty centimeters. Keep the stiffness fixed. Follow both guides. What would you predict from the curve alone? Now let’s check that algebraically.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "A (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "E (J)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0.15",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "0.3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "9",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.37 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 38,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 418.59 M496.67 417.18 L496.67 415.77 M496.67 414.36 L496.67 412.95 M496.67 411.54 L496.67 410.13 M496.67 408.72 L496.67 407.31 M496.67 405.9 L496.67 404.49 M496.67 403.08 L496.67 401.67 M496.67 400.26 L496.67 398.85 M496.67 397.44 L496.67 396.03 M496.67 394.62 L496.67 393.21 M496.67 391.79 L496.67 390.38 M496.67 388.97 L496.67 387.56 M496.67 386.15 L496.67 384.74",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 41,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M290 383.33 L297.95 383.33 M305.9 383.33 L313.85 383.33 M321.79 383.33 L329.74 383.33 M337.69 383.33 L345.64 383.33 M353.59 383.33 L361.54 383.33 M369.49 383.33 L377.44 383.33 M385.38 383.33 L393.33 383.33 M401.28 383.33 L409.23 383.33 M417.18 383.33 L425.13 383.33 M433.08 383.33 L441.03 383.33 M448.97 383.33 L456.92 383.33 M464.87 383.33 L472.82 383.33 M480.77 383.33 L488.72 383.33",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 383.33,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 50,
+     "untilWord": 53,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 414.36 M703.33 408.72 L703.33 403.08 M703.33 397.44 L703.33 391.79 M703.33 386.15 L703.33 380.51 M703.33 374.87 L703.33 369.23 M703.33 363.59 L703.33 357.95 M703.33 352.31 L703.33 346.67 M703.33 341.03 L703.33 335.38 M703.33 329.74 L703.33 324.1 M703.33 318.46 L703.33 312.82 M703.33 307.18 L703.33 301.54 M703.33 295.9 L703.33 290.26 M703.33 284.62 L703.33 278.97",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 51,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M290 273.33 L305.9 273.33 M321.79 273.33 L337.69 273.33 M353.59 273.33 L369.49 273.33 M385.38 273.33 L401.28 273.33 M417.18 273.33 L433.08 273.33 M448.97 273.33 L464.87 273.33 M480.77 273.33 L496.67 273.33 M512.56 273.33 L528.46 273.33 M544.36 273.33 L560.26 273.33 M576.15 273.33 L592.05 273.33 M607.95 273.33 L623.85 273.33 M639.74 273.33 L655.64 273.33 M671.54 273.33 L687.44 273.33",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 53,
+     "untilWord": 56,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 273.33,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 55,
+     "untilWord": 58,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 157.83,
+      "x2": 703.33,
+      "y2": 273.33,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 59,
+     "untilWord": 70,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "0.1 m   →   1 J       0.2 m   →   4 J",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 70,
+     "untilWord": 75,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 73,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/graph.mp3",
+    "durationMs": 28319,
+    "wordStartsMs": [
+     40,
+     254,
+     468,
+     646,
+     897,
+     1074,
+     1288,
+     1465,
+     1679,
+     1820,
+     1997,
+     2248,
+     3330,
+     3549,
+     3693,
+     3912,
+     4131,
+     4425,
+     4720,
+     5052,
+     5158,
+     6260,
+     6454,
+     6808,
+     7002,
+     7356,
+     8610,
+     8762,
+     8954,
+     9306,
+     9458,
+     9969,
+     10241,
+     10433,
+     10745,
+     10937,
+     11289,
+     11601,
+     12770,
+     12978,
+     13273,
+     13654,
+     14078,
+     14459,
+     14624,
+     14832,
+     15127,
+     15422,
+     15759,
+     16140,
+     17560,
+     17970,
+     18421,
+     18581,
+     18907,
+     20300,
+     20519,
+     20701,
+     21108,
+     22210,
+     22474,
+     22671,
+     23750,
+     23967,
+     24222,
+     24401,
+     24731,
+     24948,
+     25128,
+     25382,
+     26620,
+     26799,
+     27016,
+     27269,
+     27486
+    ],
+    "textHash": "eae1d28f4c8a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Increase amplitude to twenty centimeters. Keep the stiffness fixed. Doubling amplitude quadruples the energy. At the same mass the maximum speed therefore doubles.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "E=100(0.2)^2=4\\,\\mathrm J",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "0.1 m   →   1 J       0.2 m   →   4 J",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/compare.mp3",
+    "durationMs": 11089,
+    "wordStartsMs": [
+     70,
+     497,
+     968,
+     1134,
+     1475,
+     2910,
+     3124,
+     3301,
+     3699,
+     4770,
+     5252,
+     5783,
+     6362,
+     6599,
+     7890,
+     8074,
+     8306,
+     8586,
+     8866,
+     9098,
+     9523,
+     9852,
+     10373
+    ],
+    "textHash": "9f65c568b7b0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "9 J"
+     },
+     {
+      "text": "1 J",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/7-4-energy-of-simple-harmonic-oscillators/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 J",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/7-4-energy-of-simple-harmonic-oscillators/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 J",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/7-4-energy-of-simple-harmonic-oscillators/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Now extend the same model to this third setting. Which output do you predict?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At A = 0.3 m, find E.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/measure.mp3",
+    "durationMs": 5070,
+    "wordStartsMs": [
+     0,
+     226,
+     592,
+     818,
+     1091,
+     1410,
+     1589,
+     1862,
+     2181,
+     3580,
+     3832,
+     4122,
+     4263,
+     4442
+    ],
+    "textHash": "07c7dbfff863",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 9 J. Doubling amplitude quadruples the energy. At the same mass the maximum speed therefore doubles.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 31,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "0.3 m     →     9 J",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-4-energy-of-simple-harmonic-oscillators/measure-reveal.mp3",
+     "durationMs": 10765,
+     "wordStartsMs": [
+      30,
+      545,
+      766,
+      986,
+      1389,
+      1564,
+      1875,
+      2187,
+      2407,
+      2719,
+      3280,
+      3729,
+      3949,
+      4215,
+      4481,
+      4793,
+      4922,
+      5940,
+      6343,
+      6788,
+      7273,
+      7471,
+      8016,
+      8173,
+      8371,
+      8610,
+      8849,
+      9047,
+      9409,
+      9689,
+      10134
+     ],
+     "textHash": "c84915d3a7f4",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Imagine a reader who can see your equation but missed your diagram. Tell them why it applies. At equilibrium the speed is greatest because the elastic term vanishes. At a turning point the kinetic term vanishes. Doubling amplitude quadruples the energy. At the same mass the maximum speed therefore doubles.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "E=\\tfrac12mv^2+\\tfrac12kx^2=\\tfrac12kA^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Trade speed for extension",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 36,
+     "untilWord": 50,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "E=100(0.2)^2=4\\,\\mathrm J",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 48,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/justify.mp3",
+    "durationMs": 18657,
+    "wordStartsMs": [
+     60,
+     430,
+     548,
+     876,
+     1078,
+     1280,
+     1482,
+     1726,
+     2138,
+     2340,
+     2668,
+     2912,
+     3511,
+     3755,
+     3999,
+     4201,
+     4361,
+     5590,
+     5757,
+     6318,
+     6529,
+     6827,
+     6994,
+     7424,
+     7810,
+     8021,
+     8407,
+     8662,
+     9970,
+     10125,
+     10239,
+     10596,
+     10873,
+     11068,
+     11425,
+     11661,
+     12910,
+     13289,
+     13706,
+     14162,
+     14348,
+     15430,
+     15609,
+     15834,
+     16106,
+     16379,
+     16604,
+     17017,
+     17336,
+     17842
+    ],
+    "textHash": "704d04023591",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. The displacement magnitude is amplitude divided by the square root of two.",
+     "Justifies the conclusion using the relevant model. Elastic energy must equal half the total. Divide the two spring expressions and take the square root of one half."
+    ],
+    "expected": "The displacement magnitude is amplitude divided by the square root of two. Elastic energy must equal half the total. Divide the two spring expressions and take the square root of one half."
+   },
+   "say": "Where are kinetic and elastic energies equal? Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Where are kinetic and elastic energies equal?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/transfer.mp3",
+    "durationMs": 5696,
+    "wordStartsMs": [
+     30,
+     307,
+     502,
+     860,
+     1056,
+     1413,
+     1812,
+     3100,
+     3466,
+     3666,
+     4074,
+     4523,
+     4847,
+     5089
+    ],
+    "textHash": "73cf0071b90b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The displacement magnitude is amplitude divided by the square root of two. Elastic energy must equal half the total. Divide the two spring expressions and take the square root of one half.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 32,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Trade speed for extension",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-4-energy-of-simple-harmonic-oscillators/transfer-reveal.mp3",
+     "durationMs": 11581,
+     "wordStartsMs": [
+      20,
+      243,
+      884,
+      1386,
+      1563,
+      2065,
+      2474,
+      2651,
+      2874,
+      3237,
+      3507,
+      3684,
+      4800,
+      5216,
+      5584,
+      5859,
+      6180,
+      6454,
+      6681,
+      7910,
+      8234,
+      8434,
+      8634,
+      8958,
+      9489,
+      9689,
+      9930,
+      10130,
+      10454,
+      10695,
+      10853,
+      11053
+     ],
+     "textHash": "685996cb6482",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "The displacement magnitude is amplitude divided by the square root of two. Elastic energy must equal half the total. Divide the two spring expressions and take the square root of one half. You’ve connected the model to two observations. Check that you can explain the change without the arithmetic.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Trade speed for extension",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 12,
+     "untilWord": 32,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "E=\\tfrac12mv^2+\\tfrac12kx^2=\\tfrac12kA^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 49,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "0.1 m   →   1 J       0.2 m   →   4 J",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 47,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-4-energy-of-simple-harmonic-oscillators/recap.mp3",
+    "durationMs": 16418,
+    "wordStartsMs": [
+     30,
+     240,
+     844,
+     1317,
+     1484,
+     1956,
+     2341,
+     2508,
+     2719,
+     3060,
+     3314,
+     3481,
+     4560,
+     4944,
+     5284,
+     5537,
+     5833,
+     6086,
+     6296,
+     6829,
+     7169,
+     7379,
+     7589,
+     7929,
+     8486,
+     8696,
+     8949,
+     9158,
+     9498,
+     9751,
+     9917,
+     10127,
+     10617,
+     10914,
+     11384,
+     11594,
+     11890,
+     12056,
+     12266,
+     13104,
+     13401,
+     13654,
+     13863,
+     14073,
+     14456,
+     14666,
+     15006,
+     15389,
+     15599
+    ],
+    "textHash": "4442751af4ce",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

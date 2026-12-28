@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korah · Lesson library</title>
+<link rel="stylesheet" href="/ap/vendor/katex/katex.min.css">
+<script src="/ap/vendor/katex/katex.min.js"></script>
+<link rel="stylesheet" href="/ap/css/ap.css"><link rel="stylesheet" href="/ap/css/lessons.css">
+<style>
+*{box-sizing:border-box}html,body{height:auto!important;overflow:visible!important;background:#f8f7fc;color:#242036;margin:0;font:16px/1.55 "Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:26px 4% 80px}
+header,nav,.bar,.tools,summary,.entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ddd8ea;padding:0 0 17px}
+header strong{font-size:24px;color:#6234bf;letter-spacing:-1px}small,.sub{color:#69627b;font-size:14px}
+h1{margin:27px 0 6px;font-size:clamp(26px,4vw,40px);line-height:1.18;letter-spacing:-.038em}
+nav{gap:7px;margin:24px 0}
+nav a,button{color:#522f8c;background:white;border:1px solid #dfd9ec;border-radius:10px;font:600 14px/1.3 "Segoe UI";padding:9px 12px;text-decoration:none;cursor:pointer}
+nav a.active,.action{background:#6432c4;color:white;border-color:#6432c4}
+details{background:white;border:1px solid #e2ddef;border-radius:15px;margin:12px 0}
+summary{cursor:pointer;justify-content:space-between;padding:16px 20px;font-weight:650;gap:6px}
+summary:before{content:"+";color:#6534c0;font-size:19px}details[open] summary:before{content:"−"}
+summary span{flex:1}.entry{padding:14px 20px;border-top:1px solid #eeeaf5;gap:9px}
+.entry a{color:#392867;text-decoration:none;font-weight:600;flex:1;min-width:200px}
+.entry a:hover{text-decoration:underline}a small{display:inline-block;min-width:48px;color:#6a3ab3}
+.entry button{padding:7px 11px}button:hover,nav a:hover{border-color:#7c54bc}
+progress{accent-color:#6036c0;width:min(320px,90%);height:10px}
+dialog{border:1px solid #ded8ef;border-radius:18px;width:min(1260px,97vw);padding:14px;max-height:95vh;background:#f4f2f9;color:#242036}
+dialog::backdrop{background:#19172dbb}dialog .tools{position:sticky;top:0;z-index:3;background:#f4f2f9;padding:6px;justify-content:space-between}
+#plate h3{font-weight:600;margin:16px 8px 6px}#plate .lp-board{width:1200px;background-color:#fffdf7!important;height:auto!important;overflow:hidden;min-height:0;border:none;padding:0;transform-origin:0 0}
+#plate .lb-section{width:100%;align-self:stretch}
+#plate .lb-guide,#plate .lb-pointer{display:none}
+.sheet{overflow:hidden;border-radius:13px;background:#fffdf7;border:1px solid #e5e0e9}
+#plate p{max-width:74ch;font-size:17px;margin:12px auto}
+#plate audio{display:block;width:min(100%,420px);height:40px;margin:12px auto}
+@media(max-width:580px){.entry a{flex-basis:100%}.entry,summary{padding:12px}nav a{font-size:13px}#plate p{font-size:15px}}
+</style></head>
+<body><main>
+<header><strong>Korah</strong><small>Local review · Progress resets on refresh</small></header>
+<nav></nav><h1></h1><div id="summary" class="bar"></div><section id="units"></section>
+<dialog><div class="tools"><b></b><button type="button" id="close">Close</button></div><div id="plate"></div></dialog>
+</main>
+<script type="module">
+import {COURSES,unitLabel} from '/ap/js/mcq-bank.js';
+import {prepareBoard,createBoard} from '/ap/js/lesson-board.js';
+import {parseSay} from '/ap/js/lesson-format.js';
+import {recordingUrl} from '/ap/js/lesson-voice.js';
+const $=s=>document.querySelector(s);
+function el(parent,tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;parent.append(n);return n}
+const names={'?bio':'ap-biology','?chem':'ap-chemistry','?physics':'ap-physics-1','?precalc':'ap-precalculus'};
+const c=COURSES.find(k=>k.slug===(names[location.search]||location.search.slice(1)))||COURSES.find(k=>k.slug==='ap-precalculus');
+for(const k of COURSES)el($('nav'),'a',k.name.replace(/^AP /,''),k.slug===c.slug?'active':'').href='?'+k.slug;
+$('h1').textContent=c.name;
+const base='/ap/data/'+c.slug+'/lessons/';
+const get=async f=>{const r=await fetch(base+f+'.json',{cache:'no-store'});return r.ok?r.json():null};
+const index=await get('index'), lessons=index?.lessons||[];
+const charts=[];
+const resize=()=>charts.forEach(([wrap,root])=>{const k=wrap.clientWidth/1200;root.style.transform='scale('+k+')';wrap.style.height=Math.ceil(root.offsetHeight*k)+2+'px'});
+addEventListener('resize',resize);
+$('#close').onclick=()=>$('dialog').close();
+$('dialog').onclose=()=>{
+ if(!$('dialog').open)$('#plate').querySelectorAll('audio').forEach(a=>a.pause());
+};
+function scriptPart(plate,part,label){
+ el(plate,'p',parseSay(part.say).spoken);
+ const url=recordingUrl(base,part.audio);
+ if(!url){el(plate,'small','Recording pending');return}
+ const audio=el(plate,'audio');
+ audio.controls=true;audio.preload='none';audio.src=url;
+ audio.setAttribute('aria-label',label);
+ audio.onplay=()=>plate.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()});
+}
+async function show(item,art){
+ const l=await get(item.slug),plate=$('#plate');
+ plate.querySelectorAll('audio').forEach(a=>a.pause());
+ plate.replaceChildren(); charts.length=0;
+ $('dialog b').textContent=item.topic+'  '+item.title;$('dialog').showModal();$('dialog').scrollTop=0;
+ for(const b of l.beats){
+  if(art){
+   if(b.draw.filter(d=>['path','line','arrow','ellipse','dot','axes'].includes(d.el.type)).length<3)continue;
+   el(plate,'h3',b.title);const box=el(plate,'div','','sheet'),root=el(box,'div','','lp-board');
+   await prepareBoard(root,l);const board=createBoard(root);board.addPart(board.newSection(),b.draw,b.cues).finish();charts.push([box,root]);
+  }else{
+   el(plate,'h3',b.title);scriptPart(plate,b,b.title);
+   if(b.reveal?.say)scriptPart(plate,b.reveal,b.title+' explanation');
+  }
+ }
+ await document.fonts.ready;resize()
+}
+const n=lessons.filter(l=>l.voiced).length;
+el($('#summary'),'span',lessons.length?lessons.length+' lessons · '+n+' with full narration':'Lessons in progress','sub');
+if(lessons.length){const progress=el($('#summary'),'progress');progress.max=lessons.length; progress.value=n;progress.setAttribute('aria-label','Lessons with full narration')}
+const groups=new Map;
+for(const item of lessons){
+ let g=groups.get(item.unit);
+ if(!g){g=el($('#units'),'details');g.open=!groups.size;groups.set(item.unit,g);const s=el(g,'summary');el(s,'span',unitLabel(c,item.unit));el(s,'small',lessons.filter(l=>l.unit===item.unit).length+' lessons')}
+ const row=el(g,'div','','entry'),a=el(row,'a','','play');a.href='/ap/_lesson-test.html?course='+c.slug+'&lesson='+item.slug;el(a,'small',item.topic);a.append(item.title);
+ el(row,'small',item.voiced?'Guided Soft':'Captions available');
+ el(row,'button','Illustrations').onclick=()=>show(item,true);el(row,'button','Script').onclick=()=>show(item,false);
+}
+</script></body></html>

@@ -7,7 +7,7 @@
 import { prepareBoard, createBoard, createPad, renderRich } from './lesson-board.js';
 import { createNarrator, narrationMode, recordingUrl, recordingTime } from './lesson-voice.js';
 import { captions } from './lesson-captions.js';
-import { parseSay } from './lesson-format.js';
+import { parseSay, LESSON_EXPANSION } from './lesson-format.js';
 import { createInk } from './lesson-ink.js';
 import { roundMarker } from './round-marker.js';
 import { acknowledgement } from './lesson-encouragement.js';
@@ -443,7 +443,17 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
       // Unit 1 sources put every correct option first. Vary the order while
       // keeping the same letters on resume and the original indexes for audio.
       const order = a.options.map((_,k)=>k);
-      if (courseSlug==='ap-biology' && lesson.unit===1) {
+      // Shuffle display positions only. Original indices bind hints and recordings.
+      if (LESSON_EXPANSION.includes(courseSlug)) {
+        let seed=2166136261;
+        for(const ch of courseSlug+'/'+lessonSlug+'/'+beat.id)
+          seed=Math.imul(seed^ch.charCodeAt(0),16777619);
+        for(let j=order.length-1;j>0;j--){
+          seed^=seed<<13; seed^=seed>>>17; seed^=seed<<5;
+          const k=(seed>>>0)%(j+1);
+          [order[j],order[k]]=[order[k],order[j]];
+        }
+      } else if (courseSlug==='ap-biology' && lesson.unit===1) {
         let seed = 40; // Five each of A, B, C and D across the current 20 checks.
         for(const c of lessonSlug+beat.id) seed=(Math.imul(seed,31)+c.charCodeAt(0))>>>0;
         for(let j=order.length-1;j>0;j--) {

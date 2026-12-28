@@ -2,7 +2,7 @@ const {add,emit,lessons}=require('./cm-course.cjs');
 add('1.1',['Leg (m)','Norm (m)',3,x=>5*x/3,'m','m'],String.raw`
 Our survey rover takes two turns to get home. Its odometer and its map give different answers.|Which reading tells us how far the rover ended up from its starting point?|Components make a vector
 Follow the front camera down the test track. We’ll use east and north as perpendicular axes.|Translate the two arrows without rotating them. Place the second tail at the first tip.|The diagonal joins the initial tail to the final tip. Its length is a scalar.
-Perpendicular components add by the Pythagorean rule when we compute magnitude.|\vec r=x\hat i+y\hat j,\quad |\vec r|=\sqrt{x^2+y^2}|The diagonal has to be shorter than the sum of both legs. Use that as a quick check before you move on.
+Perpendicular components add by the Pythagorean rule when we compute magnitude.|\vec r=x\hat i+y\hat j,\quad \lvert\vec r\rvert=\sqrt{x^2+y^2}|The diagonal has to be shorter than the sum of both legs. Use that as a quick check before you move on.
 Drive three meters east and four north. Square both distances before adding.|\sqrt{3^2+4^2}=\sqrt{25}=5\,\mathrm m|Five meters separates the endpoints, even though the wheels traveled seven.
 Keep the north leg four thirds of the east leg. Double the first trip.|\sqrt{6^2+8^2}=10\,\mathrm m|Both components doubled, so the diagonal also doubled. The direction stayed fixed.
 Reverse only the north leg. What changes?|Direction only|Length only|Squaring erases the component sign.|Both|Sketch the reflection across the east axis.|Neither|North and south point opposite ways.

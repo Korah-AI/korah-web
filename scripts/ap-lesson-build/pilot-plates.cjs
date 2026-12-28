@@ -30,13 +30,19 @@ b{background:#7036c1;color:white;border-radius:10px;padding:6px 12px;font-size:2
 </style>
 <main><header><div><small>KORAH &nbsp; / &nbsp; UNIT 1 &nbsp; / &nbsp; ILLUSTRATION REVIEW</small><h1></h1></div><div id="logo"></div></header></main>`;
 const config={
+ 'ap-environmental-science':['AP Environmental Science'],
+ 'ap-physics-c-mechanics':['AP Physics C · Mechanics'],
+ 'ap-physics-2':['AP Physics 2'],
+ 'ap-psychology':['AP Psychology'],
+ 'ap-us-government':['AP U.S. Government and Politics'],
+ 'ap-us-history':['AP U.S. History'],
  'ap-biology': ['AP Biology',['hook','surface'],['hook','hook']],
  'ap-precalculus':['AP Precalculus',['model','transfer',.48,.76],['model','transfer',.32,.70]],
  'ap-physics-1':['AP Physics 1',['route','vectors',.48,.79],['clock','brake',.22,.58]],
 };
 async function render(browser,course,unit){
  const dir=path.join(site,'ap/data',course,'lessons'), idx=require(path.join(dir,'index.json'));
- const lessons=(unit?idx.lessons.filter(r=>r.unit===unit):idx.lessons.slice(0,2)).map(r=>require(path.join(dir,r.slug+'.json')));
+ const lessons=(unit?idx.lessons.filter(r=>r.unit+(course==='ap-physics-2'?8:0)===unit):idx.lessons.slice(0,2)).map(r=>require(path.join(dir,r.slug+'.json')));
  if(!lessons.length)throw Error('No lessons for unit '+unit);
  const page=await browser.newPage({viewport:{width:1320,height:1000},deviceScaleFactor:unit?1:1.5});
  await page.route('**/*', async route=>{
@@ -52,7 +58,7 @@ async function render(browser,course,unit){
   const {korahFrame}=await import('/ap/js/korah-motion.js');
   document.querySelector('#logo').innerHTML=korahFrame('happy',.3);
   document.querySelector('h1').textContent=settings[0];
-  if(unit)document.querySelector('small').textContent='KORAH   /   UNIT '+unit+'   /   ILLUSTRATION REVIEW';
+  if(unit)document.querySelector('small').textContent='KORAH   /   '+(settings[0]==='AP U.S. History'?'PERIOD ':'UNIT ')+unit+'   /   ILLUSTRATION REVIEW';
   const add=(parent,tag,cls='',text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el};
   const info=[];
   for(const [i,l] of lessons.entries()){

@@ -15,7 +15,7 @@ const heart=[ink('M0 86 C-178 -30 -52 -124 0 -50 C52 -124 178 -30 0 86Z','pink')
 const reward=[dot(0,-18,57,'amber'),dot(0,-18,46,'paper'),ink('M0 -58 L9 -29 L39 -29 L15 -10 L26 18 L0 2 L-26 18 L-15 -10 L-39 -29 L-9 -29Z','amber'),line('M-27 38 L-37 84 L0 60 L37 84 L27 38',V,9)];
 const blocks=seq(6,i=>{const x=[-72,-24,24,-48,0,-24][i],y=[26,26,26,-22,-22,-70][i];return ink('M'+x+' '+y+'h46v46h-46Z',i%2?'pink':'teal')});
 const mirror=[o(0,-9,60,83,I,V),o(0,-9,50,71,I,'paper'),dot(0,-29,22),ink('M-33 38 Q0 -22 33 38 L16 52 H-16Z','pink'),line('M-9 75L-24 97 M9 75 L24 97')];
-const helix=[line('M-35 -91C118 -42 -118 42 35 91 M35 -91C-118 -42 118 42 -35 91',V,6),seq(16,i=>{let t=(i+1)/17,y=-91+182*t,x=35*Math.cos(2*Math.PI*t);return line('M'+(-x)+' '+y+'H'+x,i%2?P:B,3)})];
+const helix=[[1,-1].map(sign=>line(seq(69,i=>(i?'L':'M')+(sign*35*Math.cos(2*Math.PI*i/68)).toFixed(2)+' '+(-91+182*i/68).toFixed(2)).join(' '),V,5)),seq(16,i=>{let t=(i+1)/17,y=-91+182*t,x=35*Math.cos(2*Math.PI*t);return line('M'+(-x)+' '+y+'H'+x,i%2?P:B,3)})];
 const light=[ink('M-32 42 Q-33 26 -46 13 C-129 -126 129 -126 46 13 Q33 29 32 42Z','amber'),line('M-33 51 H33 M-30 63 H30 M-18 75 H18 M-9 41 L-20 -13 L0 1 L20 -13 L9 41',I,5)];
 const icons={...art,brain,face,neuron,synapse,eye,clock,bed,book,bell,puzzle,heart,reward,blocks,mirror,helix,light};
 module.exports=icons;

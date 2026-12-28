@@ -11,7 +11,6 @@ let found=false;
 for(const [c,counts] of Object.entries(expected)){
  if(name&&name!==c)continue;
  const dir=path.join(__dirname,'../../korah-bot/ap/data',c,'lessons');
- if(!name&&!fs.existsSync(path.join(dir,'index.json')))continue;
  const rows=JSON.parse(fs.readFileSync(path.join(dir,'index.json'))).lessons;
  for(const [i,n] of counts.entries()){
   const number=i+1+(c==='ap-physics-2'?8:0);
@@ -19,14 +18,14 @@ for(const [c,counts] of Object.entries(expected)){
   const topics=Array.from({length:n},(_,j)=>number+'.'+(j+1));
   const batch=rows.filter(r=>r.unit===i+1);
   if(batch.map(r=>r.topic).join()!==topics.join()){
-    console.log(c,i+1,batch.length+'/'+n,'incomplete');if(name)throw Error('Check topics');continue;
+    console.log(c,number,batch.length+'/'+n,'incomplete');if(name)throw Error('Check topics');process.exitCode=1;continue;
   }
   for(const row of batch){
    const l=JSON.parse(fs.readFileSync(path.join(dir,row.slug+'.json')));
    const errors=validateLesson(l);
    const segs=segmentsOf(l),words=segs.reduce((a,b)=>a+parseSay(b.say).words.length,0);
    const scenes=l.beats.filter(b=>b.draw.filter(d=>['path','line','arrow','ellipse','dot','axes'].includes(d.el.type)).length>=3);
-   if(errors.length||words<300||scenes.length<2)console.warn(c,l.topic,words,scenes.length,...errors);
+   if(errors.length||words<300||scenes.length<2){console.warn(c,l.topic,words,scenes.length,...errors);process.exitCode=1}
    if(name&&(errors.length||words<300||scenes.length<2))throw Error('Review '+row.slug);
    console.log(c,l.topic,words,scenes.length,segs.filter(s=>s.audio.url).length+'/'+segs.length);
   }

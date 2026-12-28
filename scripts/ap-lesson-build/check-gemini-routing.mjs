@@ -100,7 +100,7 @@ const biology = 'ap/data/ap-biology/lessons/';
 let graded=0,asked=0;
 for(const courseName of LESSON_COURSES){
 const dir='ap/data/'+courseName+'/lessons/';
-if(!fs.existsSync(dir+'index.json'))continue;
+assert.ok(fs.existsSync(dir+'index.json'),'Missing lesson index in '+dir);
 for(const l of JSON.parse(fs.readFileSync(dir+'index.json')).lessons){
   asked++;
   student=asked;
