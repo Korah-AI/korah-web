@@ -98,13 +98,17 @@
       if (selectionCount) {
         const count = Number(selectionCount[1]);
         const key = count === 1 ? 'sidebar.oneSelected' : 'sidebar.selected';
-        textNode.nodeValue = textNode.nodeValue.replace(value, translate(key, { count: count }));
+        const translated = translate(key, { count: count });
+        if (translated !== value) textNode.nodeValue = textNode.nodeValue.replace(value, translated);
         continue;
       }
       const entry = Object.entries(sidebarLabels).find(function ([source, messageKey]) {
         return value === source || value === messages.es?.[messageKey];
       });
-      if (entry) textNode.nodeValue = textNode.nodeValue.replace(value, translate(entry[1]));
+      if (entry) {
+        const translated = translate(entry[1]);
+        if (translated !== value) textNode.nodeValue = textNode.nodeValue.replace(value, translated);
+      }
     }
 
     ['aria-label', 'title'].forEach(function (attribute) {
