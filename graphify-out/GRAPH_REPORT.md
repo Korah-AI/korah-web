@@ -1,7 +1,7 @@
-# Graph Report - ap-learn-redesign  (2026-12-30)
+# Graph Report - dev-latest  (2026-12-30)
 
 ## Corpus Check
-- 2078 files · ~6,220,252 words
+- 2078 files · ~6,220,411 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 83 file(s) not represented in the graph (top: (none) 36, .woff2 22, .zip 13)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `31d74e92`
+- Built from commit: `b2ae5b3a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1841,15 +1841,15 @@ Nodes (6): allQuestionsWithModule(), computeResults(), isCorrect(), normalizeSpr
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `c()` connect `o` to `QM`, `I`, `mount`, `lesson-format.js`, `o`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Should `sidebar-react.js` be split into smaller, more focused modules?**
   _Cohesion score 0.014814133235185867 - nodes in this community are weakly interconnected._
 - **Why does `esbuild` connect `sidebar-react/package.json` to `ref_node_url`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `QM` be split into smaller, more focused modules?**
   _Cohesion score 0.08534850640113797 - nodes in this community are weakly interconnected._
-- **Why does `_` connect `_` to `co`, `oo`, `qt`, `Wt`, `rn`, `Z`, `_n`, `f`, `I`, `j`, `U`, `W`, `Y`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `motion` connect `animated-sidebar.tsx` to `sidebar-react/package.json`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Should `math-chat.js` be split into smaller, more focused modules?**
   _Cohesion score 0.050580997949419004 - nodes in this community are weakly interconnected._
 - **Should `player.js` be split into smaller, more focused modules?**
