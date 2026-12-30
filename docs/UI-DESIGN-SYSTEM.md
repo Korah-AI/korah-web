@@ -17,7 +17,7 @@ Reference pages, in order of how cleanly they show the style:
 ## 1. Principles
 
 - **Flat and neutral.** Surfaces are `--bg`, `--sf`, `--sf2` with a hairline `--bd` border.
-  No gradients, glows, glass blur, spotlight or tilt scripts, pulsing or shimmer loops,
+  No gradients, glows, glass blur (floating surfaces get the glass rim in `UX.md`), spotlight or tilt scripts, pulsing or shimmer loops,
   gradient text, purple halos, 3D bottom-edge shadows or emoji labels.
 - **Colour lives in text, icons and button fills.** Keep it vibrant. A card is neutral
   unless it is a headline stat card, which may be a flat solid tone fill with white text.
@@ -157,9 +157,8 @@ tone-coloured text.
 ### Modals
 
 Backdrop `rgba(0,0,0,.6)` with no blur. The card is `--sf` with a `--bd` border, `.875rem`
-radius, shadow `0 .75rem 2rem rgba(0,0,0,.45)`. Open with a fade plus `scale(.97)` to 1
-over .16 to .18s using `cubic-bezier(.23,1,.32,1)` (`@keyframes modalIn` in
-`korah-chat.css`). No spring overshoot, no `translateY` slide. Use the existing
+radius, shadow `0 .75rem 2rem rgba(0,0,0,.45)`. Opens and closes with the fade and slight
+rise in `UX.md` ("Modals"). No spring overshoot. Use the existing
 `.delete-modal` markup for confirm, rename and alert popups; never `alert()` or `confirm()`.
 The settings and logout modals use the blue tone for accents and red for danger.
 
@@ -189,7 +188,7 @@ One component, `korah-bot/app/toast.css`. Link it on any page that shows a toast
 
 ### Dropdowns and toggles
 
-Dropdowns follow the shell in `korah-bot/CLAUDE.md` (grows from the trigger, `.is-open`
+Dropdowns follow the shell in `korah-bot/CLAUDE.md` (clip roll from the trigger, `.is-open`
 class, accent bar on the option). Panel surface is `--sf`, no blur. Toggles: a solid grey
 track (`color-mix(in srgb, var(--tx) 22%, var(--sf2))`) that turns the tone fill when on.
 
@@ -201,11 +200,15 @@ consistent across a page (for example Reading and Writing is blue, Math is green
 
 ## 5. Motion
 
+Patterns, timing tokens and toast and dropdown motion are in [`UX.md`](UX.md).
+
 | Interaction | Value |
 | --- | --- |
 | Hover, press | `transform: scale()`: cards 1.01, buttons 1.03, small icons 1.05 to 1.08; press .97 to .98 |
 | Duration and curve | .16 to .2s, `cubic-bezier(.23, 1, .32, 1)` |
-| Modals, popovers | fade plus `scale(.97)` to 1 |
+| Modals | fade, card rises 8px from `scale(.98)` |
+| Dropdowns | clip roll from the trigger |
+| Unprompted toasts | spring in, leave fast |
 | Entrances | a short fade, with `animation-fill-mode: backwards` so the final `transform: none` does not block the hover scale |
 | Reduced motion | respect `prefers-reduced-motion` for anything that loops or slides |
 
