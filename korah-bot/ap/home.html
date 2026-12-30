@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../sat/css/sat.css"/>
 <link rel="stylesheet" href="./css/ap.css"/>
 <link rel="stylesheet" href="./css/mcq.css"/>
+<link rel="stylesheet" href="./css/lessons.css"/>
 </head>
 
 <body class="sat-grey ap-flat">
@@ -63,6 +64,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
   import { setupKorahDB } from "../app/data/firestore-store.js";
+  import { lessonProgress } from './js/lesson-progress.js';
   import { initApQuestionAnalytics } from "./js/ap-question-analytics.js";
   import { startAuthGuard } from '../auth-guard.js';
   import { initGuestGate, startGuestSession, showGuestToastOnce } from '../guest-gate.js';
@@ -93,6 +95,7 @@
     if (nameEl && firstName) nameEl.textContent = firstName;
     await setupKorahDB(app, user.uid);
     await initApQuestionAnalytics(app, user.uid);
+    window.KorahLessonProgress = lessonProgress(app, user.uid);
     window.dispatchEvent(new CustomEvent('korahAPQuestionsReady'));
     const detail = { uid: user.uid };
     window._korahReadyFired = detail;
@@ -263,16 +266,21 @@
           </p>
         </section>
         -->
-        <!-- Tabs: Questions is the picker below; the others are drawn into #learnPanel by ap-learn.js -->
+        <!-- Tabs: All resources is drawn by ap-home.js, Questions is the picker below, the others are drawn into #learnPanel by ap-learn.js -->
         <div class="ap-tabs" id="courseTabs" role="tablist" aria-label="Study options">
+          <button class="ap-tab" type="button" role="tab" id="tab-all" data-tab="all" aria-controls="allPanel"><span class="material-icons-round" aria-hidden="true">dashboard</span>All resources</button>
           <button class="ap-tab" type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="questionsPanel"><span class="material-icons-round" aria-hidden="true">quiz</span>Questions</button>
-          <!-- Opens its own page, so it is a link and not a tab. Hidden for courses without voiced lessons. -->
+          <!-- Was a link to its own page; now a tab like the others.
           <a class="ap-tab" id="lessonsLink" href="./lessons.html" hidden><span class="material-icons-round" aria-hidden="true">co_present</span>Lessons</a>
+          -->
+          <!-- Hidden for courses without voiced lessons. -->
+          <button class="ap-tab" type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="learnPanel" hidden><span class="material-icons-round" aria-hidden="true">co_present</span>Lessons</button>
           <button class="ap-tab" type="button" role="tab" id="tab-guides" data-tab="guides" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">menu_book</span>Study guides</button>
           <button class="ap-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</button>
           <button class="ap-tab" type="button" role="tab" id="tab-cheatsheets" data-tab="cheatsheets" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">summarize</span>Cheatsheets</button>
           <button class="ap-tab" type="button" role="tab" id="tab-make" data-tab="make" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">add_circle</span>Make your own</button>
         </div>
+        <section class="ap-all" id="allPanel" role="tabpanel" aria-labelledby="tab-all" hidden></section>
         <section class="ap-hub-panel" id="learnPanel" role="tabpanel" hidden></section>
         <section class="ap-hub-panel" id="questionsPanel" role="tabpanel" aria-labelledby="tab-questions">
           <div class="sat-session-bar">

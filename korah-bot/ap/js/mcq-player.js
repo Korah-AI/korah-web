@@ -144,7 +144,7 @@ function goTo(index) {
   render();
   $('playerScroll').scrollTop = 0;
 }
-const leave = () => { const home = './home.html' + (course ? '#' + course.slug : ''); if (window.KorahTransitions?.go) window.KorahTransitions.go(home); else location.href = home; };
+const leave = () => { const home = './home.html' + (course ? '#' + course.slug + '/questions' : ''); if (window.KorahTransitions?.go) window.KorahTransitions.go(home); else location.href = home; };
 
 // ── Stopwatch: time on the current question ──
 const stopwatch = (() => {

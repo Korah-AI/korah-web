@@ -1,10 +1,11 @@
-// The Learn tabs on the AP course page: Study guides, Flashcards, Cheatsheets and
+// The Learn tabs on the AP course page: Lessons, Study guides, Flashcards, Cheatsheets and
 // Make your own. ap-home.js owns the tab bar and calls showLearn(course, tab).
 // Frontend only: nothing here calls an API. Sets are saved by ap-sets-store.js.
 import { unitLabel } from './mcq-bank.js';
 import { loadApSets, saveApSets, loadApDone, saveApDone } from './ap-sets-store.js';
 import { loadContent, esc, icon, rich, typeset, blocks } from './ap-learn-content.js';
 import { formatTime } from './ap-time.js';
+import { lessonList } from './lesson-catalog.js';
 import { noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 
 const TYPES = {
@@ -18,6 +19,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 let sets = [];
 let topics = [], done = {};  // Korah's subunits for this course, and the student's progress on them
+let lessons = '';        // the Lessons tab's cards
 let course = null, tab = '';
 let open = new Set();   // expanded unit numbers
 let form = null;        // the Make your own form: { id, type, unit, title, text, hint }
@@ -224,7 +226,7 @@ function studyView() {
 
 // ── Rendering and events ──
 function render(focus) {
-  panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : tab === 'cheatsheets' ? sheetsView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
+  panel.innerHTML = study ? studyView() : tab === 'lessons' ? `<div class="ap-lessons tone-${course.tone}">${lessons}</div>` : tab === 'make' ? makeView() : tab === 'cheatsheets' ? sheetsView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
   if (study?.set.korah || tab === 'cheatsheets') typeset(panel);
   if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });
 }
@@ -255,18 +257,23 @@ function showHint(focus) { render(focus); roll(panel.querySelector('.ap-cls-hint
 
 export async function showLearn(nextCourse, nextTab) {
   if (course !== nextCourse) { open = new Set([1]); form = blankForm(); panel.innerHTML = ''; }
+  if (nextTab === 'lessons' && tab !== nextTab) panel.innerHTML = '';
   course = nextCourse; tab = nextTab; asking = '';
   if (form.id) form = blankForm();  // leaving an edit drops it
   const content = loadContent(course.slug), waiting = setTimeout(() => { panel.innerHTML = '<p class="ap-hub-empty">Loading…</p>'; }, 150);
   await ready;
   await saving;
-  const [found, progress] = await Promise.all([content, loadApDone()]);
+  // Signed-in students get their progress; without it the cards are gated for guests.
+  const list = nextTab === 'lessons' ? lessonList(nextCourse, { progress: window.KorahLessonProgress, guest: !window.KorahLessonProgress }) : '';
+  const [found, progress, cards] = await Promise.all([content, loadApDone(), list]);
   clearTimeout(waiting);
   if (course !== nextCourse || tab !== nextTab) return;
-  topics = found; done = progress;
+  topics = found; done = progress; lessons = cards;
   render(focusNext);
   focusNext = '';
 }
+// Sign-in can finish after the tab is drawn; draw it again with the student's progress.
+window.addEventListener('korahAPQuestionsReady', () => { if (tab === 'lessons' && !panel.hidden) showLearn(course, tab); });
 const goTab = name => window.dispatchEvent(new CustomEvent('korahApTab', { detail: name }));
 
 async function commit(next, onSaved) {

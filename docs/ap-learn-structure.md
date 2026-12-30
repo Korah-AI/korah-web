@@ -41,7 +41,8 @@ korah-bot/ap/
 | --- | --- | --- |
 | Hub, with My classes and All other classes | `ap/home.html` | `ap-home.js` |
 | Class picker and "how you learn" questions | popup on the hub | `ap-home.js` |
-| Questions tab | `ap/home.html#ap-biology` | `ap-home.js` |
+| All resources tab | `ap/home.html#ap-biology` | `ap-home.js` |
+| Questions tab | `ap/home.html#ap-biology/questions` | `ap-home.js` |
 | Study guides tab | `ap/home.html#ap-biology/guides` | `ap-learn.js` |
 | Flashcards tab | `ap/home.html#ap-biology/flashcards` | `ap-learn.js` |
 | Study guide page | `ap/home.html#ap-calculus-ab/guides/1.1` | `ap-guide.js` |

@@ -1,5 +1,5 @@
 // AP hub: course tiles at "#", and the MCQ unit picker for a course at
-// "#<course-slug>", with Learn tabs at "#<course-slug>/<tab>" (ap-learn.js). Courses, banks, and progress come from mcq-bank.js (see
+// "#<course-slug>", which opens on All resources; the other tabs are at "#<course-slug>/<tab>". Courses, banks, and progress come from mcq-bank.js (see
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
 import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
 import { loadApClasses, saveApClasses } from './ap-classes-store.js';
@@ -38,13 +38,13 @@ const limitInput = $('limitInput'), limitDropdown = $('limitDropdown'), limitTog
 const filtersToggle = $('filtersToggle'), filtersBadge = $('filtersBadge'), filterRow = $('filterRow');
 const hubPill = $('hubPill'), hubPillCount = $('hubPillCount'), hubPillRandomize = $('hubPillRandomize');
 
-// "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means Questions.
-const TABS = ['questions', 'guides', 'flashcards', 'cheatsheets', 'make'];
-let tab = 'questions';
+// "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means All resources.
+const TABS = ['all', 'questions', 'lessons', 'guides', 'flashcards', 'cheatsheets', 'make'];
+let tab = 'all';
 // One page that lists every class, for each of these. Only the words change.
 const SUBJECT_PAGES = {
   guides: { title: 'Study guides', desc: 'Short guides for every subunit, with examples and tips. Pick a class to start reading.' },
-  lessons: { title: 'Lessons', desc: 'Short lessons that teach each subunit step by step. Pick a class to start learning.', link: c => `./lessons.html?course=${c.slug}` },
+  lessons: { title: 'Lessons', desc: 'Short lessons that teach each subunit step by step. Pick a class to start learning.', },
   flashcards: { title: 'Flashcards', desc: 'Learn the key terms and skills for every subunit. Pick a class to start practicing.' },
   cheatsheets: { title: 'Cheatsheets', desc: 'One-page summaries of every subunit for quick review. Pick a class to see them.' },
 };
@@ -53,8 +53,11 @@ const VIEWS = { hub: 'hubView', subjects: 'subjectsView', course: 'courseView', 
 function readHash() {
   const [slug, name, topic] = location.hash.slice(1).split('/');
   const view = SUBJECT_PAGES[slug] ? 'subjects' : !getCourse(slug) ? 'hub' : name === 'guides' && topic ? 'guide' : 'course';
-  return { view, slug, topic, tab: TABS.includes(name) ? name : 'questions' };
+  return { view, slug, topic, tab: tabsFor(slug).includes(name) ? name : 'all' };
 }
+// Courses without voiced lessons have no Lessons tab.
+const hasLessons = slug => LESSON_COURSES.includes(slug) && !LESSON_PILOTS.includes(slug);
+const tabsFor = slug => TABS.filter(t => t !== 'lessons' || hasLessons(slug));
 
 const activeFilters = () => FILTERS.filter(f => (!f.calculatorOnly || getCourse(state.course)?.hasCalculator) && (!f.kindsOnly || getCourse(state.course)?.hasKinds));
 const accClass = pct => (pct >= 60 ? 'is-good' : pct >= 35 ? 'is-mid' : 'is-low');
@@ -481,7 +484,49 @@ function ensureBank(slug) {
   return loading[slug] ||= loadBank(slug).then(bank => { banks[slug] = bank; }).catch(error => { console.error('[AP MCQ]', slug, error); banks[slug] = null; });
 }
 
+// ── All resources ──
+// One card per thing a course offers. Cards with data-tab switch tabs; the rest open their own page.
+function resourceCard({ id, tab: to, href, icon, tone, title, desc }) {
+  const tag = to ? 'button' : 'a';
+  return `<${tag} class="ap-all-card" style="--acc-fill: var(--fill-${tone})" data-res="${id}" ${to ? `type="button" data-tab="${to}"` : `href="${href}"`}>
+    <span class="ap-all-icon material-icons-round" aria-hidden="true">${icon}</span>
+    <span class="ap-all-text"><b>${title}</b><span>${desc}</span><small></small></span>
+  </${tag}>`;
+}
+async function renderResources(slug) {
+  const group = (name, cards) => `<h2>${name}</h2><div class="ap-all-grid">${cards.map(resourceCard).join('')}</div>`;
+  $('allPanel').innerHTML = group('Practice', [
+    { id: 'questions', tab: 'questions', icon: 'quiz', tone: 'blue', title: 'Question bank', desc: 'Multiple choice practice by unit' },
+    { id: 'frqs', href: `./frqs.html?course=${slug}`, icon: 'edit_note', tone: 'pink', title: 'Free response', desc: 'Written questions with AI grading' },
+    // Calculus AB is the only course with a mock exam (data/manifest.json).
+    ...(slug === 'ap-calculus-ab' ? [{ id: 'exams', href: './exams.html', icon: 'timer', tone: 'red', title: 'Mock exams', desc: 'Full-length timed exams' }] : []),
+  ]) + group('Learn', [
+    { id: 'guides', tab: 'guides', icon: 'menu_book', tone: 'amber', title: 'Study guides', desc: 'Short guides with examples and tips' },
+    ...(hasLessons(slug) ? [{ id: 'lessons', tab: 'lessons', icon: 'co_present', tone: 'orange', title: 'Lessons', desc: 'Step-by-step voiced lessons' }] : []),
+    { id: 'flashcards', tab: 'flashcards', icon: 'style', tone: 'teal', title: 'Flashcards', desc: 'Key terms and skills for every subunit' },
+    { id: 'cheatsheets', tab: 'cheatsheets', icon: 'summarize', tone: 'green', title: 'Cheatsheets', desc: 'One-page summaries for quick review' },
+    { id: 'make', tab: 'make', icon: 'add_circle', tone: 'blue', title: 'Make your own', desc: 'Turn your notes into flashcards or a guide' },
+  ]);
+  const [topics, lessons] = await Promise.all([
+    loadContent(slug),
+    hasLessons(slug) ? fetch(`./data/${slug}/lessons/index.json`).then(r => r.json()).catch(() => null) : null,
+    ensureBank(slug),
+  ]);
+  if (state.course !== slug) return;
+  const count = (id, n, word) => {
+    const el = $('allPanel').querySelector(`[data-res="${id}"] small`);
+    if (el) el.textContent = n ? `${n} ${word}${n === 1 ? '' : 's'}` : 'Coming soon';
+  };
+  if (banks[slug]) count('questions', banks[slug].questions.length, 'question');
+  if (lessons) count('lessons', lessons.lessons.length, 'lesson');
+  count('guides', topics.filter(t => t.guide).length, 'study guide');
+  count('flashcards', topics.reduce((n, t) => n + t.decks.length, 0), 'deck');
+  count('cheatsheets', topics.filter(t => t.sheet).length, 'cheatsheet');
+}
+$('allPanel').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
+
 // ── Tabs ──
+const panelId = t => t === 'all' ? 'allPanel' : t === 'questions' ? 'questionsPanel' : 'learnPanel';
 function showTab(name) {
   leaveStudy();
   tab = name;
@@ -492,19 +537,18 @@ function showTab(name) {
     b.tabIndex = on ? 0 : -1;
     if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
-  $('questionsPanel').hidden = name !== 'questions';
-  $('learnPanel').hidden = name === 'questions';
+  ['allPanel', 'questionsPanel', 'learnPanel'].forEach(id => { $(id).hidden = id !== panelId(name); });
   $('learnPanel').setAttribute('aria-labelledby', `tab-${name}`);
-  if (name !== 'questions') showLearn(getCourse(state.course), name);
+  if (panelId(name) === 'learnPanel') showLearn(getCourse(state.course), name);
   renderPill();
 }
 // Replaces the hash without a hashchange, so the picked units stay and Back returns to the hub.
 function goTab(name) {
-  history.replaceState(null, '', `#${state.course}${name === 'questions' ? '' : `/${name}`}`);
+  history.replaceState(null, '', `#${state.course}${name === 'all' ? '' : `/${name}`}`);
   tellSidebar();
   const dir = Math.sign(TABS.indexOf(name) - TABS.indexOf(tab));
   if (!dir) return showTab(name);
-  const panelFor = t => $(t === 'questions' ? 'questionsPanel' : 'learnPanel'), was = $(`tab-${tab}`).getBoundingClientRect();
+  const panelFor = t => $(panelId(t)), was = $(`tab-${tab}`).getBoundingClientRect();
   swap($('courseView'), panelFor(tab), () => { showTab(name); return panelFor(name); }, slide(dir));
   // The line under the tabs slides over from the old tab.
   const now = $(`tab-${name}`).getBoundingClientRect();
@@ -515,7 +559,8 @@ $('courseTabs').addEventListener('keydown', e => {
   const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (!step) return;
   e.preventDefault();
-  goTab(TABS[(TABS.indexOf(tab) + step + TABS.length) % TABS.length]);
+  const tabs = tabsFor(state.course);
+  goTab(tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]);
   $(`tab-${tab}`).focus();
 });
 window.addEventListener('korahApTab', e => goTab(e.detail));
@@ -542,14 +587,14 @@ function route() {
     if (view === 'subjects') {
       $('subjectsCrumb').textContent = $('subjectsTitle').textContent = SUBJECT_PAGES[slug].title;
       $('subjectsDesc').textContent = SUBJECT_PAGES[slug].desc;
-      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, SUBJECT_PAGES[slug].link?.(c) || `#${c.slug}/${slug}`)).join('');
+      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, `#${c.slug}/${slug}`)).join('');
     }
     if (view === 'course') {
       openCourse(slug);
       loadContent(slug);  // so the Learn tabs are ready to slide in
+      $('tab-lessons').hidden = !hasLessons(slug);
+      renderResources(slug);
       showTab(hashTab);
-      $('lessonsLink').hidden = !LESSON_COURSES.includes(slug) || LESSON_PILOTS.includes(slug);
-      $('lessonsLink').href = `./lessons.html?course=${encodeURIComponent(slug)}`;
     }
     if (view === 'guide') showGuide(getCourse(slug), topic);
     if (from) scroller.scrollTop = dir < 0 ? scrolls[view] || 0 : 0;

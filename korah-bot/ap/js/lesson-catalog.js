@@ -28,19 +28,24 @@ export async function renderCatalog({ progress = null, guest = false } = {}) {
     return;
   }
 
+  $('lcList').innerHTML = await lessonList(course, { progress, guest });
+}
+
+// The course's lessons as cards grouped by unit. Also drawn into the Lessons tab by ap-learn.js.
+export async function lessonList(course, { progress = null, guest = false } = {}) {
+  const slug = course.slug;
   const [index, done] = await Promise.all([
     fetch(`./data/${slug}/lessons/index.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
     progress ? progress.list(slug).catch(() => ({})) : {},
   ]);
   const lessons = index?.lessons || [];
   if (!lessons.length) {
-    $('lcList').innerHTML = '<div class="lc-empty">No lessons for this course yet.</div>';
-    return;
+    return '<div class="lc-empty">No lessons for this course yet.</div>';
   }
 
   const units = [...new Set(lessons.map(l => l.unit))].sort((a, b) => a - b);
   let n = 0;
-  $('lcList').innerHTML = units.map(u => `
+  return units.map(u => `
     <section class="lc-unit">
       <h2 class="lc-unit-head"><span class="material-icons-round">school</span>${esc(unitLabel(course, u))}</h2>
       <div class="lc-cards">${lessons.filter(l => l.unit === u).map(l => {
