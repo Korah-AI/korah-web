@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="landing/landing.css"/>
 <script src="landing/hero-waves.js" defer></script>
 <script src="landing/hero-glass.js" defer></script>
+<script src="landing/hero-phone.js" defer></script>
 <script src="landing/landing.js" defer></script>
 </head>
 
@@ -81,23 +82,78 @@
 
 <main>
 
-<!-- Hero. landing/hero-glass.js draws the mascot and plays the opening; hero-waves.js draws the light behind it. -->
+<!-- Hero. landing/hero-glass.js plays the opening in the centre, then landing/hero-phone.js spins the
+     headline with the phone screens. hero-waves.js draws the light behind both. -->
 <section class="ln-hero" id="home">
   <canvas class="gl-waves" id="heroWaves" aria-hidden="true"></canvas>
-  <div class="gl-col">
-    <div class="gl-stage" id="glStage" role="img" aria-label="Korah, a purple mascot reading a book">
+  <div class="gl-col" aria-hidden="true">
+    <div class="gl-stage" id="glStage">
       <div class="gl-float"></div>
     </div>
   </div>
-  <div class="ln-hero-copy">
+  <div class="ln-hero-grid">
+    <div class="ln-hero-copy">
+      <!-- Replaced by the spinning headline below.
     <h1 aria-label="Achieve your Dream Score">
       <span class="gl-split" aria-hidden="true">Achieve your</span>
       <span class="gl-split" aria-hidden="true">Dream Score</span>
     </h1>
-    <p class="ln-lead">Test prep shouldn't depend on what your family can afford. Korah is a nonprofit offering SAT and AP prep, tutoring, and college essay help at no cost.</p>
-    <div class="ln-actions">
-      <a class="ln-btn k-blue" href="https://apps.apple.com/us/app/korah/id6757345573" target="_blank" rel="noopener">Download on iOS</a>
-      <a class="ln-btn is-ghost" href="home.html">Use the web app</a>
+      -->
+      <h1 aria-label="Your Dream Score starts here.">
+        <span class="ln-rot-line" aria-hidden="true">Your
+          <span class="ln-rot-slot" id="rotRole">
+          <span class="ln-rot is-on" style="color:var(--rot-1)">Desmos tutor</span>
+          <span class="ln-rot" style="color:var(--rot-2)">question bank</span>
+          <span class="ln-rot" style="color:var(--rot-3)">AI tutor</span>
+          <span class="ln-rot" style="color:var(--rot-4)">study buddy</span>
+          <span class="ln-rot" style="color:var(--rot-5)">study planner</span>
+          <span class="ln-rot" style="color:var(--rot-6)">Dream Score</span>
+          </span>
+        </span>
+        <span class="ln-rot-line" aria-hidden="true">
+          <span class="ln-rot-slot" id="rotTail">
+            <span class="ln-rot is-on">for
+              <span class="ln-rot-slot" id="rotSubject">
+              <span class="ln-rot is-on">the SAT.</span>
+              <span class="ln-rot">unlimited practice.</span>
+              <span class="ln-rot">every question.</span>
+              <span class="ln-rot">every session.</span>
+              <span class="ln-rot">test day.</span>
+              </span>
+            </span>
+            <span class="ln-rot">starts here.</span>
+          </span>
+        </span>
+      </h1>
+      <p class="ln-lead">Test prep shouldn't depend on what your family can afford. Korah is a nonprofit offering SAT and AP prep, tutoring, and college essay help at no cost.</p>
+      <div class="ln-actions">
+        <a class="ln-btn k-blue" href="https://apps.apple.com/us/app/korah/id6757345573" target="_blank" rel="noopener">Download on iOS</a>
+        <a class="ln-btn is-ghost" href="home.html">Use the web app</a>
+      </div>
+    </div>
+    <div class="phone-stage" role="img" aria-label="The Korah app on a phone">
+      <div class="phone-tilt">
+        <div class="phone-float">
+          <div class="phone-body">
+            <div class="phone-back"></div>
+            <div class="phone-side-btn action"></div>
+            <div class="phone-side-btn vol-up"></div>
+            <div class="phone-side-btn vol-dn"></div>
+            <div class="phone-side-btn power"></div>
+            <!-- One screen per headline phrase, in the same order -->
+            <div class="phone-screen">
+              <div class="phone-island"></div>
+            <div class="phone-slide is-on"><img src="logo-images/phone-preview.png" alt=""/></div>
+            <div class="phone-slide"><img src="logo-images/phone-qbank.png" alt=""/></div>
+            <div class="phone-slide"><img src="logo-images/phone-tutor.png" alt=""/></div>
+            <div class="phone-slide"><img src="logo-images/phone-buddy.png" alt=""/></div>
+            <div class="phone-slide"><img src="logo-images/phone-planner.png" alt=""/></div>
+            <div class="phone-slide"><img src="logo-images/phone-dream.png" alt=""/></div>
+              <div class="phone-glare"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -130,19 +186,17 @@
 </section>
 
 <section class="ln-section" id="chat">
-  <div class="ln-wrap">
-    <div class="ln-head">
+  <div class="ln-wrap ln-show">
+    <div class="ln-intro">
       <h2>3,500+ SAT questions, all tracked</h2>
-      <div>
-        <p class="ln-lead">Free practice in Math and Reading and Writing, built to feel like test day.</p>
-        <a class="ln-btn is-ghost" href="sat/index.html">Open the question bank</a>
-      </div>
+      <p class="ln-lead">Free practice in Math and Reading and Writing, built to feel like test day.</p>
+      <a class="ln-btn is-ghost" href="sat/index.html">Open the question bank</a>
     </div>
-    <div class="ln-shot is-wide">
+    <div class="ln-fit"><div class="ln-shot is-wide">
       <video muted loop playsinline preload="metadata" width="1280" height="838" poster="videos/question-bank.jpg" aria-label="Choosing topics and starting a set in the question bank">
         <source src="videos/question-bank.mp4" type="video/mp4"/>
       </video>
-    </div>
+    </div></div>
     <ul class="ln-points">
       <li>Filter by domain, skill and difficulty</li>
       <li>Question rush, tailored practice and mistake review</li>
@@ -153,11 +207,11 @@
 
 <section class="ln-section" id="sat">
   <div class="ln-wrap ln-split">
-    <div class="ln-shot">
+    <div class="ln-fit"><div class="ln-shot">
       <video muted loop playsinline preload="metadata" width="1280" height="838" poster="videos/desmos-chat-v2.jpg" aria-label="Desmos chat solving a math problem on the graph">
         <source src="videos/desmos-chat-v2.mp4" type="video/mp4"/>
       </video>
-    </div>
+    </div></div>
     <div>
       <h2>Boost your math score with Desmos</h2>
       <p class="ln-lead">Desmos solves many SAT math problems faster than working them by hand. Korah teaches the method, for free.</p>
@@ -172,17 +226,17 @@
 </section>
 
 <section class="ln-section" id="lessons">
-  <div class="ln-wrap">
+  <div class="ln-wrap ln-show">
     <div class="ln-intro">
       <h2>AP lessons, drawn out as you listen</h2>
       <p class="ln-lead">Korah talks you through each topic and draws it on the board, then checks that you got it before moving on.</p>
       <a class="ln-btn is-ghost" href="ap/home.html#lessons">Browse the lessons</a>
     </div>
-    <div class="ln-shot is-wide">
+    <div class="ln-fit"><div class="ln-shot is-wide">
       <video muted loop playsinline preload="metadata" width="1280" height="838" poster="videos/ap-lesson.jpg" aria-label="An AP lesson drawing on the board and asking a check question">
         <source src="videos/ap-lesson.mp4" type="video/mp4"/>
       </video>
-    </div>
+    </div></div>
     <ul class="ln-points">
       <li>700+ narrated lessons across 11 AP classes</li>
       <li>Ten minutes or less each, with at least three checks</li>
@@ -192,22 +246,28 @@
 </section>
 
 <section class="ln-section" id="ap">
+  <div class="ln-wrap ln-split is-flipped">
+    <div class="ln-fit"><div class="ln-shot">
+      <video muted loop playsinline preload="metadata" width="1280" height="838" poster="videos/ap-question-bank.jpg" aria-label="Answering a question in the AP question bank">
+        <source src="videos/ap-question-bank.mp4" type="video/mp4"/>
+      </video>
+    </div></div>
+    <div>
+      <h2>AP practice, graded like the exam</h2>
+      <p class="ln-lead">Write a timed free response by hand or on the keyboard, and get point-by-point feedback against the rubric.</p>
+      <ul class="ln-rows">
+        <li>Question banks by unit, with full explanations</li>
+        <li>Timed FRQs, typed or photographed</li>
+        <li>A full multiple choice mock exam for AP Calculus AB</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ln-section" id="ap-classes">
   <div class="ln-wrap">
-    <div class="ln-split is-flipped">
-      <div class="ln-shot">
-        <video muted loop playsinline preload="metadata" width="1280" height="838" poster="videos/ap-question-bank.jpg" aria-label="Answering a question in the AP question bank">
-          <source src="videos/ap-question-bank.mp4" type="video/mp4"/>
-        </video>
-      </div>
-      <div>
-        <h2>AP practice, graded like the exam</h2>
-        <p class="ln-lead">Write a timed free response by hand or on the keyboard, and get point-by-point feedback against the rubric.</p>
-        <ul class="ln-rows">
-          <li>Question banks by unit, with full explanations</li>
-          <li>Timed FRQs, typed or photographed</li>
-          <li>A full multiple choice mock exam for AP Calculus AB</li>
-        </ul>
-      </div>
+    <div class="ln-intro">
+      <h2>Pick your AP class</h2>
     </div>
     <div class="ln-classes">
       <a class="ln-class k-cell k-green" href="ap/mcqs.html?course=ap-biology">AP Biology<span class="material-icons-round" aria-hidden="true">biotech</span></a>
@@ -226,10 +286,10 @@
   </div>
 </section>
 
-<section class="ln-section">
+<section class="ln-section is-pair">
   <div class="ln-wrap ln-pair">
     <article id="essays">
-      <div class="ln-shot">
+      <div class="ln-fit"><div class="ln-shot">
         <video muted loop playsinline preload="metadata" width="1280" height="838" poster="videos/essay-editor.jpg" aria-label="Opening comments pinned to passages in the essay editor">
           <source src="videos/essay-editor.mp4" type="video/mp4"/>
         </video>
@@ -279,19 +339,19 @@
         </div>
       </div>
       -->
-      </div>
+      </div></div>
       <h2>Write a stronger personal statement</h2>
       <p class="ln-lead">Get comments pinned to the passage they are about, and scores for voice, reflection and detail as you revise.</p>
       <a class="ln-btn is-ghost" href="college-prep/index.html">Open the essay editor</a>
     </article>
     <article id="tutoring">
-      <div class="ln-well k-orange">
+      <div class="ln-fit"><div class="ln-well k-orange">
         <div class="ln-phone">
           <video muted loop playsinline preload="metadata" width="1080" height="1920" aria-label="A Korah tutor walking through a hard SAT problem">
             <source src="videos/parabola-b.mp4" type="video/mp4"/>
           </video>
         </div>
-      </div>
+      </div></div>
       <h2>One-on-one, with someone who scored 1500+</h2>
       <p class="ln-lead">Free weekly sessions for students who can't afford a tutor, with someone who scored 750+ on your weak section.</p>
       <a class="ln-btn is-ghost" href="https://forms.gle/uaKH3mMsM48a1oVm9" target="_blank" rel="noopener">Book a session</a>
@@ -301,7 +361,7 @@
 
 <section class="ln-section" id="mission">
   <div class="ln-wrap">
-    <div class="ln-head">
+    <div class="ln-intro">
       <h2>Quality test prep should be free</h2>
       <p class="ln-lead">Our goal at Korah AI is to bridge the gap between quality test prep and the underserved communities that raised us.</p>
     </div>

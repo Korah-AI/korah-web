@@ -1,16 +1,20 @@
 /* Landing page. Tokens, tones and motion follow docs/UI-MASTER.md; .k-* and .stat-* come from app/ux.css. */
 :root {
   --bg: #000; --bg2: #0a0a0a; --sf: #121212; --sf2: #1a1a1a; --bd: #242424;
-  --tx: #fff; --tx2: #8b8b8b; --nav-h: 4.25rem;
+  --tx: #fff; --tx2: #8b8b8b;
+  --nav-h: 4.25rem; --page: 60rem; /* the one content width */
+  --gut: clamp(1rem, 5vw, 4rem); --pad: clamp(1rem, 3.5svh, 2.5rem);
   --gl-tint: #a894ff; /* the hero glass takes Korah's own purple; read by hero-glass.js */
+  --rot-1: #7cc4ff; --rot-2: #ffbe5c; --rot-3: #a894ff; --rot-4: #67e8f9; --rot-5: #ff8fa3; --rot-6: #4ade80; /* headline phrases */
 }
 html[data-theme="light"] {
   --bg: #fff; --bg2: #fafafa; --sf: #fff; --sf2: #f4f4f5; --bd: #e4e4e7;
   --tx: #09090b; --tx2: #6c6c76; --gl-tint: #6d4aff;
+  --rot-1: #1f6feb; --rot-2: #b45309; --rot-3: #6d4aff; --rot-4: #0e7490; --rot-5: #be123c; --rot-6: #15803d;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+html { scroll-behavior: smooth; }
 body {
   margin: 0; overflow-x: clip; background: var(--bg); color: var(--tx);
   font: 400 1rem/1.6 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased;
@@ -19,8 +23,8 @@ h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
 ul { list-style: none; }
 img, video { display: block; max-width: 100%; }
 h1, h2 { font-weight: 600; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); letter-spacing: -0.04em; word-spacing: 0.05em; line-height: 1.08; }
-.ln-lead { font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--tx2); text-wrap: pretty; }
+h2 { font-size: clamp(1.5rem, min(2.4vw + 1.2rem, 6svh), 2.75rem); letter-spacing: -0.04em; word-spacing: 0.05em; line-height: 1.08; }
+.ln-lead { font-size: clamp(0.9375rem, 1.3vw, 1.0625rem); color: var(--tx2); text-wrap: pretty; }
 
 .ln-btn {
   display: inline-flex; align-items: center; justify-content: center; height: 2.75rem; padding: 0 1.25rem;
@@ -39,66 +43,111 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); letter-spacing: -0.04em; word-spaci
 /* Nav */
 .ln-nav {
   position: fixed; inset: 0 0 auto; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
-  height: var(--nav-h); padding: 0 max(clamp(1rem, 5vw, 4rem), (100% - 74rem) / 2); border-bottom: 0.0625rem solid transparent;
+  height: var(--nav-h); padding: 0 max(var(--gut), (100% - var(--page)) / 2); border-bottom: 0.0625rem solid transparent;
+  background: linear-gradient(var(--bg) 45%, transparent) no-repeat; /* keeps the links readable when the hero light passes */
   transition: background-color var(--ux-open) var(--ux-ease), border-color var(--ux-open) var(--ux-ease);
 }
 .ln-nav.is-scrolled { background: var(--bg); border-color: var(--bd); }
 .ln-brand { display: inline-flex; align-items: center; gap: 0.625rem; justify-self: start; color: var(--tx); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
 .ln-brand img { width: 2.25rem; height: 2.25rem; }
-.ln-links { display: flex; gap: clamp(1rem, 2.4vw, 2rem); }
-.ln-links a { padding: 0.625rem 0; color: var(--tx2); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: color var(--ux-fast) var(--ux-ease); }
+.ln-links { display: flex; gap: 1.25rem; }
+.ln-links a { padding: 0.625rem 0; color: var(--tx2); font-size: 0.875rem; font-weight: 500; white-space: nowrap; text-decoration: none; transition: color var(--ux-fast) var(--ux-ease); }
 .ln-links a:hover { color: var(--tx); }
 .ln-nav-end { display: flex; align-items: center; gap: 0.5rem; justify-self: end; grid-column: 3; }
 .ln-theme { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--tx2); cursor: pointer; }
 .ln-theme:hover { color: var(--tx); }
 .ln-theme .material-icons-round { font-size: 1.25rem; }
-@media (max-width: 55rem) { .ln-links { display: none; } }
+@media (max-width: 62rem) { .ln-links { display: none; } }
 @media (max-width: 32.5rem) { .ln-login { display: none; } }
 
-/* Hero. Korah lands in the glass at the centre of the screen, then rises a little to make room for the
-   headline and stays there. The intro states only apply once hero-glass.js adds .gl-intro, so without it
-   the hero renders complete. --gl-dy is the distance from the glass's place to the hero's centre. */
+/* Hero. The glass opening plays in the centre, then its stage is removed and the phone hero comes in.
+   The intro states only apply once hero-glass.js adds .gl-intro, so without it the hero renders complete. */
 .ln-hero {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.75rem, 4.5vh, 3rem);
-  min-height: max(36rem, calc(100svh - 7rem)); padding: calc(var(--nav-h) + 1.5rem) clamp(1rem, 5vw, 4rem) 2.5rem; overflow: clip; text-align: center;
+  position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 8.5rem);
+  padding: calc(var(--nav-h) + var(--pad)) var(--gut) var(--pad); overflow: clip;
 }
 .gl-waves {
-  position: absolute; inset: 0; width: 100%; height: 100%; transform: translateY(calc(var(--gl-dy, 0px) * -1));
+  position: absolute; inset: 0; width: 100%; height: 100%; transform: translateY(-37%); /* above the headline */
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
 }
-.gl-col { position: relative; flex: none; width: min(62vw, 38svh, 22rem); aspect-ratio: 1; }
+.gl-col { position: absolute; left: 50%; top: 50%; z-index: 1; width: min(74vw, 46svh, 26rem); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
 /* The canvas is 1.75 times the tile, so its clear margin never pushes the layout around */
-.gl-stage { position: absolute; left: 50%; top: 50%; width: 175%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+.gl-stage { position: absolute; left: 50%; top: 50%; width: 175%; aspect-ratio: 1; translate: -50% -50%; }
 .gl-float, .gl-float canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gl-fallback { position: absolute; inset: 0; width: 50%; margin: auto; image-rendering: pixelated; }
-.ln-hero-copy { position: relative; }
-.ln-hero h1 { font-size: clamp(2.875rem, 7vw, 5.75rem); letter-spacing: -0.05em; word-spacing: 0.08em; line-height: 1; }
-.gl-split, .gl-word, .gl-ch { display: inline-block; }
-.gl-word { white-space: nowrap; }
-.ln-hero .ln-lead { max-width: 40rem; margin: 1.25rem auto 1.75rem; text-wrap: balance; }
-.ln-hero .ln-actions { justify-content: center; }
 
-.gl-intro:not(.gl-revealed) .gl-stage { transform: translateY(var(--gl-dy, 0px)) scale(1.2); }
-.gl-intro:not(.gl-revealed) .gl-waves { transform: none; }
-.gl-revealed :is(.gl-stage, .gl-waves) { transition: transform 1.3s var(--ux-ease); }
-.gl-intro:not(.gl-revealed) .ln-hero-copy { visibility: hidden; }
-.gl-revealed .gl-ch { animation: gl-refract 1.3s var(--ux-ease) calc(0.25s + var(--i) * 40ms) backwards; }
-.gl-revealed .ln-lead { animation: gl-fade 0.8s var(--ux-ease) 1.1s backwards; }
-.gl-revealed .ln-actions { animation: gl-fade 0.8s var(--ux-ease) 1.25s backwards; }
-@keyframes gl-refract {
-  from {
-    opacity: 0; filter: blur(12px); transform: scale(1.18);
-    text-shadow: -0.12em 0 0 rgba(255, 143, 163, 0.6), 0.12em 0 0 rgba(124, 196, 255, 0.6);
-  }
+.ln-hero-grid {
+  position: relative; display: grid; grid-template: minmax(0, 1fr) / 1.35fr 1fr; gap: 2rem; align-items: center;
+  flex: 1 1 0px; width: 100%; max-width: var(--page); margin: 0 auto;
 }
+.ln-hero h1 { font-size: clamp(1.75rem, min(5vw, 9svh), 3rem); letter-spacing: -0.045em; word-spacing: 0.05em; line-height: 1.08; }
+.ln-hero .ln-lead { max-width: 31rem; margin: 1.25rem 0 1.75rem; }
+
+/* Headline phrases roll down through a slot. Every variant shares one grid cell, so the line never rewraps.
+   hero-phone.js sets --rot-dur on each pass. */
+.ln-rot-line { display: block; white-space: nowrap; }
+.ln-rot-slot { display: inline-grid; align-items: baseline; --rot-ease: cubic-bezier(.32, 0, .2, 1); }
+.is-landing .ln-rot-slot { --rot-ease: cubic-bezier(.18, 1.16, .3, 1); }
+.ln-rot { grid-area: 1 / 1; justify-self: start; white-space: nowrap; opacity: 0; transform: translateY(-0.5em) scaleY(0.78); filter: blur(0.16rem); }
+.ln-rot:is(.is-on, .is-below) { transition: opacity var(--rot-dur, 300ms) ease, transform var(--rot-dur, 300ms) var(--rot-ease), filter var(--rot-dur, 300ms) ease; }
+.ln-rot.is-on { opacity: 1; transform: none; filter: none; }
+.ln-rot.is-below { transform: translateY(0.5em) scaleY(0.78); }
+
+/* The phone takes whatever height is left. Everything on it is measured from its width, --pw. */
+.phone-stage { position: relative; display: grid; place-items: center; align-self: stretch; min-height: 11rem; container-type: size; perspective: 81.25rem; }
+.phone-tilt, .phone-float, .phone-body { transform-style: preserve-3d; }
+.phone-tilt { --pw: min(18.5rem, 84cqw, 45cqh); transition: transform 0.45s var(--ux-ease); }
+.phone-float { animation: phone-enter 1.1s var(--ux-ease) both, phone-float 7s ease-in-out 1.1s infinite; }
+@keyframes phone-enter {
+  from { opacity: 0; transform: translateY(2rem) rotateY(-17deg) rotateX(5deg) scale(0.97); }
+  to { opacity: 1; transform: rotateY(-17deg) rotateX(5deg); }
+}
+@keyframes phone-float {
+  0%, 100% { transform: rotateY(-17deg) rotateX(5deg); }
+  50% { transform: translateY(-1.5%) rotateY(-9deg) rotateX(2.5deg); }
+}
+.phone-body {
+  position: relative; width: var(--pw); aspect-ratio: 921 / 1940; padding: calc(var(--pw) * 0.026); border-radius: calc(var(--pw) * 0.128);
+  background: linear-gradient(145deg, #4a4a52, #232329 45%, #17171c);
+  box-shadow: inset 0 0 0 0.125rem rgba(255, 255, 255, 0.06), 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+}
+.phone-back { position: absolute; inset: 0; border-radius: inherit; background: #0c0c10; transform: translateZ(-0.875rem); }
+.phone-side-btn { position: absolute; left: -0.1875rem; width: 0.1875rem; border-radius: 0.125rem; background: linear-gradient(90deg, #55555e, #2a2a30); }
+.phone-side-btn.action { top: 18%; height: 4%; }
+.phone-side-btn.vol-up { top: 26%; height: 7%; }
+.phone-side-btn.vol-dn { top: 35%; height: 7%; }
+.phone-side-btn.power { left: auto; right: -0.1875rem; top: 28%; height: 10%; }
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--pw) * 0.105); background: #111116; overflow: hidden; transform: translateZ(1px); }
+.phone-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.25s ease; }
+.phone-slide.is-on { opacity: 1; }
+.is-spinning .phone-slide { transition-duration: 0.14s; }
+.phone-slide img { width: 100%; height: 100%; object-fit: cover; }
+.phone-island { position: absolute; top: 4%; top: calc(var(--pw) * 0.04); left: 34%; z-index: 1; width: 32%; height: calc(var(--pw) * 0.074); border-radius: 99rem; background: #000; }
+.phone-glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.14) 47%, rgba(255, 255, 255, 0.04) 54%, transparent 65%) 140% 0 / 300% 100%;
+  animation: phone-glare 6.5s ease-in-out 2.4s infinite;
+}
+@keyframes phone-glare { 0%, 15% { background-position: 140% 0; } 55%, 100% { background-position: -180% 0; } }
+
+.gl-intro:not(.gl-revealed) .gl-waves { transform: none; }
+.gl-intro:not(.gl-revealed) .ln-hero-grid { visibility: hidden; }
+.gl-intro:not(.gl-revealed) .phone-float { animation: none; }
+.gl-revealed .gl-waves { transition: transform 1.6s var(--ux-ease); }
+.gl-revealed .gl-stage { opacity: 0; filter: blur(8px); transform: scale(0.82); transition: opacity 0.6s var(--ux-ease-in-out), filter 0.6s var(--ux-ease-in-out), transform 0.9s var(--ux-ease-in-out); }
+.gl-revealed .phone-float { animation-delay: 0.4s, 1.5s; }
+.gl-revealed .ln-hero-copy { animation: gl-fade 0.8s var(--ux-ease) 0.4s backwards; }
 @keyframes gl-fade { from { opacity: 0; filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .phone-float, .phone-glare { animation: none; }
+  .phone-float { transform: rotateY(-14deg) rotateX(4deg); }
+}
 
 /* Schools */
 .ln-schools { padding: 1rem 0 2rem; }
 .ln-schools p { margin-bottom: 1rem; text-align: center; font-size: 0.9375rem; font-weight: 500; color: var(--tx2); }
 .ln-marquee {
-  overflow: hidden;
+  max-width: var(--page); margin: 0 auto; overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
@@ -108,18 +157,27 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); letter-spacing: -0.04em; word-spaci
 .ln-uni { display: flex; align-items: center; gap: 0.625rem; padding-right: 3rem; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
 .ln-uni img { width: 2.25rem; height: 2.25rem; padding: 0.25rem; border-radius: 0.5rem; background: #fff; object-fit: contain; }
 
-/* Sections */
-.ln-section { padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem); }
-.ln-wrap { max-width: 74rem; margin: 0 auto; }
-.ln-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.ln-head .ln-btn { margin-top: 1.25rem; }
-.ln-intro { display: grid; justify-items: center; gap: 1.25rem; max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center; }
-.ln-split { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.ln-split.is-flipped { grid-template-columns: 1fr 1.45fr; }
-.ln-split.is-flipped > .ln-shot { order: 1; }
-.ln-split h2, .ln-pair h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
-.ln-split .ln-lead, .ln-pair .ln-lead { margin-top: 1rem; }
-.ln-split > *, .ln-pair > *, .ln-head > * { min-width: 0; }
+/* Sections. Each one fills the screen on its own, with its content in the middle. It grows past that only
+   when the text needs more room than the screen has. */
+.ln-section { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: calc(var(--nav-h) + var(--pad)) var(--gut) var(--pad); }
+.ln-wrap { width: 100%; max-width: var(--page); margin: 0 auto; }
+.ln-intro { display: grid; justify-items: center; gap: clamp(0.625rem, 1.8svh, 1.125rem); max-width: 48rem; margin: 0 auto; text-align: center; }
+.ln-intro .ln-lead { max-width: 36rem; }
+.ln-intro + :is(.ln-classes, .ln-stats) { margin-top: clamp(1.25rem, 4svh, 2.5rem); }
+.ln-show { display: flex; flex: 1 1 0px; flex-direction: column; justify-content: center; gap: clamp(1rem, 3svh, 2rem); }
+.ln-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.ln-split.is-flipped { grid-template-columns: 1fr 1.4fr; }
+.ln-split.is-flipped > .ln-fit { order: 1; }
+.ln-split h2, .ln-pair h2 { font-size: clamp(1.375rem, min(1.4vw + 1.1rem, 6svh), 2.125rem); }
+.ln-split .ln-lead, .ln-pair .ln-lead { margin-top: 0.75rem; }
+.ln-split > *, .ln-pair > * { min-width: 0; }
+
+/* The recording takes the height the text leaves, up to the full column width. The flex basis is 0px, not 0%:
+   a percentage counts as auto here, and the container units then measure zero. */
+.ln-fit { --ar: 1.527; display: grid; place-items: center; width: 100%; container-type: size; }
+.ln-show > .ln-fit { flex: 1 1 0px; min-height: 7rem; max-height: calc(min(var(--page), 100vw - 2 * var(--gut)) / var(--ar)); }
+.ln-split > .ln-fit { aspect-ratio: var(--ar); max-height: calc(100svh - var(--nav-h) - 2 * var(--pad)); }
+.ln-fit > * { width: min(100cqw, 100cqh * var(--ar)); }
 
 /* A product recording or demo, straight on the page */
 .ln-shot { border: 0.0625rem solid var(--bd); border-radius: 1.125rem; background: #121212; overflow: clip; }
@@ -127,16 +185,16 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); letter-spacing: -0.04em; word-spaci
 .ln-shot .kdemo { border-radius: 0; max-width: none; margin: 0; border: 0; --kd-sf: #1a1a1a; --kd-sf2: #0a0a0a; --kd-bd: #242424; --kd-tx: #fff; }
 html[data-theme="light"] .ln-shot .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --kd-bd: #e4e4e7; --kd-tx: #09090b; }
 
-.ln-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.5rem; }
+.ln-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 4vw, 3rem); text-align: center; }
 .ln-points li, .ln-rows li { font-size: 0.9375rem; font-weight: 500; }
-.ln-rows { margin: 1.25rem 0 1.5rem; }
-.ln-rows li { padding: 0.75rem 0; border-bottom: 0.0625rem solid var(--bd); }
+.ln-rows { margin: 0.75rem 0 1rem; }
+.ln-rows li { padding: clamp(0.375rem, 1.1svh, 0.75rem) 0; border-bottom: 0.0625rem solid var(--bd); }
 .ln-rows li:last-child { border-bottom: 0; }
 
 /* Try a question */
-.ln-try { display: grid; grid-template-columns: 1fr 1.45fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.ln-try { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
 .ln-try-side .ln-lead { margin-top: 1rem; }
-.ln-try-korah { width: 13rem; height: 13rem; margin-top: 2rem; object-fit: contain; }
+.ln-try-korah { width: min(13rem, 28svh); height: min(13rem, 28svh); margin-top: 1.5rem; object-fit: contain; }
 .ln-try-korah.is-new { animation: ln-korah 0.44s var(--ux-ease) backwards; }
 @keyframes ln-korah { from { transform: scale(0.9); opacity: 0; } }
 .ln-quiz { min-width: 0; padding: clamp(1.125rem, 2.5vw, 1.75rem); border: 0.0625rem solid var(--bd); border-radius: 1.125rem; background: var(--sf); }
@@ -165,9 +223,9 @@ html[data-theme="light"] .ln-shot .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
 .ln-quiz-foot { margin-top: 0.5rem; }
 
 /* AP classes, the same tiles the AP hub uses */
-.ln-classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.ln-classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
 .ln-class {
-  position: relative; overflow: hidden; min-height: 6.5rem; padding: 1rem 3.5rem 1rem 1.125rem; border-radius: 1rem;
+  position: relative; overflow: hidden; min-height: clamp(3.25rem, 15svh, 7rem); padding: 1rem 3.5rem 1rem 1.125rem; border-radius: 1rem;
   font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; text-decoration: none;
 }
 .ln-class .material-icons-round { position: absolute; right: 0.5rem; bottom: 0.375rem; font-size: 3.25rem; color: rgba(255, 255, 255, 0.3); }
@@ -175,33 +233,35 @@ html[data-theme="light"] .ln-shot .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
 .ln-class.is-all:hover { transform: scale(1.02); }
 .ln-class.is-all .material-icons-round { right: 1rem; bottom: 1rem; font-size: 1.5rem; color: inherit; }
 
-/* Essays and tutoring side by side */
-.ln-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
-:is(.ln-shot, .ln-well) + h2 { margin-top: 1.75rem; }
-.ln-pair .ln-btn { margin-top: 1.25rem; }
+/* Essays and tutoring side by side. The media height is the screen minus the text under it. */
+.ln-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); text-align: center; }
+.ln-pair h2 { min-height: 2lh; margin-top: 1.25rem; }
+.ln-pair .ln-btn { margin-top: 1rem; }
+.ln-pair .ln-fit { height: min((min(var(--page), 100vw - 2 * var(--gut)) - 3rem) / 2 / var(--ar), max(9rem, 100svh - var(--nav-h) - 2 * var(--pad) - 16.5rem)); }
 /* The tutoring phone sits on a solid block, the same shape as the demo beside it */
-.ln-well { display: grid; align-items: start; justify-items: center; aspect-ratio: 1280 / 838; min-height: 0; padding: clamp(1rem, 3vw, 2.5rem) 1rem 0; border-radius: 1.125rem; background: var(--acc-fill); overflow: clip; }
-.ln-phone { width: min(17rem, 78%); padding: 0.5rem; border-radius: 2.25rem; background: #000; }
+.ln-well { display: grid; align-items: start; justify-items: center; height: 100cqh; padding: min(2rem, 8cqh) 1rem 0; border-radius: 1.125rem; background: var(--acc-fill); overflow: clip; }
+.ln-phone { width: min(15rem, 78%); padding: 0.5rem; border-radius: 2.25rem; background: #000; }
 .ln-phone video { display: block; width: 100%; height: auto; border-radius: 1.75rem; }
 
 /* Numbers and close */
 .ln-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ln-stats .stat-card { padding: 1.5rem; }
 .ln-stats .stat-value { line-height: 1.2; margin: 0.5rem 0; }
-.ln-stats .stat-sub { position: relative; max-width: 17rem; font-size: 0.875rem; }
+.ln-stats .stat-sub { position: relative; padding-right: 3rem; font-size: 0.875rem; }
+.ln-stats .card-watermark { font-size: 3.75rem !important; }
 .ln-close {
-  position: relative; display: grid; align-items: center; min-height: clamp(20rem, 34vw, 27rem); padding: clamp(1.75rem, 6vw, 5rem);
+  position: relative; display: grid; align-items: center; min-height: min(27rem, 100svh - var(--nav-h) - 2 * var(--pad)); padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: 1.5rem; background: var(--acc-fill); color: #fff; overflow: clip;
 }
-.ln-close h2 { max-width: 9em; font-size: clamp(2.25rem, 5.4vw, 4rem); }
+.ln-close h2 { max-width: 9em; font-size: clamp(2rem, min(5vw, 11svh), 3.25rem); }
 .ln-close p { max-width: 24rem; margin: 1rem 0 1.75rem; font-size: 1.125rem; font-weight: 500; }
 .ln-close > div { position: relative; z-index: 1; }
 /* The picture has a little clear space under Korah; the offset seats them on the panel's edge */
-.ln-close > img { --w: clamp(15rem, 32vw, 24rem); position: absolute; right: clamp(0.5rem, 4vw, 4rem); bottom: calc(var(--w) * -0.02); width: var(--w); }
+.ln-close > img { --w: min(22rem, 36vw, 75svh); position: absolute; right: clamp(0.5rem, 4vw, 4rem); bottom: calc(var(--w) * -0.02); width: var(--w); }
 
 /* Footer */
-.ln-footer { padding: 3rem clamp(1rem, 5vw, 4rem) 2.5rem; border-top: 0.0625rem solid var(--bd); font-size: 0.875rem; color: var(--tx2); }
-.ln-footer-grid, .ln-footer-base { max-width: 74rem; margin: 0 auto; }
+.ln-footer { padding: 3rem var(--gut) 2.5rem; border-top: 0.0625rem solid var(--bd); font-size: 0.875rem; color: var(--tx2); }
+.ln-footer-grid, .ln-footer-base { max-width: var(--page); margin: 0 auto; }
 .ln-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; }
 .ln-footer p { max-width: 19rem; margin-top: 0.875rem; }
 .ln-footer h3 { margin-bottom: 0.625rem; font-size: 0.875rem; font-weight: 600; color: var(--tx); }
@@ -209,23 +269,120 @@ html[data-theme="light"] .ln-shot .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
 .ln-footer-grid a:not(.ln-brand):hover { color: var(--tx); }
 .ln-footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 0.0625rem solid var(--bd); font-size: 0.8125rem; }
 
-@media (max-width: 55rem) {
-  .ln-head, .ln-split, .ln-split.is-flipped, .ln-pair, .ln-try { grid-template-columns: minmax(0, 1fr); }
-  .ln-split.is-flipped > .ln-shot { order: 0; }
-  .ln-well { height: 26rem; aspect-ratio: auto; }
-  .ln-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ln-class { padding-right: 1rem; }
+/* Low, wide screens: recording on the left, text on the right */
+@media (min-width: 40.01rem) and (max-height: 42rem) {
+  .ln-hero { min-height: 100svh; }
+  .ln-show { display: grid; flex: none; grid-template-columns: 1.4fr 1fr; gap: 1rem clamp(1.5rem, 4vw, 3rem); }
+  .ln-show > .ln-fit { grid-area: 1 / 1 / span 2; align-self: center; aspect-ratio: var(--ar); min-height: 0; max-height: calc(100svh - var(--nav-h) - 2 * var(--pad)); }
+  .ln-show .ln-intro { grid-column: 2; align-self: end; justify-items: start; text-align: left; }
+  .ln-show h2 { font-size: clamp(1.375rem, min(1.4vw + 1.1rem, 6svh), 2.125rem); }
+  .ln-points { grid-column: 2; align-self: start; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; text-align: left; }
+}
+
+/* Phones, and tall screens too narrow for two columns */
+@media (max-width: 40rem), (max-width: 55rem) and (min-height: 42.01rem) {
+  .ln-hero { min-height: 100svh; }
+  .ln-hero-grid { display: flex; flex-direction: column; gap: 1.25rem; text-align: center; }
+  .ln-hero h1 { font-size: clamp(1.625rem, 8vw, 3rem); }
+  .ln-hero .ln-lead { margin: 0.75rem auto 1.125rem; }
+  .ln-hero .ln-actions { justify-content: center; }
+  #rotTail > .ln-rot { justify-self: center; }
+  .gl-waves { transform: translateY(20%); } /* behind the phone, clear of the text */
+  .phone-stage { flex: 1 1 0px; width: 100%; max-height: 40rem; }
+
+  .ln-split { display: flex; flex: 1 1 0px; flex-direction: column; justify-content: center; gap: clamp(1rem, 3svh, 2rem); text-align: center; }
+  .ln-split > .ln-fit { flex: 1 1 0px; aspect-ratio: auto; min-height: 7rem; max-height: calc((100vw - 2 * var(--gut)) / var(--ar)); }
+  .ln-split.is-flipped > .ln-fit { order: 0; }
+  .ln-split > :not(.ln-fit) { width: 100%; max-width: 30rem; margin: 0 auto; }
+
+  /* Essays and tutoring each get their own screen */
+  .is-pair { padding-block: 0; }
+  .ln-pair { display: block; }
+  .ln-pair article { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100svh; padding: calc(var(--nav-h) + var(--pad)) 0 var(--pad); }
+  .ln-pair h2 { min-height: 0; }
+  .ln-pair .ln-fit { flex: 1 1 0px; height: auto; min-height: 9rem; max-height: calc((100vw - 2 * var(--gut)) / var(--ar)); }
+  .ln-pair #tutoring .ln-fit { max-height: 32rem; }
+  .ln-pair .ln-well { width: 100%; }
+
+  .ln-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .ln-class { min-height: clamp(3.25rem, 9.5svh, 6.5rem); padding: 0.625rem 0.75rem; font-size: 0.8125rem; line-height: 1.3; }
+  .ln-class .material-icons-round { font-size: 2.5rem; }
   .ln-stats { grid-template-columns: minmax(0, 1fr); }
+  .ln-stats .stat-card { padding: 1rem 1.25rem; min-height: 0; }
+  .ln-stats .stat-value { margin: 0; font-size: 1.875rem; }
   .ln-footer-grid { grid-template-columns: 1fr 1fr; }
+
   /* Korah sits on the top edge of the question card */
-  .ln-try { gap: 0; }
+  .ln-try { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ln-try-side { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 0.75rem; }
-  .ln-try-side .ln-lead { padding-bottom: 1.25rem; }
-  .ln-try-korah { grid-area: 1 / 2 / span 2; width: 7rem; height: 7rem; margin: 0 0 -0.375rem; }
+  .ln-try-side .ln-lead { margin-top: 0.375rem; padding-bottom: 0.875rem; }
+  .ln-try-korah { grid-area: 1 / 2 / span 2; width: 5.5rem; height: 5.5rem; margin: 0 0 -0.3125rem; }
 }
 @media (max-width: 40rem) {
-  .ln-points { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  .ln-close { align-items: start; min-height: 34rem; }
+  .ln-points { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  /* Number on the left, note on the right */
+  .ln-stats { gap: 0.625rem; }
+  .ln-stats .stat-card { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; }
+  .ln-stats .stat-label { font-size: 0.8125rem; }
+  .ln-stats .stat-value { grid-column: 1; font-size: 1.375rem; white-space: nowrap; }
+  .ln-stats .stat-sub { grid-area: 1 / 2 / span 2; margin: 0; padding: 0; font-size: 0.8125rem; line-height: 1.4; }
+  .ln-stats .card-watermark { display: none; }
+  .ln-quiz-tabs .k-chip { padding-inline: 0.625rem; font-size: 0.8125rem; }
+  .ln-close { align-items: start; min-height: min(34rem, 100svh - var(--nav-h) - 2 * var(--pad)); padding: 1.5rem 1.25rem; }
+  .ln-close .ln-btn { padding: 0 1rem; }
+  .ln-close > img { --w: clamp(8rem, 100svh - 24rem, 17rem); }
+}
+/* Less height: a tighter question card, answers two by two */
+@media (max-height: 48rem), (max-width: 40rem) {
+  .ln-quiz { padding: 1rem; }
+  .ln-quiz-tabs { gap: 0.375rem; margin-bottom: 0.75rem; }
+  .ln-quiz legend { min-height: 0; font-size: 0.9375rem; line-height: 1.5; }
+  .ln-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+  .ln-option { gap: 0.5rem; min-height: 2.75rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; line-height: 1.3; }
+  .ln-quiz-note { min-height: 0; margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.45; }
+}
+
+/* The shortest phones, upright and on their side */
+@media (max-width: 40rem) and (max-height: 42rem) {
+  .ln-try-korah { width: 4rem; height: 4rem; }
+  .ln-try-side .ln-lead { display: none; }
+  .ln-try-side h2 { padding-bottom: 0.75rem; }
+  .ln-quiz-tabs { margin-bottom: 0.5rem; }
+  .ln-quiz-note { font-size: 0.8125rem; }
+}
+@media (max-height: 30rem) {
+  :root { --nav-h: 3rem; --pad: 0.625rem; }
+  .ln-lead { font-size: 0.875rem; line-height: 1.45; }
+  .ln-btn { height: 2.25rem; font-size: 0.875rem; }
+  .ln-points li, .ln-rows li { font-size: 0.8125rem; line-height: 1.4; }
+  .ln-rows li { padding: 0.25rem 0; }
+  .ln-hero .ln-lead { margin: 0.625rem 0 0.875rem; }
+  .ln-class { min-height: 3.25rem; padding: 0.5rem 0.75rem; font-size: 0.8125rem; }
+  .ln-class .material-icons-round { font-size: 2.25rem; }
+  .ln-stats .stat-card { min-height: 0; padding: 0.75rem 1rem; }
+  .ln-stats .stat-value { margin: 0; font-size: 1.625rem; }
+  .ln-stats .stat-sub { font-size: 0.8125rem; line-height: 1.4; }
+  .ln-try { grid-template-columns: 1fr 2.6fr; }
+  .ln-try-side h2 { font-size: 1.25rem; }
+  .ln-try-korah { width: 5rem; height: 5rem; margin-top: 0.75rem; }
+  .ln-quiz { padding: 0.75rem; }
+  .ln-quiz-tabs { margin-bottom: 0.5rem; }
+  .ln-options { margin-top: 0.5rem; gap: 0.375rem; }
+  .ln-option { min-height: 2.25rem; padding: 0.25rem 0.5rem; }
+  .ln-quiz-note { margin-top: 0.5rem; font-size: 0.8125rem; }
+  .ln-quiz-foot { margin-top: 0.25rem; }
+  .is-pair { padding-block: 0; }
+  .ln-pair { display: block; }
+  .ln-pair article { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 1.5rem; align-content: center; min-height: 100svh; padding: calc(var(--nav-h) + var(--pad)) 0 var(--pad); text-align: left; }
+  .ln-pair .ln-fit { grid-row: 1 / span 3; height: auto; aspect-ratio: var(--ar); max-height: calc(100svh - var(--nav-h) - 2 * var(--pad)); }
+  .ln-pair h2 { align-self: end; min-height: 0; margin: 0; }
+  .ln-pair .ln-btn { justify-self: start; align-self: start; }
+}
+
+@media (max-height: 30rem) and (max-width: 48rem) {
+  .ln-lead { font-size: 0.8125rem; }
+  .ln-show h2, .ln-split h2 { font-size: 1.1875rem; }
+  .ln-quiz { padding: 0.5rem 0.75rem; }
 }
 
 /* The wide recordings open up as they scroll in */

@@ -1,6 +1,6 @@
 /*
- * Landing hero: the Korah mascot lands in a liquid-glass tile at the centre of the screen, the glass
- * lets go, the headline comes in underneath, then the glass forms back round the mascot and it floats.
+ * Landing hero opening: the Korah mascot lands in a liquid-glass tile at the centre of the screen, the
+ * glass lets go, the mascot fades, and the phone hero comes in (hero-phone.js, on "heroreveal").
  * Glass shader and spring timeline ported from the liquid-glass-logo-reveal component, itself from
  * zanwei/glass-icon-reveal (MIT): https://github.com/zanwei/glass-icon-reveal
  * One WebGL2 pass, no dependencies. Styles live in landing.css under "Hero".
@@ -749,17 +749,19 @@ function frameAt(T, P) {
 /* ------------------------------------------------------------------ *
  * Hero
  * ------------------------------------------------------------------ */
-const CUE = 2.7;      // seconds in: the glass is letting go, so the headline comes in
-const REST = 0.6;     // a beat on the bare mascot before the glass forms back
-const HOLD = 2.15;    // the point on the timeline the glass returns to: fully formed, holding the mascot
-const FLOAT_IN = 1.4; // seconds the float takes to reach its full swing
+const CUE = 3;    // seconds in: the glass has let go and the mascot stands bare, so the phone comes in
+const FADE = 0.9; // seconds the mascot takes to leave; matches .gl-revealed .gl-stage in landing.css
 
 const hero = document.getElementById("home");
 const stage = document.getElementById("glStage");
 if (!hero || !stage) return;
 const floatEl = stage.querySelector(".gl-float");
 const root = document.documentElement;
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const col = stage.parentElement;
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  col.remove();
+  return;
+}
 
 function currentSettings() {
   const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || "#000";
@@ -769,40 +771,12 @@ function currentSettings() {
 }
 let P = currentSettings();
 
-// The headline comes in letter by letter, so number the letters for the stagger.
-let n = 0;
-hero.querySelectorAll(".gl-split").forEach((line) => {
-  const words = line.textContent.trim().split(/\s+/);
-  line.textContent = "";
-  words.forEach((word, wi) => {
-    const w = document.createElement("span");
-    w.className = "gl-word";
-    for (const c of word) {
-      const ch = document.createElement("span");
-      ch.className = "gl-ch";
-      ch.style.setProperty("--i", n++);
-      ch.textContent = c;
-      w.appendChild(ch);
-    }
-    line.appendChild(w);
-    if (wi < words.length - 1) line.appendChild(document.createTextNode(" "));
-  });
-});
-
 let revealed = false;
 function reveal() {
   if (revealed) return;
   revealed = true;
   hero.classList.add("gl-revealed");
-}
-
-function fallback() {
-  const img = new Image();
-  img.src = LOGO;
-  img.alt = "";
-  img.className = "gl-fallback";
-  floatEl.appendChild(img);
-  reveal();
+  hero.dispatchEvent(new Event("heroreveal"));
 }
 
 const canvas = document.createElement("canvas");
@@ -815,38 +789,23 @@ try {
   console.error(err);
 }
 if (!renderer) {
-  canvas.remove();
-  fallback();
+  col.remove();
   return;
 }
 
-// The intro plays in the middle of the hero, so measure how far that is below the stage's place. The
-// column is measured rather than the stage because the stage is the thing being shifted. The waves use
-// the same distance to stay level with the glass.
-const col = stage.parentElement;
-function centerStage() {
-  const h = hero.getBoundingClientRect();
-  const c = col.getBoundingClientRect();
-  hero.style.setProperty("--gl-dy", `${h.top + h.height / 2 - (c.top + c.height / 2)}px`);
-}
-centerStage();
-if (!reduceMotion) {
-  hero.classList.add("gl-intro");
-  setTimeout(reveal, 9000); // never leave the copy hidden if the reveal stalls
-  window.addEventListener("scroll", reveal, { once: true, passive: true }); // or if the visitor moves on
-}
+hero.classList.add("gl-intro");
+setTimeout(reveal, 9000); // never leave the hero hidden if the opening stalls
+window.addEventListener("scroll", reveal, { once: true, passive: true }); // or if the visitor moves on
 
-// wait → reveal → rest → return → float, or straight to still with reduced motion.
+// wait → reveal → done
 let phase = "wait";
 let time = 0;
-let phaseT = 0;
+let leaving = 0; // seconds since the reveal
 let logo = null;
 let ready = root.classList.contains("korah-page-ready");
 let visible = true;
 let raf = 0;
 let last = 0;
-const TILT = 0.22; // radians the tile turns with the pointer at its edge
-let aimX = 0, aimY = 0, tiltX = 0, tiltY = 0; // pointer tilt target and its eased follow, radians
 
 function draw() {
   if (!logo) return;
@@ -861,19 +820,6 @@ function draw() {
   }
   const tile = Math.min(P.tileSize, Math.min(cw, ch) / 1.75);
   const fr = frameAt(time, P);
-  if (phase === "float") {
-    // The tile drifts a little on its own and turns away from the pointer when hovered. The tilt
-    // happens in the shader, so the rim, the refraction and the light all follow it while the dot
-    // grid behind stays put.
-    const k = smoother(0, FLOAT_IN, phaseT);
-    const ax = k * (0.05 * Math.sin(phaseT * 0.7 + 1.2) + tiltX);
-    const ay = k * (0.07 * Math.sin(phaseT * 0.5) + tiltY);
-    fr.uTiltA = [ax, ay];
-    fr.uLift = [0, k * 0.035 * Math.sin(phaseT * 1.1)];
-    fr.uLightAng += 1.2 * ay - 0.6 * ax;
-    fr.uSweep = mix(fr.uSweep, -0.3 + 2.2 * ay - 1.2 * ax, k);
-    fr.uShadow = mix(fr.uShadow, 0.8 * P.shadow, k);
-  }
   // The page's wave shader, if it is running: map this canvas's pixels onto its canvas so the
   // waves drawn inside the glass line up with the real ones around it.
   const wave = window.__heroWave;
@@ -897,48 +843,27 @@ function tick(now) {
   raf = 0;
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
-  const end = endOf(P);
-  if (phase === "reveal") {
-    time = Math.min(end, time + dt);
-    if (time >= CUE) reveal();
-    if (time >= end) {
-      phase = "rest";
-      phaseT = 0;
-    }
-  } else if (phase === "rest") {
-    phaseT += dt;
-    if (phaseT >= REST) phase = "return";
-  } else if (phase === "return") {
-    time = Math.max(HOLD, time - dt);
-    if (time <= HOLD) {
-      phase = "float";
-      phaseT = 0;
-    }
-  } else if (phase === "float") {
-    phaseT += dt;
-    const ease = Math.min(1, dt * 5);
-    tiltX += (aimX - tiltX) * ease;
-    tiltY += (aimY - tiltY) * ease;
+  time = Math.min(endOf(P), time + dt);
+  if (time >= CUE) reveal();
+  if (revealed) leaving += dt;
+  if (leaving >= FADE) {
+    phase = "done";
+    col.remove();
+    return;
   }
   draw();
-  if (phase !== "still" && visible) raf = requestAnimationFrame(tick);
+  if (visible) raf = requestAnimationFrame(tick);
 }
 
 function kick() {
-  if (raf || phase === "wait") return;
+  if (raf || phase !== "reveal") return;
   last = performance.now();
   raf = requestAnimationFrame(tick);
 }
 
 function start() {
   if (!logo || !ready || phase !== "wait") return;
-  if (reduceMotion) {
-    phase = "still";
-    time = HOLD;
-    reveal();
-  } else {
-    phase = "reveal";
-  }
+  phase = "reveal";
   kick();
 }
 
@@ -950,8 +875,8 @@ loadLogo(LOGO).then(
   },
   (err) => {
     console.error(err);
-    canvas.remove();
-    fallback();
+    col.remove();
+    reveal();
   },
 );
 
@@ -968,29 +893,9 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (visible) kick();
 }).observe(hero);
-new ResizeObserver(() => {
-  centerStage();
-  kick();
-}).observe(col);
 new MutationObserver(() => {
   P = currentSettings();
   kick();
 }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
-  // Only the tile itself responds: the pointer has to be over the glass, not just the hero.
-  hero.addEventListener("pointermove", (e) => {
-    const r = stage.getBoundingClientRect();
-    const half = (Math.min(P.tileSize, Math.min(r.width, r.height) / 1.75) / 2) * 1.12;
-    const nx = (e.clientX - (r.left + r.width / 2)) / half;
-    const ny = (r.top + r.height / 2 - e.clientY) / half;
-    const over = Math.abs(nx) < 1.1 && Math.abs(ny) < 1.1;
-    aimY = over ? TILT * Math.max(-1, Math.min(1, nx)) : 0;
-    aimX = over ? -TILT * Math.max(-1, Math.min(1, ny)) : 0;
-  });
-  hero.addEventListener("pointerleave", () => {
-    aimX = 0;
-    aimY = 0;
-  });
-}
 })();
