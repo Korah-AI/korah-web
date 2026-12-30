@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 import io, base64, json, math, zipfile
 
 root=Path(__file__).resolve().parents[2]
-preview=root/'biology-preview'
+preview=root/'ap-media/biology-preview'
 pack=preview/'Korah-Emotions'
 pack.mkdir(parents=True,exist_ok=True)
 src=root/'korah-bot/ui-components/korah-sprite/korah_idle_sheet_v2.png'

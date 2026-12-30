@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fs=require('node:fs'),path=require('node:path');
 const site=path.resolve(__dirname,'../../korah-bot');
-const out=path.resolve(__dirname,'../../illustrated-plates');
+const out=path.resolve(__dirname,'../../ap-media/illustrated-plates');
 const html=`<!DOCTYPE html><html lang="en" data-theme="light">
 <meta charset="utf-8">
 <link rel="stylesheet" href="/ap/vendor/katex/katex.min.css">

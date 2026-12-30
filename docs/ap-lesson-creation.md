@@ -14,18 +14,18 @@ Use these as acceptance criteria in addition to the compiler checks below. Recor
 
 Use this guide to build a Korah lesson from an AP learning objective through a tested, captioned whiteboard lesson. **Umer adds the Gemini recordings later.** Finish the teaching, writing, art, timing, questions and grading rubrics before handing off the script.
 
-A student should be able to pause on any important drawing, explain what changed, and use that idea to solve a new problem. Use [Biology 1.1](scripts/ap-lesson-build/src/ap-biology/1-1-water-and-hydrogen-bonding.cjs) as the reference for teaching depth and [the illustrated atlas](biology-preview/Biology-Atlas.html) to compare opening sketches and walkthroughs. In the atlas, choose a topic, select **Opening sketch** or **Walkthrough**, then press **Draw**. The atlas is a snapshot. Always review the rebuilt lesson in the player too.
+A student should be able to pause on any important drawing, explain what changed, and use that idea to solve a new problem. Use [Biology 1.1](../scripts/ap-lesson-build/src/ap-biology/1-1-water-and-hydrogen-bonding.cjs) as the reference for teaching depth and [the illustrated atlas](../ap-media/biology-preview/Biology-Atlas.html) to compare opening sketches and walkthroughs. In the atlas, choose a topic, select **Opening sketch** or **Walkthrough**, then press **Draw**. The atlas is a snapshot. Always review the rebuilt lesson in the player too.
 
 ## 1. Start with the course map
 
-1. Read the current College Board Course and Exam Description for the subject. Verify its edition, topic number, objective wording, required knowledge, exclusions and applicable science or disciplinary practice. Record the source and any scope decisions in the unit notes. See [the Biology Unit 1 notes](scripts/ap-lesson-build/BIOLOGY-UNIT-1.md).
-2. Read the preceding and following source lessons, the course index and [the continuity log](scripts/ap-lesson-build/LESSON-CONTINUITY.md). Check the actual topic field. Historical filenames sometimes retain an older number to preserve saved progress.
+1. Read the current College Board Course and Exam Description for the subject. Verify its edition, topic number, objective wording, required knowledge, exclusions and applicable science or disciplinary practice. Record the source and any scope decisions in the unit notes. See [the Biology Unit 1 notes](../scripts/ap-lesson-build/BIOLOGY-UNIT-1.md).
+2. Read the preceding and following source lessons, the course index and [the continuity log](../scripts/ap-lesson-build/LESSON-CONTINUITY.md). Check the actual topic field. Historical filenames sometimes retain an older number to preserve saved progress.
 3. Write one observable goal. “Given a diagram of two water molecules, distinguish a covalent bond from a hydrogen bond and explain how polarity produces the attraction” is testable. “Understand water” gives the grader little to work with.
 4. Choose the evidence students will interpret. Decide what must be drawn, what they should predict, and what a plausible wrong answer reveals. Work out the answer, units and exceptions before writing the reveal.
 5. Plan the handoff to the next topic. Record the shared object, numbers, units, conclusion and new question in the continuity log. Write both sides of the transition together.
 6. Check for an existing lesson before creating a file. Edit in place when the objective is the same. Keep the slug and IDs for unchanged beats and questions. Review saved progress explicitly if you change what a check means. Never relabel an old correct answer as mastery of a different skill.
 
-**Current project scope.** AP Biology and AP Calculus AB are registered in [lesson-format.js](korah-bot/ap/js/lesson-format.js) and use the sketch board. Biology has 7, 10, 5, 6, 5, 8, 12 and 7 lessons per unit. Calculus AB has 16, 10, 6, 7, 12, 11, 7 and 12. See [continuity notes](scripts/ap-lesson-build/LESSON-CONTINUITY.md) for topic numbering. Before enabling another course, confirm its catalog entry, loader, lesson route, registration, board style, grading prompts and audio behavior.
+**Current project scope.** AP Biology and AP Calculus AB are registered in [lesson-format.js](../korah-bot/ap/js/lesson-format.js) and use the sketch board. Biology has 7, 10, 5, 6, 5, 8, 12 and 7 lessons per unit. Calculus AB has 16, 10, 6, 7, 12, 11, 7 and 12. See [continuity notes](../scripts/ap-lesson-build/LESSON-CONTINUITY.md) for topic numbering. Before enabling another course, confirm its catalog entry, loader, lesson route, registration, board style, grading prompts and audio behavior.
 
 ### Make the neighboring lessons depend on the same evidence
 
@@ -55,7 +55,7 @@ Make a row for every teaching beat and every reveal. Write the exact spoken line
 
 This is a starting sequence. Add beats when a mechanism needs more drawings, examples or guided practice. Keep a question open long enough to think. Let the check wait for the student. Save the solution for the reveal.
 
-**Compiler minimums** in [lesson-format.js](korah-bot/ap/js/lesson-format.js) are 10 beats, three checks, one open check and at least one beat in each of `hook`, `example`, `mistake`, `exam-tip` and `recap`. The other allowed role is `idea`. Calculus AB requires at least two example beats. Give the student two genuinely worked examples. A second question with an example role alone is insufficient teaching.
+**Compiler minimums** in [lesson-format.js](../korah-bot/ap/js/lesson-format.js) are 10 beats, three checks, one open check and at least one beat in each of `hook`, `example`, `mistake`, `exam-tip` and `recap`. The other allowed role is `idea`. Calculus AB requires at least two example beats. Give the student two genuinely worked examples. A second question with an example role alone is insufficient teaching.
 
 ## 3. Write Korah’s script
 
@@ -72,7 +72,7 @@ Write as a patient, technically accurate tutor working beside one student. Speak
 
 ### Delivery notes for Umer
 
-The approved voice is **Korah**, formerly called Theo. Use that name in the product. The saved Gemini profile and the delivery instructions in [korah-gemini.js](korah-bot/api/_lib/korah-gemini.js) are the reference for scripts, replies and grading.
+The approved voice is **Korah**, formerly called Theo. Use that name in the product. The saved Gemini profile and the delivery instructions in [korah-gemini.js](../korah-bot/api/_lib/korah-gemini.js) are the reference for scripts, replies and grading.
 
 Aim for a warm, clear American male tutor in a comfortable low register. The current direction uses about 102 Hz as a reference. Allow natural pitch variation, a gentle onset, intelligible consonants, slight curiosity on questions and soft sentence endings. Give observations roughly half a second of space and questions a little longer. Leave room for a quiet breath when the thought changes. Keep connected words together. A correct response can carry a small smile. When the student struggles, slow the first step down.
 
@@ -84,13 +84,13 @@ Run commands from the repository root. Use a Node version compatible with the pr
 
 | File or folder | Responsibility |
 | --- | --- |
-| [src/ap-biology](scripts/ap-lesson-build/src/ap-biology) | One authored `.cjs` file per topic |
-| [helpers.cjs](scripts/ap-lesson-build/src/helpers.cjs) | Board primitives, formulas, axes, curves and areas |
-| [biology.cjs](scripts/ap-lesson-build/src/biology.cjs) | Shared Biology beat builder for the 50 newer lessons |
-| [biology-data-checks.json](scripts/ap-lesson-build/src/biology-data-checks.json) | Topic-specific second MCQ for that builder |
-| [atlas](scripts/ap-lesson-build/src/atlas) | Original specimen drawings, frame narration, layout and ink timing |
-| [compile.cjs](scripts/ap-lesson-build/compile.cjs) | Resolves cues and paths, estimates timing, validates and writes the course index |
-| [published Biology data](korah-bot/ap/data/ap-biology/lessons) | Generated player files and recordings. Edit the sources and rebuild. |
+| [src/ap-biology](../scripts/ap-lesson-build/src/ap-biology) | One authored `.cjs` file per topic |
+| [helpers.cjs](../scripts/ap-lesson-build/src/helpers.cjs) | Board primitives, formulas, axes, curves and areas |
+| [biology.cjs](../scripts/ap-lesson-build/src/biology.cjs) | Shared Biology beat builder for the 50 newer lessons |
+| [biology-data-checks.json](../scripts/ap-lesson-build/src/biology-data-checks.json) | Topic-specific second MCQ for that builder |
+| [atlas](../scripts/ap-lesson-build/src/atlas) | Original specimen drawings, frame narration, layout and ink timing |
+| [compile.cjs](../scripts/ap-lesson-build/compile.cjs) | Resolves cues and paths, estimates timing, validates and writes the course index |
+| [published Biology data](../korah-bot/ap/data/ap-biology/lessons) | Generated player files and recordings. Edit the sources and rebuild. |
 
 ### Path A — Custom lesson like Unit 1
 
@@ -125,7 +125,7 @@ For a real lesson, connect the drawing to a cellular projection, explain the vol
 
 ### Path B — Illustrated Biology builder
 
-Use [2.2 Cell size](scripts/ap-lesson-build/src/ap-biology/2-2-cell-size.cjs) as a complete working example. Follow these steps in order.
+Use [2.2 Cell size](../scripts/ap-lesson-build/src/ap-biology/2-2-cell-size.cjs) as a complete working example. Follow these steps in order.
 
 1. Create `scripts/ap-lesson-build/src/ap-biology/<slug>.cjs`. Export `require('../biology.cjs')({ ... })` with the fields below. Use a topic that actually belongs in the course. The current Biology index already covers all 60 topics.
 2. Add the matching topic key to `src/biology-data-checks.json`. Each entry is `[question, correct, distractorOne, distractorTwo]`. The builder places the correct answer in the options. Do not put an answer letter into the feedback.
@@ -149,7 +149,7 @@ The default chart compares two nonnegative values from a zero baseline and divid
 
 Use the clean, hand-drawn sketchbook direction selected for Korah. The first sketchbook variation supplies the uncluttered page and clear silhouettes. The third supplies the curved, progressively drawn arrows. Aim for the feeling of a tutor drawing and explaining in real time. Keep the artwork original.
 
-![A completed walkthrough showing finch beaks, seeds and offspring](biology-preview/Finches.png)
+![A completed walkthrough showing finch beaks, seeds and offspring](../ap-media/biology-preview/Finches.png)
 
 In the finch example, the first frame establishes variation **before** drought. The second shows the relevant food source. The third connects the inherited trait to offspring. If the last frame showed only a larger adult, it would omit reproductive success, the key selection mechanism.
 
@@ -166,9 +166,9 @@ In the finch example, the first frame establishes variation **before** drought. 
 
 ### Draw a three-part atlas story
 
-The standard board is **1200 × 800** logical units, with positive y downward. The board fits each section to the content. The [atlas pen](scripts/ap-lesson-build/src/atlas/pen.cjs) uses a local **280 × 220** drawing area. The [atlas layout](scripts/ap-lesson-build/src/atlas/index.cjs) enlarges the cover by 1.5 and centers three walkthrough frames at x = 220, 600 and 980. It draws connecting arrows, frame titles and underlines. Keep local art within its panel. Leave the title and underline rows free.
+The standard board is **1200 × 800** logical units, with positive y downward. The board fits each section to the content. The [atlas pen](../scripts/ap-lesson-build/src/atlas/pen.cjs) uses a local **280 × 220** drawing area. The [atlas layout](../scripts/ap-lesson-build/src/atlas/index.cjs) enlarges the cover by 1.5 and centers three walkthrough frames at x = 220, 600 and 980. It draws connecting arrows, frame titles and underlines. Keep local art within its panel. Leave the title and underline rows free.
 
-Here is a small working example of a three-frame model of a membrane carrier. It demonstrates the drawing API. The production [cell scenes](scripts/ap-lesson-build/src/atlas/cells.cjs) include additional details. Place a fragment like this inside an atlas module, then assign the story to its topic key in that module’s exports. Never overwrite an existing topic merely to try it.
+Here is a small working example of a three-frame model of a membrane carrier. It demonstrates the drawing API. The production [cell scenes](../scripts/ap-lesson-build/src/atlas/cells.cjs) include additional details. Place a fragment like this inside an atlas module, then assign the story to its topic key in that module’s exports. Never overwrite an existing topic merely to try it.
 
 ```js
 const { story, panel, membrane, p, o, ar, at, P, Y } = require('./pen.cjs');
@@ -194,11 +194,11 @@ const carrierStory = story(
 
 `p` builds a stroked path. `o` draws an oval. `dots` groups circular marks. `t` writes a centered label. `ar` supplies the board arrow. `at` translates and scales the specimen. Pass separate horizontal and vertical scale factors to mirror it. Use absolute `M`, `L`, `Q`, `C`, `S` and `Z` commands with paired coordinates in atlas paths. Its transformer cannot safely translate relative commands, SVG arcs, or single-coordinate horizontal and vertical commands. A standalone `helpers.cjs` path outside this transformer can have different constraints.
 
-Order the layers as you would draw them. Establish the boundary before placing its contents, then add the detail that explains the change. Keep independently timed objects separate. For many repeated organisms, group matching paths by anatomical layer. See `colony` in [ecology.cjs](scripts/ap-lesson-build/src/atlas/ecology.cjs). Keep pupils and markings above the body fill. A single path containing every feature makes it hard to cue a specific structure.
+Order the layers as you would draw them. Establish the boundary before placing its contents, then add the detail that explains the change. Keep independently timed objects separate. For many repeated organisms, group matching paths by anatomical layer. See `colony` in [ecology.cjs](../scripts/ap-lesson-build/src/atlas/ecology.cjs). Keep pupils and markings above the body fill. A single path containing every feature makes it hard to cue a specific structure.
 
 ## 6. Time the pen, arrows and animated Korah
 
-Use [lesson-board.js](korah-bot/ap/js/lesson-board.js), [sketch-pen.js](korah-bot/ap/js/sketch-pen.js), [sketch-guide.js](korah-bot/ap/js/sketch-guide.js) and [korah-motion.js](korah-bot/ap/js/korah-motion.js). The board already supports progressive outlines, clipped color washes, handwriting and a moving pixel guide.
+Use [lesson-board.js](../korah-bot/ap/js/lesson-board.js), [sketch-pen.js](../korah-bot/ap/js/sketch-pen.js), [sketch-guide.js](../korah-bot/ap/js/sketch-guide.js) and [korah-motion.js](../korah-bot/ap/js/korah-motion.js). The board already supports progressive outlines, clipped color washes, handwriting and a moving pixel guide.
 
 | Source notation in `say` | Effect |
 | --- | --- |
@@ -226,7 +226,7 @@ Use [lesson-board.js](korah-bot/ap/js/lesson-board.js), [sketch-pen.js](korah-bo
 | Application pages, course titles, controls, navigation, captions and question UI | Original application or system font |
 | MCQ and FRQ prompts, options, text input, grading feedback and replay controls | Normal readable UI text on a light board-matched surface, including when the outer shell is dark |
 
-Use the existing [Round Marker renderer](korah-bot/ap/js/round-marker.js) and [glyph set](korah-bot/ap/js/round-marker-glyphs.js). Preserve the five variants per supported letter. Repeated letters should vary, and the same passage should look stable on replay. Do not randomize on every animation frame. Keep selectable text and font fallback for unsupported glyphs. Do not set Round Marker globally or force it into KaTeX.
+Use the existing [Round Marker renderer](../korah-bot/ap/js/round-marker.js) and [glyph set](../korah-bot/ap/js/round-marker-glyphs.js). Preserve the five variants per supported letter. Repeated letters should vary, and the same passage should look stable on replay. Do not randomize on every animation frame. Keep selectable text and font fallback for unsupported glyphs. Do not set Round Marker globally or force it into KaTeX.
 
 Start near 28–32 board units for teaching lines, 24–26 for panel titles, and 20–24 for local labels. These are starting sizes. Shorten a label or split a scene before reducing type enough to harm legibility. Check the narrowest supported screen. The original lesson heading outside the board and a handwritten section title inside it are different surfaces.
 
@@ -248,7 +248,7 @@ Use plain spaced bases for a sequence when that is clearer. Align the complement
 
 ### Live captions
 
-Follow [lesson-captions.js](korah-bot/ap/js/lesson-captions.js) and [lessons.css](korah-bot/ap/css/lessons.css). Keep the centered box sticky at the top of the board. Its current width is `min(100%,54rem)`, with normal sans-serif type sized using `clamp(1.18rem,2.1vw,1.7rem)`. Highlight the current word in purple and keep upcoming words quiet but legible.
+Follow [lesson-captions.js](../korah-bot/ap/js/lesson-captions.js) and [lessons.css](../korah-bot/ap/css/lessons.css). Keep the centered box sticky at the top of the board. Its current width is `min(100%,54rem)`, with normal sans-serif type sized using `clamp(1.18rem,2.1vw,1.7rem)`. Highlight the current word in purple and keep upcoming words quiet but legible.
 
 Show **4–9 displayed words per phrase**, preferably breaking at punctuation. A whole segment shorter than four tokens stays together. Avoid creating awkward one-word endings. Timing follows the spoken word starts and respects math tokens. Before recording, check the estimated timing with captions enabled. After recording, Umer should check actual pauses, breaths, word highlights, playback speed and seek behavior. A fixed interval per slide will drift.
 
@@ -326,17 +326,17 @@ Use `via: 'text'`, `'board'` or `'either'` as appropriate. Test the actual input
 | Student asks beyond the script | Ground the answer in the current lesson, explain the extension clearly, and distinguish any new assumption |
 | Network or grading failure | Preserve the student’s work. Offer retry or the authored explanation. Do not record a service error as a wrong answer. |
 
-Keep the reveal safe to play after either a correct response or **Show answer**. Put success-specific praise in the success branch. [lesson-encouragement.js](korah-bot/ap/js/lesson-encouragement.js) has the existing recognition rules. If adding a specialized acknowledgment, coordinate the text, key, fallback and eventual recording with Umer. Never reference an MP3 that does not exist.
+Keep the reveal safe to play after either a correct response or **Show answer**. Put success-specific praise in the success branch. [lesson-encouragement.js](../korah-bot/ap/js/lesson-encouragement.js) has the existing recognition rules. If adding a specialized acknowledgment, coordinate the text, key, fallback and eventual recording with Umer. Never reference an MP3 that does not exist.
 
 ## 9. Keep authoring separate from paid Gemini audio
 
 **Author handoff ends with captioned lessons and tested scripts. Umer owns voice generation, packaging and listening approval.**
 
 - Keep all spoken material in `say`, reveal scripts, feedback fields and the approved acknowledgment layer. Do not hardcode keys, profile IDs, private voice assets or audio URLs in a lesson.
-- [The player](korah-bot/ap/js/lesson-player.js) reads the compiled timing and plays saved clips. A fully unrecorded Biology lesson uses estimated timing and captions. Verify mixed old/new audio separately. The fully captioned fallback condition is different from a partially recorded lesson.
-- Local MCQ selection, stored hints, authored reveals and replay should not trigger paid Gemini narration. The backend in [api/ap/lesson.js](korah-bot/api/ap/lesson.js) handles `ask` for a student question and `grade_check` for a submitted open answer. Keep the current topic, beat and rubric attached. Use the approved Korah reply path for audible responses. Muting suppresses speech generation, while text answering or grading can still consume tokens.
+- [The player](../korah-bot/ap/js/lesson-player.js) reads the compiled timing and plays saved clips. A fully unrecorded Biology lesson uses estimated timing and captions. Verify mixed old/new audio separately. The fully captioned fallback condition is different from a partially recorded lesson.
+- Local MCQ selection, stored hints, authored reveals and replay should not trigger paid Gemini narration. The backend in [api/ap/lesson.js](../korah-bot/api/ap/lesson.js) handles `ask` for a student question and `grade_check` for a submitted open answer. Keep the current topic, beat and rubric attached. Use the approved Korah reply path for audible responses. Muting suppresses speech generation, while text answering or grading can still consume tokens.
 - Do not call Gemini a second time to speak an answer that already includes audio. Do not send the whole lesson to a speech service on page load. A saved voice profile is reusable, but synthesizing new speech can still incur usage.
-- Keep the existing [recording batch](scripts/ap-lesson-build/recording-batch.json) and [pending narration edits](scripts/ap-lesson-build/pending-biology.json) intact. The scheduled job is scoped to the original ten Biology lessons. New lessons stay outside that paid batch until Umer approves them. If you change an original script, flag the possible cache or scope change for Umer.
+- Keep the existing [recording batch](../scripts/ap-lesson-build/recording-batch.json) and [pending narration edits](../scripts/ap-lesson-build/pending-biology.json) intact. The scheduled job is scoped to the original ten Biology lessons. New lessons stay outside that paid batch until Umer approves them. If you change an original script, flag the possible cache or scope change for Umer.
 - During authoring, leave off `--render`, `--package`, `--include-new` and `--force`. Do not run live voice checks, start a recording job, change the schedule or publish audio as a side effect of editing the lesson.
 
 For Umer’s later pass, provide the exact slugs, changed beat IDs, pronunciation notes, expected pauses and problem spots. Umer should review the intended queue, retain the approved Korah profile, reuse matching cached clips, generate missing approved clips, and package only after the batch is complete. Recheck caption timing against the finished recordings. Run `check-voice.mjs --batch` for the original batch, or `--all-recorded` only when the entire course is meant to be voiced. A mock test cannot verify timbre, breathing, clarity or the quality of a live grade.

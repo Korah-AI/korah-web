@@ -6,7 +6,7 @@ const {choiceSpeech} = require('../../../korah-bot/ap/js/lesson-speech.js');
 const root = path.resolve(__dirname,'../../..');
 const dir = path.join(root,'korah-bot/ap/data/ap-chemistry/lessons');
 const load = name => JSON.parse(fs.readFileSync(path.join(dir,name+'.json'),'utf8'));
-const dest = path.join(root,'chemistry-preview');
+const dest = path.join(root,'ap-media/chemistry-preview');
 fs.mkdirSync(dest,{recursive:true});
 const catalog = load('index').lessons;
 const names=['','Atomic structure and properties','Compound structure and properties','Properties of substances and mixtures','Chemical reactions','Kinetics','Thermochemistry','Equilibrium','Acids and bases','Thermodynamics and electrochemistry'];

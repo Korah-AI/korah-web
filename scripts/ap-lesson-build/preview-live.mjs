@@ -30,7 +30,7 @@ http.createServer(async (req,res)=>{
     const url = new URL(req.url,origin);
     if (req.method==='GET' && (url.pathname==='/review' || /^\/review\/ap-(precalculus|physics-1)-pilot\.png$/.test(url.pathname))) {
       const page=url.pathname==='/review';
-      const file=page?'../scripts/ap-lesson-build/pilot-review.html':'../illustrated-plates/'+path.basename(url.pathname);
+      const file=page?'../scripts/ap-lesson-build/pilot-review.html':'../ap-media/illustrated-plates/'+path.basename(url.pathname);
       if(!existsSync(file))return fail(404);
       res.setHeader('Content-Type',page?'text/html; charset=utf-8':'image/png');
       res.setHeader('Cache-Control','no-store');
