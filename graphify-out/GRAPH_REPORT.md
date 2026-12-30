@@ -1,17 +1,17 @@
 # Graph Report - landing-revamp  (2026-12-30)
 
 ## Corpus Check
-- 2082 files · ~6,226,956 words
+- 2082 files · ~6,227,020 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 83 file(s) not represented in the graph (top: (none) 36, .woff2 22, .zip 13)
 
 ## Summary
-- 8097 nodes · 15169 edges · 451 communities (344 shown, 107 thin omitted)
+- 8094 nodes · 15165 edges · 450 communities (347 shown, 103 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 889 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `153ec478`
+- Built from commit: `24aff9e0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,7 +29,7 @@
 - sat-tailored.js
 - scoring.js
 - next/package.json
-- alpine.ts
+- KorahSidebar.tsx
 - ap-grader.js
 - Ie
 - AP MCQ practice
@@ -41,7 +41,7 @@
 - ref_node_assert
 - mount
 - mcq-player.js
-- generate-study-item.js
+- Rate Limiting the Gemini Proxy — Why We Need Upstash Redis
 - history.cjs
 - korah-chat.js
 - src/build.mjs
@@ -90,7 +90,7 @@
 - compilerOptions
 - helpers.cjs
 - AP Lesson Creation.md
-- transcript-editor.js
+- chemistry-special.cjs
 - seq
 - ai-image-hero/app/layout.tsx
 - psychology-a.cjs
@@ -120,6 +120,7 @@
 - devDependencies
 - dependencies
 - devDependencies
+- src/biology.cjs
 - sat-bank-stats.js
 - study-api.js
 - psy-lessons.cjs
@@ -140,16 +141,16 @@
 - precalc-b.cjs
 - SAT User Analytics Architecture
 - _
-- calculus-derivatives.cjs
+- path
 - startLessonPlayer
 - AP Calculus AB mock-exam data milestone
 - cm-course.cjs
 - cm-u2.cjs
-- sync-scorecard.js
+- ap-frq.test.cjs
 - initVocabSync
 - support.js
 - guided_worker.py
-- Technical Spec — "Correct My Transcription": inline math rendering + no-LaTeX correction
+- 1-5-lipids.cjs
 - stage-biology.mjs
 - phys-lab.cjs
 - Korah Web — Architecture & Structure Guide
@@ -192,7 +193,7 @@
 - scripts
 - scripts
 - draw
-- guided-queue.mjs
+- guided-publish.mjs
 - co
 - Issue: Weekly email digest with SAT advice
 - recordAttempt
@@ -200,8 +201,9 @@
 - handwriting-plates.cjs
 - ap-player-source.js
 - showRenameModal
+- 1-4-carbohydrates.cjs
 - 5. Technical architecture
-- pre-u1.cjs
+- generate-study-item.js
 - oo
 - civic-ink.cjs
 - README.md
@@ -219,12 +221,12 @@
 - check-voice.mjs
 - qt
 - round-marker.py
-- guided-run.mjs
+- env-review.cjs
 - scenes.cjs
 - Wt
 - jM
 - Vocab Practice Feature — Build Spec (v1)
-- check-groups.mjs
+- applyRateLimit
 - demo-data.js
 - next/README.md
 - Images for Practice Test #11
@@ -233,7 +235,6 @@
 - Next.js template
 - Next.js template
 - SAT question remix
-- history-late-8.cjs
 - ap-mcq.test.cjs
 - manifest.json
 - tr
@@ -242,7 +243,7 @@
 - ai-image-hero/postcss.config.mjs
 - practice-tests-source/README.md
 - SPOTLIGHT-TILT-CARDS.md
-- sat-shared.js
+- Korah
 - stem-opportunities.js
 - next/postcss.config.mjs
 - shadcn@^4.7.0
@@ -274,6 +275,7 @@
 - lesson.cjs
 - p2-15.cjs
 - korah-gemini.js
+- pre-u3.cjs
 - rn
 - p2-11.cjs
 - sat-lesson-video.md
@@ -370,22 +372,22 @@
 - 9.5 · Free energy and equilibrium constants
 - 9.6 · Free energy of dissolution
 - 9.7 · Coupled reactions
-- json
+- passage_readability.py
 - 9.8 · Galvanic and electrolytic cells
 - AP Learn frontend structure
 - AP Question Bank
 - ap-frq-build/build.cjs
-- 12. Implementation order
+- getAllSkillStats
 - createInk
 - _n
 - guided.cjs
 - ap-progress.js
 - korah.js
 - f
-- spot
+- p2-10.cjs
 - I
-- electric/app/layout.tsx
-- openNav
+- 4. Product design artifacts
+- spotlight-card.tsx
 - ACT Question Data
 - 9. Page states
 - hero-phone.js
@@ -400,21 +402,20 @@
 - sat-dataset-validation.js
 - Y
 - 4. Data shapes
-- Issue: Use existing analytics for study feedback in chat
-- 7. FRQ content sourcing
+- api/**/*.js
+- SAT questions API
 - Physics 1 pilot review
-- LogoLoop.jsx
-- 13. Verification plan
 - 1. Diagnosis
+- 8. Build order
+- c.js
 - Unit 1 pilot review
-- 8. Question selection and player handoff
-- sat-analytics.js
-- p2-10.cjs
+- What's Broken
+- ap-classes-store.js
+- 9. Design direction
 - stroke
 - physics2-b.cjs
-- note
+- formula
 - Korah-Emotions/korah-motion.js
-- cubic
 - Reviewing the Korah AP expansion
 - calendar-redesign.spec.md
 - colleges-data-move.spec.md
@@ -423,7 +424,6 @@
 - AP U.S. History • Periods 1–5
 - AP Chemistry · Unit 1 · Atomic structure and properties
 - AP Chemistry · Unit 2 · Compound structure and properties
-- landing.js
 - hero-waves.js
 - AP Chemistry · Unit 3 · Properties of substances and mixtures
 - AP Chemistry · Unit 4 · Chemical reactions
@@ -453,17 +453,17 @@
   docs/Collegematch.spec.md → korah-bot/sat/college-match/js/college-match.js
 - `State Variables` --references--> `currentQ()`  [INFERRED]
   docs/ask-korah-chat.md → korah-bot/sat/js/sat-rush.js
+- `Step 1 — Shared counter (Upstash Redis)` --references--> `applyRateLimit()`  [INFERRED]
+  docs/rate-limiting-upstash.md → korah-bot/api/_lib/rate-limit.js
 - `Adding a new metric — checklist` --references--> `initSatAnalytics()`  [INFERRED]
   docs/sat-analytics-architecture.md → korah-bot/sat/js/sat-analytics.js
-- `9.1 No saved profile` --references--> `getProfile()`  [INFERRED]
+- `15 · "Done when" (close criteria, from the issue)` --references--> `getProfile()`  [INFERRED]
   docs/Collegematch.spec.md → korah-bot/sat/js/sat-analytics.js
-- `Profile / goals` --references--> `getProfile()`  [INFERRED]
-  docs/sat-analytics-architecture.md → korah-bot/sat/js/sat-analytics.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (451 total, 107 thin omitted)
+## Communities (450 total, 103 thin omitted)
 
 ### Community 0 - "sidebar-react.js"
 Cohesion: 0.01
@@ -486,8 +486,8 @@ Cohesion: 0.06
 Nodes (43): canned, frqs, alarmRows, aqpRows, boxPlot(), canned, errorBars(), frqs (+35 more)
 
 ### Community 5 - "ap-attempt.js"
-Cohesion: 0.19
-Nodes (29): 5.3 `ap-attempt.js` integration points, addFiles(), alertPanel(), bindFeedback(), boot(), computeBlur(), countPoints(), el() (+21 more)
+Cohesion: 0.05
+Nodes (78): 10. Phases & acceptance criteria, 11. Recorded decisions, 1. Context (current behavior), 2. Goals, 3. Non-goals (this phase), 4.1 The editor becomes a "math-chip" contenteditable, 4.2 Editing interactions (behavioral contract), 4.3 Mini math keyboard (palette) (+70 more)
 
 ### Community 6 - "I"
 Cohesion: 0.06
@@ -517,9 +517,9 @@ Nodes (37): annotate(), callApi(), EssayAPI, feedbackOnSelection(), focusNote(),
 Cohesion: 0.06
 Nodes (46): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, lucide-react@^0.577.0, next@16.1.6, radix-ui@^1.4.3, react@19.2.3, react-dom@19.2.3 (+38 more)
 
-### Community 13 - "alpine.ts"
-Cohesion: 0.29
-Nodes (11): AlpineData, HostState, initialState(), readData(), setDesktopOpen(), setMobileOpen(), toggleTheme(), useHostState() (+3 more)
+### Community 13 - "KorahSidebar.tsx"
+Cohesion: 0.10
+Nodes (27): AlpineData, HostState, initialState(), readData(), setDesktopOpen(), setMobileOpen(), toggleTheme(), useHostState() (+19 more)
 
 ### Community 14 - "ap-grader.js"
 Cohesion: 0.32
@@ -535,43 +535,43 @@ Nodes (5): AP MCQ practice, Ask Korah, Editing questions, Schema, Validation
 
 ### Community 17 - "animated-sidebar.tsx"
 Cohesion: 0.06
-Nodes (39): AnimatedSidebarCloseProps, AnimatedSidebarContext, AnimatedSidebarContextValue, AnimatedSidebarInsetProps, AnimatedSidebarMenuButtonProps, AnimatedSidebarMenuSubButtonProps, AnimatedSidebarMenuSubProps, AnimatedSidebarPanelContext (+31 more)
+Nodes (40): motion@^12, AnimatedSidebarCloseProps, AnimatedSidebarContext, AnimatedSidebarContextValue, AnimatedSidebarInsetProps, AnimatedSidebarMenuButtonProps, AnimatedSidebarMenuSubButtonProps, AnimatedSidebarMenuSubProps (+32 more)
 
 ### Community 18 - "vocab-data.js"
 Cohesion: 0.18
 Nodes (17): 6 · `vocab-data.js` — word DB, byPos(), byWord(), dailyPicks(), dailyWord(), daySeed(), load(), normalize() (+9 more)
 
 ### Community 19 - "mcq.js"
-Cohesion: 0.05
-Nodes (60): ensureBank(), openCourse(), renderAll(), renderStats(), renderTopics(), accClass(), activeFilters(), ART (+52 more)
+Cohesion: 0.06
+Nodes (36): accClass(), activeFilters(), ART, playerUrl(), unitStats(), banks, closeCourse(), entryCards (+28 more)
 
 ### Community 20 - "sat-rush.js"
 Cohesion: 0.11
 Nodes (37): Step shell, buildQueryUrl(), checkAnswer(), currentDomains(), currentPoolIdx(), currentQ(), destroyDesmos(), ensureDetail() (+29 more)
 
 ### Community 21 - "ap-home.js"
-Cohesion: 0.04
-Nodes (76): EMPTY, loadApClasses(), saveApClasses(), upgrade(), accClass(), activeFilters(), allPicked(), answeredOnly() (+68 more)
+Cohesion: 0.05
+Nodes (80): saveApClasses(), accClass(), activeFilters(), allPicked(), answeredOnly(), banks, classesActions(), classesDialog (+72 more)
 
 ### Community 22 - "ref_node_assert"
-Cohesion: 0.06
-Nodes (18): createSatRemixCache(), publicRoot, fixture(), harness(), model(), script, publicPages, ALL (+10 more)
+Cohesion: 0.10
+Nodes (9): createSatRemixCache(), publicRoot, fixture(), harness(), model(), script, publicPages, assert (+1 more)
 
 ### Community 23 - "mount"
 Cohesion: 0.06
 Nodes (42): $a(), Ab(), ag(), ao(), bb(), bD(), bindToMotionValue(), createPanHandlers() (+34 more)
 
 ### Community 24 - "mcq-player.js"
-Cohesion: 0.06
-Nodes (37): answerChoices, banks, calculatorChip, calculatorChipLabel, checkAnswerBtn, counterText, feedbackPanel, figureHtml() (+29 more)
+Cohesion: 0.05
+Nodes (54): ensureBank(), renderStats(), buildSession(), COURSES, isText(), KINDS, loadBank(), loadProgress() (+46 more)
 
-### Community 25 - "generate-study-item.js"
-Cohesion: 0.08
-Nodes (31): 1. The limiter stores counters in local memory, 2. The endpoint is open to the whole internet, 3. IP is a weak identity anyway, Effort, Rate Limiting the Gemini Proxy — Why We Need Upstash Redis, Related, Step 1 — Shared counter (Upstash Redis), Step 2 — Verify who's calling (+23 more)
+### Community 25 - "Rate Limiting the Gemini Proxy — Why We Need Upstash Redis"
+Cohesion: 0.18
+Nodes (10): Effort, Rate Limiting the Gemini Proxy — Why We Need Upstash Redis, Related, Step 1 — Shared counter (Upstash Redis), Step 2 — Verify who's calling, Step 3 — Tighten CORS, Suggested Limits, The Fix (+2 more)
 
 ### Community 26 - "history.cjs"
-Cohesion: 0.03
-Nodes (9): add(), art(), card(), emit(), lessons, periods, scene(), slugOf() (+1 more)
+Cohesion: 0.02
+Nodes (7): add(), art(), emit(), lessons, scene(), slugOf(), emit()
 
 ### Community 27 - "korah-chat.js"
 Cohesion: 0.07
@@ -586,12 +586,12 @@ Cohesion: 0.02
 Nodes (4): directory, fs, path, unitCounts
 
 ### Community 30 - "sat-player.js"
-Cohesion: 0.15
-Nodes (28): addRemix(), applyCalcLayout(), applySessionFilters(), destroyDesmos(), difficultyText(), ensureDetail(), getCurrentQuestion(), getSectionLabel() (+20 more)
+Cohesion: 0.12
+Nodes (36): addRemix(), applyCalcLayout(), applySessionFilters(), closeNav(), destroyDesmos(), difficultyText(), ensureDetail(), getCurrentQuestion() (+28 more)
 
 ### Community 31 - "sidebar-react/package.json"
-Cohesion: 0.08
-Nodes (31): dependencies, clsx@^2.1.1, lucide-react@latest, motion@^12, react@^19, react-dom@^19, tailwind-merge@^3, description (+23 more)
+Cohesion: 0.09
+Nodes (29): dependencies, clsx@^2.1.1, lucide-react@latest, react@^19, react-dom@^19, tailwind-merge@^3, description, devDependencies (+21 more)
 
 ### Community 32 - "build-wotd-words.js"
 Cohesion: 0.12
@@ -630,12 +630,12 @@ Cohesion: 0.13
 Nodes (24): buildBiology(), buildBlockCourse(), buildCalculus(), buildChemistry(), buildEnvironmental(), buildGovernment(), buildHistory(), buildPhysics() (+16 more)
 
 ### Community 41 - "check-links.mjs"
-Cohesion: 0.09
-Nodes (24): args, bl, candidates(), cssUrls(), exists(), EXT_RE, files, IMPORT_EXTS (+16 more)
+Cohesion: 0.05
+Nodes (46): API_FIELDS, CSV, CSV_COLUMNS, getPage(), HERE, KEY, loadFromApi(), loadFromCsv() (+38 more)
 
 ### Community 42 - "College Match — Build Spec (Issue #44)"
 Cohesion: 0.07
-Nodes (26): 11 · Local development behavior (the bar), 12 · Tone and honesty requirements (non-negotiable), 13 · Navigation & route map, 14 · Verification plan (manual — repo has no test runner), 16 · Open questions (answer before/during build), 1 · Scope, 2 · Prerequisites & design decisions (read before coding), 3 · The classification model (verbatim from the issue — this is the contract) (+18 more)
+Nodes (27): 11 · Local development behavior (the bar), 12 · Tone and honesty requirements (non-negotiable), 13 · Navigation & route map, 14 · Verification plan (manual — repo has no test runner), 15 · "Done when" (close criteria, from the issue), 16 · Open questions (answer before/during build), 1 · Scope, 2 · Prerequisites & design decisions (read before coding) (+19 more)
 
 ### Community 43 - "validate-ap-exam.js"
 Cohesion: 0.11
@@ -650,12 +650,12 @@ Cohesion: 0.13
 Nodes (32): _1(), Ac(), aw(), Di(), ES(), ew(), F(), fm() (+24 more)
 
 ### Community 46 - "initSatAnalytics"
-Cohesion: 0.18
-Nodes (23): Rules vs LLM, 10.1 Non-destructive slider, 15 · "Done when" (close criteria, from the issue), How "missed" and "weakness" are derived, How "Review" links work, Read path: what the dashboard does on load, Which pages use the module, Phase 4 — Celebration screen (+15 more)
+Cohesion: 0.19
+Nodes (21): 10.1 Non-destructive slider, How "missed" and "weakness" are derived, How "Review" links work, Read path: what the dashboard does on load, Which pages use the module, calculateLevel(), initSatAnalytics(), getAllAttempts() (+13 more)
 
 ### Community 49 - "Tailored Practice specification"
 Cohesion: 0.07
-Nodes (27): 10. Accessibility and responsive design, 11. File plan, 14. Efficiency and performance review, 15. Decisions requiring review, 2. Product goals, 3. User experience, 4. Product design artifacts, 5. Input data (+19 more)
+Nodes (27): 10. Accessibility and responsive design, 11. File plan, 13. Verification plan, 15. Decisions requiring review, 2. Product goals, 3. User experience, 5. Input data, 7. Difficulty selection (+19 more)
 
 ### Community 50 - "1-6-nucleic-acids.cjs"
 Cohesion: 0.12
@@ -666,12 +666,12 @@ Cohesion: 0.13
 Nodes (15): clearHighlights(), destroyEditor(), DIM_COLORS, escapeHtml(), highlightAllDimensions(), highlightDimension(), initEditor(), mountStaticView() (+7 more)
 
 ### Community 52 - "history-art.cjs"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (24): building, coin(), cottage(), crowd, dot(), fill(), ground, group (+16 more)
 
 ### Community 53 - "ref_react"
-Cohesion: 0.09
-Nodes (11): calculateCountdown(), Countdown, CountdownCard(), CountdownGrid(), SAT_DATES, GlowCard(), GlowCardProps, glowColorMap (+3 more)
+Cohesion: 0.10
+Nodes (13): calculateCountdown(), Countdown, CountdownCard(), CountdownGrid(), SAT_DATES, ANIMATION_CONFIG, LogoLoop, toCssLength() (+5 more)
 
 ### Community 54 - "UI design system (flat neutral style)"
 Cohesion: 0.05
@@ -710,8 +710,8 @@ Cohesion: 0.10
 Nodes (20): 1. System overview, 2. Frontend pages, 3. Study tools, 4. SAT tools, 5. Serverless API routes, 7. End-to-end feature flows, 8. File map, 9. Development notes (+12 more)
 
 ### Community 63 - "p"
-Cohesion: 0.05
-Nodes (102): lattice(), tile(), sc(), scale(), spectrum(), bacteria, cube, glucose() (+94 more)
+Cohesion: 0.06
+Nodes (83): bacteria, cube, glucose(), ions, micro, plant(), pore, pump (+75 more)
 
 ### Community 64 - "ap-exam.js"
 Cohesion: 0.14
@@ -724,6 +724,10 @@ Nodes (20): appendMessage(), buildMessageActions(), buildMessageRow(), buildUser
 ### Community 66 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, baseUrl, esModuleInterop, incremental, isolatedModules, jsx, lib (+11 more)
+
+### Community 67 - "json"
+Cohesion: 0.10
+Nodes (11): check_balanced(), unroll(), build_prompt(), call_gemini(), check_balanced(), display_fields(), main(), parse_json() (+3 more)
 
 ### Community 68 - "compilerOptions"
 Cohesion: 0.11
@@ -742,16 +746,16 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 72 - "helpers.cjs"
-Cohesion: 0.04
-Nodes (82): blobs(), chlorideShell, COLS, dotted(), inner, lattice, m1, m2 (+74 more)
+Cohesion: 0.07
+Nodes (40): water(), cho, COLS, flask(), head, NAMES, nTicks, pTicks (+32 more)
 
 ### Community 73 - "AP Lesson Creation.md"
-Cohesion: 0.08
-Nodes (29): frames, korahFrame(), moods, tiles, arrowHead(), build(), colorVar(), createBoard() (+21 more)
+Cohesion: 0.09
+Nodes (28): frames, korahFrame(), moods, tiles, arrowHead(), build(), colorVar(), createBoard() (+20 more)
 
-### Community 74 - "transcript-editor.js"
-Cohesion: 0.18
-Nodes (25): attach(), commitRawEdit(), expandChip(), fireInput(), snapshot(), attachPalette(), currentRange(), indexOfChild() (+17 more)
+### Community 74 - "chemistry-special.cjs"
+Cohesion: 0.16
+Nodes (21): lattice(), tile(), sc(), scale(), spectrum(), key(), mito, t() (+13 more)
 
 ### Community 75 - "seq"
 Cohesion: 0.15
@@ -778,8 +782,8 @@ Cohesion: 0.12
 Nodes (7): nextConfig, geistMono, geistSans, metadata, nextConfig, nextConfig, nextConfig
 
 ### Community 81 - "electric/app/layout.tsx"
-Cohesion: 0.17
-Nodes (8): fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider(), cn()
+Cohesion: 0.11
+Nodes (16): fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider(), cn() (+8 more)
 
 ### Community 82 - "study-plan.js"
 Cohesion: 0.10
@@ -795,23 +799,23 @@ Nodes (27): figures, powerPlant(), source, text(), box(), figures, source, text(
 
 ### Community 85 - "env-art.cjs"
 Cohesion: 0.03
-Nodes (71): A, arrowUp, battery, bee, bin, bird, bloom, bottle (+63 more)
+Nodes (70): A, arrowUp, battery, bee, bin, bird, bloom, bottle (+62 more)
 
 ### Community 86 - "lesson-catalog.js"
-Cohesion: 0.43
-Nodes (6): esc(), LESSON_COURSES, lessonList(), renderCatalog(), TONES, LESSON_COURSES
+Cohesion: 0.31
+Nodes (9): renderSoon(), esc(), LESSON_COURSES, lessonList(), loadLessons(), renderCatalog(), TONES, unitLabel() (+1 more)
 
 ### Community 87 - "renderChatHistory"
 Cohesion: 0.20
 Nodes (15): applyModeTheme(), changeMode(), compareAndUpdate(), deleteSessionById(), getStudyItemIconHtml(), initApp(), renameSession(), renderChatHistory() (+7 more)
 
 ### Community 88 - "ref_node_url"
-Cohesion: 0.05
+Cohesion: 0.04
 Nodes (31): loadList(), main(), here, out, here, logos, out, poses (+23 more)
 
 ### Community 89 - "Page 3: Attempt and feedback (`ap/attempt.html`)"
-Cohesion: 0.13
-Nodes (15): 3. User experience, Aggregate view (primary), Attempt list (secondary), Entry points, Page 1: Course picker (`ap/index.html`), Page 2: FRQ picker (`ap/frqs.html`), Page 3: Attempt and feedback (`ap/attempt.html`), Page 4: Progress (`ap/progress.html`) (+7 more)
+Cohesion: 0.12
+Nodes (16): 3. User experience, Aggregate view (primary), Attempt list (secondary), Entry points, Page 1: Course picker (`ap/index.html`), Page 2: FRQ picker (`ap/frqs.html`), Page 3: Attempt and feedback (`ap/attempt.html`), Page 4: Progress (`ap/progress.html`) (+8 more)
 
 ### Community 90 - "check-chemistry.cjs"
 Cohesion: 0.12
@@ -826,16 +830,20 @@ Cohesion: 0.17
 Nodes (7): decode(), keyed_path(), main(), motion_path(), probe_src(), remap(), render()
 
 ### Community 93 - "physics-one.cjs"
-Cohesion: 0.12
-Nodes (15): fn(), range, windowArea(), field(), riemann(), sq(), cart, hole() (+7 more)
+Cohesion: 0.11
+Nodes (31): fn(), range, windowArea(), box(), fence(), tank(), turn(), field() (+23 more)
+
+### Community 94 - "p2-13.cjs"
+Cohesion: 0.14
+Nodes (3): axis, mirror, emit()
 
 ### Community 95 - "cn"
-Cohesion: 0.08
-Nodes (41): AnimatedSidebar, AnimatedSidebarClose, AnimatedSidebarContent, AnimatedSidebarFooter, AnimatedSidebarGroup, AnimatedSidebarGroupContent, AnimatedSidebarGroupLabel, AnimatedSidebarHeader (+33 more)
+Cohesion: 0.13
+Nodes (26): AnimatedSidebar, AnimatedSidebarClose, AnimatedSidebarContent, AnimatedSidebarFooter, AnimatedSidebarGroup, AnimatedSidebarGroupContent, AnimatedSidebarGroupLabel, AnimatedSidebarHeader (+18 more)
 
 ### Community 96 - "AP FRQ Tutor Spec"
-Cohesion: 0.07
-Nodes (26): 10. Open questions, 11. Firestore schema summary, 12. The check before shipping, 1. Diagnosis, 2. Product goals, 6. File structure, 8. Build order, 9. Design direction (+18 more)
+Cohesion: 0.12
+Nodes (15): 10. Open questions, 11. Firestore schema summary, 12. The check before shipping, 2. Product goals, 6. File structure, 7. FRQ content sourcing, AP FRQ Tutor Spec, Authoring standards (+7 more)
 
 ### Community 97 - "devDependencies"
 Cohesion: 0.13
@@ -865,6 +873,10 @@ Nodes (15): dependencies, @base-ui/react@^1.6.0, clsx@^2.1.1, lucide-react@^1.23
 Cohesion: 0.13
 Nodes (15): devDependencies, eslint@^9, eslint-config-next@16.2.6, prettier@^3.8.3, prettier-plugin-tailwindcss@^0.8.0, tailwindcss@^4, @types/react@^19, typescript@^5 (+7 more)
 
+### Community 104 - "src/biology.cjs"
+Cohesion: 0.04
+Nodes (4): card(), note(), notes(), sentences()
+
 ### Community 105 - "sat-bank-stats.js"
 Cohesion: 0.31
 Nodes (11): countUp(), load(), meter(), niceMax(), onReady(), paintMeters(), renderDifficultySplit(), renderFocusAreas() (+3 more)
@@ -883,7 +895,7 @@ Nodes (18): Architecture Overview, Ask Korah — AI Chat Panel (`questions.html`
 
 ### Community 109 - "ap-learn.js"
 Cohesion: 0.07
-Nodes (58): Saving (Ian), ACTIONS, blankForm(), cardsOf(), cardText(), changeCard(), chips(), clock() (+50 more)
+Nodes (57): Saving (Ian), ACTIONS, blankForm(), cardsOf(), cardText(), changeCard(), chips(), clock() (+49 more)
 
 ### Community 110 - "college-match.js"
 Cohesion: 0.27
@@ -894,8 +906,8 @@ Cohesion: 0.12
 Nodes (20): batRows, canned, frqs, modeled(), resistor(), SG(), snellRows, esc() (+12 more)
 
 ### Community 112 - "lesson-format.js"
-Cohesion: 0.07
-Nodes (26): checkElement(), checkSpoken(), COLORS, ELEMENT_TYPES, estimateTiming(), FORMAT_VERSION, inheritedIds(), LESSON_EXPANSION (+18 more)
+Cohesion: 0.08
+Nodes (26): checkElement(), checkSpoken(), COLORS, ELEMENT_TYPES, estimateTiming(), inheritedIds(), LESSON_COURSES, LESSON_EXPANSION (+18 more)
 
 ### Community 113 - "korah-bot/package.json"
 Cohesion: 0.20
@@ -941,25 +953,29 @@ Nodes (10): Adding a new metric — checklist, Bookmarks, Firestore layout, High
 Cohesion: 0.08
 Nodes (25): _, an(), ar(), Bn(), cn(), Ct(), d(), ee() (+17 more)
 
-### Community 125 - "calculus-derivatives.cjs"
-Cohesion: 0.24
-Nodes (15): box(), fence(), tank(), circleView(), arc(), edge(), graph(), area() (+7 more)
+### Community 125 - "path"
+Cohesion: 0.11
+Nodes (24): blobs(), chlorideShell, COLS, dotted(), inner, lattice, m1, m2 (+16 more)
 
 ### Community 126 - "startLessonPlayer"
-Cohesion: 0.14
-Nodes (40): captionPages(), captions(), div(), esc(), icon(), outcomeLabel(), RANK, RATES (+32 more)
+Cohesion: 0.15
+Nodes (39): prepareBoard(), div(), esc(), icon(), outcomeLabel(), RANK, RATES, smooth() (+31 more)
 
 ### Community 127 - "AP Calculus AB mock-exam data milestone"
 Cohesion: 0.18
 Nodes (10): 1. Goal, 2. Constraints, 3. Deliverables, 4. Exam JSON contract, 5. Unit distribution, 6. Validator behavior, 7. Required issue-author confirmation, 8. Acceptance criteria (+2 more)
 
 ### Community 128 - "cm-course.cjs"
-Cohesion: 0.18
-Nodes (22): watch, make(), add(), fmt(), row(), slugOf(), build(), fs (+14 more)
+Cohesion: 0.11
+Nodes (35): watch, make(), row(), build(), artbook, card(), art, box() (+27 more)
 
-### Community 130 - "sync-scorecard.js"
-Cohesion: 0.14
-Nodes (22): API_FIELDS, CSV, CSV_COLUMNS, getPage(), HERE, KEY, loadFromApi(), loadFromCsv() (+14 more)
+### Community 129 - "cm-u2.cjs"
+Cohesion: 0.05
+Nodes (5): add(), emit(), fmt(), lessons, slugOf()
+
+### Community 130 - "ap-frq.test.cjs"
+Cohesion: 0.15
+Nodes (9): ALL, assert, BUILT, CATEGORIES, DATA, { execFileSync }, fs, path (+1 more)
 
 ### Community 131 - "initVocabSync"
 Cohesion: 0.29
@@ -973,13 +989,13 @@ Nodes (7): init(), initBackToTop(), initEmailTooltips(), initFaqSearch(), initNa
 Cohesion: 0.23
 Nodes (3): smooth_take(), main(), main()
 
-### Community 134 - "Technical Spec — "Correct My Transcription": inline math rendering + no-LaTeX correction"
-Cohesion: 0.09
-Nodes (22): 10. Phases & acceptance criteria, 11. Recorded decisions, 1. Context (current behavior), 2. Goals, 3. Non-goals (this phase), 4.1 The editor becomes a "math-chip" contenteditable, 4.2 Editing interactions (behavioral contract), 4.3 Mini math keyboard (palette) (+14 more)
+### Community 134 - "1-5-lipids.cjs"
+Cohesion: 0.19
+Nodes (10): botHeads, fa, HX, loose, packed, sat, tail(), tails (+2 more)
 
 ### Community 135 - "stage-biology.mjs"
-Cohesion: 0.09
-Nodes (19): acknowledgement(), reasons, from(), clips, dir, folder, revisions, batch (+11 more)
+Cohesion: 0.13
+Nodes (13): from(), batch, dir, grouped, includeNew, jobs, partial, pending (+5 more)
 
 ### Community 136 - "phys-lab.cjs"
 Cohesion: 0.49
@@ -1018,8 +1034,8 @@ Cohesion: 0.08
 Nodes (19): check_answers_valid(), check_counts(), check_fields_kept(), check_not_copied(), check_tables(), collect_text_pairs(), expected_question_ids(), index_questions_by_id() (+11 more)
 
 ### Community 145 - "Practice Rush — implementation plan for `korah-bot/sat/`"
-Cohesion: 0.10
-Nodes (23): 1. What Practice Rush is (from MySATPrep), 2. What we already have in `sat/`, 3. Gap analysis — Practice Rush vs. what we have, 4. Recommended approach, 5. Phased plan, 6. Reuse map (don't reinvent), 7. Decisions to confirm before building, 8. File-by-file change summary (+15 more)
+Cohesion: 0.08
+Nodes (32): 1. What Practice Rush is (from MySATPrep), 2. What we already have in `sat/`, 3. Gap analysis — Practice Rush vs. what we have, 4. Recommended approach, 5. Phased plan, 6. Reuse map (don't reinvent), 7. Decisions to confirm before building, 8. File-by-file change summary (+24 more)
 
 ### Community 146 - "physics-lab.cjs"
 Cohesion: 0.07
@@ -1055,7 +1071,7 @@ Nodes (8): class-variance-authority@^0.7.1, next-themes@^0.4.6, class-variance-a
 
 ### Community 155 - "package.json"
 Cohesion: 0.11
-Nodes (17): author, bugs, url, description, devDependencies, @breezystack/lamejs@^1.2.7, homepage, keywords (+9 more)
+Nodes (19): author, bugs, url, description, devDependencies, @breezystack/lamejs@^1.2.7, homepage, keywords (+11 more)
 
 ### Community 156 - "calculus.cjs"
 Cohesion: 0.25
@@ -1070,8 +1086,8 @@ Cohesion: 0.09
 Nodes (18): add_error(), check_allowed_values(), check_batch_tables(), check_correct_answer(), check_data_file(), check_labels_file(), check_one_label(), check_one_svg() (+10 more)
 
 ### Community 159 - "compile.cjs"
-Cohesion: 0.06
-Nodes (40): segmentsOf(), VOICE, @breezystack/lamejs, verifyUnitClip(), compileCourse(), compileElement(), compileLesson(), compilePart() (+32 more)
+Cohesion: 0.07
+Nodes (45): FORMAT_VERSION, parseSay(), segmentsOf(), choiceSpeech(), spokenText(), createNarrator(), cancel(), fetchClip() (+37 more)
 
 ### Community 160 - "loadSessionMessages"
 Cohesion: 0.25
@@ -1087,22 +1103,22 @@ Nodes (30): _b(), bA(), bc(), bL(), eo(), fS(), g1(), _h() (+22 more)
 
 ### Community 163 - "ap-guide.js"
 Cohesion: 0.09
-Nodes (40): ACTIONS, chapters, doneId(), draw(), footView(), helper, history, leaveGuide() (+32 more)
+Nodes (37): ACTIONS, chapters, doneId(), draw(), footView(), helper, history, leaveGuide() (+29 more)
 
 ### Community 164 - "env-samples.cjs"
-Cohesion: 0.13
-Nodes (15): html(), mathFromDescription(), sequence(), normalizeMath(), normalizeSvg(), render(), render(), {chromium} (+7 more)
+Cohesion: 0.15
+Nodes (13): html(), mathFromDescription(), sequence(), normalizeMath(), normalizeSvg(), render(), render(), {chromium} (+5 more)
 
 ### Community 165 - "check-voice.mjs"
-Cohesion: 0.12
-Nodes (20): outcomeFrom(), parseSay(), ask(), boardText(), config, COURSE_NAMES, gemini(), GRADE_SCHEMA (+12 more)
+Cohesion: 0.09
+Nodes (31): outcomeFrom(), ask(), boardText(), config, COURSE_NAMES, gemini(), GRADE_SCHEMA, gradeCheck() (+23 more)
 
 ### Community 166 - "wire"
 Cohesion: 0.32
 Nodes (4): closeAll(), upgrade(), wire(), open()
 
 ### Community 167 - "numpy"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (12): express(), perform(), presence(), arrange(), clarity(), stretch(), master(), match_voice() (+4 more)
 
 ### Community 168 - "Korah Explanation (AI-generated)"
@@ -1114,8 +1130,8 @@ Cohesion: 0.07
 Nodes (27): 1. Question files: `data/<section>/<source>.json`, 2. Staging files: `raw/<source>/` and `raw/reworded/<source>/batch_NN/`, 3. Question fields, 4. `set_info` keys by section, 5. Allowed values, 6. Labels file: `labels/<source>.json`, 7. Image paths, `category` and `topic` (+19 more)
 
 ### Community 170 - "pre-course.cjs"
-Cohesion: 0.18
-Nodes (13): fill, hike, bike, tank, diagram(), fmt(), plot(), topic() (+5 more)
+Cohesion: 0.15
+Nodes (18): fill, hike, bike, tank, math(), diagram(), fmt(), plot() (+10 more)
 
 ### Community 171 - "annotations.js"
 Cohesion: 0.43
@@ -1145,9 +1161,9 @@ Nodes (7): scripts, build, dev, format, lint, start, typecheck
 Cohesion: 0.11
 Nodes (27): agePyramids(), figures, foodWeb(), pyramid(), r2(), rainShadow(), soilProfile(), source (+19 more)
 
-### Community 178 - "guided-queue.mjs"
-Cohesion: 0.18
-Nodes (13): LESSON_PILOTS, counts, courses, data, feedback, lessons, output, queue (+5 more)
+### Community 178 - "guided-publish.mjs"
+Cohesion: 0.07
+Nodes (28): acknowledgement(), reasons, LESSON_PILOTS, clips, dir, folder, revisions, cache (+20 more)
 
 ### Community 180 - "Issue: Weekly email digest with SAT advice"
 Cohesion: 0.33
@@ -1158,8 +1174,8 @@ Cohesion: 0.60
 Nodes (5): deriveMastery(), hydrate(), recomputeRollups(), recordAttempt(), writePerf()
 
 ### Community 182 - "re"
-Cohesion: 0.11
-Nodes (14): blend(), breaths(), cadence(), finish(), inflect(), load_ac(), polish(), raw() (+6 more)
+Cohesion: 0.13
+Nodes (16): check_field(), anchors(), shape(), syllables(), blend(), breaths(), cadence(), finish() (+8 more)
 
 ### Community 183 - "handwriting-plates.cjs"
 Cohesion: 0.14
@@ -1173,17 +1189,25 @@ Nodes (5): loadQuestions(), loadSavedOrErrors(), texToMathml(), toPlayerQuestion
 Cohesion: 0.73
 Nodes (6): showRenameModal(), cleanup(), onEnter(), onNo(), onOutside(), onYes()
 
+### Community 186 - "1-4-carbohydrates.cjs"
+Cohesion: 0.20
+Nodes (8): branched, branchedLinks, cellRows, fib, hbonds, linear, row(), starchHook
+
 ### Community 187 - "5. Technical architecture"
+Cohesion: 0.29
+Nodes (7): 5. Technical architecture, AI pipeline: grading, AI pipeline: transcription, AI prompts, Firestore writes, Image handling, Timer
+
+### Community 188 - "generate-study-item.js"
 Cohesion: 0.33
-Nodes (6): 5. Technical architecture, AI pipeline: grading, AI pipeline: transcription, AI prompts, Firestore writes, Image handling
+Nodes (9): clampInt(), config, extractStudyGuideContent(), getSystemPrompt(), getTestConfig(), handler(), normalizeContent(), parseJsonFromResponse() (+1 more)
 
 ### Community 190 - "civic-ink.cjs"
 Cohesion: 0.09
 Nodes (23): badge, circle(), city, crowd, dome, exec, fill(), l() (+15 more)
 
 ### Community 191 - "README.md"
-Cohesion: 0.08
-Nodes (20): List questions, Question format and grading, Retrieve one question, SAT questions API, Source and validation, Statistics, config, handler() (+12 more)
+Cohesion: 0.29
+Nodes (5): Explore Korah, Korah Web, Local development, Project layout, Repo map
 
 ### Community 192 - "cm-art.cjs"
 Cohesion: 0.21
@@ -1194,7 +1218,7 @@ Cohesion: 0.15
 Nodes (7): uri(), simpson(), verify(), draw(), arm(), stroke(), uri()
 
 ### Community 194 - "serve.py"
-Cohesion: 0.11
+Cohesion: 0.13
 Nodes (4): generate(), Handler, submit(), digest()
 
 ### Community 195 - "hero-glass.js"
@@ -1226,20 +1250,20 @@ Cohesion: 0.50
 Nodes (3): Reference: the Desmos chat clip, Standing decisions (do not re-ask), Steps
 
 ### Community 203 - "check-voice.mjs"
-Cohesion: 0.09
-Nodes (23): choiceSpeech(), spokenText(), createNarrator(), cancel(), fetchClip(), speak(), fail(), next() (+15 more)
+Cohesion: 0.16
+Nodes (8): captionPages(), captions(), audio, check, lesson, narrator, testPcm, versions
 
 ### Community 204 - "qt"
 Cohesion: 0.14
 Nodes (6): Ft(), It, jt(), mathmlBuilder(), qt, Rt
 
-### Community 206 - "guided-run.mjs"
-Cohesion: 0.20
-Nodes (6): all, env, log(), path(), pending, publish()
+### Community 206 - "env-review.cjs"
+Cohesion: 0.18
+Nodes (10): definitions, art, assert, counts, data, fs, map, numerics (+2 more)
 
 ### Community 207 - "scenes.cjs"
-Cohesion: 0.20
-Nodes (19): arrow(), axes(), bars(), colors, dots(), label(), levels(), line() (+11 more)
+Cohesion: 0.22
+Nodes (18): arrow(), axes(), bars(), colors, dots(), label(), levels(), line() (+10 more)
 
 ### Community 209 - "jM"
 Cohesion: 0.08
@@ -1249,9 +1273,9 @@ Nodes (43): bM(), bp(), Br(), dL(), Dp(), gl(), hL(), im() (+35 more)
 Cohesion: 0.13
 Nodes (17): 10 · UI conventions checklist (from UI-DESIGN-SYSTEM.md), 11 · Verification plan (manual — repo has no test runner), 12 · Open questions (answer before/during build), 1 · Scope, 2 · Prerequisites, 3 · Data model, 5 · Routing, 7 · Learn view (`learn.html`) (+9 more)
 
-### Community 211 - "check-groups.mjs"
+### Community 211 - "applyRateLimit"
 Cohesion: 0.36
-Nodes (8): spreadTiming(), alignSpeech(), append(), seen, plan(), sentences, split(), words()
+Nodes (8): applyRateLimit(), clampInt(), getBucket(), getClientIp(), normalizeIp(), setRateLimitHeaders(), config, handler()
 
 ### Community 213 - "demo-data.js"
 Cohesion: 0.67
@@ -1281,25 +1305,17 @@ Nodes (3): Adding components, Next.js template, Using components
 Cohesion: 0.50
 Nodes (3): Adding components, Next.js template, Using components
 
-### Community 222 - "history-late-8.cjs"
-Cohesion: 0.07
-Nodes (11): artbook, art, box(), computer, doc, f(), mic, rally (+3 more)
-
 ### Community 223 - "ap-mcq.test.cjs"
 Cohesion: 0.14
 Nodes (11): api, assert, banks, [biology, physicsC, physics2, psychology, precalc, chemistry, enviro, government], derivative(), fs, path, physics (+3 more)
-
-### Community 232 - "sat-shared.js"
-Cohesion: 0.31
-Nodes (8): acceptedAnswersFor(), isAnswerCorrect(), normalizeSprAnswer(), parseSprNumber(), roundsTo(), significantDigits(), sprAnswerMatches(), typedDecimals()
 
 ### Community 267 - "lesson.cjs"
 Cohesion: 0.29
 Nodes (16): board(), check(), count(), eq(), fs, makeLesson(), marker(), named() (+8 more)
 
 ### Community 274 - "korah-gemini.js"
-Cohesion: 0.08
-Nodes (33): delivery, designVoice(), lessonVoice(), post(), profile, synthesizeKorah(), validateAudio(), matchKorah() (+25 more)
+Cohesion: 0.10
+Nodes (30): spreadTiming(), delivery, designVoice(), lessonVoice(), post(), profile, synthesizeKorah(), validateAudio() (+22 more)
 
 ### Community 279 - "rn"
 Cohesion: 0.25
@@ -1307,7 +1323,7 @@ Nodes (3): w(), rn, tn
 
 ### Community 280 - "p2-11.cjs"
 Cohesion: 0.15
-Nodes (5): cell(), loop, res(), wire(), scale()
+Nodes (4): cell(), loop, res(), wire()
 
 ### Community 281 - "sat-lesson-video.md"
 Cohesion: 0.14
@@ -1322,8 +1338,8 @@ Cohesion: 0.25
 Nodes (9): gradeExam(), predictedScore(), remainingSeconds(), unitBreakdown(), assert, curve, exam, test (+1 more)
 
 ### Community 284 - "organelles.cjs"
-Cohesion: 0.16
-Nodes (17): chloroplast, envelope, grana, inner, lamella, line(), matrix, mito (+9 more)
+Cohesion: 0.24
+Nodes (13): envelope, grana, inner, lamella, line(), matrix, outer, oval() (+5 more)
 
 ### Community 285 - "8.4 · Buffer components and reactions"
 Cohesion: 0.14
@@ -1685,9 +1701,9 @@ Nodes (13): 9.6 · Free energy of dissolution, A sparingly soluble salt in an un
 Cohesion: 0.15
 Nodes (13): 9.7 · Coupled reactions, An intermediate links two transformations, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 375 - "json"
-Cohesion: 0.11
-Nodes (18): load_passages(), main(), print_table(), readability(), remove_pair_headers(), check_field(), build_prompt(), call_gemini() (+10 more)
+### Community 375 - "passage_readability.py"
+Cohesion: 0.21
+Nodes (5): load_passages(), main(), print_table(), readability(), remove_pair_headers()
 
 ### Community 376 - "9.8 · Galvanic and electrolytic cells"
 Cohesion: 0.15
@@ -1705,9 +1721,9 @@ Nodes (9): 1. Hub (`home.html`), 2. Selector (`home.html#{course-slug}`), 3. Pla
 Cohesion: 0.21
 Nodes (9): src(), DATA, describe(), fs, path, record(), SOURCES, stimulusText() (+1 more)
 
-### Community 380 - "12. Implementation order"
-Cohesion: 0.29
-Nodes (7): 12. Implementation order, Phase 0: Product design first, Phase 1: Prove the data flow, Phase 2: Rank priorities, Phase 3: Build the set, Phase 4: Hand off and close the loop, Phase 5: Product polish
+### Community 380 - "getAllSkillStats"
+Cohesion: 0.09
+Nodes (23): First pass, Issue: Use existing analytics for study feedback in chat, Open questions, Problem, Rules vs LLM, Phase 4 — Celebration screen, 12. Implementation order, 14. Efficiency and performance review (+15 more)
 
 ### Community 381 - "createInk"
 Cohesion: 0.33
@@ -1717,17 +1733,17 @@ Nodes (10): createInk(), commit(), erase(), hits(), paintTools(), placeText(), r
 Cohesion: 0.27
 Nodes (6): initAPProgress(), getAttempts(), getFrqAttemptCounts(), latestPerFrq(), loadPlaceholderAttempts(), placeholderPath()
 
-### Community 387 - "spot"
-Cohesion: 0.25
-Nodes (9): charge(), plates(), lamp(), magnet(), bar(), atom(), gas(), fill() (+1 more)
+### Community 387 - "p2-10.cjs"
+Cohesion: 0.13
+Nodes (10): charge(), plates(), lamp(), magnet(), bar(), atom(), gas(), fill() (+2 more)
 
-### Community 389 - "electric/app/layout.tsx"
-Cohesion: 0.24
-Nodes (8): fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider(), cn()
+### Community 389 - "4. Product design artifacts"
+Cohesion: 0.29
+Nodes (7): 4. Product design artifacts, Design direction, Desktop wireframe, Final visual stance, Mobile wireframe, Product states to design before wiring data, Visual references reviewed
 
-### Community 390 - "openNav"
-Cohesion: 0.32
-Nodes (8): closeNav(), getPillState(), isMobileViewport(), openNav(), positionPanel(), refresh(), setPillTabIndex(), toggleNav()
+### Community 390 - "spotlight-card.tsx"
+Cohesion: 0.29
+Nodes (4): GlowCard(), GlowCardProps, glowColorMap, sizeMap
 
 ### Community 391 - "ACT Question Data"
 Cohesion: 0.29
@@ -1766,44 +1782,48 @@ Cohesion: 0.14
 Nodes (17): DOMAIN_CODE_TO_NAME, SECTION_DOMAIN_CODES, content(), DOMAIN_CODES, present(), SKILLS_BY_DOMAIN, validateDataset(), validSprAnswer() (+9 more)
 
 ### Community 404 - "4. Data shapes"
-Cohesion: 0.25
-Nodes (8): feedbackTimeLine(), timeSpentSec(), 4. Data shapes, Attempt document (Firestore), FRQ JSON structure, Grading response shape (what ap-grader.js returns), Rubric point categories, State 2: Active attempt
-
-### Community 405 - "Issue: Use existing analytics for study feedback in chat"
 Cohesion: 0.40
-Nodes (4): First pass, Issue: Use existing analytics for study feedback in chat, Open questions, Problem
+Nodes (5): 4. Data shapes, Attempt document (Firestore), FRQ JSON structure, Grading response shape (what ap-grader.js returns), Rubric point categories
 
-### Community 406 - "7. FRQ content sourcing"
-Cohesion: 0.40
-Nodes (5): 7. FRQ content sourcing, Authoring standards, Initial scope, What to extract per FRQ, Where FRQs come from
+### Community 405 - "api/**/*.js"
+Cohesion: 0.29
+Nodes (6): includeFiles, maxDuration, memory, functions, api/**/*.js, redirects
+
+### Community 406 - "SAT questions API"
+Cohesion: 0.33
+Nodes (6): List questions, Question format and grading, Retrieve one question, SAT questions API, Source and validation, Statistics
 
 ### Community 407 - "Physics 1 pilot review"
 Cohesion: 0.40
 Nodes (4): 1.1, 1.2, Evidence and outstanding checks, Physics 1 pilot review
 
-### Community 408 - "LogoLoop.jsx"
-Cohesion: 0.39
-Nodes (6): ANIMATION_CONFIG, LogoLoop, toCssLength(), useAnimationLoop(), useImageLoader(), useResizeObserver()
+### Community 408 - "1. Diagnosis"
+Cohesion: 0.33
+Nodes (6): 1. Diagnosis, Expected scope, How we will know it is done, The grading rule that defines the product, What is actually needed, Where it fits
 
-### Community 409 - "13. Verification plan"
-Cohesion: 0.40
-Nodes (5): 13. Verification plan, Algorithm cases, Difficulty cases, Integration cases, Product cases
+### Community 409 - "8. Build order"
+Cohesion: 0.33
+Nodes (6): 8. Build order, Phase 1: Content and data (no UI), Phase 2: Grader (no UI), Phase 3: Attempt screen (typed input only, placeholder data), Phase 4: Photo upload and transcription, Phase 5: Progress
 
-### Community 410 - "1. Diagnosis"
-Cohesion: 0.40
-Nodes (5): 1. Diagnosis, Expected scope, How we will know it is done, What is actually needed, Where it fits
+### Community 410 - "c.js"
+Cohesion: 0.50
+Nodes (3): config, handler(), setCacheHeaders()
 
 ### Community 411 - "Unit 1 pilot review"
 Cohesion: 0.50
 Nodes (3): Curriculum and independent checks, Review evidence, Unit 1 pilot review
 
-### Community 412 - "8. Question selection and player handoff"
-Cohesion: 0.40
-Nodes (5): 8. Question selection and player handoff, Candidate loading, Stable selection, System flow, URL contract
+### Community 412 - "What's Broken"
+Cohesion: 0.50
+Nodes (4): 1. The limiter stores counters in local memory, 2. The endpoint is open to the whole internet, 3. IP is a weak identity anyway, What's Broken
 
-### Community 413 - "sat-analytics.js"
-Cohesion: 0.70
-Nodes (4): calculateLevel(), recordAttempt(), xpForCorrect(), xpForIncorrect()
+### Community 413 - "ap-classes-store.js"
+Cohesion: 0.67
+Nodes (3): EMPTY, loadApClasses(), upgrade()
+
+### Community 414 - "9. Design direction"
+Cohesion: 0.50
+Nodes (4): 9. Design direction, Specific UI patterns, Visual stance, What not to add
 
 ### Community 415 - "stroke"
 Cohesion: 0.22
@@ -1813,17 +1833,9 @@ Nodes (9): field(), normal(), front(), wave(), light(), cup(), range(), shaft() 
 Cohesion: 0.38
 Nodes (5): figures, lensFig(), r2(), source, text()
 
-### Community 417 - "note"
-Cohesion: 0.50
-Nodes (4): card(), note(), notes(), sentences()
-
 ### Community 418 - "Korah-Emotions/korah-motion.js"
 Cohesion: 0.40
 Nodes (3): frames, moods, tiles
-
-### Community 419 - "cubic"
-Cohesion: 0.67
-Nodes (3): turn(), cube(), cubic()
 
 ### Community 420 - "Reviewing the Korah AP expansion"
 Cohesion: 0.50
@@ -1834,29 +1846,29 @@ Cohesion: 0.33
 Nodes (3): fonts, fs, samples
 
 ### Community 425 - "note"
-Cohesion: 0.25
-Nodes (8): card(), derivation(), formula(), ink(), note(), nwords(), eq(), sketch()
+Cohesion: 0.40
+Nodes (5): card(), ink(), note(), nwords(), sketch()
 
 ### Community 437 - "AP U.S. History • Periods 1–5"
 Cohesion: 0.50
 Nodes (3): AP U.S. History • Periods 1–5, Reading the pictures, Rebuilding
 
 ## Knowledge Gaps
-- **107 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **103 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `c()` connect `o` to `I`, `mount`, `lesson-format.js`, `jM`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `sidebar-react.js` be split into smaller, more focused modules?**
   _Cohesion score 0.014244487198460856 - nodes in this community are weakly interconnected._
 - **Why does `esbuild` connect `sidebar-react/package.json` to `ref_node_url`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Should `QM` be split into smaller, more focused modules?**
   _Cohesion score 0.08522727272727272 - nodes in this community are weakly interconnected._
-- **Why does `motion` connect `sidebar-react/package.json` to `animated-sidebar.tsx`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Why does `motion` connect `animated-sidebar.tsx` to `sidebar-react/package.json`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `math-chat.js` be split into smaller, more focused modules?**
   _Cohesion score 0.050580997949419004 - nodes in this community are weakly interconnected._
 - **Should `player.js` be split into smaller, more focused modules?**

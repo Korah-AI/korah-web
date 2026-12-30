@@ -44,7 +44,6 @@ h2 { font-size: clamp(1.5rem, min(2.4vw + 1.2rem, 6svh), 2.75rem); letter-spacin
 .ln-nav {
   position: fixed; inset: 0 0 auto; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
   height: var(--nav-h); padding: 0 max(var(--gut), (100% - var(--page)) / 2); border-bottom: 0.0625rem solid transparent;
-  background: linear-gradient(var(--bg) 45%, transparent) no-repeat; /* keeps the links readable when the hero light passes */
   transition: background-color var(--ux-open) var(--ux-ease), border-color var(--ux-open) var(--ux-ease);
 }
 .ln-nav.is-scrolled { background: var(--bg); border-color: var(--bd); }
@@ -67,7 +66,7 @@ h2 { font-size: clamp(1.5rem, min(2.4vw + 1.2rem, 6svh), 2.75rem); letter-spacin
   padding: calc(var(--nav-h) + var(--pad)) var(--gut) var(--pad); overflow: clip;
 }
 .gl-waves {
-  position: absolute; inset: 0; width: 100%; height: 100%; transform: translateY(-37%); /* above the headline */
+  position: absolute; inset: 0; width: 100%; height: 100%;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
 }
@@ -81,7 +80,14 @@ h2 { font-size: clamp(1.5rem, min(2.4vw + 1.2rem, 6svh), 2.75rem); letter-spacin
   flex: 1 1 0px; width: 100%; max-width: var(--page); margin: 0 auto;
 }
 .ln-hero h1 { font-size: clamp(1.75rem, min(5vw, 9svh), 3rem); letter-spacing: -0.045em; word-spacing: 0.05em; line-height: 1.08; }
-.ln-hero .ln-lead { max-width: 31rem; margin: 1.25rem 0 1.75rem; }
+.ln-hero .ln-lead { max-width: 31rem; margin: 1.25rem 0 1.75rem; color: color-mix(in srgb, var(--tx) 82%, var(--bg)); }
+/* The light passes behind the text, so the page color softens it there and nowhere else */
+.ln-hero-copy { position: relative; z-index: 0; }
+.ln-hero-copy::before {
+  content: ''; position: absolute; inset: -5rem -4rem -5rem -6rem; z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent) 55%, transparent);
+}
+.ln-hero-copy :is(h1, .ln-lead) { text-shadow: 0 0 0.75rem var(--bg); }
 
 /* Headline phrases roll down through a slot. Every variant shares one grid cell, so the line never rewraps.
    hero-phone.js sets --rot-dur on each pass. */

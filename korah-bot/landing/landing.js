@@ -1,4 +1,4 @@
-/* Landing page: theme, nav, school row, recordings and the question to try. The hero is in hero-glass.js. */
+/* Landing page: theme, nav, school row and recordings. The hero is in hero-glass.js. */
 (function () {
   const root = document.documentElement;
   const $ = (id) => document.getElementById(id);
@@ -33,7 +33,7 @@
     videos.forEach((v) => io.observe(v));
   }
 
-  /* Try a question */
+  /* Removed with the #try section in index.html.
   const questions = [
     {
       subject: 'Math', tone: 'k-green', answer: 1,
@@ -121,4 +121,5 @@
     }
   });
   show(0);
+  */
 }());
