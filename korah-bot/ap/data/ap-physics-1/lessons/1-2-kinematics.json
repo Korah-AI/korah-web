@@ -1,0 +1,3725 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "1-2-kinematics",
+ "topic": "1.2",
+ "unit": 1,
+ "title": "Displacement, Velocity, and Acceleration",
+ "objectives": [
+  {
+   "code": "1.2.A",
+   "statement": "Represent the displacement of a moving object using endpoint positions."
+  },
+  {
+   "code": "1.2.B",
+   "statement": "Calculate and interpret average velocity and acceleration and relate them to instantaneous values."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "clock",
+   "role": "hook",
+   "title": "The five-second trip",
+   "kind": "teach",
+   "say": "Remember the rover that drove six meters east and backed up four? This time we brought a stopwatch. From the moment it starts to the moment it parks, exactly five seconds pass. That's the whole trip, including the turn. Would you divide ten meters by five seconds, or two meters by five seconds? Both calculations tell us something useful. Start by choosing your question.",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M211.9 174.2 L246.6 152.8 L436.3 152.8 L462.7 200.6 L414.9 174.2 Z",
+      "color": "teal",
+      "width": 3.9,
+      "fill": "teal",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M211.9 174.2 L414.9 174.2 L462.7 200.6 L436.3 236.9 L241.6 236.9 L211.9 215.5 Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M269.7 152.8 L269.7 114.8 M258.1 113.2 L281.2 113.2 M241.6 152.8 L220.2 83.5 M342.3 152.8 L342.3 86.8 L355.5 86.8 L355.5 152.8",
+      "color": "ink",
+      "width": 3.9
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M254.8 162.7 L424.8 162.7 M291.1 152.8 L277.9 172.6 M335.7 152.8 L324.1 172.6 M383.5 152.8 L372 172.6",
+      "color": "teal",
+      "width": 2.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M213.6 83.5 C213.6 74.7 226.8 74.7 226.8 83.5 C226.8 92.2 213.6 92.2 213.6 83.5Z",
+      "color": "pink",
+      "width": 3.9,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M365.4 85.1 C365.4 67.5 391.8 67.5 391.8 85.1 C391.8 102.7 365.4 102.7 365.4 85.1Z",
+      "color": "blue",
+      "width": 3.9,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M315.9 65.3 L398.4 65.3 L398.4 103.3 L315.9 103.3 Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M380.2 81.8 C380.2 77.4 386.8 77.4 386.8 81.8 C386.8 86.2 380.2 86.2 380.2 81.8Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M327.4 85.1 C327.4 69.7 350.5 69.7 350.5 85.1 C350.5 100.5 327.4 100.5 327.4 85.1Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M256.5 194 L312.6 194 M256.5 205.6 L312.6 205.6 M256.5 217.1 L312.6 217.1 M426.4 192.4 L439.6 202.3 L429.7 215.5",
+      "color": "ink",
+      "width": 3.9
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M213.6 260 C213.6 218.3 276.3 218.3 276.3 260 C276.3 301.7 213.6 301.7 213.6 260Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M246.6 260 L289.5 222.1 L334 260 L383.5 222.1 L423.1 260",
+      "color": "teal",
+      "width": 7.7
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M269.7 260 L276.3 260 M266.3 272.4 L272 275.7 M257.3 281.4 L260.6 287.1 M244.9 284.8 L244.9 291.4 M232.5 281.4 L229.2 287.1 M223.5 272.4 L217.8 275.7 M220.2 260 L213.6 260 M223.5 247.6 L217.8 244.3 M232.5 238.6 L229.2 232.9 M244.9 235.3 L244.9 228.7 M257.3 238.6 L260.6 232.9 M266.3 247.6 L272 244.3",
+      "color": "ink",
+      "width": 2.6
+     }
+    },
+    {
+     "id": "s0-14",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M240 260 C240 253.4 249.9 253.4 249.9 260 C249.9 266.6 240 266.6 240 260Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-13",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M228.4 260 C228.4 238.1 261.4 238.1 261.4 260 C261.4 281.9 228.4 281.9 228.4 260Z",
+      "color": "teal",
+      "width": 3.9,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-16",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M358.8 260 L365.4 260 M355.4 272.4 L361.1 275.7 M346.4 281.4 L349.7 287.1 M334 284.8 L334 291.4 M321.6 281.4 L318.3 287.1 M312.6 272.4 L306.9 275.7 M309.3 260 L302.7 260 M312.6 247.6 L306.9 244.3 M321.6 238.6 L318.3 232.9 M334 235.3 L334 228.7 M346.4 238.6 L349.7 232.9 M355.4 247.6 L361.1 244.3",
+      "color": "ink",
+      "width": 2.6
+     }
+    },
+    {
+     "id": "s0-15",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M302.7 260 C302.7 218.3 365.4 218.3 365.4 260 C365.4 301.7 302.7 301.7 302.7 260Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-17",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M317.5 260 C317.5 238.1 350.5 238.1 350.5 260 C350.5 281.9 317.5 281.9 317.5 260Z",
+      "color": "teal",
+      "width": 3.9,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-19",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M391.8 260 C391.8 218.3 454.5 218.3 454.5 260 C454.5 301.7 391.8 301.7 391.8 260Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-18",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M329.1 260 C329.1 253.4 339 253.4 339 260 C339 266.6 329.1 266.6 329.1 260Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-21",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M406.6 260 C406.6 238.1 439.6 238.1 439.6 260 C439.6 281.9 406.6 281.9 406.6 260Z",
+      "color": "teal",
+      "width": 3.9,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-20",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M447.9 260 L454.5 260 M444.5 272.4 L450.2 275.7 M435.5 281.4 L438.8 287.1 M423.1 284.8 L423.1 291.4 M410.7 281.4 L407.4 287.1 M401.7 272.4 L396 275.7 M398.4 260 L391.8 260 M401.7 247.6 L396 244.3 M410.7 238.6 L407.4 232.9 M423.1 235.3 L423.1 228.7 M435.5 238.6 L438.8 232.9 M444.5 247.6 L450.2 244.3",
+      "color": "ink",
+      "width": 2.6
+     }
+    },
+    {
+     "id": "s0-22",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M418.2 260 C418.2 253.4 428.1 253.4 428.1 260 C428.1 266.6 418.2 266.6 418.2 260Z",
+      "color": "ink",
+      "width": 3.9,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-24",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M132 292 L550 292 M152 302 L527 302",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-23",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M325.8 200.6 C325.8 189.6 342.3 189.6 342.3 200.6 C342.3 211.6 325.8 211.6 325.8 200.6Z",
+      "color": "pink",
+      "width": 3.9,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-25",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 335,
+      "y": 331,
+      "text": "6 m east, then 4 m west",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M837 125 L837 94 L816 94 L816 75 L884 75 L884 94 L863 94 L863 125 M922 145 L943 120 L962 139 L940 164",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M716 253 C716 74.78 984 74.78 984 253 C984 431.22 716 431.22 716 253Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M731 253 C731 94.72999999999999 969 94.72999999999999 969 253 C969 411.27 731 411.27 731 253Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M850 139 L850 154 M862 140 L861 146 M874 141 L872 147 M885 145 L883 150 M896 149 L894 154 M907 154 L900 167 M917 161 L913 166 M926 168 L922 173 M935 177 L930 181 M942 186 L937 190 M949 196 L936 204 M954 207 L949 209 M958 218 L953 220 M962 229 L956 231 M963 241 L957 242 M964 253 L949 253 M963 265 L957 264 M962 277 L956 275 M958 288 L953 286 M954 299 L949 297 M949 310 L936 303 M942 320 L937 316 M935 329 L930 325 M926 338 L922 333 M917 345 L913 340 M907 352 L900 339 M896 357 L894 352 M885 361 L883 356 M874 365 L872 359 M862 366 L861 360 M850 367 L850 352 M838 366 L839 360 M826 365 L828 359 M815 361 L817 356 M804 357 L806 352 M793 352 L801 339 M783 345 L787 340 M774 338 L778 333 M765 329 L770 325 M758 320 L763 316 M751 310 L764 303 M746 299 L751 297 M742 288 L747 286 M738 277 L744 275 M737 265 L743 264 M736 253 L751 253 M737 241 L743 242 M738 229 L744 231 M742 218 L747 220 M746 207 L751 209 M751 196 L764 204 M758 186 L763 190 M765 177 L770 181 M774 168 L778 173 M783 161 L787 166 M793 154 L801 167 M804 149 L806 154 M815 145 L817 150 M826 141 L828 147 M838 140 L839 146",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 24,
+     "untilWord": 27,
+     "el": {
+      "type": "label",
+      "x": 850,
+      "y": 164,
+      "text": "0",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-5",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 914,
+      "y": 183,
+      "text": "5",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-6",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "label",
+      "x": 930,
+      "y": 239,
+      "text": "15",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-7",
+     "atWord": 29,
+     "untilWord": 32,
+     "el": {
+      "type": "label",
+      "x": 850,
+      "y": 313,
+      "text": "30",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-8",
+     "atWord": 30,
+     "untilWord": 33,
+     "el": {
+      "type": "label",
+      "x": 770,
+      "y": 239,
+      "text": "45",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-9",
+     "atWord": 32,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M840 270 L898 170",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-10",
+     "atWord": 33,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M842 253 C842 242.36 858 242.36 858 253 C858 263.64 842 263.64 842 253Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-11",
+     "atWord": 35,
+     "untilWord": 38,
+     "el": {
+      "type": "label",
+      "x": 850,
+      "y": 275,
+      "text": "seconds",
+      "color": "teal",
+      "size": 18,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 39,
+     "untilWord": 46,
+     "el": {
+      "type": "label",
+      "x": 850,
+      "y": 407,
+      "text": "Elapsed time",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 45,
+     "untilWord": 52,
+     "el": {
+      "type": "arrow",
+      "x1": 744,
+      "y1": 417,
+      "x2": 771,
+      "y2": 372,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 51,
+     "untilWord": 58,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 500,
+      "text": "How fast?   Or how fast and which way?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 59,
+     "untilWord": 64,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 62,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/clock.mp3",
+    "durationMs": 22964,
+    "wordStartsMs": [
+     0,
+     409,
+     609,
+     893,
+     1135,
+     1418,
+     1619,
+     1944,
+     2186,
+     2387,
+     2712,
+     2871,
+     3950,
+     4241,
+     4532,
+     4723,
+     5165,
+     5306,
+     6750,
+     6987,
+     7183,
+     7501,
+     7657,
+     7975,
+     8130,
+     8327,
+     8645,
+     8800,
+     9196,
+     9555,
+     9792,
+     10151,
+     11250,
+     11521,
+     11713,
+     11984,
+     12330,
+     12760,
+     12952,
+     14040,
+     14355,
+     14577,
+     14938,
+     15160,
+     15521,
+     15697,
+     15966,
+     16507,
+     16683,
+     16906,
+     17267,
+     17443,
+     17711,
+     19150,
+     19384,
+     19938,
+     20172,
+     20325,
+     20759,
+     21292,
+     21566,
+     21719,
+     22113,
+     22347
+    ],
+    "textHash": "d47f5e437765",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "point",
+   "role": "idea",
+   "title": "Track a single point",
+   "kind": "teach",
+   "say": "I'll simplify the rover to a dot at its center. That's the object model. We can ignore wheel rotation and shape because we're tracking position. Use the same point at the finish. Our starting coordinate was zero and our final coordinate is positive two meters. Displacement means final position minus initial position. We get two meters east, even though the rover turned around. The endpoints determine that change.",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 210,
+      "y": 367,
+      "text": "0",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M175 331 L1020 331 M175 344 L1020 344 M210 331 L210 359 M236 331 L236 341 M262 331 L262 341 M288 331 L288 341 M314 331 L314 341 M340 331 L340 359 M366 331 L366 341 M392 331 L392 341 M418 331 L418 341 M444 331 L444 341 M470 331 L470 359 M496 331 L496 341 M522 331 L522 341 M548 331 L548 341 M574 331 L574 341 M600 331 L600 359 M626 331 L626 341 M652 331 L652 341 M678 331 L678 341 M704 331 L704 341 M730 331 L730 359 M756 331 L756 341 M782 331 L782 341 M808 331 L808 341 M834 331 L834 341 M860 331 L860 359 M886 331 L886 341 M912 331 L912 341 M938 331 L938 341 M964 331 L964 341 M990 331 L990 359",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 470,
+      "y": 367,
+      "text": "2",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 340,
+      "y": 367,
+      "text": "1",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 367,
+      "text": "3",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 860,
+      "y": 367,
+      "text": "5",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 730,
+      "y": 367,
+      "text": "4",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 990,
+      "y": 367,
+      "text": "6",
+      "color": "muted",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M136 260 L259 260 L288 276 L272 298 L154 298 L136 285 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 1060,
+      "y": 364,
+      "text": "x (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M136 260 L157 247 L272 247 L288 276 L259 260 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M171 247 L171 224 M164 223 L178 223 M154 247 L141 205 M215 247 L215 207 L223 207 L223 247",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M162 253 L265 253 M184 247 L176 259 M211 247 L204 259 M240 247 L233 259",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-13",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M137 205 C137 199.7 145 199.7 145 205 C145 210.3 137 210.3 137 205Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-15",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M229 206 C229 195.4 245 195.4 245 206 C245 216.6 229 216.6 229 206Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s0-14",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M199 194 L249 194 L249 217 L199 217 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-16",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M206 206 C206 196.7 220 196.7 220 206 C220 215.3 206 215.3 206 206Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-18",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M163 272 L197 272 M163 279 L197 279 M163 286 L197 286 M266 271 L274 277 L268 285",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-17",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M238 204 C238 201.3 242 201.3 242 204 C242 206.7 238 206.7 238 204Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-19",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M157 312 L183 289 L210 312 L240 289 L264 312",
+      "color": "teal",
+      "width": 6
+     }
+    },
+    {
+     "id": "s0-21",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M171 312 L175 312 M169 319.5 L172.5 321.5 M163.5 325 L165.5 328.5 M156 327 L156 331 M148.5 325 L146.5 328.5 M143 319.5 L139.5 321.5 M141 312 L137 312 M143 304.5 L139.5 302.5 M148.5 299 L146.5 295.5 M156 297 L156 293 M163.5 299 L165.5 295.5 M169 304.5 L172.5 302.5",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-20",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M137 312 C137 286.7 175 286.7 175 312 C175 337.3 137 337.3 137 312Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-22",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M146 312 C146 298.7 166 298.7 166 312 C166 325.3 146 325.3 146 312Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-24",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M191 312 C191 286.7 229 286.7 229 312 C229 337.3 191 337.3 191 312Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-23",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M153 312 C153 308 159 308 159 312 C159 316 153 316 153 312Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-25",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M225 312 L229 312 M223 319.5 L226.5 321.5 M217.5 325 L219.5 328.5 M210 327 L210 331 M202.5 325 L200.5 328.5 M197 319.5 L193.5 321.5 M195 312 L191 312 M197 304.5 L193.5 302.5 M202.5 299 L200.5 295.5 M210 297 L210 293 M217.5 299 L219.5 295.5 M223 304.5 L226.5 302.5",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-27",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M207 312 C207 308 213 308 213 312 C213 316 207 316 207 312Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-26",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M200 312 C200 298.7 220 298.7 220 312 C220 325.3 200 325.3 200 312Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-28",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M245 312 C245 286.7 283 286.7 283 312 C283 337.3 245 337.3 245 312Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-30",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M254 312 C254 298.7 274 298.7 274 312 C274 325.3 254 325.3 254 312Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-29",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M279 312 L283 312 M277 319.5 L280.5 321.5 M271.5 325 L273.5 328.5 M264 327 L264 331 M256.5 325 L254.5 328.5 M251 319.5 L247.5 321.5 M249 312 L245 312 M251 304.5 L247.5 302.5 M256.5 299 L254.5 295.5 M264 297 L264 293 M271.5 299 L273.5 295.5 M277 304.5 L280.5 302.5",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-31",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M261 312 C261 308 267 308 267 312 C267 316 261 316 261 312Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-33",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "label",
+      "x": 210,
+      "y": 123,
+      "text": "Start",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-32",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M205 276 C205 269.4 215 269.4 215 276 C215 282.7 205 282.7 205 276Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-34",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "arrow",
+      "x1": 210,
+      "y1": 163,
+      "x2": 210,
+      "y2": 259,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 25,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M463 276 C463 266.69 477 266.69 477 276 C477 285.31 463 285.31 463 276Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 29,
+     "untilWord": 34,
+     "el": {
+      "type": "label",
+      "x": 470,
+      "y": 185,
+      "text": "Finish",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 34,
+     "untilWord": 39,
+     "el": {
+      "type": "arrow",
+      "x1": 476,
+      "y1": 226,
+      "x2": 470,
+      "y2": 262,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 38,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M225 276 L457 276 M441 266 L457 276 L441 286",
+      "color": "green",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 45,
+     "untilWord": 63,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 458,
+      "latex": "\\Delta x=x_f-x_i=(2-0)\\,\\mathrm{m}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 63,
+     "untilWord": 68,
+     "el": {
+      "type": "path",
+      "d": "M442 523 Q615 517 758 523",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 66,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/point.mp3",
+    "durationMs": 25484,
+    "wordStartsMs": [
+     30,
+     238,
+     663,
+     872,
+     1167,
+     1332,
+     1454,
+     1662,
+     1827,
+     2036,
+     3250,
+     3431,
+     3558,
+     3765,
+     4720,
+     4872,
+     5064,
+     5375,
+     5646,
+     6037,
+     6228,
+     6499,
+     6850,
+     7082,
+     7472,
+     8670,
+     8814,
+     8958,
+     9132,
+     9335,
+     9450,
+     9593,
+     10610,
+     10866,
+     11388,
+     12016,
+     12272,
+     12581,
+     12837,
+     13093,
+     13456,
+     14084,
+     14287,
+     14809,
+     15065,
+     16380,
+     16773,
+     16967,
+     17161,
+     17441,
+     17635,
+     17885,
+     18960,
+     19159,
+     19410,
+     19661,
+     20069,
+     20524,
+     20827,
+     21234,
+     21485,
+     21841,
+     22248,
+     23550,
+     23753,
+     24209,
+     24665,
+     24910
+    ],
+    "textHash": "20c06852de4e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "average",
+   "role": "example",
+   "title": "Two averages from one trip",
+   "kind": "teach",
+   "say": "Average velocity asks about change in position per unit time. Use the signed displacement over the entire interval. Average speed counts every meter traveled in those same five seconds. That gives two meters per second. Check that the velocity magnitude is smaller. Some of our motion canceled. If you got two different numbers, that's exactly what we'd expect.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\bar v_x=\\frac{\\Delta x}{\\Delta t}=\\frac{+2\\,\\mathrm{m}}{5\\,\\mathrm{s}}=+0.4\\,\\mathrm{m/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 35,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\text{Average speed}=\\frac{10\\,\\mathrm{m}}{5\\,\\mathrm{s}}=2\\,\\mathrm{m/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 54,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "|\\bar v_x|<\\text{average speed}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 54,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M449 470 Q602 464 751 470",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 56,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/average.mp3",
+    "durationMs": 21015,
+    "wordStartsMs": [
+     20,
+     444,
+     916,
+     1196,
+     1524,
+     1900,
+     2084,
+     2556,
+     2788,
+     3068,
+     4240,
+     4423,
+     4606,
+     4903,
+     5428,
+     5649,
+     5833,
+     6130,
+     7340,
+     7696,
+     7971,
+     8287,
+     8562,
+     8838,
+     9234,
+     9388,
+     9664,
+     9899,
+     10134,
+     11350,
+     11542,
+     11767,
+     11926,
+     12183,
+     12342,
+     13410,
+     13708,
+     13962,
+     14172,
+     14601,
+     15073,
+     15240,
+     15863,
+     16117,
+     16283,
+     16494,
+     16835,
+     17502,
+     17668,
+     17879,
+     18089,
+     18299,
+     18772,
+     19284,
+     19581,
+     19966,
+     20220,
+     20431
+    ],
+    "textHash": "d0c86675c7be",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "pause",
+   "title": "Include the wait",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "+0.4 m/s",
+      "misconception": "That uses just the original time. The clock kept running.",
+      "audio": {
+       "url": "audio/1-2-kinematics/pause-hint-0.mp3",
+       "durationMs": 5430,
+       "wordStartsMs": [
+        20,
+        308,
+        597,
+        885,
+        1124,
+        1611,
+        2810,
+        2977,
+        3213,
+        3415,
+        4530,
+        4689,
+        4981
+       ],
+       "textHash": "089d32ca1eef",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "+1 m/s",
+      "misconception": "Ten meters counts the whole path. Which distance connects the endpoints?",
+      "audio": {
+       "url": "audio/1-2-kinematics/pause-hint-1.mp3",
+       "durationMs": 6189,
+       "wordStartsMs": [
+        20,
+        237,
+        588,
+        940,
+        1156,
+        1463,
+        2600,
+        2844,
+        3195,
+        3546,
+        3718,
+        5080,
+        5277,
+        5637
+       ],
+       "textHash": "0ed1e3b6bd60",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "+0.2 m/s"
+     },
+     {
+      "text": "0 m/s",
+      "misconception": "The rover ends at rest. The question asks about the entire interval.",
+      "audio": {
+       "url": "audio/1-2-kinematics/pause-hint-3.mp3",
+       "durationMs": 6750,
+       "wordStartsMs": [
+        10,
+        225,
+        528,
+        788,
+        958,
+        2100,
+        2309,
+        2734,
+        2986,
+        3281,
+        3490,
+        3829,
+        5340,
+        5591,
+        6049
+       ],
+       "textHash": "f7ee663638d7",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "After the trip, the rover waits five more seconds. East is positive. What is the average velocity over all ten seconds?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Displacement +2 m   •   5 s moving, 5 s stopped",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 9,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Average velocity over the whole interval?",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/pause.mp3",
+    "durationMs": 8534,
+    "wordStartsMs": [
+     0,
+     330,
+     563,
+     985,
+     1218,
+     1547,
+     1877,
+     2158,
+     2440,
+     3810,
+     4118,
+     4321,
+     5130,
+     5439,
+     5641,
+     5896,
+     6364,
+     6884,
+     7193,
+     7448,
+     7703
+    ],
+    "textHash": "d6e11ea4e350",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "You kept the displacement and doubled the elapsed time. Two meters divided by ten seconds gives positive zero point two meters per second.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 23,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "+2 m over 10 s gives +0.2 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-2-kinematics/pause-reveal.mp3",
+     "durationMs": 8680,
+     "wordStartsMs": [
+      30,
+      225,
+      461,
+      657,
+      1217,
+      1412,
+      1770,
+      1965,
+      2323,
+      3420,
+      3675,
+      4088,
+      4554,
+      4756,
+      5011,
+      5477,
+      5838,
+      6357,
+      6665,
+      7025,
+      7280,
+      7693,
+      7948
+     ],
+     "textHash": "fa3a4aed8c50",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "brake",
+   "role": "example",
+   "title": "Reverse under constant acceleration",
+   "kind": "teach",
+   "say": "Let's run a separate test. East stays positive. The rover begins moving east at four meters per second. We reduce the signed velocity by two meters per second every second. At two seconds, the rover is momentarily still. At three seconds, it's heading west at two meters per second. Compare arrow lengths and directions, not the rover positions. These are velocity diagrams. Final minus initial gives negative six meters per second. Divide that change by three seconds to find average acceleration. That matches our steady change.",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 250,
+      "y": 136,
+      "text": "0 s",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "text",
+      "x": 635,
+      "y": 22,
+      "text": "Velocity snapshots   •   east positive",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M358.3 125.4 L375.5 114.7 L469.8 114.7 L483 138.5 L459.2 125.4 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M358.3 125.4 L459.2 125.4 L483 138.5 L469.8 156.5 L373.1 156.5 L358.3 145.9 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M387 114.7 L387 95.8 M381.3 95 L392.8 95 M373.1 114.7 L362.4 80.3 M423.1 114.7 L423.1 81.9 L429.7 81.9 L429.7 114.7",
+      "color": "ink",
+      "width": 2.7
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M379.6 119.6 L464.1 119.6 M397.7 114.7 L391.1 124.5 M419.8 114.7 L414.1 124.5 M443.6 114.7 L437.9 124.5",
+      "color": "teal",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M359.1 80.3 C359.1 75.9 365.7 75.9 365.7 80.3 C365.7 84.6 359.1 84.6 359.1 80.3 Z",
+      "color": "pink",
+      "width": 2.7,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M434.6 81.1 C434.6 72.4 447.7 72.4 447.7 81.1 C447.7 89.8 434.6 89.8 434.6 81.1 Z",
+      "color": "blue",
+      "width": 2.7,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M410 71.2 L451 71.2 L451 90.1 L410 90.1 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M442 79.4 C442 77.3 445.2 77.3 445.2 79.4 C445.2 81.6 442 81.6 442 79.4 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M415.7 81.1 C415.7 73.4 427.2 73.4 427.2 81.1 C427.2 88.7 415.7 88.7 415.7 81.1 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M375.5 168 L396.9 149.1 L419 168 L443.6 149.1 L463.3 168",
+      "color": "teal",
+      "width": 5.4
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M380.5 135.2 L408.3 135.2 M380.5 140.9 L408.3 140.9 M380.5 146.7 L408.3 146.7 M464.9 134.4 L471.5 139.3 L466.6 145.9",
+      "color": "ink",
+      "width": 2.7
+     }
+    },
+    {
+     "id": "s0-13",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M359.1 168 C359.1 147.3 390.3 147.3 390.3 168 C390.3 188.7 359.1 188.7 359.1 168 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-15",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M366.5 168 C366.5 157.1 382.9 157.1 382.9 168 C382.9 178.9 366.5 178.9 366.5 168 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-14",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M387 168 L390.3 168 M385.4 174.2 L388.2 175.8 M380.9 178.7 L382.5 181.5 M374.7 180.3 L374.7 183.6 M368.6 178.7 L366.9 181.5 M364.1 174.2 L361.2 175.8 M362.4 168 L359.1 168 M364.1 161.9 L361.2 160.2 M368.6 157.3 L366.9 154.5 M374.7 155.7 L374.7 152.4 M380.9 157.3 L382.5 154.5 M385.4 161.9 L388.2 160.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s0-17",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M403.4 168 C403.4 147.3 434.6 147.3 434.6 168 C434.6 188.7 403.4 188.7 403.4 168 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-16",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M372.3 168 C372.3 164.7 377.2 164.7 377.2 168 C377.2 171.3 372.3 171.3 372.3 168 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-19",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M410.8 168 C410.8 157.1 427.2 157.1 427.2 168 C427.2 178.9 410.8 178.9 410.8 168 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-18",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M431.3 168 L434.6 168 M429.7 174.2 L432.5 175.8 M425.2 178.7 L426.8 181.5 M419 180.3 L419 183.6 M412.9 178.7 L411.2 181.5 M408.3 174.2 L405.5 175.8 M406.7 168 L403.4 168 M408.3 161.9 L405.5 160.2 M412.9 157.3 L411.2 154.5 M419 155.7 L419 152.4 M425.2 157.3 L426.8 154.5 M429.7 161.9 L432.5 160.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s0-20",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M416.5 168 C416.5 164.7 421.5 164.7 421.5 168 C421.5 171.3 416.5 171.3 416.5 168 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-22",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M475.6 168 L478.9 168 M473.9 174.2 L476.8 175.8 M469.4 178.7 L471.1 181.5 M463.3 180.3 L463.3 183.6 M457.1 178.7 L455.5 181.5 M452.6 174.2 L449.8 175.8 M451 168 L447.7 168 M452.6 161.9 L449.8 160.2 M457.1 157.3 L455.5 154.5 M463.3 155.7 L463.3 152.4 M469.4 157.3 L471.1 154.5 M473.9 161.9 L476.8 160.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s0-21",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "path",
+      "d": "M447.7 168 C447.7 147.3 478.9 147.3 478.9 168 C478.9 188.7 447.7 188.7 447.7 168 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-24",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M460.8 168 C460.8 164.7 465.7 164.7 465.7 168 C465.7 171.3 460.8 171.3 460.8 168 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-23",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M455.1 168 C455.1 157.1 471.5 157.1 471.5 168 C471.5 178.9 455.1 178.9 455.1 168 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-26",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M515 146 L995 146 M979 136 L995 146 L979 156",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s0-25",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "path",
+      "d": "M414.9 138.5 C414.9 133 423.1 133 423.1 138.5 C423.1 143.9 414.9 143.9 414.9 138.5 Z",
+      "color": "pink",
+      "width": 2.7,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-27",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "label",
+      "x": 767,
+      "y": 90,
+      "text": "+4 m/s",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M358.3 279.4 L459.2 279.4 L483 292.5 L469.8 310.5 L373.1 310.5 L358.3 299.9 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "label",
+      "x": 250,
+      "y": 290,
+      "text": "2 s",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M379.6 273.6 L464.1 273.6 M397.7 268.7 L391.1 278.5 M419.8 268.7 L414.1 278.5 M443.6 268.7 L437.9 278.5",
+      "color": "teal",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M358.3 279.4 L375.5 268.7 L469.8 268.7 L483 292.5 L459.2 279.4 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M387 268.7 L387 249.8 M381.3 249 L392.8 249 M373.1 268.7 L362.4 234.3 M423.1 268.7 L423.1 235.9 L429.7 235.9 L429.7 268.7",
+      "color": "ink",
+      "width": 2.7
+     }
+    },
+    {
+     "id": "s1-6",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M410 225.2 L451 225.2 L451 244.1 L410 244.1 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-5",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M359.1 234.3 C359.1 229.9 365.7 229.9 365.7 234.3 C365.7 238.6 359.1 238.6 359.1 234.3 Z",
+      "color": "pink",
+      "width": 2.7,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-7",
+     "atWord": 22,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M434.6 235.1 C434.6 226.4 447.7 226.4 447.7 235.1 C447.7 243.8 434.6 243.8 434.6 235.1 Z",
+      "color": "blue",
+      "width": 2.7,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s1-9",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M442 233.4 C442 231.3 445.2 231.3 445.2 233.4 C445.2 235.6 442 235.6 442 233.4 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-8",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M415.7 235.1 C415.7 227.4 427.2 227.4 427.2 235.1 C427.2 242.7 415.7 242.7 415.7 235.1 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-10",
+     "atWord": 24,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M380.5 289.2 L408.3 289.2 M380.5 294.9 L408.3 294.9 M380.5 300.7 L408.3 300.7 M464.9 288.4 L471.5 293.3 L466.6 299.9",
+      "color": "ink",
+      "width": 2.7
+     }
+    },
+    {
+     "id": "s1-12",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M359.1 322 C359.1 301.3 390.3 301.3 390.3 322 C390.3 342.7 359.1 342.7 359.1 322 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-11",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M375.5 322 L396.9 303.1 L419 322 L443.6 303.1 L463.3 322",
+      "color": "teal",
+      "width": 5.4
+     }
+    },
+    {
+     "id": "s1-13",
+     "atWord": 26,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M387 322 L390.3 322 M385.4 328.2 L388.2 329.8 M380.9 332.7 L382.5 335.5 M374.7 334.3 L374.7 337.6 M368.6 332.7 L366.9 335.5 M364.1 328.2 L361.2 329.8 M362.4 322 L359.1 322 M364.1 315.9 L361.2 314.2 M368.6 311.3 L366.9 308.5 M374.7 309.7 L374.7 306.4 M380.9 311.3 L382.5 308.5 M385.4 315.9 L388.2 314.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s1-15",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M372.3 322 C372.3 318.7 377.2 318.7 377.2 322 C377.2 325.3 372.3 325.3 372.3 322 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-14",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M366.5 322 C366.5 311.1 382.9 311.1 382.9 322 C382.9 332.9 366.5 332.9 366.5 322 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-17",
+     "atWord": 28,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M431.3 322 L434.6 322 M429.7 328.2 L432.5 329.8 M425.2 332.7 L426.8 335.5 M419 334.3 L419 337.6 M412.9 332.7 L411.2 335.5 M408.3 328.2 L405.5 329.8 M406.7 322 L403.4 322 M408.3 315.9 L405.5 314.2 M412.9 311.3 L411.2 308.5 M419 309.7 L419 306.4 M425.2 311.3 L426.8 308.5 M429.7 315.9 L432.5 314.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s1-16",
+     "atWord": 28,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M403.4 322 C403.4 301.3 434.6 301.3 434.6 322 C434.6 342.7 403.4 342.7 403.4 322 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-18",
+     "atWord": 29,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M410.8 322 C410.8 311.1 427.2 311.1 427.2 322 C427.2 332.9 410.8 332.9 410.8 322 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-20",
+     "atWord": 30,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M447.7 322 C447.7 301.3 478.9 301.3 478.9 322 C478.9 342.7 447.7 342.7 447.7 322 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-19",
+     "atWord": 30,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M416.5 322 C416.5 318.7 421.5 318.7 421.5 322 C421.5 325.3 416.5 325.3 416.5 322 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-21",
+     "atWord": 31,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M475.6 322 L478.9 322 M473.9 328.2 L476.8 329.8 M469.4 332.7 L471.1 335.5 M463.3 334.3 L463.3 337.6 M457.1 332.7 L455.5 335.5 M452.6 328.2 L449.8 329.8 M451 322 L447.7 322 M452.6 315.9 L449.8 314.2 M457.1 311.3 L455.5 308.5 M463.3 309.7 L463.3 306.4 M469.4 311.3 L471.1 308.5 M473.9 315.9 L476.8 314.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s1-23",
+     "atWord": 32,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M460.8 322 C460.8 318.7 465.7 318.7 465.7 322 C465.7 325.3 460.8 325.3 460.8 322 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-22",
+     "atWord": 32,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M455.1 322 C455.1 311.1 471.5 311.1 471.5 322 C471.5 332.9 455.1 332.9 455.1 322 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-24",
+     "atWord": 33,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M414.9 292.5 C414.9 287 423.1 287 423.1 292.5 C423.1 297.9 414.9 297.9 414.9 292.5 Z",
+      "color": "pink",
+      "width": 2.7,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-26",
+     "atWord": 34,
+     "untilWord": 37,
+     "el": {
+      "type": "label",
+      "x": 752,
+      "y": 285,
+      "text": "0 m/s",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-25",
+     "atWord": 34,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M509 300 C509 292.02 521 292.02 521 300 C521 307.98 509 307.98 509 300 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-27",
+     "atWord": 35,
+     "untilWord": 38,
+     "el": {
+      "type": "arrow",
+      "x1": 666,
+      "y1": 297,
+      "x2": 530,
+      "y2": 300,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 38,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M358.3 442.4 L459.2 442.4 L483 455.5 L469.8 473.5 L373.1 473.5 L358.3 462.9 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 38,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 250,
+      "y": 453,
+      "text": "3 s",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 39,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M358.3 442.4 L375.5 431.7 L469.8 431.7 L483 455.5 L459.2 442.4 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 40,
+     "untilWord": 43,
+     "el": {
+      "type": "path",
+      "d": "M379.6 436.6 L464.1 436.6 M397.7 431.7 L391.1 441.5 M419.8 431.7 L414.1 441.5 M443.6 431.7 L437.9 441.5",
+      "color": "teal",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s2-4",
+     "atWord": 41,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M387 431.7 L387 412.8 M381.3 412 L392.8 412 M373.1 431.7 L362.4 397.3 M423.1 431.7 L423.1 398.9 L429.7 398.9 L429.7 431.7",
+      "color": "ink",
+      "width": 2.7
+     }
+    },
+    {
+     "id": "s2-6",
+     "atWord": 42,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M410 388.2 L451 388.2 L451 407.1 L410 407.1 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-5",
+     "atWord": 42,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M359.1 397.3 C359.1 392.9 365.7 392.9 365.7 397.3 C365.7 401.6 359.1 401.6 359.1 397.3 Z",
+      "color": "pink",
+      "width": 2.7,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-7",
+     "atWord": 43,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M434.6 398.1 C434.6 389.4 447.7 389.4 447.7 398.1 C447.7 406.8 434.6 406.8 434.6 398.1 Z",
+      "color": "blue",
+      "width": 2.7,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-8",
+     "atWord": 44,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M415.7 398.1 C415.7 390.4 427.2 390.4 427.2 398.1 C427.2 405.7 415.7 405.7 415.7 398.1 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-9",
+     "atWord": 45,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M442 396.4 C442 394.3 445.2 394.3 445.2 396.4 C445.2 398.6 442 398.6 442 396.4 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-11",
+     "atWord": 46,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M375.5 485 L396.9 466.1 L419 485 L443.6 466.1 L463.3 485",
+      "color": "teal",
+      "width": 5.4
+     }
+    },
+    {
+     "id": "s2-10",
+     "atWord": 46,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M380.5 452.2 L408.3 452.2 M380.5 457.9 L408.3 457.9 M380.5 463.7 L408.3 463.7 M464.9 451.4 L471.5 456.3 L466.6 462.9",
+      "color": "ink",
+      "width": 2.7
+     }
+    },
+    {
+     "id": "s2-12",
+     "atWord": 47,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M359.1 485 C359.1 464.3 390.3 464.3 390.3 485 C390.3 505.7 359.1 505.7 359.1 485 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-13",
+     "atWord": 48,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M387 485 L390.3 485 M385.4 491.2 L388.2 492.8 M380.9 495.7 L382.5 498.5 M374.7 497.3 L374.7 500.6 M368.6 495.7 L366.9 498.5 M364.1 491.2 L361.2 492.8 M362.4 485 L359.1 485 M364.1 478.9 L361.2 477.2 M368.6 474.3 L366.9 471.5 M374.7 472.7 L374.7 469.4 M380.9 474.3 L382.5 471.5 M385.4 478.9 L388.2 477.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s2-14",
+     "atWord": 49,
+     "untilWord": 52,
+     "el": {
+      "type": "path",
+      "d": "M366.5 485 C366.5 474.1 382.9 474.1 382.9 485 C382.9 495.9 366.5 495.9 366.5 485 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-15",
+     "atWord": 50,
+     "untilWord": 53,
+     "el": {
+      "type": "path",
+      "d": "M372.3 485 C372.3 481.7 377.2 481.7 377.2 485 C377.2 488.3 372.3 488.3 372.3 485 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-17",
+     "atWord": 51,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M431.3 485 L434.6 485 M429.7 491.2 L432.5 492.8 M425.2 495.7 L426.8 498.5 M419 497.3 L419 500.6 M412.9 495.7 L411.2 498.5 M408.3 491.2 L405.5 492.8 M406.7 485 L403.4 485 M408.3 478.9 L405.5 477.2 M412.9 474.3 L411.2 471.5 M419 472.7 L419 469.4 M425.2 474.3 L426.8 471.5 M429.7 478.9 L432.5 477.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s2-16",
+     "atWord": 51,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M403.4 485 C403.4 464.3 434.6 464.3 434.6 485 C434.6 505.7 403.4 505.7 403.4 485 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-18",
+     "atWord": 52,
+     "untilWord": 55,
+     "el": {
+      "type": "path",
+      "d": "M410.8 485 C410.8 474.1 427.2 474.1 427.2 485 C427.2 495.9 410.8 495.9 410.8 485 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-19",
+     "atWord": 53,
+     "untilWord": 56,
+     "el": {
+      "type": "path",
+      "d": "M416.5 485 C416.5 481.7 421.5 481.7 421.5 485 C421.5 488.3 416.5 488.3 416.5 485 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-20",
+     "atWord": 54,
+     "untilWord": 57,
+     "el": {
+      "type": "path",
+      "d": "M447.7 485 C447.7 464.3 478.9 464.3 478.9 485 C478.9 505.7 447.7 505.7 447.7 485 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-22",
+     "atWord": 55,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M455.1 485 C455.1 474.1 471.5 474.1 471.5 485 C471.5 495.9 455.1 495.9 455.1 485 Z",
+      "color": "teal",
+      "width": 2.7,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-21",
+     "atWord": 55,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M475.6 485 L478.9 485 M473.9 491.2 L476.8 492.8 M469.4 495.7 L471.1 498.5 M463.3 497.3 L463.3 500.6 M457.1 495.7 L455.5 498.5 M452.6 491.2 L449.8 492.8 M451 485 L447.7 485 M452.6 478.9 L449.8 477.2 M457.1 474.3 L455.5 471.5 M463.3 472.7 L463.3 469.4 M469.4 474.3 L471.1 471.5 M473.9 478.9 L476.8 477.2",
+      "color": "ink",
+      "width": 1.8
+     }
+    },
+    {
+     "id": "s2-23",
+     "atWord": 56,
+     "untilWord": 59,
+     "el": {
+      "type": "path",
+      "d": "M460.8 485 C460.8 481.7 465.7 481.7 465.7 485 C465.7 488.3 460.8 488.3 460.8 485 Z",
+      "color": "ink",
+      "width": 2.7,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-24",
+     "atWord": 57,
+     "untilWord": 60,
+     "el": {
+      "type": "path",
+      "d": "M414.9 455.5 C414.9 450 423.1 450 423.1 455.5 C423.1 460.9 414.9 460.9 414.9 455.5 Z",
+      "color": "pink",
+      "width": 2.7,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-25",
+     "atWord": 58,
+     "untilWord": 61,
+     "el": {
+      "type": "path",
+      "d": "M773 463 L533 463 M549 453 L533 463 L549 473",
+      "color": "green",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-26",
+     "atWord": 59,
+     "untilWord": 62,
+     "el": {
+      "type": "label",
+      "x": 892,
+      "y": 446,
+      "text": "−2 m/s",
+      "color": "green",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 62,
+     "untilWord": 81,
+     "el": {
+      "type": "formula",
+      "x": 635,
+      "y": 569,
+      "latex": "\\bar a_x=\\frac{(-2)-(+4)}{3}\\,\\mathrm{m/s^2}=-2\\,\\mathrm{m/s^2}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 81,
+     "untilWord": 86,
+     "el": {
+      "type": "path",
+      "d": "M477 682 Q650 676 793 682",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 84,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/brake.mp3",
+    "durationMs": 34413,
+    "wordStartsMs": [
+     10,
+     288,
+     518,
+     653,
+     1122,
+     2300,
+     2571,
+     2889,
+     3601,
+     3825,
+     4143,
+     4508,
+     4872,
+     5143,
+     5321,
+     5592,
+     5957,
+     6181,
+     7440,
+     7615,
+     7974,
+     8195,
+     8553,
+     9004,
+     9179,
+     9400,
+     9759,
+     9980,
+     10338,
+     10651,
+     11900,
+     12076,
+     12298,
+     12839,
+     13062,
+     13376,
+     13552,
+     14144,
+     15330,
+     15476,
+     15737,
+     16185,
+     16369,
+     16707,
+     16929,
+     17075,
+     17259,
+     17558,
+     17742,
+     18700,
+     19045,
+     19311,
+     19656,
+     19845,
+     20420,
+     20609,
+     20797,
+     21064,
+     22060,
+     22331,
+     22523,
+     22913,
+     24000,
+     24337,
+     24674,
+     25110,
+     25446,
+     25932,
+     26170,
+     26556,
+     26794,
+     28090,
+     28492,
+     28791,
+     29192,
+     29388,
+     29739,
+     30192,
+     30388,
+     30687,
+     31140,
+     32760,
+     32990,
+     33338,
+     33528,
+     33836
+    ],
+    "textHash": "5c265acb97a6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Does negative mean slowing?",
+   "kind": "teach",
+   "say": "Negative acceleration points west here. While the rover moves east, that westward acceleration makes its speed decrease. After it reverses, velocity and acceleration both point west. Its speed grows from zero to two meters per second. So if the sign alone confused you, try comparing the directions. Matching directions increase speed. Opposing directions decrease it.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "v_x>0,\\quad a_x<0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "v_x<0,\\quad a_x<0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 36,
+     "untilWord": 51,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Compare the two directions",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 51,
+     "untilWord": 55,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 53,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/trap.mp3",
+    "durationMs": 22645,
+    "wordStartsMs": [
+     30,
+     396,
+     911,
+     1203,
+     1420,
+     2480,
+     2787,
+     3004,
+     3312,
+     3619,
+     4012,
+     4275,
+     4717,
+     5340,
+     5647,
+     5864,
+     6172,
+     7490,
+     7823,
+     8010,
+     8632,
+     9111,
+     9347,
+     10022,
+     10306,
+     10639,
+     11820,
+     12034,
+     12336,
+     12638,
+     12896,
+     13154,
+     13324,
+     13537,
+     13884,
+     14098,
+     14686,
+     14856,
+     15025,
+     15239,
+     15497,
+     15799,
+     16234,
+     16577,
+     16791,
+     17270,
+     17484,
+     18700,
+     19091,
+     19561,
+     19952,
+     21080,
+     21442,
+     21877,
+     22238
+    ],
+    "textHash": "50706e899a47",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "instant",
+   "role": "example",
+   "title": "Zoom in on one moment",
+   "kind": "teach",
+   "say": "A sensor records a smooth run. Between two nearby readings, the rover moves from three meters to three point zero three meters. The interval is one hundredth of a second. Divide the small displacement by that short interval. Three meters per second is the exact average over this interval. It's also an estimate of instantaneous velocity near that time. Shrinking the interval around a smooth moment improves the approximation with precise data. Do the same with velocity changes to estimate instantaneous acceleration.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 30,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\Delta x=(3.03-3.00)\\,\\mathrm{m}=0.03\\,\\mathrm{m}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 30,
+     "untilWord": 49,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\bar v_x=\\frac{0.03\\,\\mathrm{m}}{0.01\\,\\mathrm{s}}=3\\,\\mathrm{m/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 49,
+     "untilWord": 78,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "A shorter interval samples a more local change",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 78,
+     "untilWord": 82,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 80,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/instant.mp3",
+    "durationMs": 31583,
+    "wordStartsMs": [
+     0,
+     132,
+     498,
+     911,
+     1043,
+     1409,
+     2540,
+     2932,
+     3147,
+     3494,
+     4060,
+     4275,
+     4578,
+     4881,
+     5140,
+     5443,
+     5791,
+     5961,
+     6264,
+     6568,
+     6826,
+     7130,
+     8360,
+     8524,
+     8859,
+     8989,
+     9153,
+     9522,
+     9652,
+     9748,
+     10850,
+     11131,
+     11305,
+     11550,
+     12048,
+     12185,
+     12395,
+     12640,
+     13830,
+     14111,
+     14433,
+     14631,
+     14953,
+     15110,
+     15308,
+     15589,
+     15952,
+     16192,
+     16431,
+     17700,
+     17918,
+     18181,
+     18354,
+     18798,
+     18970,
+     19640,
+     20084,
+     20347,
+     20610,
+     21770,
+     22274,
+     22499,
+     22956,
+     23320,
+     23452,
+     23816,
+     24180,
+     24638,
+     24862,
+     25553,
+     25824,
+     26235,
+     27560,
+     27737,
+     27961,
+     28231,
+     28501,
+     28956,
+     29365,
+     29543,
+     29998,
+     30686
+    ],
+    "textHash": "4049cb26ce8f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "reverse",
+   "title": "What changed?",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "+1.5 m/s²"
+     },
+     {
+      "text": "0 m/s²",
+      "misconception": "The endpoint speeds match. Check whether the directions match too.",
+      "audio": {
+       "url": "audio/1-2-kinematics/reverse-hint-1.mp3",
+       "durationMs": 5765,
+       "wordStartsMs": [
+        20,
+        239,
+        686,
+        1042,
+        2240,
+        2486,
+        2804,
+        2978,
+        3404,
+        3650,
+        4650,
+        4849,
+        5213
+       ],
+       "textHash": "07febc033fc2",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "−1.5 m/s²",
+      "misconception": "Subtract the initial velocity from the final one.",
+      "audio": {
+       "url": "audio/1-2-kinematics/reverse-hint-2.mp3",
+       "durationMs": 5289,
+       "wordStartsMs": [
+        40,
+        515,
+        748,
+        1174,
+        1649,
+        1930,
+        2163,
+        2493,
+        3850,
+        4108,
+        4579
+       ],
+       "textHash": "a784d4f6be6b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "+0.75 m/s²",
+      "misconception": "That uses only the final velocity. The initial value was negative.",
+      "audio": {
+       "url": "audio/1-2-kinematics/reverse-hint-3.mp3",
+       "durationMs": 7269,
+       "wordStartsMs": [
+        50,
+        395,
+        740,
+        1085,
+        1370,
+        1775,
+        3290,
+        3460,
+        3771,
+        4011,
+        4181,
+        5850,
+        6102,
+        6565
+       ],
+       "textHash": "78b00f02ab90",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Over four seconds, velocity changes from negative three to positive three meters per second. What is the average acceleration?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Velocity goes from −3 m/s to +3 m/s in 4 s.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 8,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Find average acceleration.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/reverse.mp3",
+    "durationMs": 8715,
+    "wordStartsMs": [
+     50,
+     351,
+     653,
+     1260,
+     1769,
+     2225,
+     2527,
+     3035,
+     3389,
+     3586,
+     4095,
+     4448,
+     4853,
+     5103,
+     6900,
+     7148,
+     7310,
+     7515,
+     7890
+    ],
+    "textHash": "004807dca6c3",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Exactly. Positive three minus negative three is positive six. Dividing by four gives positive one point five meters per second squared. Equal endpoint speeds can hide a change of direction.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 30,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Change of +6 m/s over 4 s gives +1.5 m/s²",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-2-kinematics/reverse-reveal.mp3",
+     "durationMs": 12745,
+     "wordStartsMs": [
+      60,
+      665,
+      1082,
+      1371,
+      1660,
+      2077,
+      2366,
+      2528,
+      2944,
+      3560,
+      4171,
+      4408,
+      4770,
+      5194,
+      5805,
+      6104,
+      6528,
+      6890,
+      7376,
+      7676,
+      8162,
+      9690,
+      9996,
+      10436,
+      10786,
+      11002,
+      11263,
+      11389,
+      11740,
+      11911
+     ],
+     "textHash": "b086c7de4666",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Let the units check your work",
+   "kind": "teach",
+   "say": "Before you reach for a formula, look at the readings. Do you have two positions or two velocities? A position change divided by time gives velocity. Keep your direction convention visible. A velocity change divided by time gives acceleration. That second factor of time explains the squared unit.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "What changed during the interval?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\frac{\\mathrm m}{\\mathrm s}=\\mathrm{m/s}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 31,
+     "untilWord": 44,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "\\frac{\\mathrm{m/s}}{\\mathrm s}=\\mathrm{m/s^2}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M449 470 Q602 464 751 470",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 46,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/exam.mp3",
+    "durationMs": 18677,
+    "wordStartsMs": [
+     10,
+     276,
+     440,
+     671,
+     835,
+     931,
+     1330,
+     1527,
+     1657,
+     1821,
+     2870,
+     3092,
+     3373,
+     3711,
+     3992,
+     4622,
+     4844,
+     5124,
+     6910,
+     7026,
+     7432,
+     7755,
+     8119,
+     8277,
+     8517,
+     8799,
+     10070,
+     10268,
+     10466,
+     10833,
+     11235,
+     12360,
+     12470,
+     12854,
+     13159,
+     13504,
+     13653,
+     13880,
+     14147,
+     15530,
+     15799,
+     16160,
+     16521,
+     16697,
+     16966,
+     17420,
+     17642,
+     18049
+    ],
+    "textHash": "b85a420a4a02",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Uses signed velocities −2 and −8 m/s.",
+     "Computes (−8 − (−2))/3 = −2 m/s² with units.",
+     "Explains that the change points west while speed increases."
+    ],
+    "expected": "Both velocities point west. Negative eight minus negative two gives negative six meters per second. Divide by three seconds. The acceleration points west, in the direction of travel, so the cart gains speed."
+   },
+   "say": "A cart moving west speeds up from two to eight meters per second in three seconds. East is positive. Calculate average acceleration and explain its sign.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Westward speed grows from 2 to 8 m/s in 3 s.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 12,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "East positive. Find average acceleration and explain its sign.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/transfer.mp3",
+    "durationMs": 10126,
+    "wordStartsMs": [
+     60,
+     208,
+     514,
+     926,
+     1232,
+     1643,
+     1844,
+     2150,
+     2404,
+     2605,
+     2963,
+     3375,
+     3628,
+     4039,
+     4240,
+     4599,
+     5650,
+     5943,
+     6135,
+     6903,
+     7447,
+     7890,
+     8585,
+     8827,
+     9271,
+     9513
+    ],
+    "textHash": "9f1c6c4b72e0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Both velocities point west. Negative eight minus negative two gives negative six meters per second. Divide by three seconds. The acceleration points west, in the direction of travel, so the cart gains speed.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 33,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "−2 m/s²   •   westward and speeding up",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-2-kinematics/transfer-reveal.mp3",
+     "durationMs": 14028,
+     "wordStartsMs": [
+      80,
+      345,
+      885,
+      1196,
+      2350,
+      2822,
+      3150,
+      3478,
+      3950,
+      4182,
+      4510,
+      4982,
+      5214,
+      5590,
+      5822,
+      7060,
+      7337,
+      7472,
+      7714,
+      8860,
+      9099,
+      9783,
+      10171,
+      10603,
+      10792,
+      11031,
+      11567,
+      11756,
+      12288,
+      12477,
+      12716,
+      13004,
+      13342
+     ],
+     "textHash": "6db7cbae5c02",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "What the stopwatch missed",
+   "kind": "teach",
+   "say": "Our first five seconds gave us two useful averages. Speed counted every meter, and velocity kept the net direction. Acceleration told us how velocity changed. You can now separate three measurements that are easy to mix up. But can you tell when the first rover turned from those averages alone? Next, we’ll plot its position against time and look for the turning point.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "2 m/s average speed   •   0.4 m/s east average velocity",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 37,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Acceleration tracks changes in velocity",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 37,
+     "untilWord": 59,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Next   •   spot the reversal on a graph",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 59,
+     "untilWord": 63,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 61,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-kinematics/recap.mp3",
+    "durationMs": 21570,
+    "wordStartsMs": [
+     30,
+     253,
+     570,
+     840,
+     1249,
+     1518,
+     1696,
+     1919,
+     2282,
+     3630,
+     3950,
+     4364,
+     4683,
+     5140,
+     5366,
+     5826,
+     6099,
+     6325,
+     6551,
+     7315,
+     7963,
+     8236,
+     8415,
+     8641,
+     9102,
+     9771,
+     9997,
+     10223,
+     10449,
+     10910,
+     11230,
+     11878,
+     12151,
+     12377,
+     12650,
+     12829,
+     13055,
+     14130,
+     14304,
+     14479,
+     14653,
+     14863,
+     15074,
+     15248,
+     15495,
+     15741,
+     16024,
+     16234,
+     16481,
+     16836,
+     18050,
+     18380,
+     18600,
+     18820,
+     19002,
+     19373,
+     19706,
+     19926,
+     20109,
+     20328,
+     20511,
+     20693,
+     21026
+    ],
+    "textHash": "c37b5691c638",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

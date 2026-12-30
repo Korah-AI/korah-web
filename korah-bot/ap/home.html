@@ -36,10 +36,13 @@
 <script src="../sidebar-loader.js" defer></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="../study/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
 <link rel="stylesheet" href="../app/korah-chat.css"/>
 <link rel="stylesheet" href="../sat/css/sat.css"/>
 <link rel="stylesheet" href="./css/ap.css"/>
 <link rel="stylesheet" href="./css/mcq.css"/>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body class="sat-grey ap-flat">
@@ -62,7 +65,9 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
   import { setupKorahDB } from "../app/data/firestore-store.js";
+  import { lessonProgress } from './js/lesson-progress.js';
   import { initApQuestionAnalytics } from "./js/ap-question-analytics.js";
+  import { initAPProgress } from "./js/ap-progress.js";
   import { startAuthGuard } from '../auth-guard.js';
   import { initGuestGate, startGuestSession, showGuestToastOnce } from '../guest-gate.js';
 
@@ -92,6 +97,8 @@
     if (nameEl && firstName) nameEl.textContent = firstName;
     await setupKorahDB(app, user.uid);
     await initApQuestionAnalytics(app, user.uid);
+    await initAPProgress(app, user.uid);
+    window.KorahLessonProgress = lessonProgress(app, user.uid);
     window.dispatchEvent(new CustomEvent('korahAPQuestionsReady'));
     const detail = { uid: user.uid };
     window._korahReadyFired = detail;
@@ -155,6 +162,7 @@
       </section>
 
       -->
+      <!-- Replaced by the hub below: one main button, an analytics strip, and My AP subjects with View more.
       <section id="hubView" class="ap-hub-view">
         <div class="ap-hub-top">
           <div>
@@ -174,21 +182,73 @@
             <span class="ap-hub-stat-watermark material-icons-round">schedule</span>
           </div>
         </div>
-
         <h2 class="ap-hub-section-head"><span class="material-icons-round">insert_chart_outlined</span> My stats</h2>
         <section class="ap-hub-stats">
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Questions Attempted</div><div class="ap-hub-stat-value" id="hubAttempted">0</div><span class="ap-hub-stat-watermark material-icons-round">check_circle</span></div>
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Current Accuracy</div><div class="ap-hub-stat-value" id="hubAccuracy">&mdash;</div><span class="ap-hub-stat-watermark material-icons-round">bar_chart</span></div>
-          <!-- Replaced: Saved and Errors now open the MCQ player, where the hub's questions are answered.
+          Replaced: Saved and Errors now open the MCQ player, where the hub's questions are answered.
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Saved Questions</div><div class="ap-hub-stat-value" id="hubSaved">0</div><a class="ap-hub-stat-action ghost" id="hubSavedBtn" href="./practice.html?mode=saved" hidden>Practice Saved</a><span class="ap-hub-stat-watermark material-icons-round">bookmark</span></div>
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Recent Errors</div><div class="ap-hub-stat-value" id="hubErrors">0</div><a class="ap-hub-stat-action danger" id="hubErrorsBtn" href="./practice.html?mode=errors" hidden>Practice Errors</a><span class="ap-hub-stat-watermark material-icons-round">error_outline</span></div>
-          -->
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Saved Questions</div><div class="ap-hub-stat-value" id="hubSaved">0</div><a class="ap-hub-stat-action ghost" id="hubSavedBtn" href="./mcq-player.html?mode=saved" hidden>Practice Saved</a><span class="ap-hub-stat-watermark material-icons-round">bookmark</span></div>
           <div class="ap-hub-stat"><div class="ap-hub-stat-label">Recent Errors</div><div class="ap-hub-stat-value" id="hubErrors">0</div><a class="ap-hub-stat-action danger" id="hubErrorsBtn" href="./mcq-player.html?mode=errors" hidden>Practice Errors</a><span class="ap-hub-stat-watermark material-icons-round">error_outline</span></div>
+          <div class="ap-hub-stat"><div class="ap-hub-stat-label">Sets Learned</div><div class="ap-hub-stat-value" id="hubLearned">0</div><span class="ap-hub-stat-watermark material-icons-round">school</span></div>
         </section>
-
+        Replaced by "My classes" and "All other classes", filled by ap-home.js from the saved picks.
         <h2 class="ap-hub-section-head"><span class="material-icons-round">push_pin</span> My AP subjects</h2>
         <div class="ap-hub-courses" id="hubCourses"></div>
+        <h2 class="ap-hub-section-head"><span class="material-icons-round">school</span> Learn</h2>
+        <div class="ap-hub-learn">
+          <a class="ap-cls-btn ghost" href="#guides"><span class="material-icons-round" aria-hidden="true">menu_book</span>Study guides</a>
+          <a class="ap-cls-btn ghost" href="#lessons"><span class="material-icons-round" aria-hidden="true">co_present</span>Lessons</a>
+          <a class="ap-cls-btn ghost" href="#flashcards"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</a>
+          <a class="ap-cls-btn ghost" href="#cheatsheets"><span class="material-icons-round" aria-hidden="true">summarize</span>Cheatsheets</a>
+        </div>
+        <div class="ap-cls-head">
+          <h2 class="ap-hub-section-head"><span class="material-icons-round">push_pin</span> My classes</h2>
+          <button class="ap-cls-btn ghost" type="button" id="hubEditClasses"><span class="material-icons-round" aria-hidden="true">edit</span>Edit classes</button>
+        </div>
+        <div class="ap-hub-courses" id="hubMine"></div>
+        <div id="hubOthersWrap">
+          <h2 class="ap-hub-section-head ap-cls-others-head"><span class="material-icons-round">apps</span> All other classes</h2>
+          <div class="ap-hub-courses" id="hubOthers"></div>
+        </div>
+      </section>
+      -->
+      <section id="hubView" class="ap-hub-view">
+        <div class="ap-hub-top">
+          <div>
+            <h1 class="ap-hub-greet"><span id="hubGreeting">Hello</span>, <span class="name" id="hubName">guest</span></h1>
+            <div class="ap-hub-start">
+              <a class="ap-cls-btn" href="#questions"><span class="material-icons-round" aria-hidden="true">play_arrow</span>Start practicing</a>
+              <!-- Back when cheatsheets open (SOON in ap-home.js).
+              <a class="ap-hub-link" href="#cheatsheets">View cheatsheets<span class="material-icons-round" aria-hidden="true">north_east</span></a>
+              -->
+              <a class="ap-hub-link" href="#lessons">Watch lessons<span class="material-icons-round" aria-hidden="true">north_east</span></a>
+            </div>
+          </div>
+          <aside class="ap-hub-exam">
+            <p>AP&reg; exam season</p>
+            <strong id="hubExamTitle"></strong>
+            <p id="hubExamDate"></p>
+          </aside>
+        </div>
+
+        <h2 class="ap-hub-section-head"><span class="material-icons-round" aria-hidden="true">bar_chart</span>Analytics</h2>
+        <div class="ap-hub-stats">
+          <div class="ap-hub-stat"><span>Questions attempted</span><strong id="hubAttempted">0</strong></div>
+          <div class="ap-hub-stat"><span>Current accuracy</span><strong id="hubAccuracy">&mdash;</strong></div>
+          <div class="ap-hub-stat"><span>Saved questions</span><strong id="hubSaved">0</strong><a class="ap-hub-chip" id="hubSavedBtn" href="./mcq-player.html?mode=saved" aria-label="Practice saved questions" hidden>View</a></div>
+          <div class="ap-hub-stat"><span>Recent errors</span><strong id="hubErrors">0</strong><a class="ap-hub-chip" id="hubErrorsBtn" href="./mcq-player.html?mode=errors" hidden>View errors</a></div>
+        </div>
+
+        <div class="ap-cls-head">
+          <h2 class="ap-hub-section-head"><span class="material-icons-round" aria-hidden="true">push_pin</span><span id="hubMineTitle">My AP subjects</span></h2>
+          <div class="ap-hub-head-actions">
+            <button class="ap-hub-link" type="button" id="hubEditClasses">Edit classes</button>
+            <a class="ap-hub-chip" id="hubMore" href="#subjects">View more<span class="material-icons-round" aria-hidden="true">chevron_right</span></a>
+          </div>
+        </div>
+        <div class="ap-hub-courses" id="hubMine"></div>
       </section>
 
       <!-- Course question bank: same page, switched by #course-slug -->
@@ -243,7 +303,47 @@
           </p>
         </section>
         -->
-        <section class="ap-hub-panel">
+        <!-- Replaced by the tab bar below, with Practice tests added and Free response, Cheatsheets and Make your own under the three dots.
+        <div class="ap-tabs" id="courseTabs" role="tablist" aria-label="Study options">
+          <button class="ap-tab" type="button" role="tab" id="tab-all" data-tab="all" aria-controls="allPanel"><span class="material-icons-round" aria-hidden="true">dashboard</span>All resources</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="questionsPanel"><span class="material-icons-round" aria-hidden="true">quiz</span>Questions</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="learnPanel" hidden><span class="material-icons-round" aria-hidden="true">co_present</span>Lessons</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-guides" data-tab="guides" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">menu_book</span>Study guides</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-cheatsheets" data-tab="cheatsheets" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">summarize</span>Cheatsheets</button>
+          <button class="ap-tab" type="button" role="tab" id="tab-make" data-tab="make" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">add_circle</span>Make your own</button>
+        </div>
+        -->
+        <!-- Was a link to its own page; now a tab like the others.
+        <a class="ap-tab" id="lessonsLink" href="./lessons.html" hidden><span class="material-icons-round" aria-hidden="true">co_present</span>Lessons</a>
+        -->
+        <!-- Tabs: All resources, Question bank, Practice tests and Free response are drawn by ap-home.js, the others into #learnPanel by ap-learn.js -->
+        <div class="ap-tabs-bar" id="courseTabs">
+          <div class="ap-tabs" role="tablist" aria-label="Study options">
+            <button class="ap-tab" type="button" role="tab" id="tab-all" data-tab="all" aria-controls="allPanel"><span class="material-icons-round" aria-hidden="true">dashboard</span>All resources</button>
+            <button class="ap-tab" type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="questionsPanel"><span class="material-icons-round" aria-hidden="true">help</span>Question bank</button>
+            <button class="ap-tab" type="button" role="tab" id="tab-tests" data-tab="tests" aria-controls="testsPanel"><span class="material-icons-round" aria-hidden="true">timer</span>Practice tests</button>
+            <button class="ap-tab" type="button" role="tab" id="tab-guides" data-tab="guides" aria-controls="soonPanel"><span class="material-icons-round" aria-hidden="true">sticky_note_2</span>Study guides</button>
+            <!-- Hidden for courses without voiced lessons. -->
+            <button class="ap-tab" type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="learnPanel" hidden><span class="material-icons-round" aria-hidden="true">layers</span>Lessons</button>
+            <button class="ap-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="soonPanel"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</button>
+          </div>
+          <div class="sat-filter-dd ap-tab-more">
+            <button class="ap-tab" type="button" id="moreTabs" data-filter-btn="more" aria-haspopup="true" aria-expanded="false" aria-label="More study options"><span class="material-icons-round" aria-hidden="true">more_horiz</span></button>
+            <div class="sat-filter-menu" role="menu" aria-label="More study options">
+              <button class="sat-filter-option" type="button" role="menuitemradio" id="tab-frqs" data-tab="frqs"><span class="material-icons-round" aria-hidden="true">edit_note</span><span class="sat-filter-option-label">Free response</span></button>
+              <button class="sat-filter-option" type="button" role="menuitemradio" id="tab-cheatsheets" data-tab="cheatsheets"><span class="material-icons-round" aria-hidden="true">summarize</span><span class="sat-filter-option-label">Cheatsheets</span></button>
+              <button class="sat-filter-option" type="button" role="menuitemradio" id="tab-make" data-tab="make"><span class="material-icons-round" aria-hidden="true">add_circle</span><span class="sat-filter-option-label">Make your own</span></button>
+            </div>
+          </div>
+        </div>
+        <section class="ap-all" id="allPanel" role="tabpanel" aria-labelledby="tab-all" hidden></section>
+        <section class="ap-hub-panel" id="testsPanel" role="tabpanel" aria-labelledby="tab-tests" hidden></section>
+        <section class="ap-hub-panel" id="frqsPanel" role="tabpanel" aria-labelledby="tab-frqs" hidden></section>
+        <section class="ap-hub-panel" id="learnPanel" role="tabpanel" hidden></section>
+        <section class="ap-soon" id="soonPanel" role="tabpanel" hidden></section>
+        <section class="ap-hub-panel" id="questionsPanel" role="tabpanel" aria-labelledby="tab-questions">
+          <!-- Replaced by one row of dropdowns, with the question limit as the last one.
           <div class="sat-session-bar">
             <div class="sat-limit-dd" id="limitDropdown">
               <button id="limitToggle" class="sat-filters-toggle t-btn" type="button" aria-expanded="false" aria-label="Set question limit">
@@ -263,12 +363,14 @@
               <svg class="sat-ico sat-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
           </div>
-          <!-- Filter buttons are rendered by ap-home.js from its FILTERS config -->
           <div class="sat-filter-row" id="filterRow" hidden></div>
+          -->
+          <!-- Dropdowns are rendered by ap-home.js from its FILTERS config -->
+          <div class="sat-filter-row" id="filterRow"></div>
 
           <div class="sat-practice-all">
             <div class="sat-practice-all-text">
-              <h3 class="sat-practice-all-title">Practice all units</h3>
+              <h3 class="sat-practice-all-title">Practice all topics</h3>
               <p class="sat-practice-all-desc" id="practiceAllDesc"></p>
             </div>
             <button id="practiceAllBtn" class="sat-practice-all-btn t-btn" type="button">Start practice</button>
@@ -282,10 +384,34 @@
           <div id="unitList"></div>
 
           <p class="ap-qb-disclaimer">
-            Independent AP-style practice written for Korah. History questions are built on public-domain primary sources and public data; calculus, physics, and biology questions and figures are original, and the biology data are illustrative. None of these are released College Board exam questions. Korah is not affiliated with or endorsed by College Board. Progress is saved to your account when you are signed in.
+            Independent AP-style practice written for Korah. History questions are built on public-domain primary sources and public data; calculus, physics, and biology questions and figures are original, and the biology data are illustrative. None of these are released College Board exam questions. Progress is saved to your account when you are signed in.
           </p>
           <details class="mcq-sources" id="mcqSources" hidden><summary>Sources</summary><div id="mcqSourceList"></div></details>
         </section>
+        <p class="ap-course-foot">AP&reg; and Advanced Placement&reg; are registered trademarks of the College Board, which is not affiliated with, and does not endorse, this website.</p>
+      </section>
+
+      <!-- Every class, for one option: #subjects, #questions, #guides, #lessons, #flashcards or #cheatsheets, filled by ap-home.js -->
+      <section id="subjectsView" class="ap-hub-view" hidden>
+        <nav class="ap-hub-crumb" aria-label="Breadcrumb">
+          <a href="#">AP Hub</a>
+          <span class="material-icons-round">chevron_right</span>
+          <span id="subjectsCrumb"></span>
+        </nav>
+        <h1 class="ap-hub-title" id="subjectsTitle"></h1>
+        <p class="ap-subjects-desc" id="subjectsDesc"></p>
+        <div id="subjectsWrap"><div class="ap-hub-courses" id="subjectsList"></div></div>
+      </section>
+
+      <!-- Study guide page: #<course>/guides/<topic>, filled by ap-guide.js -->
+      <section id="guideView" class="ap-hub-view" hidden>
+        <article id="guideArticle"></article>
+        <nav class="ap-guide-bar" aria-label="Study guide">
+          <a data-guide="prev"><span class="material-icons-round" aria-hidden="true">chevron_left</span><span>Previous</span></a>
+          <button type="button" data-guide="helper" aria-expanded="false" aria-controls="guideHelper"><img src="../logo-images/newlogo10.png" alt="" width="24" height="24"/><span>Ask Korah</span></button>
+          <button type="button" data-guide="chapters" aria-haspopup="dialog"><span class="material-icons-round" aria-hidden="true">format_list_bulleted</span>Chapters</button>
+          <a data-guide="next"><span>Next</span><span class="material-icons-round" aria-hidden="true">chevron_right</span></a>
+        </nav>
       </section>
 
     </div>
@@ -294,12 +420,26 @@
 </main>
 </div><!-- end .main-area-wrapper -->
 
+<!-- "Which AP classes are you taking?" popup: built by ap-home.js -->
+<dialog id="classesDialog" class="ap-cls-dialog" aria-labelledby="clsTitle"></dialog>
+
+<!-- Cheatsheet at full size (ap-learn.js), then the study guide page's chapter list and Ask Korah panel (ap-guide.js) -->
+<dialog id="sheetDialog" class="ap-cls-dialog" aria-labelledby="sheetTitle"></dialog>
+<dialog id="chaptersDialog" class="ap-cls-dialog" aria-labelledby="chaptersTitle"></dialog>
+<aside id="guideHelper" class="ap-helper" aria-label="Ask Korah" inert>
+  <div class="ap-helper-head"><img src="../logo-images/newlogo10.png" alt="" width="28" height="28"/><h2>Ask Korah</h2><button class="ap-cls-x" id="helperClose" type="button" aria-label="Hide Korah"><span class="material-icons-round" aria-hidden="true">close</span></button></div>
+  <div class="ap-helper-log" id="helperLog" aria-live="polite"></div>
+  <form class="ap-helper-form" id="helperForm"><input class="ap-learn-input" id="helperInput" type="text" maxlength="500" autocomplete="off" placeholder="Ask about this guide" aria-label="Your question"/><button class="ap-cls-btn" id="helperSend" type="submit" data-requires-auth>Ask</button></form>
+</aside>
+
 <div id="hubPill" class="sat-selection-pill" hidden>
   <span class="sat-pill-count" id="hubPillCount">0 selected</span>
+  <!-- Replaced by the Order dropdown in the question bank.
   <button id="hubPillRandomize" class="sat-pill-btn sat-pill-randomize t-btn" type="button" aria-pressed="false">
     <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
     <span>Randomize</span>
   </button>
+  -->
   <button id="hubPillStart" class="sat-pill-btn sat-pill-start t-btn" type="button">
     <span>Start</span>
     <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -322,6 +462,8 @@
 </script>
 
 <!-- <script src="./js/ap-bank.js"></script> -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
 <script type="module" src="./js/ap-home.js"></script>
 
 </body>

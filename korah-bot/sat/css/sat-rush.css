@@ -89,14 +89,14 @@ html[data-theme="light"] {
 
 /* Wizard step transitions (direction-aware short slide + fade) */
 .rush-step { animation: rushFade 0.25s var(--rush-ease); }
-@keyframes rushStepInRight { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: none; } }
-@keyframes rushStepInLeft  { from { opacity: 0; transform: translateX(-1.5rem); } to { opacity: 1; transform: none; } }
-@keyframes rushStepOutLeft  { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-1.5rem); } }
-@keyframes rushStepOutRight { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(1.5rem); } }
-.rush-step.anim-in-right  { animation: rushStepInRight 0.25s var(--rush-ease); }
-.rush-step.anim-in-left   { animation: rushStepInLeft 0.25s var(--rush-ease); }
-.rush-step.anim-out-left  { animation: rushStepOutLeft 0.2s ease forwards; }
-.rush-step.anim-out-right { animation: rushStepOutRight 0.2s ease forwards; }
+@keyframes rushStepInRight { from { opacity: 0; transform: translateX(5rem); } to { opacity: 1; transform: none; } }
+@keyframes rushStepInLeft  { from { opacity: 0; transform: translateX(-5rem); } to { opacity: 1; transform: none; } }
+@keyframes rushStepOutLeft  { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-5rem); } }
+@keyframes rushStepOutRight { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(5rem); } }
+.rush-step.anim-in-right  { animation: rushStepInRight 0.56s cubic-bezier(0.16, 1, 0.3, 1); }
+.rush-step.anim-in-left   { animation: rushStepInLeft 0.56s cubic-bezier(0.16, 1, 0.3, 1); }
+.rush-step.anim-out-left  { animation: rushStepOutLeft 0.2s cubic-bezier(0.65, 0, 1, 1) forwards; }
+.rush-step.anim-out-right { animation: rushStepOutRight 0.2s cubic-bezier(0.65, 0, 1, 1) forwards; }
 
 /* Cards fade in with a short stagger. Fill-mode is backwards, not forwards, so the
    finished animation does not pin `transform` and block the hover/press scale. */
@@ -173,19 +173,16 @@ html[data-theme="light"] {
 .rush-btn-row { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
 
 /* ── Onboarding wizard ────────────────────────────────────────────────────── */
-.rush-hero { text-align: center; margin-bottom: 2rem; }
 .rush-eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
   color: var(--tone-blue); font-weight: 600; font-size: 0.8rem;
   margin-bottom: 0.5rem;
 }
-.rush-hero h1 {
-  font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--tx); margin: 0 0 0.5rem;
-}
-.rush-hero p { color: var(--tx2); font-size: 1rem; margin: 0; }
+/* The header row belongs to the setup steps, not to the player or the results. */
+.rush-page:has(.rush-view.is-active:not(#rushOnboarding)) > .k-topline { display: none; }
 
 .rush-step-title {
-  text-align: center; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+  text-align: center; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em;
   color: var(--tx); margin: 0 0 1.5rem;
 }
 
@@ -215,7 +212,7 @@ html[data-theme="light"] {
 .rush-card.is-selected .rush-card-desc,
 .rush-card.is-selected .material-icons-round { color: #fff; }
 .rush-card-emoji { font-size: 2.5rem; line-height: 1; }
-.rush-card-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.rush-card-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
 .rush-card-desc { font-size: 0.9rem; color: var(--tx2); }
 
 /* Domain / skill picker */
@@ -276,7 +273,7 @@ html[data-theme="light"] {
 .rush-mini-btn:active { transform: scale(0.97); }
 .rush-mini-btn.is-primary { background: var(--fill-blue); border-color: var(--fill-blue); color: #fff; }
 
-.rush-section-label { text-align: center; font-weight: 700; color: var(--tx); font-size: 0.875rem; margin: 1.75rem 0 0.875rem; }
+.rush-section-label { text-align: center; font-weight: 600; color: var(--tx); font-size: 0.875rem; margin: 1.75rem 0 0.875rem; }
 .rush-diffs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 .rush-diff {
   padding: 0.9rem; border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf);
@@ -477,14 +474,14 @@ html[data-theme="light"] {
 }
 @keyframes rushBackdropIn { from { opacity: 0; } to { opacity: 1; } }
 .rush-overlay-emoji { font-size: 3rem; }
-.rush-overlay-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.5rem 0 1.25rem; color: var(--tx); }
+.rush-overlay-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0.5rem 0 1.25rem; color: var(--tx); }
 .rush-overlay-title.is-success { color: var(--tone-green); }
 
 .rush-modal { position: fixed; inset: 0; z-index: 65; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); padding: 1rem; }
 .rush-modal.is-open { display: flex; animation: rushBackdropIn 0.2s ease; }
 .rush-modal.is-open .rush-modal-card { animation: rushFade 0.2s var(--rush-ease); }
 .rush-modal-card { width: 100%; max-width: 24rem; background: var(--sf); border: 0.0625rem solid var(--bd); border-radius: 1rem; padding: 1.75rem; text-align: center; }
-.rush-modal-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--tx); }
+.rush-modal-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--tx); }
 .rush-modal-card p { margin: 0 0 1.5rem; color: var(--tx2); }
 .rush-modal-actions { display: flex; gap: 0.75rem; }
 .rush-modal-actions .rush-btn { padding: 0.85rem; }
@@ -492,7 +489,7 @@ html[data-theme="light"] {
 /* ── Celebration ──────────────────────────────────────────────────────────── */
 .rush-celebrate { text-align: center; }
 .rush-trophy { font-size: 4rem; }
-.rush-celebrate h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--tx); margin: 0.5rem 0; }
+.rush-celebrate h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; color: var(--tx); margin: 0.5rem 0; }
 .rush-celebrate .rush-sub { color: var(--tx2); margin-bottom: 2rem; }
 .rush-stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
 /* Stat tiles read as data, so they are flat solid tone fills with white text and a
@@ -507,7 +504,7 @@ html[data-theme="light"] {
   position: absolute; z-index: 0; right: 0.5rem; bottom: 0.25rem;
   font-size: 5.5rem; line-height: 1; color: rgba(255, 255, 255, 0.25); pointer-events: none;
 }
-.rush-stat-value { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rush-stat-value { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .rush-stat-label { font-size: 0.875rem; color: #fff; font-weight: 600; margin-top: 0.25rem; }
 .rush-celebrate .rush-stat { --acc-fill: var(--fill-blue); }
 .rush-celebrate .rush-stat:nth-child(2) { --acc-fill: var(--fill-green); }
@@ -517,7 +514,7 @@ html[data-theme="light"] {
 .rush-celebrate .rush-stat:nth-child(6) { --acc-fill: var(--fill-teal); }
 
 .rush-domain-breakdown { text-align: left; margin-bottom: 1.5rem; }
-.rush-domain-breakdown h3 { font-size: 0.875rem; font-weight: 700; color: var(--tx); margin: 0 0 0.875rem; text-align: center; }
+.rush-domain-breakdown h3 { font-size: 0.875rem; font-weight: 600; color: var(--tx); margin: 0 0 0.875rem; text-align: center; }
 .rush-bd-row { margin-bottom: 0.75rem; }
 .rush-bd-head { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--tx2); margin-bottom: 0.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rush-bd-bar { height: 0.5rem; border-radius: 62.4375rem; background: var(--sf2); overflow: hidden; }

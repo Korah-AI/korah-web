@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"1-5-vectors-and-motion",
+"Vectors and Motion in Two Dimensions",
+"Our moving deck added horizontal velocity. Imagine a ball rolling off it at six meters per second relative to the ground.",
+"Will that sideways head start keep the ball in the air longer?",
+["Launch horizontally from a ledge. Ignore air resistance and take downward acceleration as ten meters per second squared.",p('M105 152 H260 V370 H1060 M125 170 L155 152 M188 170 L218 152',I),ball(260,132,20),vec(289,132+330,132,B),txt(399,76,'6 m/s')],
+["With no horizontal force, the ball covers equal horizontal distances in equal times.",seq(5,i=>p('M'+(260+i*142.8)+' 180 V362',M,null,1)),txt(680,385,'Horizontal position')],
+["Its downward speed grows. The snapshots spread vertically, tracing a parabola. Our vertical scale is compressed for clarity.",p('M260 132 Q545.6 132 831.2 350',P),seq(4,i=>ball(260+142.8*(i+1),132+218*((i+1)/4)**2,13)),arc(918,213,815,323)],
+"One clock, two independent components",
+"Use the vertical drop to find flight time, then multiply by horizontal speed.|For an angled launch, resolve speed into horizontal cosine and vertical sine components first. Here the initial vertical component is zero.",
+"x=v_x t,\\qquad h=\\tfrac12 gt^2",
+"It might feel as if a faster launch buys more time.|Two horizontal launches from the same height have identical vertical motion when drag is negligible.",
+"Double horizontal speed from the same ledge. What happens to flight time?",
+"Gravity and the initial vertical speed stay the same. The landing time stays the same too.|Vertical motion sets flight time",
+[["Unchanged"],["Doubles","Horizontal distance doubles instead."],["Halves","The drop has not changed."],["Quadruples","The squared time belongs in the vertical equation."]],
+"Time (s)|Range (m)|s|m",
+[1,6,12,18],
+"Compare ledges at different heights. From five meters, a horizontal launch takes one second to land.|t=\\sqrt{2(5)/10}=1\\,\\mathrm{s}|Six meters per second for one second gives six meters of horizontal travel.",
+"Raise the launch point to twenty meters. Four times the drop gives twice the flight time.|t=\\sqrt{40/10}=2\\,\\mathrm{s},\\quad x=6(2)|The range doubles to twelve meters. Our speed stayed fixed.",
+"Launch horizontally at 6 m/s from 45 m. Find range using g = 10 m/s².|Three seconds aloft gives 18 m.|Twice forty five divided by ten gives nine seconds squared. The positive root is three seconds. Multiply by six to obtain eighteen meters.");

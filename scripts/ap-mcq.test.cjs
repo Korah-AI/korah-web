@@ -69,13 +69,34 @@ test('session URLs round-trip, ignore invalid values, and honor limit and shuffl
   const url = playerUrl({ course: 'ap-calculus-ab', units: [6, 2], calculator: 'calculator', limit: 5, random: true });
   assert.equal(url, './mcq-player.html?course=ap-calculus-ab&units=2%2C6&calculator=calculator&limit=5&random=1');
   const session = parseSession(url.split('?')[1]);
-  assert.deepEqual(session, { course: 'ap-calculus-ab', units: [2, 6], calculator: 'calculator', kind: '', completed: 'all', result: 'all', limit: 5, random: true });
+  assert.deepEqual(session, { course: 'ap-calculus-ab', units: [2, 6], topics: [], calculator: 'calculator', kind: '', completed: 'all', result: 'all', limit: 5, random: true });
   const picked = buildSession(banks[0], session, {}, () => 0.5);
   assert.equal(picked.length, 5);
   assert.ok(picked.every(q => [2, 6].includes(q.unit) && q.calculator === 'calculator'));
   assert.equal(parseSession('course=../secrets'), null);
-  assert.deepEqual(parseSession('course=ap-us-history&units=0,3,99,x&calculator=calculator&limit=-4&result=maybe'), { course: 'ap-us-history', units: [3], calculator: '', kind: '', completed: 'all', result: 'all', limit: null, random: false });
+  assert.deepEqual(parseSession('course=ap-us-history&units=0,3,99,x&calculator=calculator&limit=-4&result=maybe'), { course: 'ap-us-history', units: [3], topics: [], calculator: '', kind: '', completed: 'all', result: 'all', limit: null, random: false });
   assert.equal(buildSession(banks[1], parseSession('course=ap-us-history'), {}).length, banks[1].questions.length);
+});
+
+test('every question is in one subunit, and picked subunits survive the session URL', async () => {
+  const { bankTopics, loadSubunits, getCourse, filterQuestions, playerUrl, parseSession, buildSession } = await api;
+  const read = async url => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(__dirname, '../korah-bot/ap', url), 'utf8')) });
+  for (const original of [...banks, physics, biology, physicsC, physics2, psychology, precalc, chemistry, enviro, government]) {
+    const bank = await loadSubunits({ ...original }, read);
+    const topics = bankTopics(bank).filter(t => t.ids.length), units = new Set((bank.subunits || []).map(s => s.unit));
+    assert.equal(!bank.subunits, !!getCourse(bank.course).noSubunits);
+    assert.equal(bank.subunits?.length, getCourse(bank.course).subtopics, bank.course + ': subtopics in COURSES');
+    assert.equal(new Set(topics.map(t => t.key)).size, topics.length);
+    assert.deepEqual(topics.flatMap(t => t.ids).sort(), bank.questions.map(q => q.id).sort());
+    // Only units without subunits fall back to one row, so a new skill must be added to question-subunits.json.
+    assert.deepEqual(topics.filter(t => t.key.endsWith('.0') && units.has(t.unit)), []);
+    const [a, b] = [topics[0], topics.at(-1)];
+    const session = parseSession(playerUrl({ course: bank.course, topics: [a.key, b.key] }).split('?')[1]);
+    assert.deepEqual(session.topics, [a.key, b.key]);
+    assert.equal(buildSession(bank, session).length, a.ids.length + b.ids.length);
+    assert.equal(filterQuestions(bank, { topics: ['99.0'] }).length, 0);
+  }
+  assert.deepEqual(parseSession('course=ap-us-history&topics=1.0,x,2').topics, ['1.0']);
 });
 
 test('progress survives unavailable or corrupt storage', async () => {

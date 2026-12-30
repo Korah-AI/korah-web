@@ -1,0 +1,1895 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "2-5-newtons-second-law",
+ "unit": 2,
+ "topic": "2.5",
+ "title": "Newton’s Second Law",
+ "objectives": [
+  {
+   "code": "2.5",
+   "statement": "How does a changing force build velocity? The derivative of momentum equals the net external force. With fixed mass we can integrate acceleration."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Newton’s Second Law",
+   "kind": "teach",
+   "say": "Our rover coasted at three meters per second. This time we start from rest and ramp up a pull. How does a changing force build velocity?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Newton’s Second Law",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Accumulate the acceleration",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/start.mp3",
+    "durationMs": 8920,
+    "wordStartsMs": [
+     40,
+     275,
+     608,
+     1038,
+     1224,
+     1556,
+     1938,
+     2173,
+     3460,
+     3723,
+     3985,
+     4158,
+     4466,
+     4728,
+     4991,
+     5209,
+     5471,
+     5644,
+     5771,
+     6920,
+     7101,
+     7320,
+     7425,
+     7794,
+     8050,
+     8306
+    ],
+    "textHash": "c82ad3fda138",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Accumulate the acceleration",
+   "kind": "teach",
+   "say": "Treat two crates in contact as a single three kilogram load on a frictionless track. The external pull grows by six newtons each second to the right. Contact forces redistribute acceleration between the crates. They cancel when we sum over the complete load. Initial velocity is zero. Replacing the entire growing force by its final value would overestimate the change. Which part of the picture sets the sign?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M160 351h880m-880 12h880",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M160 351 v20 M187.5 351 v10 M215 351 v10 M242.5 351 v10 M270 351 v20 M297.5 351 v10 M325 351 v10 M352.5 351 v10 M380 351 v20 M407.5 351 v10 M435 351 v10 M462.5 351 v10 M490 351 v20 M517.5 351 v10 M545 351 v10 M572.5 351 v10 M600 351 v20 M627.5 351 v10 M655 351 v10 M682.5 351 v10 M710 351 v20 M737.5 351 v10 M765 351 v10 M792.5 351 v10 M820 351 v20 M847.5 351 v10 M875 351 v10 M902.5 351 v10 M930 351 v20 M957.5 351 v10 M985 351 v10 M1012.5 351 v10 M1040 351 v20",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M341 350h163v-92h-163Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M350 341l145 -74 M350 267l145 74",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M348 343h149v-78h-149Z",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "path",
+      "d": "M506 350h163v-92h-163Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M515 341l145 -74 M515 267l145 74",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M513 343h149v-78h-149Z",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M669 295H845",
+      "color": "ink",
+      "width": 6
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 18,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M669 295L893 295M878.3322798012491 303.5940668004824L893 295L878.3322798012491 286.4059331995176",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "label",
+      "x": 815,
+      "y": 228,
+      "text": "Pull",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 27,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M422 305L533 305M518.3322798012491 313.5940668004824L533 305L518.3322798012491 296.4059331995176",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M587 305L476 305M490.66772019875094 296.4059331995176L476 305L490.66772019875094 313.5940668004824",
+      "color": "blue",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M317 237V196H690V237",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 500,
+      "y": 122,
+      "text": "System",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 43,
+     "untilWord": 52,
+     "el": {
+      "type": "arrow",
+      "x1": 693,
+      "y1": 208,
+      "x2": 780,
+      "y2": 295,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 50,
+     "untilWord": 59,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "F=6t,\\quad a=2t,\\quad v=\\int_0^t 2u\\,du=t^2",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 60,
+     "untilWord": 68,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 66,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/apparatus.mp3",
+    "durationMs": 25054,
+    "wordStartsMs": [
+     0,
+     295,
+     503,
+     841,
+     1007,
+     1388,
+     1553,
+     1675,
+     2013,
+     2308,
+     2733,
+     2984,
+     3150,
+     3271,
+     3869,
+     5080,
+     5254,
+     5608,
+     5818,
+     6064,
+     6202,
+     6376,
+     6694,
+     6904,
+     7186,
+     7323,
+     7497,
+     8540,
+     8927,
+     9269,
+     9875,
+     10481,
+     10867,
+     11078,
+     12290,
+     12545,
+     12888,
+     13143,
+     13310,
+     13521,
+     13776,
+     13987,
+     14418,
+     14912,
+     15298,
+     15729,
+     15896,
+     17040,
+     17482,
+     17679,
+     17998,
+     18359,
+     18637,
+     18793,
+     18990,
+     19269,
+     19547,
+     19826,
+     20391,
+     20588,
+     21500,
+     21964,
+     22360,
+     22620,
+     22948,
+     23548,
+     23945,
+     24273
+    ],
+    "textHash": "78e6a0393f4d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "The derivative of momentum equals the net external force. With fixed mass we can integrate acceleration. Initial velocity is zero. Replacing the entire growing force by its final value would overestimate the change.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "F=6t,\\quad a=2t,\\quad v=\\int_0^t 2u\\,du=t^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Accumulate the acceleration",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/law.mp3",
+    "durationMs": 13925,
+    "wordStartsMs": [
+     30,
+     255,
+     807,
+     985,
+     1444,
+     1809,
+     2034,
+     2259,
+     2717,
+     3940,
+     4199,
+     4504,
+     4763,
+     4933,
+     5148,
+     5631,
+     7120,
+     7566,
+     8063,
+     8256,
+     8826,
+     9374,
+     9617,
+     10013,
+     10459,
+     10804,
+     10997,
+     11241,
+     11586,
+     11931,
+     12276,
+     12975,
+     13219
+    ],
+    "textHash": "5e725bb349b8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "At one second the acceleration reaches two. Average acceleration over the ramp is one. One meter per second agrees with the area of the acceleration triangle.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "v(1)=\\int_0^1 2t\\,dt=1\\,\\mathrm{m/s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 s     →     1 m/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/trial.mp3",
+    "durationMs": 10015,
+    "wordStartsMs": [
+     30,
+     222,
+     465,
+     859,
+     1102,
+     1798,
+     2242,
+     3400,
+     3788,
+     4396,
+     4652,
+     4864,
+     5120,
+     5288,
+     6350,
+     6551,
+     6836,
+     7037,
+     7363,
+     7689,
+     7932,
+     8133,
+     8376,
+     8535,
+     8736,
+     9313
+    ],
+    "textHash": "d04e82feb72d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Halved"
+     },
+     {
+      "text": "Doubled",
+      "misconception": "Mass divides the force.",
+      "audio": {
+       "url": "audio/2-5-newtons-second-law/predict-hint-1.mp3",
+       "durationMs": 3780,
+       "wordStartsMs": [
+        40,
+        335,
+        783,
+        1027,
+        2290,
+        2553,
+        3035
+       ],
+       "textHash": "2ab928f2b906",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Unchanged",
+      "misconception": "Momentum change stays fixed but mass changes.",
+      "audio": {
+       "url": "audio/2-5-newtons-second-law/predict-hint-2.mp3",
+       "durationMs": 5488,
+       "wordStartsMs": [
+        10,
+        629,
+        1121,
+        1551,
+        1980,
+        2284,
+        2651,
+        4260,
+        4478,
+        4878
+       ],
+       "textHash": "db13aae38b68",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Quartered",
+      "misconception": "Mass appears just once in the denominator.",
+      "audio": {
+       "url": "audio/2-5-newtons-second-law/predict-hint-3.mp3",
+       "durationMs": 4520,
+       "wordStartsMs": [
+        30,
+        301,
+        713,
+        984,
+        1255,
+        1433,
+        1658,
+        3260,
+        3484,
+        3893
+       ],
+       "textHash": "026fc22fff91",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Double the total mass at fixed force history. Final speed?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Double the total mass at fixed force history. Final speed?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 8,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/predict.mp3",
+    "durationMs": 4597,
+    "wordStartsMs": [
+     90,
+     550,
+     834,
+     1235,
+     1578,
+     1803,
+     2204,
+     2606,
+     3446,
+     3847
+    ],
+    "textHash": "0b36788a6332",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. The derivative of momentum equals the net external force. With fixed mass we can integrate acceleration. Initial velocity is zero. Replacing the entire growing force by its final value would overestimate the change.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 34,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Halved",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/2-5-newtons-second-law/predict-reveal.mp3",
+     "durationMs": 14997,
+     "wordStartsMs": [
+      40,
+      572,
+      822,
+      1434,
+      1632,
+      2141,
+      2546,
+      2796,
+      3045,
+      3554,
+      4820,
+      5086,
+      5397,
+      5662,
+      5837,
+      6057,
+      6550,
+      8060,
+      8505,
+      9001,
+      9194,
+      9764,
+      10310,
+      10554,
+      10949,
+      11394,
+      11739,
+      11931,
+      12175,
+      12519,
+      12864,
+      13208,
+      13906,
+      14150
+     ],
+     "textHash": "d83bb1bacb92",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "This alternative can look convincing at first. Mass divides the force. Contact forces redistribute acceleration between the crates. They cancel when we sum over the complete load.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Doubled",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 11,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "F=6t,\\quad a=2t,\\quad v=\\int_0^t 2u\\,du=t^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 11,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Accumulate the acceleration",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/mistake.mp3",
+    "durationMs": 11944,
+    "wordStartsMs": [
+     0,
+     243,
+     779,
+     980,
+     1223,
+     1717,
+     1877,
+     3030,
+     3320,
+     3759,
+     3999,
+     5250,
+     5705,
+     6108,
+     6820,
+     7533,
+     7987,
+     8236,
+     9560,
+     9789,
+     10096,
+     10324,
+     10474,
+     10664,
+     10892,
+     11081,
+     11467
+    ],
+    "textHash": "bfbd12856b5f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "v (m/s) against Time (s)",
+   "kind": "teach",
+   "say": "Let’s vary the input and keep the rest of the model fixed. Look at both axis labels before reading a slope. The derivative of momentum equals the net external force. With fixed mass we can integrate acceleration. One meter per second agrees with the area of the acceleration triangle. Extend the ramp to two seconds. Both its duration and its final acceleration double. Follow both guides. What would you predict from the curve alone? Now let’s check that algebraically.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "Time (s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "v (m/s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "9",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 418.59 M496.67 417.18 L496.67 415.77 M496.67 414.36 L496.67 412.95 M496.67 411.54 L496.67 410.13 M496.67 408.72 L496.67 407.31 M496.67 405.9 L496.67 404.49 M496.67 403.08 L496.67 401.67 M496.67 400.26 L496.67 398.85 M496.67 397.44 L496.67 396.03 M496.67 394.62 L496.67 393.21 M496.67 391.79 L496.67 390.38 M496.67 388.97 L496.67 387.56 M496.67 386.15 L496.67 384.74",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 40,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M290 383.33 L297.95 383.33 M305.9 383.33 L313.85 383.33 M321.79 383.33 L329.74 383.33 M337.69 383.33 L345.64 383.33 M353.59 383.33 L361.54 383.33 M369.49 383.33 L377.44 383.33 M385.38 383.33 L393.33 383.33 M401.28 383.33 L409.23 383.33 M417.18 383.33 L425.13 383.33 M433.08 383.33 L441.03 383.33 M448.97 383.33 L456.92 383.33 M464.87 383.33 L472.82 383.33 M480.77 383.33 L488.72 383.33",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 383.33,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 49,
+     "untilWord": 53,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 414.36 M703.33 408.72 L703.33 403.08 M703.33 397.44 L703.33 391.79 M703.33 386.15 L703.33 380.51 M703.33 374.87 L703.33 369.23 M703.33 363.59 L703.33 357.95 M703.33 352.31 L703.33 346.67 M703.33 341.03 L703.33 335.38 M703.33 329.74 L703.33 324.1 M703.33 318.46 L703.33 312.82 M703.33 307.18 L703.33 301.54 M703.33 295.9 L703.33 290.26 M703.33 284.62 L703.33 278.97",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 52,
+     "untilWord": 56,
+     "el": {
+      "type": "path",
+      "d": "M290 273.33 L305.9 273.33 M321.79 273.33 L337.69 273.33 M353.59 273.33 L369.49 273.33 M385.38 273.33 L401.28 273.33 M417.18 273.33 L433.08 273.33 M448.97 273.33 L464.87 273.33 M480.77 273.33 L496.67 273.33 M512.56 273.33 L528.46 273.33 M544.36 273.33 L560.26 273.33 M576.15 273.33 L592.05 273.33 M607.95 273.33 L623.85 273.33 M639.74 273.33 L655.64 273.33 M671.54 273.33 L687.44 273.33",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 55,
+     "untilWord": 59,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 273.33,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 58,
+     "untilWord": 62,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 157.83,
+      "x2": 703.33,
+      "y2": 273.33,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 63,
+     "untilWord": 74,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "1 s   →   1 m/s       2 s   →   4 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 74,
+     "untilWord": 79,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 77,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/graph.mp3",
+    "durationMs": 29685,
+    "wordStartsMs": [
+     30,
+     227,
+     424,
+     588,
+     819,
+     982,
+     1179,
+     1343,
+     1540,
+     1669,
+     1833,
+     2064,
+     3150,
+     3372,
+     3518,
+     3740,
+     3961,
+     4260,
+     4558,
+     4894,
+     5002,
+     6110,
+     6313,
+     6811,
+     6971,
+     7385,
+     7714,
+     7917,
+     8120,
+     8533,
+     9690,
+     9924,
+     10198,
+     10432,
+     10586,
+     10780,
+     11215,
+     12620,
+     12875,
+     13235,
+     13490,
+     13903,
+     14316,
+     14624,
+     14878,
+     15186,
+     15387,
+     15642,
+     16372,
+     17180,
+     17593,
+     17847,
+     18155,
+     18357,
+     18611,
+     19366,
+     19673,
+     19928,
+     20447,
+     20701,
+     20956,
+     21316,
+     22047,
+     22748,
+     23161,
+     23469,
+     24170,
+     24478,
+     24838,
+     25093,
+     25559,
+     25866,
+     26121,
+     26481,
+     27910,
+     28099,
+     28328,
+     28595,
+     28824
+    ],
+    "textHash": "b64761167451",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Extend the ramp to two seconds. Both its duration and its final acceleration double. Velocity reaches four meters per second. Doubling both triangle dimensions quadruples the area.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "v(2)=\\tfrac12(2)(4)=4\\,\\mathrm{m/s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 s   →   1 m/s       2 s   →   4 m/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/compare.mp3",
+    "durationMs": 11717,
+    "wordStartsMs": [
+     20,
+     383,
+     607,
+     877,
+     1054,
+     1277,
+     2580,
+     2859,
+     3091,
+     3562,
+     3793,
+     4025,
+     4352,
+     5015,
+     5652,
+     6124,
+     6547,
+     6826,
+     7202,
+     7433,
+     8900,
+     9319,
+     9567,
+     9986,
+     10490,
+     10994,
+     11199
+    ],
+    "textHash": "31e47234bf6d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "9 m/s"
+     },
+     {
+      "text": "1 m/s",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/2-5-newtons-second-law/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 m/s",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/2-5-newtons-second-law/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 m/s",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/2-5-newtons-second-law/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Now extend the same model to this third setting. Which output do you predict?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At Time = 3 s, find v.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/measure.mp3",
+    "durationMs": 5070,
+    "wordStartsMs": [
+     0,
+     226,
+     592,
+     818,
+     1091,
+     1410,
+     1589,
+     1862,
+     2181,
+     3580,
+     3832,
+     4122,
+     4263,
+     4442
+    ],
+    "textHash": "07c7dbfff863",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 9 m/s. Velocity reaches four meters per second. Doubling both triangle dimensions quadruples the area.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 30,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "3 s     →     9 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/2-5-newtons-second-law/measure-reveal.mp3",
+     "durationMs": 11678,
+     "wordStartsMs": [
+      30,
+      522,
+      732,
+      942,
+      1326,
+      1493,
+      1790,
+      2087,
+      2298,
+      2595,
+      3770,
+      4246,
+      4479,
+      4761,
+      5043,
+      5374,
+      5510,
+      5959,
+      6435,
+      6863,
+      7144,
+      7523,
+      7757,
+      9040,
+      9429,
+      9659,
+      10048,
+      10515,
+      10983,
+      11174
+     ],
+     "textHash": "908e06812ad2",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Imagine a reader who can see your equation but missed your diagram. Tell them why it applies. Initial velocity is zero. Replacing the entire growing force by its final value would overestimate the change. Velocity reaches four meters per second. Doubling both triangle dimensions quadruples the area.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "F=6t,\\quad a=2t,\\quad v=\\int_0^t 2u\\,du=t^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Accumulate the acceleration",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 47,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "v(2)=\\tfrac12(2)(4)=4\\,\\mathrm{m/s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 45,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/justify.mp3",
+    "durationMs": 18866,
+    "wordStartsMs": [
+     60,
+     428,
+     545,
+     871,
+     1072,
+     1273,
+     1474,
+     1716,
+     2126,
+     2326,
+     2652,
+     2895,
+     4130,
+     4361,
+     4591,
+     4783,
+     4934,
+     6140,
+     6550,
+     7008,
+     7185,
+     8350,
+     8820,
+     9030,
+     9369,
+     9753,
+     10049,
+     10215,
+     10424,
+     10721,
+     11017,
+     11313,
+     11914,
+     12123,
+     13340,
+     13767,
+     14150,
+     14403,
+     14743,
+     14953,
+     16170,
+     16571,
+     16808,
+     17209,
+     17691,
+     18173,
+     18370
+    ],
+    "textHash": "936cd046755c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. The slope of velocity increases with time.",
+     "Justifies the conclusion using the relevant model. Force grows linearly and mass stays constant, so acceleration increases throughout the ramp."
+    ],
+    "expected": "The slope of velocity increases with time. Force grows linearly and mass stays constant, so acceleration increases throughout the ramp."
+   },
+   "say": "Why does the velocity graph bend upward? Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Why does the velocity graph bend upward?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/transfer.mp3",
+    "durationMs": 5767,
+    "wordStartsMs": [
+     20,
+     238,
+     502,
+     721,
+     1166,
+     1475,
+     1738,
+     3110,
+     3488,
+     3694,
+     4114,
+     4578,
+     4912,
+     5162
+    ],
+    "textHash": "99e9784f145f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The slope of velocity increases with time. Force grows linearly and mass stays constant, so acceleration increases throughout the ramp.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 20,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Accumulate the acceleration",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/2-5-newtons-second-law/transfer-reveal.mp3",
+     "durationMs": 8656,
+     "wordStartsMs": [
+      40,
+      252,
+      552,
+      720,
+      1152,
+      1628,
+      1884,
+      3140,
+      3482,
+      3823,
+      4315,
+      4556,
+      4848,
+      5189,
+      5827,
+      6018,
+      6710,
+      7252,
+      7844,
+      8085
+     ],
+     "textHash": "a969755ba47f",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "The slope of velocity increases with time. Force grows linearly and mass stays constant, so acceleration increases throughout the ramp. You’ve connected the model to two observations. Check that you can explain the change without the arithmetic.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Accumulate the acceleration",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "F=6t,\\quad a=2t,\\quad v=\\int_0^t 2u\\,du=t^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 20,
+     "untilWord": 37,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "1 s   →   1 m/s       2 s   →   4 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/2-5-newtons-second-law/recap.mp3",
+    "durationMs": 14675,
+    "wordStartsMs": [
+     20,
+     250,
+     576,
+     758,
+     1227,
+     1744,
+     2022,
+     3190,
+     3520,
+     3850,
+     4325,
+     4558,
+     4840,
+     5170,
+     5785,
+     5970,
+     6639,
+     7162,
+     7734,
+     7967,
+     8513,
+     8843,
+     9366,
+     9600,
+     9929,
+     10114,
+     10347,
+     11930,
+     12179,
+     12392,
+     12568,
+     12745,
+     13067,
+     13243,
+     13529,
+     13852,
+     14028
+    ],
+    "textHash": "1fc61a89eed6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

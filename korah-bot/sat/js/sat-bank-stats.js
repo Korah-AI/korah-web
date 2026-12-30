@@ -11,20 +11,12 @@
     accuracy: $("bankStatAccuracy"),
     saved: $("bankStatSaved"),
     xp: $("bankStatXp"),
-    time: $("bankStatTime"),
-    week: $("bankStatWeek"),
-    pace: $("bankStatPace"),
-    topics: $("bankStatTopics"),
   };
   const subs = {
     answered: $("bankStatAnsweredSub"),
     accuracy: $("bankStatAccuracySub"),
     saved: $("bankStatSavedSub"),
     xp: $("bankStatXpSub"),
-    time: $("bankStatTimeSub"),
-    week: $("bankStatWeekSub"),
-    pace: $("bankStatPaceSub"),
-    topics: $("bankStatTopicsSub"),
   };
   const note = $("bankStatsNote");
   const panel = $("bankTrendPanel");
@@ -57,12 +49,6 @@
     Object.values(values).forEach((el) => { if (el) el.textContent = "—"; });
     Object.values(subs).forEach((el) => { if (el) el.textContent = ""; });
     if (note) note.hidden = false;
-  }
-
-  function fmtDuration(seconds) {
-    const mins = Math.round((seconds || 0) / 60);
-    if (mins < 60) return `${mins} min`;
-    return `${Math.floor(mins / 60)}h ${mins % 60}m`;
   }
 
   const weekStart = (date) => {
@@ -163,7 +149,7 @@
   function renderSectionSplit(skillStats) {
     const catalog = window.KorahSAT?.OPENSAT_CATALOG;
     const labels = new Map((catalog?.sections || []).map((s) => [s.key, s.label]));
-    const tones = { english: "#d03f87", math: "#3472d9" };
+    const tones = { english: "#ec4899", math: "#3b82f6" };
     const rows = ["english", "math"].map((key) => {
       const stats = skillStats.filter((s) => s.section === key);
       const attempts = stats.reduce((sum, s) => sum + (s.attempts || 0), 0);
@@ -261,38 +247,9 @@
       countUp(values.xp, totals.totalXP || 0);
       subs.xp.textContent = `Level ${totals.level || 0}`;
 
-      values.time.textContent = fmtDuration(totals.practiceTime);
-      subs.time.textContent = "All-time";
-
       const rows = attempts
         .map((r) => ({ ...r, d: new Date(r.ts) }))
         .filter((r) => !isNaN(r.d.getTime()));
-
-      const now = Date.now();
-      const thisWeek = rows.filter((r) => r.d.getTime() >= now - 7 * 86400000);
-      const lastWeek = rows.filter((r) => r.d.getTime() >= now - 14 * 86400000 && r.d.getTime() < now - 7 * 86400000);
-      countUp(values.week, thisWeek.length);
-      const delta = thisWeek.length - lastWeek.length;
-      subs.week.textContent = lastWeek.length > 0
-        ? `${delta >= 0 ? "+" : ""}${delta} vs last week`
-        : "Last 7 days";
-
-      const timed = rows.filter((r) => Number(r.timeSpent) > 0);
-      if (timed.length > 0) {
-        const avg = timed.reduce((sum, r) => sum + Number(r.timeSpent), 0) / timed.length;
-        values.pace.textContent = `${Math.round(avg)}s`;
-        subs.pace.textContent = "Average per question";
-      } else {
-        values.pace.textContent = "—";
-        subs.pace.textContent = "No timed attempts yet";
-      }
-
-      const catalog = window.KorahSAT?.OPENSAT_CATALOG;
-      const totalSkills = (catalog?.sections || [])
-        .reduce((sum, s) => sum + s.domains.reduce((n, d) => n + (d.skills || []).length, 0), 0);
-      const covered = skillStats.filter((s) => (s.attempts || 0) > 0).length;
-      values.topics.textContent = totalSkills > 0 ? `${covered}/${totalSkills}` : String(covered);
-      subs.topics.textContent = "Topics with practice";
 
       if (rows.length > 0) {
         panels.hidden = false;

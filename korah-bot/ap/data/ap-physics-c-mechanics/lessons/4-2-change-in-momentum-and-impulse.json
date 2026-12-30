@@ -1,0 +1,1853 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "4-2-change-in-momentum-and-impulse",
+ "unit": 4,
+ "topic": "4.2",
+ "title": "Change in Momentum and Impulse",
+ "objectives": [
+  {
+   "code": "4.2",
+   "statement": "How can a force that changes throughout contact stop the cart? Integrate force over time to get momentum change. Consider a separate test with force magnitude eight times time."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Change in Momentum and Impulse",
+   "kind": "teach",
+   "say": "The fast cart carried twelve units of momentum. Imagine bringing that cart to a stop with a bumper. How can a force that changes throughout contact stop the cart?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Change in Momentum and Impulse",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Impulse accumulates over time",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/start.mp3",
+    "durationMs": 9551,
+    "wordStartsMs": [
+     30,
+     267,
+     553,
+     839,
+     1272,
+     1657,
+     1992,
+     2179,
+     3560,
+     3874,
+     4223,
+     4430,
+     4637,
+     4773,
+     4873,
+     5080,
+     5287,
+     5388,
+     6500,
+     6686,
+     6872,
+     6981,
+     7244,
+     7468,
+     7808,
+     8264,
+     8605,
+     8829,
+     9015
+    ],
+    "textHash": "6639a0d2766f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Impulse accumulates over time",
+   "kind": "teach",
+   "say": "The incoming object approaches a padded wall. Focus on horizontal motion. At impact the padding compresses. A force sensor measures the contact force during compression. The contact force points left. To simplify the plot we’ll measure impulse magnitude in that direction. Assume contact lasts throughout the interval. The force never changes direction during the model ramp. Which part of the picture sets the sign?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M160 351h880m-880 12h880",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M160 351 v20 M187.5 351 v10 M215 351 v10 M242.5 351 v10 M270 351 v20 M297.5 351 v10 M325 351 v10 M352.5 351 v10 M380 351 v20 M407.5 351 v10 M435 351 v10 M462.5 351 v10 M490 351 v20 M517.5 351 v10 M545 351 v10 M572.5 351 v10 M600 351 v20 M627.5 351 v10 M655 351 v10 M682.5 351 v10 M710 351 v20 M737.5 351 v10 M765 351 v10 M792.5 351 v10 M820 351 v20 M847.5 351 v10 M875 351 v10 M902.5 351 v10 M930 351 v20 M957.5 351 v10 M985 351 v10 M1012.5 351 v10 M1040 351 v20",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M229 296 C229 222.85 339 222.85 339 296 C339 369.15 229 369.15 229 296Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M259.25 277.3 C259.25 265.596 276.85 265.596 276.85 277.3 C276.85 289.004 259.25 289.004 259.25 277.3Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M892 93H960V349H892Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 11,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M284 147L611 147M596.3322798012491 155.5940668004824L611 147L596.3322798012491 138.4059331995176",
+      "color": "blue",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M822 296 C822 224.18 892 224.18 892 296 C892 367.82 822 367.82 822 296Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M892 211l-27 -66 M897 205l-9 -93 M912 205l22 -70",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 25,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M854 296L522 296M536.6677201987509 287.4059331995176L522 296L536.6677201987509 304.5940668004824",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 32,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 643,
+      "y": 233,
+      "text": "Contact force",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 41,
+     "untilWord": 49,
+     "el": {
+      "type": "arrow",
+      "x1": 508,
+      "y1": 209,
+      "x2": 595,
+      "y2": 296,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 47,
+     "untilWord": 55,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "J=\\int_0^T8t\\,dt=4T^2",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 56,
+     "untilWord": 64,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 62,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/apparatus.mp3",
+    "durationMs": 24231,
+    "wordStartsMs": [
+     10,
+     227,
+     669,
+     1021,
+     1554,
+     1681,
+     2033,
+     2541,
+     2848,
+     3020,
+     3552,
+     4780,
+     4929,
+     5234,
+     5422,
+     5766,
+     7080,
+     7181,
+     7426,
+     7707,
+     8059,
+     8232,
+     8549,
+     8794,
+     9074,
+     9730,
+     9903,
+     10220,
+     10465,
+     10745,
+     11700,
+     11898,
+     12409,
+     12659,
+     12962,
+     13264,
+     13723,
+     14181,
+     14743,
+     14942,
+     15244,
+     16730,
+     17061,
+     17433,
+     17722,
+     18221,
+     18425,
+     19071,
+     19274,
+     19563,
+     19851,
+     20224,
+     20681,
+     21011,
+     21215,
+     21503,
+     22560,
+     22778,
+     22963,
+     23085,
+     23239,
+     23521,
+     23706,
+     23860
+    ],
+    "textHash": "2b948f166aaf",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "Integrate force over time to get momentum change. Consider a separate test with force magnitude eight times time. Assume contact lasts throughout the interval. The force never changes direction during the model ramp.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "J=\\int_0^T8t\\,dt=4T^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Impulse accumulates over time",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/law.mp3",
+    "durationMs": 12825,
+    "wordStartsMs": [
+     70,
+     558,
+     865,
+     1127,
+     1390,
+     1562,
+     1779,
+     2222,
+     3450,
+     3909,
+     4040,
+     4499,
+     4771,
+     5043,
+     5361,
+     5866,
+     6185,
+     6503,
+     7670,
+     7948,
+     8262,
+     8505,
+     8925,
+     9097,
+     10280,
+     10454,
+     10699,
+     10945,
+     11263,
+     11653,
+     11934,
+     12108,
+     12354
+    ],
+    "textHash": "c7dfa2eea25a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "End the test at one second. Force has climbed from zero to eight newtons. The triangular area is four newton seconds. Eastward momentum decreases by four units.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "J=\\tfrac12(1)(8)=4\\,\\mathrm{N\\,s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 s     →     4 N s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/trial.mp3",
+    "durationMs": 11460,
+    "wordStartsMs": [
+     20,
+     250,
+     479,
+     756,
+     938,
+     1168,
+     2440,
+     2741,
+     2954,
+     3344,
+     3602,
+     3859,
+     4028,
+     4329,
+     5590,
+     5810,
+     6348,
+     6614,
+     6788,
+     7053,
+     7409,
+     8760,
+     9249,
+     9739,
+     10278,
+     10468,
+     10758
+    ],
+    "textHash": "4ed449449276",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "12 N s west"
+     },
+     {
+      "text": "12 N s east",
+      "misconception": "That adds to the incoming momentum.",
+      "audio": {
+       "url": "audio/4-2-change-in-momentum-and-impulse/predict-hint-1.mp3",
+       "durationMs": 4485,
+       "wordStartsMs": [
+        50,
+        331,
+        612,
+        796,
+        1029,
+        1503,
+        2950,
+        3215,
+        3700
+       ],
+       "textHash": "10e1152cb20f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 N s",
+      "misconception": "Final momentum is zero. The change is not.",
+      "audio": {
+       "url": "audio/4-2-change-in-momentum-and-impulse/predict-hint-2.mp3",
+       "durationMs": 5761,
+       "wordStartsMs": [
+        150,
+        485,
+        968,
+        1156,
+        2340,
+        2623,
+        3082,
+        3307,
+        4550,
+        4767,
+        5163
+       ],
+       "textHash": "8ec6ffda29a2",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "24 N s west",
+      "misconception": "This reverses the original momentum.",
+      "audio": {
+       "url": "audio/4-2-change-in-momentum-and-impulse/predict-hint-3.mp3",
+       "durationMs": 4683,
+       "wordStartsMs": [
+        20,
+        369,
+        957,
+        1246,
+        1835,
+        3500,
+        3702,
+        4073
+       ],
+       "textHash": "50059295a095",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What impulse stops an eastward momentum of twelve units?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What impulse stops an eastward momentum of twelve units?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 7,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/predict.mp3",
+    "durationMs": 3984,
+    "wordStartsMs": [
+     20,
+     349,
+     847,
+     1233,
+     1449,
+     2004,
+     2559,
+     2774,
+     3216
+    ],
+    "textHash": "553c8efda1f9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Integrate force over time to get momentum change. Consider a separate test with force magnitude eight times time. Assume contact lasts throughout the interval. The force never changes direction during the model ramp.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 34,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "12 N s west",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-2-change-in-momentum-and-impulse/predict-reveal.mp3",
+     "durationMs": 14389,
+     "wordStartsMs": [
+      20,
+      601,
+      1213,
+      1598,
+      1927,
+      2256,
+      2472,
+      2744,
+      3300,
+      4700,
+      5142,
+      5269,
+      5711,
+      5973,
+      6235,
+      6542,
+      7029,
+      7336,
+      7643,
+      8790,
+      9106,
+      9463,
+      9739,
+      10217,
+      10412,
+      11670,
+      11853,
+      12113,
+      12373,
+      12708,
+      13120,
+      13418,
+      13601,
+      13861
+     ],
+     "textHash": "a2ff89df578c",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "This alternative can look convincing at first. That adds to the incoming momentum. The contact force points left. To simplify the plot we’ll measure impulse magnitude in that direction.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "12 N s east",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "J=\\int_0^T8t\\,dt=4T^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 13,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Impulse accumulates over time",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/mistake.mp3",
+    "durationMs": 11116,
+    "wordStartsMs": [
+     0,
+     218,
+     697,
+     878,
+     1096,
+     1538,
+     1681,
+     2730,
+     3012,
+     3294,
+     3479,
+     3713,
+     4189,
+     5570,
+     5743,
+     6060,
+     6304,
+     6585,
+     7430,
+     7596,
+     8023,
+     8232,
+     8485,
+     8738,
+     9121,
+     9504,
+     9974,
+     10140,
+     10393
+    ],
+    "textHash": "c5428f50aeff",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "Impulse (N s) against Time (s)",
+   "kind": "teach",
+   "say": "Let’s vary the input and keep the rest of the model fixed. Look at both axis labels before reading a slope. Integrate force over time to get momentum change. Consider a separate test with force magnitude eight times time. The triangular area is four newton seconds. Eastward momentum decreases by four units. Let the ramp run for two seconds instead. Force now reaches sixteen newtons. Follow both guides. What would you predict from the curve alone? Now let’s check that algebraically.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "Time (s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "Impulse (N s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "18",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "36",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 39,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 418.59 M496.67 417.18 L496.67 415.77 M496.67 414.36 L496.67 412.95 M496.67 411.54 L496.67 410.13 M496.67 408.72 L496.67 407.31 M496.67 405.9 L496.67 404.49 M496.67 403.08 L496.67 401.67 M496.67 400.26 L496.67 398.85 M496.67 397.44 L496.67 396.03 M496.67 394.62 L496.67 393.21 M496.67 391.79 L496.67 390.38 M496.67 388.97 L496.67 387.56 M496.67 386.15 L496.67 384.74",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 42,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M290 383.33 L297.95 383.33 M305.9 383.33 L313.85 383.33 M321.79 383.33 L329.74 383.33 M337.69 383.33 L345.64 383.33 M353.59 383.33 L361.54 383.33 M369.49 383.33 L377.44 383.33 M385.38 383.33 L393.33 383.33 M401.28 383.33 L409.23 383.33 M417.18 383.33 L425.13 383.33 M433.08 383.33 L441.03 383.33 M448.97 383.33 L456.92 383.33 M464.87 383.33 L472.82 383.33 M480.77 383.33 L488.72 383.33",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 46,
+     "untilWord": 51,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 383.33,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 52,
+     "untilWord": 56,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 414.36 M703.33 408.72 L703.33 403.08 M703.33 397.44 L703.33 391.79 M703.33 386.15 L703.33 380.51 M703.33 374.87 L703.33 369.23 M703.33 363.59 L703.33 357.95 M703.33 352.31 L703.33 346.67 M703.33 341.03 L703.33 335.38 M703.33 329.74 L703.33 324.1 M703.33 318.46 L703.33 312.82 M703.33 307.18 L703.33 301.54 M703.33 295.9 L703.33 290.26 M703.33 284.62 L703.33 278.97",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 54,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M290 273.33 L305.9 273.33 M321.79 273.33 L337.69 273.33 M353.59 273.33 L369.49 273.33 M385.38 273.33 L401.28 273.33 M417.18 273.33 L433.08 273.33 M448.97 273.33 L464.87 273.33 M480.77 273.33 L496.67 273.33 M512.56 273.33 L528.46 273.33 M544.36 273.33 L560.26 273.33 M576.15 273.33 L592.05 273.33 M607.95 273.33 L623.85 273.33 M639.74 273.33 L655.64 273.33 M671.54 273.33 L687.44 273.33",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 57,
+     "untilWord": 61,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 273.33,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 60,
+     "untilWord": 64,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 157.83,
+      "x2": 703.33,
+      "y2": 273.33,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 65,
+     "untilWord": 76,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "1 s   →   4 N s       2 s   →   16 N s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 76,
+     "untilWord": 81,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 79,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/graph.mp3",
+    "durationMs": 30250,
+    "wordStartsMs": [
+     40,
+     253,
+     465,
+     641,
+     890,
+     1066,
+     1279,
+     1455,
+     1667,
+     1807,
+     1983,
+     2232,
+     3320,
+     3531,
+     3670,
+     3882,
+     4093,
+     4377,
+     4661,
+     4982,
+     5084,
+     6160,
+     6589,
+     6860,
+     7090,
+     7321,
+     7473,
+     7664,
+     8053,
+     9220,
+     9606,
+     9716,
+     10102,
+     10330,
+     10559,
+     10827,
+     11252,
+     11519,
+     11787,
+     12770,
+     12972,
+     13467,
+     13711,
+     13871,
+     14114,
+     14442,
+     15670,
+     16111,
+     16551,
+     17037,
+     17208,
+     17469,
+     18660,
+     18870,
+     19080,
+     19334,
+     19544,
+     19754,
+     19964,
+     20348,
+     21640,
+     21941,
+     22153,
+     22542,
+     22931,
+     24270,
+     24606,
+     24856,
+     25425,
+     25675,
+     25968,
+     26175,
+     26554,
+     26803,
+     27010,
+     27303,
+     28640,
+     28815,
+     29026,
+     29273,
+     29484
+    ],
+    "textHash": "e16a52dc9b5f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Let the ramp run for two seconds instead. Force now reaches sixteen newtons. Sixteen newton seconds is four times the first impulse. Both duration and peak doubled.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "J=\\int_0^2 8t\\,dt=16\\,\\mathrm{N\\,s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 s   →   4 N s       2 s   →   16 N s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/compare.mp3",
+    "durationMs": 12374,
+    "wordStartsMs": [
+     20,
+     235,
+     449,
+     708,
+     923,
+     1137,
+     1352,
+     1744,
+     3060,
+     3433,
+     3696,
+     4178,
+     4660,
+     6080,
+     6551,
+     6968,
+     7439,
+     7643,
+     7953,
+     8317,
+     8574,
+     8938,
+     10330,
+     10623,
+     11117,
+     11359,
+     11652
+    ],
+    "textHash": "068d88d46084",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "36 N s"
+     },
+     {
+      "text": "4 N s",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/4-2-change-in-momentum-and-impulse/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "16 N s",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/4-2-change-in-momentum-and-impulse/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 N s",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/4-2-change-in-momentum-and-impulse/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Now extend the same model to this third setting. Which output do you predict?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At Time = 3 s, find Impulse.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/measure.mp3",
+    "durationMs": 5070,
+    "wordStartsMs": [
+     0,
+     226,
+     592,
+     818,
+     1091,
+     1410,
+     1589,
+     1862,
+     2181,
+     3580,
+     3832,
+     4122,
+     4263,
+     4442
+    ],
+    "textHash": "07c7dbfff863",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 36 N s. Sixteen newton seconds is four times the first impulse. Both duration and peak doubled.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 32,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "3 s     →     36 N s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-2-change-in-momentum-and-impulse/measure-reveal.mp3",
+     "durationMs": 12912,
+     "wordStartsMs": [
+      30,
+      545,
+      766,
+      986,
+      1389,
+      1564,
+      1875,
+      2187,
+      2407,
+      2719,
+      3760,
+      4345,
+      4632,
+      4979,
+      5325,
+      5732,
+      5959,
+      6127,
+      7260,
+      7655,
+      8006,
+      8401,
+      8572,
+      8833,
+      9139,
+      9355,
+      9660,
+      10940,
+      11214,
+      11677,
+      11904,
+      12178
+     ],
+     "textHash": "73564cf38433",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Imagine a reader who can see your equation but missed your diagram. Tell them why it applies. Assume contact lasts throughout the interval. The force never changes direction during the model ramp. Sixteen newton seconds is four times the first impulse. Both duration and peak doubled.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "J=\\int_0^T8t\\,dt=4T^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Impulse accumulates over time",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 46,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "J=\\int_0^2 8t\\,dt=16\\,\\mathrm{N\\,s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 44,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/justify.mp3",
+    "durationMs": 16883,
+    "wordStartsMs": [
+     60,
+     388,
+     493,
+     784,
+     963,
+     1142,
+     1321,
+     1538,
+     1903,
+     2082,
+     2373,
+     2589,
+     3700,
+     3875,
+     4050,
+     4195,
+     4310,
+     5380,
+     5689,
+     6038,
+     6308,
+     6775,
+     6966,
+     7760,
+     7924,
+     8156,
+     8388,
+     8687,
+     9055,
+     9321,
+     9485,
+     9717,
+     10740,
+     11208,
+     11623,
+     12091,
+     12294,
+     12603,
+     12965,
+     13220,
+     13582,
+     14980,
+     15247,
+     15697,
+     15918,
+     16185
+    ],
+    "textHash": "e883730fc9d0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. The required momentum change stays fixed.",
+     "Justifies the conclusion using the relevant model. Average force equals impulse divided by contact duration, so doubling duration halves its magnitude."
+    ],
+    "expected": "The required momentum change stays fixed. Average force equals impulse divided by contact duration, so doubling duration halves its magnitude."
+   },
+   "say": "Why does longer stopping time reduce average force magnitude for a one direction stop? Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Why does longer stopping time reduce average force magnitude for a one direction stop?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 9,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/transfer.mp3",
+    "durationMs": 8653,
+    "wordStartsMs": [
+     30,
+     277,
+     576,
+     977,
+     1481,
+     1779,
+     2180,
+     2633,
+     2983,
+     3538,
+     3785,
+     3929,
+     4177,
+     4732,
+     6390,
+     6704,
+     6876,
+     7226,
+     7611,
+     7890,
+     8097
+    ],
+    "textHash": "5dfb800dc049",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The required momentum change stays fixed. Average force equals impulse divided by contact duration, so doubling duration halves its magnitude.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 20,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Impulse accumulates over time",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/4-2-change-in-momentum-and-impulse/transfer-reveal.mp3",
+     "durationMs": 9288,
+     "wordStartsMs": [
+      30,
+      252,
+      705,
+      1158,
+      1519,
+      1834,
+      3040,
+      3502,
+      3860,
+      4270,
+      4732,
+      5195,
+      5395,
+      5857,
+      6524,
+      6725,
+      7239,
+      7754,
+      8164,
+      8417
+     ],
+     "textHash": "1e122d856ac0",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "The required momentum change stays fixed. Average force equals impulse divided by contact duration, so doubling duration halves its magnitude. You’ve connected the model to two observations. Check that you can explain the change without the arithmetic.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 6,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Impulse accumulates over time",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 6,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "J=\\int_0^T8t\\,dt=4T^2",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 20,
+     "untilWord": 37,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "1 s   →   4 N s       2 s   →   16 N s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/4-2-change-in-momentum-and-impulse/recap.mp3",
+    "durationMs": 14478,
+    "wordStartsMs": [
+     50,
+     257,
+     680,
+     1102,
+     1439,
+     1732,
+     2900,
+     3310,
+     3628,
+     3992,
+     4402,
+     4812,
+     4990,
+     5401,
+     5993,
+     6171,
+     6628,
+     7085,
+     7448,
+     7673,
+     9070,
+     9346,
+     9784,
+     9980,
+     10256,
+     10411,
+     10606,
+     11386,
+     11663,
+     11898,
+     12094,
+     12289,
+     12646,
+     12841,
+     13158,
+     13515,
+     13710
+    ],
+    "textHash": "e8d965e72eaa",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

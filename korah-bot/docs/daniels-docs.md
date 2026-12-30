@@ -33,7 +33,7 @@ Landing page
 
 Most authenticated pages initialize Firebase in the browser and expose the
 shared Firestore adapter as `window.KorahDB`. Shared navigation is provided by
-`sidebar.html` and `sidebar-loader.js`.
+`app/sidebar-react.js` and loaded by `sidebar-loader.js`.
 
 ---
 
@@ -45,7 +45,6 @@ shared Firestore adapter as `window.KorahDB`. Shared navigation is provided by
 |------|------|----------------|
 | Landing page | `landing/index.html` | Public introduction to Korah, its features, and calls to action. It also contains the waitlist integration. |
 | Login | `login.html` | Email sign-in, account creation, and Google authentication through Firebase Authentication. |
-| Release page | `release/release.html` | Product release announcement and countdown experience, supported by `release/release.js` and `release/release.css`. |
 | Support | `support/index.html` | Frequently asked questions, support information, and the contact experience. |
 
 ### Authenticated application pages
@@ -278,7 +277,6 @@ korah-bot/
 |-- chat.html                Main AI chat shell
 |-- productivity.html        Timer and task tools
 |-- opportunities/           STEM opportunity browser
-|-- release/                 Release announcement page
 |-- support/                 Help and support page
 |-- study/                   Study creation, library, and viewers
 |   `-- js/                  Shared study API, Firebase, and sidebar modules
@@ -297,7 +295,7 @@ korah-bot/
 |   |-- generate-study-item.js
 |   |-- sat/                 SAT list, detail, and statistics functions
 |   `-- _lib/                Shared backend helpers
-|-- sidebar.html             Shared application navigation
+|-- app/sidebar-react.js     Shared application navigation
 |-- sidebar-loader.js        Sidebar loading behavior
 |-- guest-gate.js            Guest browsing, auth wall, and read-only DB stub
 `-- auth-guard.js            Shared authentication guard

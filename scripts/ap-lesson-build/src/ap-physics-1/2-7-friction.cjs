@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-7-friction",
+"Kinetic and Static Friction",
+"Gravity pulled our satellite inward. Back on level ground, weight helps set how strongly two surfaces press together.",
+"Suppose you tug a cargo case gently and nothing moves. Is friction already at its largest?",
+["Place a reinforced case on rough pavement. The cable pulls horizontally, so the vertical normal force balances weight.",ground,p('M390 194 H656 V339 H390 Z M413 194 V339 M631 194 V339 M390 228 H656 M486 194 V164 H553 V194',I,'teal'),p('M432 252 L609 322 M432 322 L609 252',V)],
+["A small pull to the right produces matching static friction to the left. The case stays still.",vec(656,824,265,B),vec(390,222,328,P),txt(773,204,'Pull'),txt(282,266,'Static friction')],
+["Increase the pull. Static friction can match only up to a limit. After sliding starts, switch to the kinetic model.",p('M390 124 H656 M390 110 V137 M656 110 V137',P),txt(526,62,'Threshold'),arc(837,93,671,124)],
+"Static friction adjusts up to a limit",
+"For dry contact use the static coefficient to find a ceiling and the kinetic coefficient during sliding.|Friction opposes relative sliding or its tendency at the contact surface.",
+"f_s\\leq\\mu_s N,\\qquad f_k=\\mu_k N",
+"If the maximum is ten newtons, must friction always equal ten?|While the case rests, friction can be smaller than its limiting value.",
+"Pull with 4 N, static limit 10 N. Case stays still. Friction size?",
+"Four newtons balances the applied force without reaching the limit. You distinguished actual from maximum.|Balance the applied pull",
+[["4 N"],["10 N","That is the maximum."],["6 N","That is unused capacity."],["0 N","The case would accelerate."]],
+"Normal (N)|Sliding friction (N)|N|N",
+[10,3,6,9],
+"Slide the case on a surface with kinetic coefficient zero point three. Start with ten newtons of normal force.|f_k=0.3(10)=3\\,\\mathrm N|Friction measures three newtons opposite the slide.",
+"Add cargo until the normal force reaches twenty newtons. Keep the same surfaces sliding.|f_k=0.3(20)=6\\,\\mathrm N|The friction magnitude doubles to six newtons. The coefficient has no units.",
+"Sliding east with normal force 30 N and kinetic coefficient 0.3. Find friction.|9 N west|Multiply thirty by zero point three. Nine newtons points west against relative sliding.");

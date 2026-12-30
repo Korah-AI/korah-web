@@ -9,8 +9,8 @@ Korah is a passion project that provides free exam prep resources to underrepres
 | Area | What you can do | Source |
 | --- | --- | --- |
 | **SAT prep** | Take timed, full-length tests, work through the question bank, or get a practice set based on your weakest skills. | [SAT dashboard](korah-bot/sat/dashboard.html) · [Practice tests](korah-bot/sat/practice-test/index.html) · [Tailored practice](korah-bot/sat/tailored.html) |
-| **Daily study** | Build a study plan around your test date, track progress, and practice SAT vocabulary with quizzes and flashcards. | [Study planner](korah-bot/sat/study-plan.html) · [Vocabulary](korah-bot/sat/vocab/learn.html) · [Problem of the day](korah-bot/potd/index.html) |
-| **AP prep** | Browse multiple-choice and free-response questions by course, take practice exams, and review your progress. | [AP hub](korah-bot/ap/home.html) · [Question bank](korah-bot/ap/practice.html) · [Practice exams](korah-bot/ap/exams.html) |
+| **Daily study** | Build a study plan around your test date, track progress, and practice SAT vocabulary with quizzes and flashcards. | [Study planner](korah-bot/sat/study-plan.html) · [Vocabulary](korah-bot/sat/vocab/learn.html) |
+| **AP prep** | Browse multiple-choice and free-response questions by course, and take practice exams. | [AP hub](korah-bot/ap/home.html) · [Question bank](korah-bot/ap/practice.html) |
 | **AI tutoring and study tools** | Ask Korah for help, work through math with Desmos, and create study guides, flashcards, or practice tests. | [Korah chat](korah-bot/chat.html) · [Math chat](korah-bot/sat/math-chat.html) · [Study tools](korah-bot/study/feed.html) |
 | **College prep** | Draft an essay and get feedback, or explore colleges with SAT score and admissions data. | [Essay tools](korah-bot/college-prep/index.html) · [College Match](korah-bot/sat/college-match/index.html) |
 
@@ -37,6 +37,7 @@ git clone https://github.com/Korah-AI/korah-web.git
 | [korah-bot/api/](korah-bot/api/) | Vercel functions for Gemini, SAT data, and College Match |
 | [korah-bot/tests/](korah-bot/tests/) | App tests and recorded question fixtures |
 | [scripts/](scripts/) | AP content builders, validators, and tests |
+| [ap-media/](ap-media/) | AP lesson previews, illustration plates, and voice auditions (not deployed) |
 | [docs/](docs/) | Architecture notes, UI patterns, and feature specs |
 
 <details>

@@ -20,14 +20,13 @@
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.96);
-  transform-origin: top right;
-  transition: opacity 0.2s cubic-bezier(0.4,0,0.2,1), transform 0.2s cubic-bezier(0.4,0,0.2,1), visibility 0.2s;
+  clip-path: inset(0 0 100% round 0.75rem);
+  transition: clip-path var(--ux-open, 280ms) var(--ux-ease-in-out, ease-in-out), opacity var(--ux-open, 280ms) var(--ux-ease-in-out, ease-in-out), visibility var(--ux-open, 280ms);
 }
 .create-study-dropdown.open {
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
+  clip-path: inset(-64px round 0.75rem);
 }
 .create-dropdown-list {
   list-style: none;
@@ -98,5 +97,4 @@
   top: 100%;
   margin-top: 0.4rem;
   min-width: 0;
-  transform-origin: top center;
 }

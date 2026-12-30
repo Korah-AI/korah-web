@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"3-1-translational-kinetic-energy",
+"Translational Kinetic Energy",
+"The circling puck kept its speed while changing direction. Does it also keep its energy of motion?",
+"Imagine catching that puck at twice its original speed. Would stopping it take twice the energy?",
+["Photograph two identical pucks at the same instant on parallel tracks. One is moving twice as fast as the other.",p('M177 188 H1022 M177 357 H1022',I),ball(301,158),ball(301,327),vec(351,465,147,B),vec(351,579,318,V)],
+["Use equal energy tiles to keep track of their motion. Give the slower puck a single tile.",p('M733 112 H793 V172 H733 Z',V,'teal'),txt(763,60,'One share')],
+["The faster puck needs four tiles. Each factor of two in speed appears twice in the energy calculation.",seq(4,i=>p('M'+(733+i*66)+' 270 h60 v60 h-60 Z',P,'pink')),arc(951,209,914,262),txt(833,193,'Four shares')],
+"Kinetic energy scales with speed squared",
+"Use the mass in kilograms and speed measured in one chosen reference frame.|Squaring speed removes directional signs. An observer moving with the puck would measure zero translational kinetic energy.",
+"K=\\tfrac12 mv^2",
+"Does a puck moving west carry negative kinetic energy?|Its signed velocity can be negative. Squaring that component makes the energy positive for either direction.",
+"A puck reverses at unchanged speed. Compare final and initial energy.",
+"Only the direction changed between those readings. The kinetic energy values match.|Speed determines kinetic energy at fixed mass",
+[["Same"],["Opposite sign","Square the signed velocity."],["Zero","Check the final instant after reversal."],["Twice as large","Mass and speed did not double."]],
+"Speed (m/s)|Energy (J)|m/s|J",
+[2,4,16,36],
+"Take a two kilogram puck sliding two meters per second. Choose the lab as our reference frame.|K=\\tfrac12(2)(2^2)=4\\,\\mathrm J|Half the mass is one kilogram. Multiply by speed squared to get four joules.",
+"Keep the mass fixed and measure four meters per second instead.|K=\\tfrac12(2)(4^2)=16\\,\\mathrm J|The new energy is sixteen joules. That agrees with the four tiles in our sketch.",
+"A 2 kg puck travels west at 6 m/s. Find kinetic energy.|Half of two times thirty six gives 36 J.|The squared velocity gives thirty six. Half the two kilogram mass times that value gives thirty six joules.");

@@ -3,11 +3,17 @@
     "api/**/*.js": {
       "memory": 1024,
       "maxDuration": 300,
-      "includeFiles": "{api/_lib/sat-datasets,sat/assets/datasets}/**"
+      "includeFiles": "{api/_lib/sat-datasets/**,sat/assets/datasets/**,ap/data/*/lessons/*.json}"
     }
   },
   "redirects": [
     { "source": "/landing", "destination": "/", "permanent": true },
-    { "source": "/landing/index.html", "destination": "/", "permanent": true }
+    { "source": "/landing/index.html", "destination": "/", "permanent": true },
+    { "source": "/ap", "destination": "/ap/home.html", "permanent": false },
+    { "source": "/ap/", "destination": "/ap/home.html", "permanent": false },
+    { "source": "/ap/:page(index|frqs|exams|progress).html", "destination": "/ap/home.html", "permanent": false },
+    { "source": "/potd", "destination": "/home.html", "permanent": false },
+    { "source": "/potd/", "destination": "/home.html", "permanent": false },
+    { "source": "/potd/index.html", "destination": "/home.html", "permanent": false }
   ]
 }

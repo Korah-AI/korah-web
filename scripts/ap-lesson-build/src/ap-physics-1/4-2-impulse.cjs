@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"4-2-impulse",
+"Change in Momentum and Impulse",
+"We gave the two kilogram cart six kilogram meters per second east. A padded barrier brings it to rest.",
+"Could adding more padding change the peak force without changing the impulse?",
+["Sketch the net horizontal force against time. East stays positive. The bumper pushes west, so its pulse lies below the axis.",p('M233 56 V360 M233 104 H970',I),txt(166,77,'0'),txt(162,229,'F (N)'),txt(983,51,'Time (s)')],
+["Approximate a firm stop with a short triangular pulse. The area below the axis represents negative impulse.",p('M233 104 L397 370 L561 104 Z',P,'pink'),txt(442,45,'Firm')],
+["Compare a softer stop with twice the duration and half the peak magnitude. The triangular areas match.",p('M233 104 L561 237 L889 104 Z',V,'teal'),arc(820,271,727,176),txt(856,298,'Padded')],
+"Signed force area gives impulse",
+"Net impulse equals final momentum minus initial momentum.|Average net force multiplied by duration gives that same impulse. Peak force depends on the shape of the pulse.",
+"J_x=\\Delta p_x=F_{\\rm avg,x}\\Delta t",
+"Does longer contact automatically mean greater impulse?|If the cart starts the same way and stops without bouncing, its momentum change stays fixed.",
+"Stop a cart carrying +6 kg m/s. What is the net impulse?",
+"Final momentum is zero. Subtract positive six to obtain negative six newton seconds directed west.|Subtract initial momentum",
+[["−6 N s"],["+6 N s","The force opposes motion."],["Zero","Zero is the final momentum."],["−12 N s","That would reverse the cart at its original speed."]],
+"Time (s)|Impulse size (N s)|s|N s",
+[0.1,2,4,6],
+"Compare pushes with the same average force, twenty newtons west. Begin with one tenth of a second.|J_x=(-20)(0.10)=-2\\,\\mathrm{N\\,s}|The impulse is two newton seconds west. Plot its magnitude above zero.",
+"Maintain that same average force for two tenths of a second instead.|J_x=(-20)(0.20)=-4\\,\\mathrm{N\\,s}|The magnitude is now four newton seconds. Here we fixed the force rather than the momentum change.",
+"Average 20 N west for 0.30 s. Find impulse and direction.|6 N s west|Twenty times three tenths gives six newton seconds west. That exactly stops our original cart.");

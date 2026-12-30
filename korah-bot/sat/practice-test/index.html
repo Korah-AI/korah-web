@@ -39,8 +39,8 @@
 <link rel="stylesheet" href="../../app/korah-chat.css"/>
 <link rel="stylesheet" href="./practice-test.css"/>
 <style>
-  html:not(.korah-page-ready) { background: #17171d !important; }
-  html[data-theme="light"]:not(.korah-page-ready) { background: #f4f5f8 !important; }
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
   html:not(.korah-page-ready) body { opacity: 0 !important; }
 
   .pt-page {
@@ -55,6 +55,10 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
+  }
+  /* App surfaces for this page and its popups; the player keeps the greys in practice-test.css. */
+  html .pt-scope, html[data-theme="light"] .pt-scope {
+    --pt-bg: var(--bg); --pt-sf: var(--sf); --pt-sf2: var(--sf2); --pt-bd: var(--bd); --pt-tx: var(--tx);
   }
   .pt-step { display: none; }
   .pt-step.is-active { display: block; }
@@ -78,7 +82,7 @@
 
   /* ── Attempt rows ── */
   .pt-attempts { display: flex; flex-direction: column; gap: 0.6rem; }
-  .pt-attempt { border: 0.125rem solid var(--pt-bd); border-radius: 1rem; background: var(--pt-sf2); overflow: hidden; }
+  .pt-attempt { border: 0.0625rem solid var(--pt-bd); border-radius: 1rem; background: var(--pt-sf2); overflow: hidden; }
   .pt-attempt-head {
     display: grid; grid-template-columns: 1fr auto auto;
     align-items: center; gap: 1rem; width: 100%; text-align: left;
@@ -91,11 +95,11 @@
   .pt-attempt-main { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
   .pt-attempt-scorebox { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
   .pt-attempt-name {
-    font-size: 0.98rem; font-weight: 800; line-height: 1.25;
+    font-size: 0.98rem; font-weight: 600; line-height: 1.25;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .pt-attempt-date { font-size: 0.78rem; opacity: 0.7; line-height: 1.25; }
-  .pt-attempt-score { font-size: 1.35rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .pt-attempt-score { font-size: 1.35rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .pt-attempt-split { font-size: 0.72rem; opacity: 0.7; line-height: 1.25; white-space: nowrap; }
   .pt-attempt-caret {
     width: 1.4rem; height: 1.4rem; display: grid; place-items: center;
@@ -116,35 +120,35 @@
   .pt-attempt.is-open .pt-attempt-head { background: var(--pt-sf); }
 
   /* ── Per-question review list ── */
-  .pt-rev-section { font-size: 0.9rem; font-weight: 800; margin: 1.1rem 0 0.35rem; }
+  .pt-rev-section { font-size: 0.9rem; font-weight: 600; margin: 1.1rem 0 0.35rem; }
   .pt-rev-group:first-child .pt-rev-section { margin-top: 0.5rem; }
   .pt-rev-domain {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-    font-size: 0.78rem; font-weight: 700; opacity: 0.75; margin: 0.75rem 0 0.35rem;
+    font-size: 0.78rem; font-weight: 600; opacity: 0.75; margin: 0.75rem 0 0.35rem;
   }
   .pt-rev-rows { display: flex; flex-direction: column; gap: 0.3rem; }
   .pt-rev-row {
     display: grid; grid-template-columns: 2.6rem 1fr auto auto auto auto;
     align-items: center; gap: 0.6rem; width: 100%; text-align: left;
     padding: 0.55rem 0.75rem; border-radius: 0.7rem;
-    border: 0.125rem solid var(--pt-bd); background: var(--pt-sf);
+    border: 0.0625rem solid var(--pt-bd); background: var(--pt-sf);
     color: var(--pt-tx); font-family: inherit; font-size: 0.83rem; cursor: pointer;
     opacity: 0; transform: translateY(0.35rem);
     animation: ptRowIn 0.28s ease forwards;
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   @keyframes ptRowIn { to { opacity: 1; transform: none; } }
-  .pt-rev-row:hover { transform: translateX(0.15rem); border-color: var(--pt-tx); }
+  .pt-rev-row:hover { transform: scale(1.01); border-color: var(--pt-tx); }
   .pt-attempt.is-open { border-color: var(--pt-tx); }
-  .pt-rev-n { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pt-rev-n { font-weight: 600; font-variant-numeric: tabular-nums; }
   .pt-rev-stem { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.85; }
   .pt-rev-mod, .pt-rev-type {
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.03em;
+    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em;
     padding: 0.15rem 0.45rem; border-radius: 62.4375rem;
     border: 0.0625rem solid var(--pt-bd); opacity: 0.85; white-space: nowrap;
   }
   .pt-rev-time { font-variant-numeric: tabular-nums; opacity: 0.7; min-width: 3rem; text-align: right; }
-  .pt-rev-mark { font-weight: 900; font-size: 1rem; width: 1.2rem; text-align: center; }
+  .pt-rev-mark { font-weight: 600; font-size: 1rem; width: 1.2rem; text-align: center; }
   .pt-rev-row.is-right .pt-rev-mark { color: #1f8a5f; }
   .pt-rev-row.is-wrong .pt-rev-mark { color: #c2453f; }
   .pt-rev-row.is-wrong { border-color: rgba(194, 69, 63, 0.5); }
@@ -162,13 +166,13 @@
   .pt-qopt {
     display: flex; gap: 0.6rem; align-items: flex-start;
     padding: 0.6rem 0.8rem; border-radius: 0.7rem; margin-bottom: 0.4rem;
-    border: 0.125rem solid var(--pt-bd); background: var(--pt-sf2);
+    border: 0.0625rem solid var(--pt-bd); background: var(--pt-sf2);
   }
-  .pt-qopt-key { font-weight: 800; min-width: 1.1rem; }
+  .pt-qopt-key { font-weight: 600; min-width: 1.1rem; }
   /* Opaque fills: these read as verdicts, not tints. */
   .pt-qopt.is-correct { background: #1f8a5f; border-color: #1f8a5f; color: #fff; }
   .pt-qopt.is-chosen-wrong { background: #c2453f; border-color: #c2453f; color: #fff; }
-  .pt-qopt-tag { margin-left: auto; font-size: 0.7rem; font-weight: 800; opacity: 0.9; white-space: nowrap; }
+  .pt-qopt-tag { margin-left: auto; font-size: 0.7rem; font-weight: 600; opacity: 0.9; white-space: nowrap; }
   .pt-qspr { display: flex; flex-direction: column; gap: 0.4rem; }
   .pt-qnote { font-size: 0.8rem; opacity: 0.7; margin-top: 0.6rem; }
   @media (prefers-reduced-motion: reduce) {
@@ -177,6 +181,8 @@
     .pt-rev-row { animation: none; opacity: 1; transform: none; }
   }
 </style>
+<link rel="stylesheet" href="../../app/ux.css"/>
+<script src="../../app/ux.js" defer></script>
 </head>
 
 <body>

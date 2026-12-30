@@ -1,0 +1,2419 @@
+{
+ "formatVersion": 1,
+ "course": "ap-precalculus",
+ "slug": "1-2-rates-of-change",
+ "topic": "1.2",
+ "unit": 1,
+ "title": "Rates of Change",
+ "objectives": [
+  {
+   "code": "1.2.A",
+   "statement": "Compare rates at two points using nearby average rates."
+  },
+  {
+   "code": "1.2.B",
+   "statement": "Describe variation over different intervals using average rates and their units."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "role": "hook",
+   "title": "How fast is the tank filling?",
+   "kind": "teach",
+   "say": "Remember the tank? Between minutes one and three, six liters went in. Suppose a second tap adds six liters in three minutes. Is it equally fast?",
+   "draw": [
+    {
+     "id": "s148-0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "6 liters in 2 minutes",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s148-1-0",
+     "atWord": 12,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "6 liters in 3 minutes",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s148-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/opening.mp3",
+    "durationMs": 9013,
+    "wordStartsMs": [
+     10,
+     480,
+     711,
+     1251,
+     1673,
+     2095,
+     2326,
+     2557,
+     3022,
+     3253,
+     3627,
+     3906,
+     4970,
+     5339,
+     5457,
+     5784,
+     5986,
+     6229,
+     6431,
+     6758,
+     6917,
+     7203,
+     7800,
+     7960,
+     8119,
+     8488
+    ],
+    "textHash": "1a479ecee89a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "example",
+   "title": "Read a slope triangle",
+   "kind": "teach",
+   "say": "Here are the readings from our first tap. Each dial shows a different moment. The left gauge shows six liters. The right one shows twelve. Put those readings back on our graph. Watch how the triangle forms underneath the line. Start at minute one. Move two minutes right, then six liters up. That diagonal joins the two readings. Its slope tells us the average rate. The rise is measured in liters. The run is measured in minutes.",
+   "draw": [
+    {
+     "id": "s149-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M115 240 C115 125.61999999999999 287 125.61999999999999 287 240 C287 354.38 115 354.38 115 240Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s149-0-1",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M325 240 C325 125.61999999999999 497 125.61999999999999 497 240 C497 354.38 325 354.38 325 240Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s149-0-2",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 305,
+      "y": 48,
+      "text": "Volume gauges (0–12 L)",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 24
+     }
+    },
+    {
+     "id": "s149-0-3",
+     "atWord": 6,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 201,
+      "y": 118,
+      "text": "Minute 1",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-0-4",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 411,
+      "y": 118,
+      "text": "Minute 3",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-1-0",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M155.0380592228744 285.9619407771256 L147.96699141100893 293.03300858899104 M140.94783038676636 264.87442310373086 L131.70903506165348 268.70125742738173 M136 240 L126 240 M140.94783038676636 215.1255768962692 L131.70903506165348 211.29874257261832 M155.0380592228744 194.0380592228744 L147.96699141100893 186.96699141100893 M176.1255768962692 179.94783038676636 L172.2987425726183 170.70903506165348 M201 175 L201 165 M225.87442310373086 179.94783038676638 L229.70125742738176 170.7090350616535 M246.96194077712556 194.0380592228744 L254.03300858899104 186.96699141100893 M261.0521696132337 215.1255768962692 L270.2909649383465 211.2987425726183 M266 239.99999999999997 L276 239.99999999999997 M261.0521696132337 264.8744231037308 L270.2909649383465 268.7012574273817 M246.96194077712565 285.9619407771255 L254.03300858899112 293.033008588991 M365.03805922287444 285.9619407771256 L357.96699141100896 293.03300858899104 M350.9478303867664 264.87442310373086 L341.7090350616535 268.70125742738173 M346 240 L336 240 M350.9478303867663 215.1255768962692 L341.7090350616535 211.29874257261832 M365.0380592228744 194.0380592228744 L357.9669914110089 186.96699141100893 M386.1255768962692 179.94783038676636 L382.29874257261827 170.70903506165348 M411 175 L411 165 M435.87442310373086 179.94783038676638 L439.70125742738173 170.7090350616535 M456.96194077712556 194.0380592228744 L464.03300858899104 186.96699141100893 M471.0521696132337 215.1255768962692 L480.2909649383465 211.2987425726183 M476 239.99999999999997 L486 239.99999999999997 M471.0521696132337 264.8744231037308 L480.2909649383465 268.7012574273817 M456.9619407771256 285.9619407771255 L464.03300858899115 293.033008588991",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s149-1-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M201 240 V184 M411 240 L451 280",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s149-1-2",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M195 240 C195 232.02 207 232.02 207 240 C207 247.98 195 247.98 195 240Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s149-1-3",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M405 240 C405 232.02 417 232.02 417 240 C417 247.98 405 247.98 405 240Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s149-1-4",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "label",
+      "x": 201,
+      "y": 348,
+      "text": "6 L",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 26
+     }
+    },
+    {
+     "id": "s149-1-5",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "label",
+      "x": 411,
+      "y": 348,
+      "text": "12 L",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 26
+     }
+    },
+    {
+     "id": "s149-2-1",
+     "atWord": 25,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M615 116 V415 H1040 M608 129 L615 116 L622 129 M1027 408 L1040 415 L1027 422",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s149-2-0",
+     "atWord": 25,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M615 135 V415 M750 135 V415 M885 135 V415 M1020 135 V415 M615 415 H1020 M615 345 H1020 M615 275 H1020 M615 205 H1020 M615 135 H1020",
+      "color": "muted",
+      "width": 0.8
+     }
+    },
+    {
+     "id": "s149-2-2",
+     "atWord": 26,
+     "untilWord": 31,
+     "el": {
+      "type": "label",
+      "x": 817,
+      "y": 66,
+      "text": "Volume (L)",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "s149-2-3",
+     "atWord": 27,
+     "untilWord": 32,
+     "el": {
+      "type": "label",
+      "x": 817,
+      "y": 458,
+      "text": "Time (min)",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 22
+     }
+    },
+    {
+     "id": "s149-2-4",
+     "atWord": 28,
+     "untilWord": 33,
+     "el": {
+      "type": "label",
+      "x": 615,
+      "y": 422,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-6",
+     "atWord": 29,
+     "untilWord": 34,
+     "el": {
+      "type": "label",
+      "x": 885,
+      "y": 422,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-5",
+     "atWord": 29,
+     "untilWord": 34,
+     "el": {
+      "type": "label",
+      "x": 750,
+      "y": 422,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-7",
+     "atWord": 30,
+     "untilWord": 35,
+     "el": {
+      "type": "label",
+      "x": 1020,
+      "y": 422,
+      "text": "3",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-8",
+     "atWord": 31,
+     "untilWord": 36,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 403,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-9",
+     "atWord": 32,
+     "untilWord": 37,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 333,
+      "text": "3",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-11",
+     "atWord": 33,
+     "untilWord": 38,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 193,
+      "text": "9",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-10",
+     "atWord": 33,
+     "untilWord": 38,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 263,
+      "text": "6",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-12",
+     "atWord": 34,
+     "untilWord": 39,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 123,
+      "text": "12",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-2-13",
+     "atWord": 35,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M615 345 L750 275 L885 205 L1020 135",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s149-2-14",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M609 345 C609 337.02 621 337.02 621 345 C621 352.98 609 352.98 609 345Z M744 275 C744 267.02 756 267.02 756 275 C756 282.98 744 282.98 744 275Z M879 205 C879 197.02 891 197.02 891 205 C891 212.98 879 212.98 879 205Z M1014 135 C1014 127.02 1026 127.02 1026 135 C1026 142.98 1014 142.98 1014 135Z",
+      "color": "blue",
+      "width": 2,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s149-3-0",
+     "atWord": 40,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M750 275 H1020 L1020 135Z",
+      "color": "teal",
+      "width": 2,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s149-3-1",
+     "atWord": 42,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M1006 275 V261 H1020",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s149-3-2",
+     "atWord": 44,
+     "untilWord": 49,
+     "el": {
+      "type": "label",
+      "x": 817,
+      "y": 295,
+      "text": "2 min",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-3-3",
+     "atWord": 46,
+     "untilWord": 51,
+     "el": {
+      "type": "label",
+      "x": 1081,
+      "y": 209,
+      "text": "6 L",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-4-0",
+     "atWord": 52,
+     "untilWord": 57,
+     "el": {
+      "type": "arrow",
+      "x1": 775,
+      "y1": 133,
+      "x2": 869,
+      "y2": 209,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s149-4-1",
+     "atWord": 57,
+     "untilWord": 62,
+     "el": {
+      "type": "label",
+      "x": 711,
+      "y": 97,
+      "text": "Secant",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 21
+     }
+    },
+    {
+     "id": "s149-5-0",
+     "atWord": 65,
+     "untilWord": 71,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 510,
+      "text": "Rise divided by run",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28
+     }
+    },
+    {
+     "id": "s149-6-0",
+     "atWord": 71,
+     "untilWord": 77,
+     "el": {
+      "type": "path",
+      "d": "M486 554 Q600 548 714 554",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 76,
+     "point": "s149-6-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/model.mp3",
+    "durationMs": 28770,
+    "wordStartsMs": [
+     50,
+     250,
+     415,
+     581,
+     918,
+     1118,
+     1283,
+     1517,
+     2500,
+     2764,
+     3028,
+     3337,
+     3465,
+     3956,
+     4558,
+     4777,
+     5041,
+     5350,
+     5659,
+     5878,
+     7120,
+     7277,
+     7499,
+     7656,
+     7878,
+     8950,
+     9205,
+     9565,
+     10084,
+     10391,
+     10593,
+     10848,
+     11496,
+     11857,
+     12111,
+     12366,
+     12885,
+     13245,
+     13870,
+     14124,
+     15290,
+     15553,
+     15701,
+     16003,
+     17030,
+     17134,
+     17221,
+     17379,
+     17553,
+     17657,
+     17744,
+     17884,
+     18900,
+     19195,
+     19692,
+     20037,
+     20281,
+     20525,
+     21298,
+     21542,
+     21887,
+     22232,
+     22425,
+     22669,
+     23115,
+     23686,
+     23930,
+     24225,
+     24418,
+     24915,
+     25108,
+     26420,
+     26689,
+     26958,
+     27171,
+     27720,
+     27933
+    ],
+    "textHash": "eef598aad164",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "ratio",
+   "role": "idea",
+   "title": "Give the rate a unit",
+   "kind": "teach",
+   "say": "Divide the six extra liters evenly over the two elapsed minutes. That’s three liters per minute. Multiply back and you’ll recover six liters. Our second tap manages only two liters per minute. Same gain, different pace.",
+   "draw": [
+    {
+     "id": "s150-0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "\\frac{V(3)-V(1)}{3-1}=\\frac{12-6}{2}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s150-1-0",
+     "atWord": 11,
+     "untilWord": 23,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "3\\text{ L/min}\\times2\\text{ min}=6\\text{ L}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s150-2-0",
+     "atWord": 23,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 318,
+      "latex": "6\\div3=2\\text{ L/min}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s150-2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/ratio.mp3",
+    "durationMs": 14068,
+    "wordStartsMs": [
+     50,
+     401,
+     617,
+     833,
+     1139,
+     1490,
+     1841,
+     2102,
+     2318,
+     2534,
+     2930,
+     4200,
+     4391,
+     4583,
+     4802,
+     4937,
+     5950,
+     6312,
+     6527,
+     6705,
+     6957,
+     7282,
+     7460,
+     8580,
+     8797,
+     9149,
+     9366,
+     9764,
+     10026,
+     10243,
+     10595,
+     10812,
+     12040,
+     12318,
+     12735,
+     13252
+    ],
+    "textHash": "4b0d6630c814",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Keep the order consistent",
+   "kind": "teach",
+   "say": "Pick any two different input values. Call the earlier one a and the later one b. Subtract in the same order on top and bottom. The denominator measures the interval length.",
+   "draw": [
+    {
+     "id": "s151-0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "a<b",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s151-1-0",
+     "atWord": 16,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "\\frac{f(b)-f(a)}{b-a}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 30,
+     "point": "s151-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/rule.mp3",
+    "durationMs": 10566,
+    "wordStartsMs": [
+     50,
+     341,
+     582,
+     823,
+     1365,
+     1706,
+     3010,
+     3235,
+     3421,
+     3762,
+     3949,
+     4058,
+     4244,
+     4430,
+     4694,
+     4880,
+     5840,
+     6220,
+     6368,
+     6555,
+     6780,
+     7045,
+     7192,
+     7379,
+     7566,
+     8710,
+     8865,
+     9277,
+     9593,
+     9748,
+     10063
+    ],
+    "textHash": "3f0ebb5dd5a3",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "check",
+   "title": "Watch the starting amount",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 2,
+    "options": [
+     {
+      "text": "4 L/min",
+      "misconception": "Twelve includes the starting water. Subtract three liters before dividing.",
+      "audio": {
+       "url": "audio/1-2-rates-of-change/check-hint-0.mp3",
+       "durationMs": 6228,
+       "wordStartsMs": [
+        0,
+        307,
+        693,
+        882,
+        1268,
+        2400,
+        2799,
+        3075,
+        3393,
+        3710,
+        4960,
+        5177,
+        5573
+       ],
+       "textHash": "86acb65edfc7",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "9 L/min",
+      "misconception": "Nine is the gain over all three minutes. Find the gain per minute.",
+      "audio": {
+       "url": "audio/1-2-rates-of-change/check-hint-1.mp3",
+       "durationMs": 6109,
+       "wordStartsMs": [
+        0,
+        271,
+        448,
+        673,
+        943,
+        1214,
+        1438,
+        1756,
+        3060,
+        3245,
+        3399,
+        3584,
+        3737,
+        4910,
+        5123,
+        5513
+       ],
+       "textHash": "04ea96777275",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "3 L/min"
+     },
+     {
+      "text": "5 L/min",
+      "misconception": "Adding the readings counts the original water twice. Find the difference.",
+      "audio": {
+       "url": "audio/1-2-rates-of-change/check-hint-3.mp3",
+       "durationMs": 6409,
+       "wordStartsMs": [
+        30,
+        400,
+        628,
+        1093,
+        1463,
+        1691,
+        2156,
+        2479,
+        3700,
+        3883,
+        4035,
+        5230,
+        5438,
+        5818
+       ],
+       "textHash": "06ac1cc0eff9",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "A tank starts at three liters and reaches twelve after three minutes. What is its average filling rate?",
+   "draw": [
+    {
+     "id": "s152-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "A tank starts at three liters and reaches twelve after three minutes. What is its average filling rate?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "s152-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/check.mp3",
+    "durationMs": 6594,
+    "wordStartsMs": [
+     30,
+     155,
+     412,
+     758,
+     927,
+     1229,
+     1575,
+     1788,
+     2179,
+     2525,
+     2826,
+     3128,
+     4840,
+     5073,
+     5227,
+     5420,
+     5774,
+     6128
+    ],
+    "textHash": "cb68e1e77732",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "You accounted for the starting water. Nine new liters over three minutes gives three liters per minute.",
+    "draw": [
+     {
+      "id": "s153-0-0",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "\\frac{12-3}{3}=3\\text{ L/min}",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 16,
+      "point": "s153-0-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/1-2-rates-of-change/check-reveal.mp3",
+     "durationMs": 6577,
+     "wordStartsMs": [
+      40,
+      214,
+      605,
+      778,
+      952,
+      1307,
+      2430,
+      2726,
+      2971,
+      3368,
+      3664,
+      4011,
+      4459,
+      4806,
+      5153,
+      5550,
+      5795
+     ],
+     "textHash": "dae9ff45ee80",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "transfer",
+   "role": "example",
+   "title": "A cyclist speeding up",
+   "kind": "teach",
+   "say": "Now a cyclist starts from rest on a straight path. We’ll use a simple model. Distance in meters equals elapsed seconds squared. Let’s plot the first four seconds. At two seconds we’re four meters from the start. At four seconds we’ve reached sixteen. Join the first two marked points. Then connect the next pair. Compare those straight lines. The second secant climbs farther over the same horizontal distance. It’s steeper. Each stretch lasts two seconds. Which one takes us farther?",
+   "draw": [
+    {
+     "id": "s154-0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M96 397 H507 M120 412 H226 M376 412 H478",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s154-0-1",
+     "atWord": 2,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M118 325 C118 231.89999999999998 258 231.89999999999998 258 325 C258 418.1 118 418.1 118 325Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s154-0-2",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M355 325 C355 231.89999999999998 495 231.89999999999998 495 325 C495 418.1 355 418.1 355 325Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s154-0-3",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M127 325 C127 243.87 249 243.87 249 325 C249 406.13 127 406.13 127 325Z",
+      "color": "muted",
+      "width": 3,
+      "fill": "muted",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s154-0-4",
+     "atWord": 9,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M364 325 C364 243.87 486 243.87 486 325 C486 406.13 364 406.13 364 325Z",
+      "color": "muted",
+      "width": 3,
+      "fill": "muted",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s154-1-1",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M188 325 L251 214 L292 325Z M251 214 H382 L292 325 M425 325 L367 179 H399 M251 214 L239 184 H217 H264",
+      "color": "blue",
+      "width": 6
+     }
+    },
+    {
+     "id": "s154-1-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M127 325 L249 325 M135.17245036914923 294.5 L240.82754963085077 355.5 M157.5 272.17245036914926 L218.5 377.82754963085074 M188 264 L188 386 M218.5 272.17245036914926 L157.5 377.82754963085074 M240.82754963085077 294.5 L135.17245036914923 355.5 M364 325 L486 325 M372.17245036914926 294.5 L477.82754963085074 355.5 M394.5 272.17245036914926 L455.5 377.82754963085074 M425 264 L425 386 M455.5 272.17245036914926 L394.5 377.82754963085074 M477.82754963085074 294.5 L372.17245036914926 355.5",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s154-1-3",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M292 325 L308 352 H326 M292 325 L276 298 H258",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s154-1-2",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M273 325 C273 299.73 311 299.73 311 325 C311 350.27 273 350.27 273 325Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s154-1-5",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M615 135 V415 M716.25 135 V415 M817.5 135 V415 M918.75 135 V415 M1020 135 V415 M615 415 H1020 M615 345 H1020 M615 275 H1020 M615 205 H1020 M615 135 H1020",
+      "color": "muted",
+      "width": 0.8
+     }
+    },
+    {
+     "id": "s154-1-4",
+     "atWord": 17,
+     "untilWord": 22,
+     "el": {
+      "type": "label",
+      "x": 292,
+      "y": 448,
+      "text": "Distance = time squared",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 22
+     }
+    },
+    {
+     "id": "s154-1-7",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "label",
+      "x": 817,
+      "y": 66,
+      "text": "Distance (m)",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "s154-1-6",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M615 116 V415 H1040 M608 129 L615 116 L622 129 M1027 408 L1040 415 L1027 422",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s154-1-9",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "label",
+      "x": 615,
+      "y": 422,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-8",
+     "atWord": 19,
+     "untilWord": 24,
+     "el": {
+      "type": "label",
+      "x": 817,
+      "y": 458,
+      "text": "Time (s)",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 22
+     }
+    },
+    {
+     "id": "s154-1-11",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "label",
+      "x": 817.5,
+      "y": 422,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-10",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "label",
+      "x": 716.25,
+      "y": 422,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-13",
+     "atWord": 21,
+     "untilWord": 26,
+     "el": {
+      "type": "label",
+      "x": 1020,
+      "y": 422,
+      "text": "4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-12",
+     "atWord": 21,
+     "untilWord": 26,
+     "el": {
+      "type": "label",
+      "x": 918.75,
+      "y": 422,
+      "text": "3",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-15",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 333,
+      "text": "4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-14",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 403,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-17",
+     "atWord": 23,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 193,
+      "text": "12",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-16",
+     "atWord": 23,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 263,
+      "text": "8",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-1-18",
+     "atWord": 24,
+     "untilWord": 28,
+     "el": {
+      "type": "label",
+      "x": 580,
+      "y": 123,
+      "text": "16",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-2-0",
+     "atWord": 28,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M615 415 Q817.5 415 1020 135",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s154-2-1",
+     "atWord": 31,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M610 415 C610 408.35 620 408.35 620 415 C620 421.65 610 421.65 610 415Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s154-2-2",
+     "atWord": 34,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M811.5 345 C811.5 337.02 823.5 337.02 823.5 345 C823.5 352.98 811.5 352.98 811.5 345Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s154-2-3",
+     "atWord": 37,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M1014 135 C1014 127.02 1026 127.02 1026 135 C1026 142.98 1014 142.98 1014 135Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s154-3-0",
+     "atWord": 43,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M615 415 L817.5 345",
+      "color": "green",
+      "width": 4
+     }
+    },
+    {
+     "id": "s154-3-1",
+     "atWord": 49,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M817.5 345 L1020 135",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "s154-4-0",
+     "atWord": 58,
+     "untilWord": 63,
+     "el": {
+      "type": "label",
+      "x": 754,
+      "y": 175,
+      "text": "Steeper",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 21
+     }
+    },
+    {
+     "id": "s154-4-1",
+     "atWord": 61,
+     "untilWord": 66,
+     "el": {
+      "type": "arrow",
+      "x1": 810,
+      "y1": 190,
+      "x2": 925,
+      "y2": 228,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s154-4-2",
+     "atWord": 64,
+     "untilWord": 69,
+     "el": {
+      "type": "path",
+      "d": "M160 205 H98 M173 224 H124 M187 239 H145",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s154-5-0",
+     "atWord": 70,
+     "untilWord": 75,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 510,
+      "text": "Equal times, unequal gains",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 28
+     }
+    },
+    {
+     "id": "s154-6-0",
+     "atWord": 75,
+     "untilWord": 80,
+     "el": {
+      "type": "path",
+      "d": "M444 554 Q600 548 756 554",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 79,
+     "point": "s154-6-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/transfer.mp3",
+    "durationMs": 31053,
+    "wordStartsMs": [
+     20,
+     233,
+     357,
+     747,
+     1092,
+     1349,
+     1606,
+     1774,
+     1899,
+     2332,
+     3460,
+     3679,
+     3860,
+     3966,
+     4259,
+     4721,
+     5090,
+     5233,
+     5527,
+     5821,
+     6152,
+     6484,
+     7750,
+     7963,
+     8177,
+     8353,
+     8603,
+     8817,
+     9980,
+     10148,
+     10360,
+     10747,
+     11003,
+     11259,
+     11603,
+     11859,
+     12070,
+     13250,
+     13413,
+     13661,
+     14037,
+     14285,
+     14661,
+     15900,
+     16125,
+     16312,
+     16576,
+     16763,
+     17066,
+     18220,
+     18374,
+     18608,
+     18736,
+     18891,
+     19810,
+     20072,
+     20274,
+     20566,
+     21560,
+     21790,
+     22163,
+     22537,
+     22910,
+     23331,
+     23609,
+     23839,
+     24117,
+     24681,
+     26110,
+     26351,
+     27064,
+     27355,
+     27795,
+     28136,
+     28377,
+     29720,
+     29957,
+     30124,
+     30361,
+     30494
+    ],
+    "textHash": "3484871365a9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Calculate both rates",
+   "kind": "teach",
+   "say": "In the first two seconds, four meters divided by two gives two meters per second. In the next two, twelve more meters gives six meters per second. Check the distances. Four plus twelve accounts for the whole trip.",
+   "draw": [
+    {
+     "id": "s155-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "\\frac{4-0}{2-0}=2\\text{ m/s}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s155-1-0",
+     "atWord": 15,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "\\frac{16-4}{4-2}=6\\text{ m/s}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s155-2-0",
+     "atWord": 27,
+     "untilWord": 38,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 318,
+      "latex": "4+12=16\\text{ m}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s155-2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/compare.mp3",
+    "durationMs": 13100,
+    "wordStartsMs": [
+     30,
+     197,
+     408,
+     706,
+     916,
+     1429,
+     1683,
+     2025,
+     2411,
+     2578,
+     2788,
+     3087,
+     3297,
+     3639,
+     3850,
+     5060,
+     5225,
+     5432,
+     5683,
+     6016,
+     6353,
+     6604,
+     6941,
+     7235,
+     7443,
+     7780,
+     7988,
+     9150,
+     9461,
+     9680,
+     10422,
+     10687,
+     10952,
+     11309,
+     11756,
+     11976,
+     12195,
+     12506
+    ],
+    "textHash": "d2f101195068",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "nearby",
+   "role": "example",
+   "title": "What would the speedometer show?",
+   "kind": "teach",
+   "say": "Zoom in around one second. Square the times just before and after it. Our rider goes from zero point eight one to one point two one meters. That’s four tenths of a meter in two tenths of a second. We estimate two meters per second at one second. Now center that same short window on three seconds. The rider covers one point two meters. That’s about six meters per second, three times as fast.",
+   "draw": [
+    {
+     "id": "s156-0-0",
+     "atWord": 0,
+     "untilWord": 27,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "d(0.9)=0.81,\\quad d(1.1)=1.21",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s156-1-0",
+     "atWord": 27,
+     "untilWord": 48,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "\\frac{1.21-0.81}{1.1-0.9}=2\\text{ m/s}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s156-2-0",
+     "atWord": 48,
+     "untilWord": 74,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 318,
+      "latex": "\\frac{3.1^2-2.9^2}{3.1-2.9}=\\frac{1.2}{0.2}=6\\text{ m/s}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 73,
+     "point": "s156-2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/nearby.mp3",
+    "durationMs": 27947,
+    "wordStartsMs": [
+     20,
+     270,
+     433,
+     769,
+     975,
+     1544,
+     1880,
+     2086,
+     2379,
+     2628,
+     2963,
+     3170,
+     3462,
+     4430,
+     4692,
+     5064,
+     5381,
+     5698,
+     6015,
+     6386,
+     6758,
+     7020,
+     7228,
+     7491,
+     7862,
+     8124,
+     8387,
+     9320,
+     9658,
+     9946,
+     10333,
+     10522,
+     10662,
+     10999,
+     11188,
+     11427,
+     11814,
+     12003,
+     12143,
+     13380,
+     13574,
+     14074,
+     14319,
+     14716,
+     14962,
+     15359,
+     15553,
+     15799,
+     16474,
+     16719,
+     17116,
+     17412,
+     17708,
+     18055,
+     18453,
+     18647,
+     18994,
+     20360,
+     20690,
+     21157,
+     21693,
+     22023,
+     22490,
+     22821,
+     24360,
+     24696,
+     25033,
+     25270,
+     25656,
+     25894,
+     26423,
+     26759,
+     27096,
+     27284
+    ],
+    "textHash": "4145d8462b87",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Average versus momentary",
+   "kind": "teach",
+   "say": "If you got four meters per second for the whole trip, you’re right. That average doesn’t mean the rider held that speed. The two shorter intervals tell a different story.",
+   "draw": [
+    {
+     "id": "s157-0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "16\\div4=4\\text{ m/s}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s157-1-0",
+     "atWord": 13,
+     "untilWord": 30,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Compare shorter intervals.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 29,
+     "point": "s157-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/trap.mp3",
+    "durationMs": 9961,
+    "wordStartsMs": [
+     20,
+     183,
+     389,
+     595,
+     844,
+     1178,
+     1384,
+     1718,
+     1924,
+     2130,
+     2421,
+     2794,
+     3085,
+     4240,
+     4486,
+     4859,
+     5190,
+     5436,
+     5640,
+     5928,
+     6175,
+     6421,
+     7580,
+     7764,
+     7948,
+     8285,
+     8698,
+     8920,
+     9028,
+     9441
+    ],
+    "textHash": "4d239840fa9d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "practice",
+   "title": "Interpret a negative rate",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "−6 percentage points per hour"
+     },
+     {
+      "text": "6 percentage points per hour",
+      "misconception": "Charge fell. Subtract the earlier reading from the later one.",
+      "audio": {
+       "url": "audio/1-2-rates-of-change/practice-hint-1.mp3",
+       "durationMs": 5271,
+       "wordStartsMs": [
+        20,
+        406,
+        964,
+        1449,
+        1687,
+        2123,
+        2559,
+        2847,
+        3085,
+        3422,
+        3930,
+        4168,
+        4604
+       ],
+       "textHash": "4a867a3dcbe5",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "−30 percentage points per hour",
+      "misconception": "Thirty points disappeared across five hours. Divide by the elapsed time.",
+      "audio": {
+       "url": "audio/1-2-rates-of-change/practice-hint-2.mp3",
+       "durationMs": 6822,
+       "wordStartsMs": [
+        150,
+        538,
+        927,
+        1563,
+        1952,
+        2240,
+        3500,
+        3817,
+        3971,
+        4166,
+        4523,
+        5610,
+        5825,
+        6218
+       ],
+       "textHash": "2f977a8e4ec1",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "12 percentage points per hour",
+      "misconception": "Sixty is the final reading. Start with the change in charge.",
+      "audio": {
+       "url": "audio/1-2-rates-of-change/practice-hint-3.mp3",
+       "durationMs": 5242,
+       "wordStartsMs": [
+        20,
+        384,
+        588,
+        845,
+        1208,
+        2180,
+        2396,
+        2580,
+        2732,
+        2979,
+        3100,
+        4310,
+        4477,
+        4781
+       ],
+       "textHash": "e02ded6187a6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "A battery falls from ninety to sixty percent in five hours. What is the average change per hour?",
+   "draw": [
+    {
+     "id": "s158-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "A battery falls from ninety to sixty percent in five hours. What is the average change per hour?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "s158-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/practice.mp3",
+    "durationMs": 6089,
+    "wordStartsMs": [
+     30,
+     158,
+     558,
+     867,
+     1130,
+     1485,
+     1658,
+     1967,
+     2367,
+     2540,
+     2804,
+     4000,
+     4244,
+     4404,
+     4607,
+     4977,
+     5305,
+     5507
+    ],
+    "textHash": "864ee92db82d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Right. The negative sign tells us the charge is falling on average.",
+    "draw": [
+     {
+      "id": "s159-0-0",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "\\frac{60-90}{5}=-6",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 11,
+      "point": "s159-0-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/1-2-rates-of-change/practice-reveal.mp3",
+     "durationMs": 5194,
+     "wordStartsMs": [
+      40,
+      860,
+      1138,
+      1703,
+      2039,
+      2431,
+      2651,
+      2929,
+      3380,
+      3600,
+      4108,
+      4328
+     ],
+     "textHash": "492488e52ac8",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "role": "exam-tip",
+   "title": "Compare fairly",
+   "kind": "teach",
+   "say": "For unequal intervals, a bigger gain can hide a slower rate. Divide first. Then compare the rates using matching units.",
+   "draw": [
+    {
+     "id": "s160-0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "Compare gain per unit of input.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s160-1-0",
+     "atWord": 11,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "\\text{Average rate}=\\frac{\\Delta y}{\\Delta x}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s160-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/tip.mp3",
+    "durationMs": 8394,
+    "wordStartsMs": [
+     70,
+     319,
+     775,
+     1485,
+     1631,
+     2036,
+     2337,
+     2586,
+     2887,
+     3033,
+     3437,
+     4650,
+     5037,
+     5646,
+     5934,
+     6371,
+     6610,
+     6947,
+     7285,
+     7772
+    ],
+    "textHash": "1434607d594e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "explain",
+   "title": "Make your case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "The first interval has the greater average speed. Six divided by two is three meters per second, greater than eight divided by four, or two meters per second.",
+    "criteria": [
+     "The first interval has the greater average speed.",
+     "Six divided by two is three meters per second, greater than eight divided by four, or two meters per second."
+    ]
+   },
+   "say": "A rider covers six meters in two seconds, then eight more in four seconds. Which interval has the greater average speed? Explain.",
+   "draw": [
+    {
+     "id": "s161-0-0",
+     "atWord": 0,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "A rider covers six meters in two seconds, then eight more in four seconds. Which interval has the greater average speed? Explain.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s161-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/explain.mp3",
+    "durationMs": 9741,
+    "wordStartsMs": [
+     60,
+     232,
+     647,
+     1122,
+     1416,
+     1892,
+     2124,
+     2417,
+     3131,
+     3485,
+     3900,
+     4255,
+     4487,
+     4841,
+     6490,
+     6804,
+     7255,
+     7477,
+     7698,
+     8104,
+     8509,
+     9074
+    ],
+    "textHash": "1a4f742b1cd0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The first interval wins, even with the smaller distance. The second interval took twice as long and averaged just two meters per second.",
+    "draw": [
+     {
+      "id": "s162-0-0",
+      "atWord": 0,
+      "untilWord": 9,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "6/2=3\\text{ m/s}",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s162-1-0",
+      "atWord": 9,
+      "untilWord": 23,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 182,
+       "latex": "8/4=2\\text{ m/s}",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 22,
+      "point": "s162-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/1-2-rates-of-change/explain-reveal.mp3",
+     "durationMs": 7936,
+     "wordStartsMs": [
+      20,
+      213,
+      486,
+      878,
+      1228,
+      1460,
+      1693,
+      1886,
+      2239,
+      3580,
+      3799,
+      4153,
+      4598,
+      4862,
+      5172,
+      5345,
+      5609,
+      5827,
+      6272,
+      6536,
+      6755,
+      7109,
+      7328
+     ],
+     "textHash": "402dd48ee9ef",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "One more look at the rider",
+   "kind": "teach",
+   "say": "You used two secants to see a rate increase. Next, we’ll follow that same squared time model one second at a time. What pattern will appear?",
+   "draw": [
+    {
+     "id": "s163-0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "2\\text{ m/s}\\longrightarrow6\\text{ m/s}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s163-1-0",
+     "atWord": 9,
+     "untilWord": 26,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "0,\\ 1,\\ 4,\\ 9,\\ 16\\text{ meters}",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s163-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-2-rates-of-change/recap.mp3",
+    "durationMs": 9546,
+    "wordStartsMs": [
+     60,
+     290,
+     567,
+     797,
+     1218,
+     1400,
+     1630,
+     1764,
+     2042,
+     3410,
+     3850,
+     4144,
+     4538,
+     4832,
+     5125,
+     5570,
+     5864,
+     6208,
+     6451,
+     6845,
+     7038,
+     7180,
+     7749,
+     8042,
+     8487,
+     8780
+    ],
+    "textHash": "dbe53baad01b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

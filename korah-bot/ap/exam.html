@@ -16,21 +16,133 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../app/korah-chat.css">
   <link rel="stylesheet" href="../sat/css/sat.css">
   <link rel="stylesheet" href="../sat/css/sat-player-theme.css">
-  <link rel="stylesheet" href="./css/ap.css">
-  <script src="../study/js/sidebar.js"></script>
+  <link rel="stylesheet" href="./css/player.css">
+  <link rel="stylesheet" href="./css/mcq.css">
   <script src="./js/ap-shared.js" defer></script>
   <script src="./js/ap-core.js" defer></script>
-  <script src="./js/ap-exam.js" defer></script>
+  <link rel="stylesheet" href="../app/ux.css"/>
+  <link rel="stylesheet" href="./css/exam.css">
+  <script src="../app/ux.js" defer></script>
 </head>
-<body class="ap-body ap-exam-body">
+<body class="bg-base tx sat-shell sat-player-grey ap-mcq-player ap-exam-player">
+  <main class="ap-exam-page">
+    <section id="loading-view"><p>Loading your exam…</p></section>
+
+    <section id="preexam-view" hidden>
+      <a class="k-chip" data-exams-link href="./home.html"><i class="material-icons-round" aria-hidden="true">arrow_back</i>Practice tests</a>
+      <p class="ap-exam-course" id="pre-course"></p>
+      <h1 id="pre-title"></h1>
+      <div id="pre-parts" class="k-panel is-stacking"></div>
+      <p>You can't pause once you start, and each part ends when its time runs out. Answers and explanations show after you submit.</p>
+      <button id="start-exam" class="sat-button sat-button-primary" type="button">Start exam</button>
+    </section>
+
+    <section id="complete-view" hidden>
+      <h1 id="results-title"></h1>
+      <div id="results-score" class="k-cell k-blue ap-exam-score"></div>
+      <p id="results-save-note" role="status"></p>
+      <h2 class="home-section-head">Performance by unit</h2>
+      <div id="results-units" class="ap-exam-list"></div>
+      <h2 class="home-section-head">Previous attempts</h2>
+      <div id="results-attempts" class="ap-exam-list"></div>
+      <h2 class="home-section-head">Question review</h2>
+      <div id="results-review" class="ap-exam-list"></div>
+      <div class="ap-exam-actions">
+        <a class="sat-button sat-button-ghost" data-exams-link href="./home.html">Back to practice tests</a>
+        <a class="sat-button sat-button-primary" id="results-retake" href="">Retake exam</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Same shell as ap/mcq-player.html, without Check, Explain, Results and Ask Korah. Driven by js/ap-exam.js. -->
+  <div id="player-view" hidden>
+    <header class="sat-player-topbar t-theme bd">
+      <div class="sat-topbar-left"><strong id="part-label" class="ap-exam-part"></strong></div>
+      <div class="sat-topbar-center">
+        <div id="stopwatchContainer" style="padding: 0.25rem 1rem; border-radius: 0.5rem;">
+          <div id="timer" class="sat-timer-display" role="timer" aria-label="Time left" style="font-size: 1.1rem; width: 3.5rem; text-align: center;">00:00</div>
+        </div>
+        <span id="time-warning" class="sr-only" role="alert"></span>
+      </div>
+      <div class="sat-topbar-right">
+        <span class="sat-button sat-button-ghost nav-labeled-btn" style="cursor: default;">
+          <span class="material-icons-round" style="font-size: 1.15rem;" aria-hidden="true">calculate</span>
+          <span class="nav-btn-label" id="calculatorChipLabel"></span>
+        </span>
+        <button id="submit-part" class="sat-button sat-button-ghost nav-labeled-btn" type="button">
+          <span class="material-icons-round" style="font-size: 1.15rem;" aria-hidden="true">task_alt</span>
+          <span class="nav-btn-label">Submit part</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sat-player-split">
+      <div class="sat-player-content-panel">
+        <div class="sat-player-scroll" id="playerScroll">
+          <section class="sat-question-panel">
+            <div class="sat-question-head">
+              <span id="questionNumber" class="sat-question-number"></span>
+              <button id="inlineReviewBtn" class="sat-inline-review-btn" type="button" title="Mark for review">
+                <svg id="inlineReviewIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                <span>Mark for Review</span>
+              </button>
+            </div>
+            <div id="questionStem" class="sat-question-stem"></div>
+            <div id="answerChoices" class="sat-answer-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sat-player-footer">
+      <div class="sat-footer-group">
+        <button id="playerCounter" class="q-nav-trigger" aria-controls="qNavPanel" aria-expanded="false" aria-haspopup="dialog" type="button">
+          <svg class="q-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+          <span id="qNavCounterText"></span>
+        </button>
+        <button id="prevQuestionBtn" class="sat-button sat-button-ghost" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 0.375rem;"><polyline points="15 18 9 12 15 6"/></svg>
+          Previous
+        </button>
+        <button id="nextQuestionBtn" class="sat-button sat-button-ghost" type="button">Next</button>
+      </div>
+    </footer>
+
+    <div id="qNavPanel" class="q-nav-panel" role="dialog" aria-label="Question navigator" aria-hidden="true">
+      <div class="q-nav-inner">
+        <div class="q-nav-stats" id="qNavStats"></div>
+        <div>
+          <div class="q-nav-section-label" aria-hidden="true">All questions</div>
+          <div class="q-nav-grid" id="qNavGrid" role="list" aria-label="Question list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="submit-dialog" class="ap-res" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Submit this part?</h2>
+    <p id="dialog-copy" class="ap-res-note"></p>
+    <div class="ap-res-actions">
+      <button id="cancel-submit" class="sat-button sat-button-ghost" type="button">Keep working</button>
+      <button id="confirm-submit" class="sat-button sat-button-primary" type="button">Submit part</button>
+    </div>
+  </dialog>
+  <dialog id="transition-dialog" class="ap-res" aria-labelledby="transition-title">
+    <h2 id="transition-title"></h2>
+    <p id="transition-copy" class="ap-res-note"></p>
+    <div class="ap-res-actions"><button id="start-next-part" class="sat-button sat-button-primary" type="button"></button></div>
+  </dialog>
+  <!-- Old exam UI, replaced by the question bank player markup above.
   <canvas id="bg-canvas" class="ap-background" aria-hidden="true"></canvas>
   <main class="ap-player-shell">
     <section id="loading-view" class="ap-center-card ap-loading-card"><span class="ap-spinner" aria-hidden="true"></span><p>Preparing your exam…</p></section>
 
     <section id="preexam-view" class="ap-center-card" hidden>
-      <a class="ap-back-link" href="./exams.html"><i class="material-icons-round">arrow_back</i> All AP exams</a>
+      <a class="ap-back-link" data-exams-link href="./home.html"><i class="material-icons-round">arrow_back</i> Back to practice tests</a>
       <span class="ap-course-badge" id="pre-course"></span>
       <h1 id="pre-title"></h1>
       <p class="ap-lead">This is a timed mock exam. You cannot pause after starting, and no answers or explanations appear until submission.</p>
@@ -97,7 +209,7 @@
       </section>
 
       <div class="ap-results-actions">
-        <a class="ap-secondary-button" href="./exams.html"><i class="material-icons-round">arrow_back</i> Back to AP exams</a>
+        <a class="ap-secondary-button" data-exams-link href="./home.html"><i class="material-icons-round">arrow_back</i> Back to practice tests</a>
         <a class="ap-primary-button" href="" id="results-retake">Retake exam <i class="material-icons-round">refresh</i></a>
       </div>
     </section>
@@ -110,6 +222,8 @@
   <script>
     window.KorahSidebar?.initBackground();
   </script>
+  -->
+  <script type="module" src="./js/ap-exam.js"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";

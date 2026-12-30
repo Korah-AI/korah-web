@@ -1,0 +1,2201 @@
+{
+ "formatVersion": 1,
+ "course": "ap-precalculus",
+ "slug": "3-9-inverse-trigonometric-functions",
+ "unit": 3,
+ "topic": "3.9",
+ "title": "Inverse Trigonometric Functions",
+ "objectives": [
+  {
+   "code": "3.9",
+   "statement": "Restrict the original function to a one to one branch. The inverse returns a principal angle measured in radians."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "opening",
+   "role": "hook",
+   "title": "Start with a prediction",
+   "kind": "teach",
+   "say": "Tangent repeated a slope every half turn. How can a calculator return just one angle for a given slope? Start at thirty degrees. The vertical coordinate is one half. Reflect across the vertical axis. The height stays exactly the same. To return a single angle, inverse sine uses only the right semicircle, including its endpoints.",
+   "draw": [
+    {
+     "id": "art-0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 36,
+      "text": "One height, two angles",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 30
+     }
+    },
+    {
+     "id": "art-1-1",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M105  228 H375 M240  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-1-0",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M144  228  C144  100.3  336  100.3  336  228  C336  355.7  144  355.7  144  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-1-2",
+     "atWord": 20,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M367  222  L375  228  L367  234  M234  126  L240  118  L246  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-1-3",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M327 ,228 L336 ,228  M315 ,185 L323 ,180  M284 ,153 L288 ,145  M240 ,141 L240 ,132  M197 ,153 L192 ,145  M165 ,185 L157 ,180  M153 ,228 L144 ,228  M165 ,271 L157 ,276  M196 ,303 L192 ,311  M240 ,315 L240 ,324  M284 ,303 L288 ,311  M315 ,272 L323 ,276 ",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-1-4",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M240  228 L323  180 L323  228 Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "art-1-5",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M240  228 L323  180 ",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-1-6",
+     "atWord": 24,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M317  180  C317  172  329  172  329  180  C329  188  317  188  317  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-1-7",
+     "atWord": 25,
+     "untilWord": 29,
+     "el": {
+      "type": "label",
+      "x": 240,
+      "y": 380,
+      "text": "First quadrant",
+      "anchor": "middle",
+      "color": "blue",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-2-0",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M504  228  C504  100.3  696  100.3  696  228  C696  355.7  504  355.7  504  228 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "art-2-1",
+     "atWord": 30,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M465  228 H735 M600  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-2-2",
+     "atWord": 31,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M727  222  L735  228  L727  234  M594  126  L600  118  L606  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-2-3",
+     "atWord": 32,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M687 ,228 L696 ,228  M675 ,185 L683 ,180  M644 ,153 L648 ,145  M600 ,141 L600 ,132  M557 ,153 L552 ,145  M525 ,185 L517 ,180  M513 ,228 L504 ,228  M525 ,271 L517 ,276  M556 ,303 L552 ,311  M600 ,315 L600 ,324  M644 ,303 L648 ,311  M675 ,272 L683 ,276 ",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-2-4",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M600  228 L517  180 L517  228 Z",
+      "color": "blue",
+      "width": 3,
+      "fill": "blue",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "art-2-5",
+     "atWord": 34,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M600  228 L517  180 ",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "art-2-6",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M511  180  C511  172  523  172  523  180  C523  188  511  188  511  180 Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "art-2-7",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 380,
+      "text": "Second quadrant",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-0",
+     "atWord": 40,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M825  228 H1095 M960  118 V338",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "art-3-1",
+     "atWord": 41,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M1087  222  L1095  228  L1087  234  M954  126  L960  118  L966  126 ",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "art-3-2",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M1056 ,228  L1056 ,227  L1056 ,227  L1056 ,226  L1056 ,225  L1056 ,225  L1056 ,224  L1056 ,224  L1056 ,223  L1056 ,222  L1056 ,222  L1056 ,221  L1056 ,220  L1056 ,220  L1056 ,219  L1056 ,219  L1055 ,218  L1055 ,217  L1055 ,217  L1055 ,216  L1055 ,215  L1055 ,215  L1055 ,214  L1055 ,214  L1055 ,213  L1055 ,212  L1055 ,212  L1055 ,211  L1054 ,211  L1054 ,210  L1054 ,209  L1054 ,209  L1054 ,208  L1054 ,207  L1054 ,207  L1053 ,206  L1053 ,206  L1053 ,205  L1053 ,204  L1053 ,204  L1053 ,203  L1053 ,203  L1052 ,202  L1052 ,201  L1052 ,201  L1052 ,200  L1052 ,200  L1051 ,199  L1051 ,198  L1051 ,198  L1051 ,197  L1051 ,197  L1050 ,196  L1050 ,195  L1050 ,195  L1050 ,194  L1050 ,194  L1049 ,193  L1049 ,192  L1049 ,192  L1049 ,191  L1048 ,191  L1048 ,190  L1048 ,190  L1048 ,189  L1047 ,188  L1047 ,188  L1047 ,187  L1047 ,187  L1046 ,186  L1046 ,186  L1046 ,185  L1046 ,184  L1045 ,184  L1045 ,183  L1045 ,183  L1044 ,182  L1044 ,182  L1044 ,181  L1043 ,181  L1043 ,180  L1043 ,179  L1043 ,179  L1042 ,178  L1042 ,178  L1042 ,177  L1041 ,177  L1041 ,176  L1041 ,176  L1040 ,175  L1040 ,175  L1039 ,174  L1039 ,174  L1039 ,173  L1038 ,173  L1038 ,172  L1038 ,172  L1037 ,171  L1037 ,171  L1037 ,170  L1036 ,170  L1036 ,169  L1035 ,169  L1035 ,168  L1035 ,168  L1034 ,167  L1034 ,167  L1033 ,166  L1033 ,166  L1033 ,165  L1032 ,165  L1032 ,164  L1031 ,164  L1031 ,163  L1030 ,163  L1030 ,162  L1030 ,162  L1029 ,161  L1029 ,161  L1028 ,161  L1028 ,160  L1027 ,160  L1027 ,159  L1027 ,159  L1026 ,158  L1026 ,158  L1025 ,158  L1025 ,157  L1024 ,157  L1024 ,156  L1023 ,156  L1023 ,155  L1022 ,155  L1022 ,155  L1021 ,154  L1021 ,154  L1020 ,153  L1020 ,153  L1019 ,153  L1019 ,152  L1018 ,152  L1018 ,151  L1017 ,151  L1017 ,151  L1016 ,150  L1016 ,150  L1015 ,150  L1015 ,149  L1014 ,149  L1014 ,149  L1013 ,148  L1013 ,148  L1012 ,147  L1012 ,147  L1011 ,147  L1011 ,146  L1010 ,146  L1010 ,146  L1009 ,145  L1009 ,145  L1008 ,145  L1007 ,145  L1007 ,144  L1006 ,144  L1006 ,144  L1005 ,143  L1005 ,143  L1004 ,143  L1004 ,142  L1003 ,142  L1002 ,142  L1002 ,142  L1001 ,141  L1001 ,141  L1000 ,141  L1000 ,141  L999 ,140  L998 ,140  L998 ,140  L997 ,140  L997 ,139  L996 ,139  L996 ,139  L995 ,139  L994 ,138  L994 ,138  L993 ,138  L993 ,138  L992 ,138  L991 ,137  L991 ,137  L990 ,137  L990 ,137  L989 ,137  L988 ,136  L988 ,136  L987 ,136  L987 ,136  L986 ,136  L985 ,135  L985 ,135  L984 ,135  L984 ,135  L983 ,135  L982 ,135  L982 ,135  L981 ,134  L981 ,134  L980 ,134  L979 ,134  L979 ,134  L978 ,134  L977 ,134  L977 ,133  L976 ,133  L976 ,133  L975 ,133  L974 ,133  L974 ,133  L973 ,133  L973 ,133  L972 ,133  L971 ,133  L971 ,133  L970 ,133  L969 ,132  L969 ,132  L968 ,132  L968 ,132  L967 ,132  L966 ,132  L966 ,132  L965 ,132  L964 ,132  L964 ,132  L963 ,132  L963 ,132  L962 ,132  L961 ,132  L961 ,132  L960 ,132 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "art-3-3",
+     "atWord": 44,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M1056 ,228  L1056 ,230  L1056 ,233  L1056 ,235  L1056 ,237  L1055 ,240  L1055 ,242  L1055 ,244  L1054 ,247  L1054 ,249  L1053 ,251  L1053 ,254  L1052 ,256  L1051 ,258  L1050 ,260  L1050 ,263  L1049 ,265  L1048 ,267  L1047 ,269  L1046 ,271  L1045 ,273  L1044 ,275  L1042 ,277  L1041 ,279  L1040 ,281  L1038 ,283  L1037 ,285  L1036 ,287  L1034 ,289  L1033 ,291  L1031 ,292  L1030 ,294  L1028 ,296  L1026 ,298  L1024 ,299  L1023 ,301  L1021 ,302  L1019 ,304  L1017 ,305  L1015 ,306  L1013 ,308  L1011 ,309  L1009 ,310  L1007 ,312  L1005 ,313  L1003 ,314  L1001 ,315  L999 ,316  L997 ,317  L995 ,318  L992 ,318  L990 ,319  L988 ,320  L986 ,321  L983 ,321  L981 ,322  L979 ,322  L976 ,323  L974 ,323  L972 ,323  L969 ,324  L967 ,324  L965 ,324  L962 ,324  L960 ,324 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "art-3-4",
+     "atWord": 46,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M1037  180  C1037  172  1049  172  1049  180  C1049  188  1037  188  1037  180 Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "art-3-5",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "label",
+      "x": 960,
+      "y": 380,
+      "text": "Restricted range",
+      "anchor": "middle",
+      "color": "pink",
+      "size": 24
+     }
+    },
+    {
+     "id": "art-3-6",
+     "atWord": 49,
+     "untilWord": 53,
+     "el": {
+      "type": "arrow",
+      "x1": 758,
+      "y1": 120,
+      "x2": 815,
+      "y2": 166,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "art-3-7",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M819 425 Q960 419 1101 425",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 53,
+     "point": "art-3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/opening.mp3",
+    "durationMs": 19502,
+    "wordStartsMs": [
+     50,
+     435,
+     864,
+     987,
+     1285,
+     1583,
+     1837,
+     2960,
+     3144,
+     3329,
+     3437,
+     3889,
+     4189,
+     4411,
+     4596,
+     4857,
+     5041,
+     5149,
+     5410,
+     6660,
+     6927,
+     7077,
+     7383,
+     7943,
+     8132,
+     8516,
+     8980,
+     9129,
+     9318,
+     10480,
+     10868,
+     11213,
+     11425,
+     11857,
+     12354,
+     12566,
+     12910,
+     13210,
+     13599,
+     13811,
+     14307,
+     14476,
+     14820,
+     14944,
+     15288,
+     15717,
+     16105,
+     16361,
+     16617,
+     16874,
+     17086,
+     17386,
+     18035,
+     18511,
+     18723
+    ],
+    "textHash": "c72ae67c50c1",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "example",
+   "title": "Read the first model",
+   "kind": "teach",
+   "say": "The inverse tangent chooses angles strictly between negative and positive pi over two. Slope one occurs at pi over four. Adding pi repeats that slope but leaves the chosen interval. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. Inverse tangent of one returns pi over four, a single principal value. Keep that reading handy for a moment.",
+   "draw": [
+    {
+     "id": "d0-1",
+     "atWord": 0,
+     "untilWord": 2,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 2,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=\\arctan x",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 1,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M823 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 2,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 2,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "−4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 3,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 4,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 5,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 5,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "4",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 6,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 7,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 7,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 8,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 9,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 13,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M596 366.01 L597.26 365.89 L598.52 365.78 L599.78 365.66 L601.04 365.54 L602.31 365.42 L603.57 365.3 L604.83 365.18 L606.09 365.05 L607.35 364.93 L608.61 364.8 L609.87 364.67 L611.13 364.54 L612.39 364.41 L613.66 364.28 L614.92 364.15 L616.18 364.01 L617.44 363.88 L618.7 363.74 L619.96 363.6 L621.22 363.46 L622.48 363.31 L623.74 363.17 L625.01 363.02 L626.27 362.87 L627.53 362.72 L628.79 362.57 L630.05 362.42 L631.31 362.26 L632.57 362.1 L633.83 361.94 L635.09 361.78 L636.36 361.62 L637.62 361.45 L638.88 361.28 L640.14 361.11 L641.4 360.94 L642.66 360.77 L643.92 360.59 L645.18 360.41 L646.44 360.23 L647.71 360.05 L648.97 359.86 L650.23 359.68 L651.49 359.48 L652.75 359.29 L654.01 359.1 L655.27 358.9 L656.53 358.7 L657.79 358.49 L659.06 358.29 L660.32 358.08 L661.58 357.86 L662.84 357.65 L664.1 357.43 L665.36 357.21 L666.62 356.98 L667.88 356.76 L669.14 356.52 L670.41 356.29 L671.67 356.05 L672.93 355.81 L674.19 355.57 L675.45 355.32 L676.71 355.06 L677.97 354.81 L679.23 354.55 L680.49 354.28 L681.76 354.02 L683.02 353.74 L684.28 353.47 L685.54 353.19 L686.8 352.9 L688.06 352.61 L689.32 352.32 L690.58 352.02 L691.84 351.71 L693.11 351.4 L694.37 351.09 L695.63 350.77 L696.89 350.44 L698.15 350.11 L699.41 349.78 L700.67 349.44 L701.93 349.09 L703.19 348.74 L704.46 348.38 L705.72 348.01 L706.98 347.64 L708.24 347.26 L709.5 346.88 L710.76 346.48 L712.02 346.08 L713.28 345.68 L714.54 345.26 L715.81 344.84 L717.07 344.41 L718.33 343.97 L719.59 343.53 L720.85 343.07 L722.11 342.61 L723.37 342.14 L724.63 341.66 L725.89 341.17 L727.16 340.67 L728.42 340.16 L729.68 339.64 L730.94 339.11 L732.2 338.57 L733.46 338.02 L734.72 337.45 L735.98 336.88 L737.24 336.29 L738.51 335.69 L739.77 335.08 L741.03 334.46 L742.29 333.82 L743.55 333.17 L744.81 332.51 L746.07 331.83 L747.33 331.14 L748.59 330.43 L749.86 329.71 L751.12 328.97 L752.38 328.21 L753.64 327.44 L754.9 326.66 L756.16 325.85 L757.42 325.03 L758.68 324.18 L759.94 323.32 L761.21 322.44 L762.47 321.54 L763.73 320.62 L764.99 319.68 L766.25 318.72 L767.51 317.74 L768.77 316.73 L770.03 315.71 L771.29 314.66 L772.56 313.58 L773.82 312.48 L775.08 311.36 L776.34 310.21 L777.6 309.04 L778.86 307.84 L780.12 306.62 L781.38 305.37 L782.64 304.09 L783.91 302.78 L785.17 301.45 L786.43 300.09 L787.69 298.7 L788.95 297.29 L790.21 295.84 L791.47 294.37 L792.73 292.87 L793.99 291.34 L795.26 289.79 L796.52 288.2 L797.78 286.59 L799.04 284.96 L800.3 283.29 L801.56 281.61 L802.82 279.89 L804.08 278.15 L805.34 276.39 L806.61 274.61 L807.87 272.8 L809.13 270.98 L810.39 269.13 L811.65 267.27 L812.91 265.39 L814.17 263.5 L815.43 261.6 L816.69 259.68 L817.96 257.76 L819.22 255.82 L820.48 253.89 L821.74 251.94 L823 250 L824.26 248.06 L825.52 246.11 L826.78 244.18 L828.04 242.24 L829.31 240.32 L830.57 238.4 L831.83 236.5 L833.09 234.61 L834.35 232.73 L835.61 230.87 L836.87 229.02 L838.13 227.2 L839.39 225.39 L840.66 223.61 L841.92 221.85 L843.18 220.11 L844.44 218.39 L845.7 216.71 L846.96 215.04 L848.22 213.41 L849.48 211.8 L850.74 210.21 L852.01 208.66 L853.27 207.13 L854.53 205.63 L855.79 204.16 L857.05 202.71 L858.31 201.3 L859.57 199.91 L860.83 198.55 L862.09 197.22 L863.36 195.91 L864.62 194.63 L865.88 193.38 L867.14 192.16 L868.4 190.96 L869.66 189.79 L870.92 188.64 L872.18 187.52 L873.44 186.42 L874.71 185.34 L875.97 184.29 L877.23 183.27 L878.49 182.26 L879.75 181.28 L881.01 180.32 L882.27 179.38 L883.53 178.46 L884.79 177.56 L886.06 176.68 L887.32 175.82 L888.58 174.97 L889.84 174.15 L891.1 173.34 L892.36 172.56 L893.62 171.79 L894.88 171.03 L896.14 170.29 L897.41 169.57 L898.67 168.86 L899.93 168.17 L901.19 167.49 L902.45 166.83 L903.71 166.18 L904.97 165.54 L906.23 164.92 L907.49 164.31 L908.76 163.71 L910.02 163.12 L911.28 162.55 L912.54 161.98 L913.8 161.43 L915.06 160.89 L916.32 160.36 L917.58 159.84 L918.84 159.33 L920.11 158.83 L921.37 158.34 L922.63 157.86 L923.89 157.39 L925.15 156.93 L926.41 156.47 L927.67 156.03 L928.93 155.59 L930.19 155.16 L931.46 154.74 L932.72 154.32 L933.98 153.92 L935.24 153.52 L936.5 153.12 L937.76 152.74 L939.02 152.36 L940.28 151.99 L941.54 151.62 L942.81 151.26 L944.07 150.91 L945.33 150.56 L946.59 150.22 L947.85 149.89 L949.11 149.56 L950.37 149.23 L951.63 148.91 L952.89 148.6 L954.16 148.29 L955.42 147.98 L956.68 147.68 L957.94 147.39 L959.2 147.1 L960.46 146.81 L961.72 146.53 L962.98 146.26 L964.24 145.98 L965.51 145.72 L966.77 145.45 L968.03 145.19 L969.29 144.94 L970.55 144.68 L971.81 144.43 L973.07 144.19 L974.33 143.95 L975.59 143.71 L976.86 143.48 L978.12 143.24 L979.38 143.02 L980.64 142.79 L981.9 142.57 L983.16 142.35 L984.42 142.14 L985.68 141.92 L986.94 141.71 L988.21 141.51 L989.47 141.3 L990.73 141.1 L991.99 140.9 L993.25 140.71 L994.51 140.52 L995.77 140.32 L997.03 140.14 L998.29 139.95 L999.56 139.77 L1000.82 139.59 L1002.08 139.41 L1003.34 139.23 L1004.6 139.06 L1005.86 138.89 L1007.12 138.72 L1008.38 138.55 L1009.64 138.38 L1010.91 138.22 L1012.17 138.06 L1013.43 137.9 L1014.69 137.74 L1015.95 137.58 L1017.21 137.43 L1018.47 137.28 L1019.73 137.13 L1020.99 136.98 L1022.26 136.83 L1023.52 136.69 L1024.78 136.54 L1026.04 136.4 L1027.3 136.26 L1028.56 136.12 L1029.82 135.99 L1031.08 135.85 L1032.34 135.72 L1033.61 135.59 L1034.87 135.46 L1036.13 135.33 L1037.39 135.2 L1038.65 135.07 L1039.91 134.95 L1041.17 134.82 L1042.43 134.7 L1043.69 134.58 L1044.96 134.46 L1046.22 134.34 L1047.48 134.22 L1048.74 134.11 L1050 133.99 ",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 30,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M596 181.28 H879.75 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 34,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M873.75 181.28 C873.75 173.3 885.75 173.3 885.75 181.28 C885.75 189.26 873.75 189.26 873.75 181.28Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 39,
+     "untilWord": 46,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=1\\quad y\\approx 0.785",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 47,
+     "untilWord": 54,
+     "el": {
+      "type": "arrow",
+      "x1": 784.75,
+      "y1": 271.28,
+      "x2": 879.75,
+      "y2": 181.28,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 51,
+     "untilWord": 58,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Read the evidence",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 59,
+     "untilWord": 66,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 58,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/model.mp3",
+    "durationMs": 23269,
+    "wordStartsMs": [
+     0,
+     219,
+     621,
+     1023,
+     1424,
+     1780,
+     2228,
+     2629,
+     3077,
+     3296,
+     3743,
+     3917,
+     4182,
+     5250,
+     5497,
+     5671,
+     5955,
+     6093,
+     6231,
+     6442,
+     7490,
+     7799,
+     7950,
+     8298,
+     8528,
+     8798,
+     8988,
+     9297,
+     9487,
+     9796,
+     11050,
+     11301,
+     11478,
+     11949,
+     12200,
+     12414,
+     12555,
+     12732,
+     13860,
+     14114,
+     14293,
+     14546,
+     14875,
+     15128,
+     15419,
+     15747,
+     15926,
+     17050,
+     17460,
+     17869,
+     18047,
+     18270,
+     18680,
+     18858,
+     19128,
+     19533,
+     19664,
+     20027,
+     20530,
+     21730,
+     21915,
+     22100,
+     22380,
+     22596,
+     22749,
+     22839
+    ],
+    "textHash": "28ebccf47c4b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "reason",
+   "role": "idea",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "Find the term that controls the feature you just saw. Restrict the original function to a one to one branch. The inverse returns a principal angle measured in radians.",
+   "draw": [
+    {
+     "id": "s419-0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\arctan x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s419-1-0",
+     "atWord": 10,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Look for the structure.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s419-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/reason.mp3",
+    "durationMs": 9951,
+    "wordStartsMs": [
+     70,
+     302,
+     495,
+     727,
+     959,
+     1351,
+     1543,
+     1895,
+     2088,
+     2320,
+     3360,
+     3764,
+     3962,
+     4365,
+     4769,
+     4926,
+     5041,
+     5239,
+     5396,
+     5594,
+     6780,
+     6991,
+     7377,
+     7763,
+     7886,
+     8360,
+     8658,
+     9088,
+     9255
+    ],
+    "textHash": "911defd582c1",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "test",
+   "title": "Make a prediction",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "π"
+     },
+     {
+      "text": "−π",
+      "misconception": "Inverse cosine returns angles from zero through pi.",
+      "audio": {
+       "url": "audio/3-9-inverse-trigonometric-functions/test-hint-1.mp3",
+       "durationMs": 5964,
+       "wordStartsMs": [
+        30,
+        612,
+        1127,
+        1709,
+        2225,
+        2608,
+        2992,
+        3574,
+        4185,
+        4503,
+        5085
+       ],
+       "textHash": "828fecb1a759",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0",
+      "misconception": "Cosine there is one.",
+      "audio": {
+       "url": "audio/3-9-inverse-trigonometric-functions/test-hint-2.mp3",
+       "durationMs": 4219,
+       "wordStartsMs": [
+        20,
+        621,
+        1146,
+        1440,
+        2840,
+        3075,
+        3504
+       ],
+       "textHash": "8cdea048a63b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "π/2",
+      "misconception": "Cosine there is zero.",
+      "audio": {
+       "url": "audio/3-9-inverse-trigonometric-functions/test-hint-3.mp3",
+       "durationMs": 4317,
+       "wordStartsMs": [
+        30,
+        613,
+        1121,
+        1405,
+        2245,
+        2604,
+        3261
+       ],
+       "textHash": "ef8e9c60e151",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "What is inverse cosine of negative one?",
+   "draw": [
+    {
+     "id": "s420-0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What is inverse cosine of negative one?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 6,
+     "point": "s420-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/test.mp3",
+    "durationMs": 4181,
+    "wordStartsMs": [
+     20,
+     502,
+     819,
+     1550,
+     2198,
+     2514,
+     3328
+    ],
+    "textHash": "142f03f59dd4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Restrict the original function to a one to one branch. The inverse returns a principal angle measured in radians. The choice that fits is π. If you spotted that connection, you’re on track.",
+    "draw": [
+     {
+      "id": "s421-0-0",
+      "atWord": 0,
+      "untilWord": 19,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "Use the defining property.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s421-1-0",
+      "atWord": 19,
+      "untilWord": 33,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "π",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 32,
+      "point": "s421-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-9-inverse-trigonometric-functions/test-reveal.mp3",
+     "durationMs": 12173,
+     "wordStartsMs": [
+      50,
+      542,
+      784,
+      1276,
+      1768,
+      1959,
+      2100,
+      2342,
+      2533,
+      2775,
+      4080,
+      4273,
+      4627,
+      4980,
+      5094,
+      5527,
+      5801,
+      6195,
+      6348,
+      7570,
+      7759,
+      8067,
+      8296,
+      8525,
+      8675,
+      9640,
+      9799,
+      9999,
+      10365,
+      10607,
+      11218,
+      11502,
+      11660
+     ],
+     "textHash": "e1c1b2ef4533",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check the assumption",
+   "kind": "teach",
+   "say": "An inverse can undo the original angle only on its chosen branch. Check the range before canceling symbols. If that caught you, go back to the original expression. Find the step where your prediction first changed.",
+   "draw": [
+    {
+     "id": "s422-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What could go wrong?",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s422-1-0",
+     "atWord": 18,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=\\arctan x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s422-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/trap.mp3",
+    "durationMs": 12932,
+    "wordStartsMs": [
+     20,
+     216,
+     669,
+     916,
+     1214,
+     1462,
+     1966,
+     2316,
+     2614,
+     2810,
+     3058,
+     3459,
+     4760,
+     5015,
+     5195,
+     5450,
+     5742,
+     6146,
+     7320,
+     7474,
+     7709,
+     8025,
+     8337,
+     8492,
+     8727,
+     8881,
+     9076,
+     9472,
+     10810,
+     11005,
+     11167,
+     11362,
+     11591,
+     11786,
+     12182,
+     12411
+    ],
+    "textHash": "c3da4f2df028",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Compare sine at pi over six and five pi over six. Each equals one half. Inverse sine chooses the range from negative pi over two through positive pi over two. Only the smaller of our two angles qualifies. Trace the highlighted point back to the scales. Check the units between ticks before reading its height. Inverse sine of one half returns pi over six. The original angle may have been different. Does the marked value agree with your prediction?",
+   "draw": [
+    {
+     "id": "d0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M596 75 V425 M709.5 75 V425 M823 75 V425 M936.5 75 V425 M1050 75 V425 M596 425 H1050 M596 337.5 H1050 M596 250 H1050 M596 162.5 H1050 M596 75 H1050",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "d0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 115,
+      "latex": "y=\\arcsin x",
+      "anchor": "middle",
+      "size": 31,
+      "w": 438,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "d0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M596 250 H1050 M823 75 V425",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "d0-3",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 596,
+      "y": 440,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-4",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "label",
+      "x": 709.5,
+      "y": 440,
+      "text": "−0.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-5",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 823,
+      "y": 440,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-6",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 936.5,
+      "y": 440,
+      "text": "0.5",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-8",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 413,
+      "text": "−2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-7",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 1050,
+      "y": 440,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-9",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 325.5,
+      "text": "−1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-10",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 238,
+      "text": "0",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-11",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 150.5,
+      "text": "1",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-12",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 542,
+      "y": 63,
+      "text": "2",
+      "anchor": "middle",
+      "color": "ink",
+      "size": 21
+     }
+    },
+    {
+     "id": "d0-13",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 825,
+      "y": 22,
+      "text": "Output against input",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d1-0",
+     "atWord": 15,
+     "untilWord": 38,
+     "el": {
+      "type": "path",
+      "d": "M596 387.44 L597.26 378.22 L598.52 374.39 L599.78 371.45 L601.04 368.96 L602.31 366.77 L603.57 364.79 L604.83 362.96 L606.09 361.26 L607.35 359.66 L608.61 358.14 L609.87 356.7 L611.13 355.31 L612.39 353.99 L613.66 352.71 L614.92 351.47 L616.18 350.27 L617.44 349.11 L618.7 347.98 L619.96 346.88 L621.22 345.8 L622.48 344.76 L623.74 343.73 L625.01 342.73 L626.27 341.74 L627.53 340.78 L628.79 339.83 L630.05 338.9 L631.31 337.98 L632.57 337.08 L633.83 336.2 L635.09 335.32 L636.36 334.46 L637.62 333.62 L638.88 332.78 L640.14 331.95 L641.4 331.14 L642.66 330.33 L643.92 329.54 L645.18 328.75 L646.44 327.97 L647.71 327.2 L648.97 326.44 L650.23 325.69 L651.49 324.94 L652.75 324.21 L654.01 323.47 L655.27 322.75 L656.53 322.03 L657.79 321.32 L659.06 320.61 L660.32 319.91 L661.58 319.22 L662.84 318.53 L664.1 317.85 L665.36 317.17 L666.62 316.5 L667.88 315.83 L669.14 315.16 L670.41 314.51 L671.67 313.85 L672.93 313.2 L674.19 312.56 L675.45 311.91 L676.71 311.28 L677.97 310.64 L679.23 310.01 L680.49 309.39 L681.76 308.76 L683.02 308.14 L684.28 307.53 L685.54 306.92 L686.8 306.31 L688.06 305.7 L689.32 305.1 L690.58 304.5 L691.84 303.9 L693.11 303.31 L694.37 302.71 L695.63 302.13 L696.89 301.54 L698.15 300.96 L699.41 300.38 L700.67 299.8 L701.93 299.22 L703.19 298.65 L704.46 298.08 L705.72 297.51 L706.98 296.94 L708.24 296.38 L709.5 295.81 L710.76 295.25 L712.02 294.7 L713.28 294.14 L714.54 293.59 L715.81 293.03 L717.07 292.48 L718.33 291.93 L719.59 291.39 L720.85 290.84 L722.11 290.3 L723.37 289.76 L724.63 289.22 L725.89 288.68 L727.16 288.14 L728.42 287.61 L729.68 287.07 L730.94 286.54 L732.2 286.01 L733.46 285.48 L734.72 284.95 L735.98 284.42 L737.24 283.9 L738.51 283.37 L739.77 282.85 L741.03 282.33 L742.29 281.81 L743.55 281.29 L744.81 280.77 L746.07 280.25 L747.33 279.74 L748.59 279.22 L749.86 278.71 L751.12 278.19 L752.38 277.68 L753.64 277.17 L754.9 276.66 L756.16 276.15 L757.42 275.64 L758.68 275.14 L759.94 274.63 L761.21 274.12 L762.47 273.62 L763.73 273.12 L764.99 272.61 L766.25 272.11 L767.51 271.61 L768.77 271.11 L770.03 270.61 L771.29 270.11 L772.56 269.61 L773.82 269.11 L775.08 268.61 L776.34 268.12 L777.6 267.62 L778.86 267.12 L780.12 266.63 L781.38 266.13 L782.64 265.64 L783.91 265.14 L785.17 264.65 L786.43 264.16 L787.69 263.67 L788.95 263.17 L790.21 262.68 L791.47 262.19 L792.73 261.7 L793.99 261.21 L795.26 260.72 L796.52 260.23 L797.78 259.74 L799.04 259.25 L800.3 258.76 L801.56 258.28 L802.82 257.79 L804.08 257.3 L805.34 256.81 L806.61 256.32 L807.87 255.84 L809.13 255.35 L810.39 254.86 L811.65 254.38 L812.91 253.89 L814.17 253.4 L815.43 252.92 L816.69 252.43 L817.96 251.94 L819.22 251.46 L820.48 250.97 L821.74 250.49 L823 250 L824.26 249.51 L825.52 249.03 L826.78 248.54 L828.04 248.06 L829.31 247.57 L830.57 247.08 L831.83 246.6 L833.09 246.11 L834.35 245.62 L835.61 245.14 L836.87 244.65 L838.13 244.16 L839.39 243.68 L840.66 243.19 L841.92 242.7 L843.18 242.21 L844.44 241.72 L845.7 241.24 L846.96 240.75 L848.22 240.26 L849.48 239.77 L850.74 239.28 L852.01 238.79 L853.27 238.3 L854.53 237.81 L855.79 237.32 L857.05 236.83 L858.31 236.33 L859.57 235.84 L860.83 235.35 L862.09 234.86 L863.36 234.36 L864.62 233.87 L865.88 233.37 L867.14 232.88 L868.4 232.38 L869.66 231.88 L870.92 231.39 L872.18 230.89 L873.44 230.39 L874.71 229.89 L875.97 229.39 L877.23 228.89 L878.49 228.39 L879.75 227.89 L881.01 227.39 L882.27 226.88 L883.53 226.38 L884.79 225.88 L886.06 225.37 L887.32 224.86 L888.58 224.36 L889.84 223.85 L891.1 223.34 L892.36 222.83 L893.62 222.32 L894.88 221.81 L896.14 221.29 L897.41 220.78 L898.67 220.26 L899.93 219.75 L901.19 219.23 L902.45 218.71 L903.71 218.19 L904.97 217.67 L906.23 217.15 L907.49 216.63 L908.76 216.1 L910.02 215.58 L911.28 215.05 L912.54 214.52 L913.8 213.99 L915.06 213.46 L916.32 212.93 L917.58 212.39 L918.84 211.86 L920.11 211.32 L921.37 210.78 L922.63 210.24 L923.89 209.7 L925.15 209.16 L926.41 208.61 L927.67 208.07 L928.93 207.52 L930.19 206.97 L931.46 206.41 L932.72 205.86 L933.98 205.3 L935.24 204.75 L936.5 204.19 L937.76 203.62 L939.02 203.06 L940.28 202.49 L941.54 201.92 L942.81 201.35 L944.07 200.78 L945.33 200.2 L946.59 199.62 L947.85 199.04 L949.11 198.46 L950.37 197.87 L951.63 197.29 L952.89 196.69 L954.16 196.1 L955.42 195.5 L956.68 194.9 L957.94 194.3 L959.2 193.69 L960.46 193.08 L961.72 192.47 L962.98 191.86 L964.24 191.24 L965.51 190.61 L966.77 189.99 L968.03 189.36 L969.29 188.72 L970.55 188.09 L971.81 187.44 L973.07 186.8 L974.33 186.15 L975.59 185.49 L976.86 184.84 L978.12 184.17 L979.38 183.5 L980.64 182.83 L981.9 182.15 L983.16 181.47 L984.42 180.78 L985.68 180.09 L986.94 179.39 L988.21 178.68 L989.47 177.97 L990.73 177.25 L991.99 176.53 L993.25 175.79 L994.51 175.06 L995.77 174.31 L997.03 173.56 L998.29 172.8 L999.56 172.03 L1000.82 171.25 L1002.08 170.46 L1003.34 169.67 L1004.6 168.86 L1005.86 168.05 L1007.12 167.22 L1008.38 166.38 L1009.64 165.54 L1010.91 164.68 L1012.17 163.8 L1013.43 162.92 L1014.69 162.02 L1015.95 161.1 L1017.21 160.17 L1018.47 159.22 L1019.73 158.26 L1020.99 157.27 L1022.26 156.27 L1023.52 155.24 L1024.78 154.2 L1026.04 153.12 L1027.3 152.02 L1028.56 150.89 L1029.82 149.73 L1031.08 148.53 L1032.34 147.29 L1033.61 146.01 L1034.87 144.69 L1036.13 143.3 L1037.39 141.86 L1038.65 140.34 L1039.91 138.74 L1041.17 137.04 L1042.43 135.21 L1043.69 133.23 L1044.96 131.04 L1046.22 128.55 L1047.48 125.61 L1048.74 121.78 L1050 112.56 ",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "d2-0",
+     "atWord": 38,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M596 204.19 H936.5 V425",
+      "color": "teal",
+      "width": 2
+     }
+    },
+    {
+     "id": "d2-1",
+     "atWord": 42,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M930.5 204.19 C930.5 196.21 942.5 196.21 942.5 204.19 C942.5 212.17 930.5 212.17 930.5 204.19Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "d2-2",
+     "atWord": 47,
+     "untilWord": 54,
+     "el": {
+      "type": "formula",
+      "x": 264,
+      "y": 257,
+      "latex": "x=0.5\\quad y\\approx 0.524",
+      "anchor": "middle",
+      "size": 28,
+      "w": 420,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-0",
+     "atWord": 55,
+     "untilWord": 64,
+     "el": {
+      "type": "arrow",
+      "x1": 841.5,
+      "y1": 294.19,
+      "x2": 936.5,
+      "y2": 204.19,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "d3-1",
+     "atWord": 61,
+     "untilWord": 70,
+     "el": {
+      "type": "label",
+      "x": 265,
+      "y": 368,
+      "text": "Check the prediction",
+      "anchor": "middle",
+      "color": "teal",
+      "size": 25
+     }
+    },
+    {
+     "id": "d4-0",
+     "atWord": 71,
+     "untilWord": 79,
+     "el": {
+      "type": "path",
+      "d": "M133 415 Q264 408 397 415",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 70,
+     "point": "d3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/transfer.mp3",
+    "durationMs": 27034,
+    "wordStartsMs": [
+     70,
+     486,
+     760,
+     940,
+     1119,
+     1394,
+     1621,
+     1848,
+     2122,
+     2302,
+     2576,
+     3690,
+     3937,
+     4269,
+     4474,
+     4953,
+     5328,
+     5575,
+     5950,
+     6154,
+     6444,
+     6691,
+     7108,
+     7270,
+     7518,
+     7722,
+     8097,
+     8514,
+     8676,
+     8924,
+     10000,
+     10236,
+     10431,
+     10788,
+     10943,
+     11138,
+     11334,
+     11651,
+     12940,
+     13194,
+     13374,
+     13852,
+     14106,
+     14323,
+     14465,
+     14645,
+     15770,
+     15991,
+     16147,
+     16368,
+     16654,
+     16875,
+     17128,
+     17414,
+     17570,
+     18830,
+     19216,
+     19470,
+     19638,
+     19848,
+     20103,
+     20489,
+     20656,
+     20910,
+     22000,
+     22187,
+     22567,
+     22832,
+     23018,
+     23244,
+     23469,
+     24740,
+     24958,
+     25139,
+     25433,
+     25689,
+     25945,
+     26163,
+     26382
+    ],
+    "textHash": "cacf90cb7208",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "contrast",
+   "role": "idea",
+   "title": "Explain the change",
+   "kind": "teach",
+   "say": "Before trying another input, check which operations come first. Try covering the graph and explaining that feature to a friend. Which part of the expression would you point to?",
+   "draw": [
+    {
+     "id": "s423-0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\arcsin x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s423-1-0",
+     "atWord": 9,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Identify the decisive term.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s423-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/contrast.mp3",
+    "durationMs": 10592,
+    "wordStartsMs": [
+     10,
+     442,
+     873,
+     1360,
+     1897,
+     2273,
+     2649,
+     3302,
+     3623,
+     4940,
+     5127,
+     5509,
+     5696,
+     5961,
+     6148,
+     6608,
+     6834,
+     7176,
+     7325,
+     7434,
+     8590,
+     8814,
+     9006,
+     9131,
+     9290,
+     9678,
+     9902,
+     10061,
+     10285
+    ],
+    "textHash": "3c6c1bca0d93",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Use the rule",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "answerIndex": 0,
+    "options": [
+     {
+      "text": "−0.524"
+     },
+     {
+      "text": "0.476",
+      "misconception": "This lands one unit too high. Check the last operation.",
+      "audio": {
+       "url": "audio/3-9-inverse-trigonometric-functions/verify-hint-1.mp3",
+       "durationMs": 5537,
+       "wordStartsMs": [
+        40,
+        313,
+        634,
+        860,
+        1134,
+        1360,
+        2540,
+        2799,
+        2982,
+        3202,
+        4460,
+        4652,
+        5002
+       ],
+       "textHash": "8ac2d970c8ba",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "−1.524",
+      "misconception": "That is one unit too low. Check the constant and any signs.",
+      "audio": {
+       "url": "audio/3-9-inverse-trigonometric-functions/verify-hint-2.mp3",
+       "durationMs": 6300,
+       "wordStartsMs": [
+        50,
+        368,
+        576,
+        839,
+        1156,
+        1419,
+        2620,
+        2906,
+        3108,
+        3520,
+        3723,
+        3925,
+        5140,
+        5348,
+        5728
+       ],
+       "textHash": "71ea5af85ee6",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "1.476",
+      "misconception": "Trace the expression from the inside out. This overshoots by two.",
+      "audio": {
+       "url": "audio/3-9-inverse-trigonometric-functions/verify-hint-3.mp3",
+       "durationMs": 7036,
+       "wordStartsMs": [
+        40,
+        364,
+        593,
+        1155,
+        1431,
+        1660,
+        2032,
+        3170,
+        3476,
+        4098,
+        4299,
+        5640,
+        5887,
+        6339
+       ],
+       "textHash": "e549c9fc36a3",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ]
+   },
+   "say": "Try a fresh input on that second rule. Round to three decimal places if needed. Which result do you get?",
+   "draw": [
+    {
+     "id": "s417-0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\arcsin x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s417-1-0",
+     "atWord": 15,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Find the given rule’s output at x = −0.5.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s417-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/verify.mp3",
+    "durationMs": 6884,
+    "wordStartsMs": [
+     50,
+     264,
+     389,
+     692,
+     995,
+     1164,
+     1422,
+     1769,
+     2900,
+     3213,
+     3388,
+     3701,
+     4106,
+     4465,
+     4640,
+     5250,
+     5563,
+     5922,
+     6097,
+     6318
+    ],
+    "textHash": "648debaeaaeb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Substitute into the same rule before rounding. The output is approximately −0.524. If you kept all the digits until the last step, that’s a good habit to carry forward.",
+    "draw": [
+     {
+      "id": "s418-0-0",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 46,
+       "text": "−0.5  →  −0.524",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s418-1-0",
+      "atWord": 12,
+      "untilWord": 29,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Round at the end",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 28,
+      "point": "s418-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-9-inverse-trigonometric-functions/verify-reveal.mp3",
+     "durationMs": 10910,
+     "wordStartsMs": [
+      20,
+      502,
+      739,
+      935,
+      1172,
+      1409,
+      1728,
+      2990,
+      3248,
+      3667,
+      3872,
+      4666,
+      5270,
+      5474,
+      5732,
+      6044,
+      6302,
+      6560,
+      6979,
+      7345,
+      7603,
+      7914,
+      8382,
+      8747,
+      8898,
+      9210,
+      9575,
+      9780,
+      10145
+     ],
+     "textHash": "388e216e9e4b",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "role": "exam-tip",
+   "title": "Support the claim",
+   "kind": "teach",
+   "say": "In a written solution, connect a calculation to a feature. Here’s one piece of evidence you can use. The expression and your written conclusion should tell the same story. State the feature, then give a number or argument that supports it.",
+   "draw": [
+    {
+     "id": "s424-0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 46,
+      "latex": "y=\\arcsin x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s424-1-0",
+     "atWord": 18,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 182,
+      "text": "Claim plus evidence",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 40,
+     "point": "s424-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/tip.mp3",
+    "durationMs": 13903,
+    "wordStartsMs": [
+     20,
+     194,
+     322,
+     724,
+     1304,
+     1705,
+     1834,
+     2418,
+     2592,
+     2720,
+     4010,
+     4245,
+     4411,
+     4645,
+     4777,
+     5115,
+     5281,
+     5446,
+     6440,
+     6616,
+     7047,
+     7222,
+     7435,
+     7756,
+     8187,
+     8472,
+     8685,
+     8860,
+     9072,
+     10160,
+     10456,
+     10665,
+     11173,
+     11425,
+     11678,
+     11800,
+     12139,
+     12304,
+     12730,
+     12982,
+     13408
+    ],
+    "textHash": "19fbdcc0a4c2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "explain",
+   "title": "Make your case",
+   "kind": "check",
+   "role": "idea",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "expected": "Inverse sine chooses the range from negative pi over two through positive pi over two. Only the smaller of our two angles qualifies. Justifies the claim with relevant evidence or equivalent reasoning. Reference: Compare sine at pi over six and five pi over six. Each equals one half.",
+    "criteria": [
+     "Inverse sine chooses the range from negative pi over two through positive pi over two. Only the smaller of our two angles qualifies.",
+     "Justifies the claim with relevant evidence or equivalent reasoning. Reference: Compare sine at pi over six and five pi over six. Each equals one half."
+    ]
+   },
+   "say": "Two angles have sine one half. Explain which one inverse sine returns and why.",
+   "draw": [
+    {
+     "id": "s425-0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "Two angles have sine one half. Explain which one inverse sine returns and why.",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s425-0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/explain.mp3",
+    "durationMs": 6247,
+    "wordStartsMs": [
+     100,
+     322,
+     682,
+     950,
+     1219,
+     1441,
+     2600,
+     3132,
+     3543,
+     3834,
+     4366,
+     4717,
+     5249,
+     5540
+    ],
+    "textHash": "7950644ab4bd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Inverse sine chooses the range from negative pi over two through positive pi over two. Only the smaller of our two angles qualifies. Compare sine at pi over six and five pi over six. Each equals one half.",
+    "draw": [
+     {
+      "id": "s426-0-0",
+      "atWord": 0,
+      "untilWord": 23,
+      "el": {
+       "type": "formula",
+       "x": 600,
+       "y": 46,
+       "latex": "y=\\arcsin x",
+       "anchor": "middle",
+       "size": 34,
+       "w": 1020,
+       "color": "blue"
+      }
+     },
+     {
+      "id": "s426-1-0",
+      "atWord": 23,
+      "untilWord": 38,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 182,
+       "text": "Explain the calculation.",
+       "anchor": "middle",
+       "size": 28,
+       "w": 1020,
+       "color": "teal"
+      }
+     }
+    ],
+    "cues": [
+     {
+      "atWord": 37,
+      "point": "s426-1-0"
+     }
+    ],
+    "audio": {
+     "url": "audio/3-9-inverse-trigonometric-functions/explain-reveal.mp3",
+     "durationMs": 12472,
+     "wordStartsMs": [
+      30,
+      378,
+      607,
+      955,
+      1145,
+      1414,
+      1643,
+      2030,
+      2181,
+      2410,
+      2600,
+      2948,
+      3335,
+      3486,
+      3715,
+      4760,
+      4974,
+      5152,
+      5477,
+      5617,
+      5795,
+      5972,
+      6260,
+      7490,
+      7887,
+      8150,
+      8322,
+      8494,
+      8756,
+      8973,
+      9190,
+      9453,
+      9625,
+      9887,
+      10980,
+      11240,
+      11590,
+      11806
+     ],
+     "textHash": "d4fd222ff6dc",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Carry it forward",
+   "kind": "teach",
+   "say": "Restrict the original function to a one to one branch. The inverse returns a principal angle measured in radians. Keep the second example in mind. Inverse sine chooses the range from negative pi over two through positive pi over two. Only the smaller of our two angles qualifies.",
+   "draw": [
+    {
+     "id": "s427-0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 46,
+      "text": "What to remember",
+      "anchor": "middle",
+      "size": 28,
+      "w": 1020,
+      "color": "blue"
+     }
+    },
+    {
+     "id": "s427-1-0",
+     "atWord": 19,
+     "untilWord": 48,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 182,
+      "latex": "y=\\arcsin x",
+      "anchor": "middle",
+      "size": 34,
+      "w": 1020,
+      "color": "teal"
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 47,
+     "point": "s427-1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/3-9-inverse-trigonometric-functions/recap.mp3",
+    "durationMs": 16312,
+    "wordStartsMs": [
+     0,
+     443,
+     660,
+     1103,
+     1545,
+     1718,
+     1845,
+     2062,
+     2234,
+     2451,
+     3700,
+     3878,
+     4204,
+     4531,
+     4635,
+     5035,
+     5287,
+     5651,
+     5792,
+     6960,
+     7159,
+     7324,
+     7592,
+     7893,
+     8024,
+     9050,
+     9416,
+     9658,
+     10025,
+     10225,
+     10508,
+     10750,
+     11158,
+     11316,
+     11558,
+     11758,
+     12125,
+     12533,
+     12691,
+     12933,
+     13990,
+     14221,
+     14412,
+     14761,
+     14913,
+     15104,
+     15295,
+     15605
+    ],
+    "textHash": "7d455430c551",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

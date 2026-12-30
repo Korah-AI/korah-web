@@ -1,0 +1,1953 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-2",
+ "slug": "14-6-wave-interference-and-standing-waves",
+ "unit": 6,
+ "topic": "14.6",
+ "title": "Wave Interference and Standing Waves",
+ "objectives": [
+  {
+   "code": "14.6",
+   "statement": "Count nodes and antinodes. Use integer harmonic numbers beginning at one for two fixed ends. A tube closed at one end obeys different boundary conditions."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "What would you expect?",
+   "kind": "teach",
+   "say": "Oppositely traveling waves can overlap on our string. Their displacements add at every instant. Why do certain points remain at rest even while the string vibrates?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Wave Interference and Standing Waves",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Count nodes and antinodes",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 22,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/hook.mp3",
+    "durationMs": 10195,
+    "wordStartsMs": [
+     80,
+     596,
+     1069,
+     1367,
+     1577,
+     1963,
+     2130,
+     2340,
+     3630,
+     3937,
+     4603,
+     4820,
+     4991,
+     5298,
+     6760,
+     6953,
+     7105,
+     7458,
+     7771,
+     8083,
+     8236,
+     8469,
+     8701,
+     8974,
+     9167,
+     9479
+    ],
+    "textHash": "2bf98a218eed",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Follow the mechanism",
+   "kind": "teach",
+   "say": "Fix both ends. The horizontal line shows equilibrium, and neither end can move. The two curves show opposite extremes of the same standing wave. Each loop oscillates between them. The four marked nodes never move. Halfway between nodes, antinodes reach the greatest amplitude. A fixed string supports an integer number of half wavelengths. Constructive interference adds displacement and destructive interference cancels it. Take another look at that change.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M177 61h20v306h-20Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 3,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M1003 61h20v306h-20Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 7,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M197 214H1003",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M197 214.00 L201.4777777777778 208.14 L205.95555555555555 202.29 L210.43333333333334 196.48 L214.9111111111111 190.71 L219.38888888888889 185.01 L223.86666666666667 179.39 L228.34444444444443 173.86 L232.82222222222222 168.45 L237.3 163.15 L241.77777777777777 158.00 L246.25555555555556 153.00 L250.73333333333335 148.17 L255.2111111111111 143.52 L259.68888888888887 139.06 L264.1666666666667 134.80 L268.64444444444445 130.77 L273.1222222222222 126.96 L277.6 123.39 L282.0777777777778 120.07 L286.55555555555554 117.01 L291.0333333333333 114.21 L295.5111111111111 111.68 L299.9888888888889 109.44 L304.4666666666667 107.48 L308.94444444444446 105.82 L313.4222222222222 104.45 L317.9 103.38 L322.3777777777778 102.61 L326.85555555555555 102.15 L331.33333333333337 102.00 L335.81111111111113 102.15 L340.2888888888889 102.61 L344.76666666666665 103.38 L349.2444444444444 104.45 L353.72222222222223 105.82 L358.2 107.48 L362.6777777777778 109.44 L367.15555555555557 111.68 L371.6333333333333 114.21 L376.1111111111111 117.01 L380.5888888888889 120.07 L385.06666666666666 123.39 L389.5444444444445 126.96 L394.02222222222224 130.77 L398.5 134.80 L402.97777777777776 139.06 L407.4555555555555 143.52 L411.93333333333334 148.17 L416.4111111111111 153.00 L420.8888888888889 158.00 L425.3666666666667 163.15 L429.84444444444443 168.45 L434.3222222222222 173.86 L438.8 179.39 L443.27777777777777 185.01 L447.7555555555556 190.71 L452.23333333333335 196.48 L456.7111111111111 202.29 L461.18888888888887 208.14 L465.6666666666667 214.00 L470.14444444444445 219.86 L474.6222222222222 225.71 L479.1 231.52 L483.5777777777778 237.29 L488.05555555555554 242.99 L492.53333333333336 248.61 L497.0111111111111 254.14 L501.4888888888889 259.55 L505.96666666666664 264.85 L510.44444444444446 270.00 L514.9222222222222 275.00 L519.4 279.83 L523.8777777777777 284.48 L528.3555555555556 288.94 L532.8333333333333 293.20 L537.3111111111111 297.23 L541.7888888888889 301.04 L546.2666666666667 304.61 L550.7444444444445 307.93 L555.2222222222222 310.99 L559.7 313.79 L564.1777777777778 316.32 L568.6555555555556 318.56 L573.1333333333333 320.52 L577.6111111111111 322.18 L582.088888888889 323.55 L586.5666666666666 324.62 L591.0444444444445 325.39 L595.5222222222222 325.85 L600 326.00 L604.4777777777778 325.85 L608.9555555555555 325.39 L613.4333333333334 324.62 L617.911111111111 323.55 L622.3888888888889 322.18 L626.8666666666667 320.52 L631.3444444444444 318.56 L635.8222222222222 316.32 L640.3 313.79 L644.7777777777778 310.99 L649.2555555555555 307.93 L653.7333333333333 304.61 L658.2111111111111 301.04 L662.6888888888889 297.23 L667.1666666666667 293.20 L671.6444444444444 288.94 L676.1222222222223 284.48 L680.6 279.83 L685.0777777777778 275.00 L689.5555555555555 270.00 L694.0333333333333 264.85 L698.5111111111112 259.55 L702.9888888888888 254.14 L707.4666666666667 248.61 L711.9444444444445 242.99 L716.4222222222222 237.29 L720.9 231.52 L725.3777777777777 225.71 L729.8555555555556 219.86 L734.3333333333334 214.00 L738.8111111111111 208.14 L743.2888888888889 202.29 L747.7666666666667 196.48 L752.2444444444444 190.71 L756.7222222222222 185.01 L761.2 179.39 L765.6777777777778 173.86 L770.1555555555556 168.45 L774.6333333333333 163.15 L779.1111111111111 158.00 L783.5888888888888 153.00 L788.0666666666667 148.17 L792.5444444444445 143.52 L797.0222222222222 139.06 L801.5 134.80 L805.9777777777778 130.77 L810.4555555555555 126.96 L814.9333333333333 123.39 L819.4111111111112 120.07 L823.8888888888889 117.01 L828.3666666666667 114.21 L832.8444444444444 111.68 L837.3222222222222 109.44 L841.8 107.48 L846.2777777777778 105.82 L850.7555555555556 104.45 L855.2333333333333 103.38 L859.7111111111111 102.61 L864.1888888888889 102.15 L868.6666666666666 102.00 L873.1444444444444 102.15 L877.6222222222223 102.61 L882.1 103.38 L886.5777777777778 104.45 L891.0555555555555 105.82 L895.5333333333333 107.48 L900.0111111111111 109.44 L904.4888888888889 111.68 L908.9666666666667 114.21 L913.4444444444445 117.01 L917.9222222222222 120.07 L922.4 123.39 L926.8777777777777 126.96 L931.3555555555556 130.77 L935.8333333333334 134.80 L940.3111111111111 139.06 L944.7888888888889 143.52 L949.2666666666667 148.17 L953.7444444444444 153.00 L958.2222222222222 158.00 L962.7 163.15 L967.1777777777778 168.45 L971.6555555555556 173.86 L976.1333333333333 179.39 L980.6111111111111 185.01 L985.0888888888888 190.71 L989.5666666666667 196.48 L994.0444444444445 202.29 L998.5222222222222 208.14 L1003 214.00",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 20,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M197 214.00 L201.4777777777778 219.86 L205.95555555555555 225.71 L210.43333333333334 231.52 L214.9111111111111 237.29 L219.38888888888889 242.99 L223.86666666666667 248.61 L228.34444444444443 254.14 L232.82222222222222 259.55 L237.3 264.85 L241.77777777777777 270.00 L246.25555555555556 275.00 L250.73333333333335 279.83 L255.2111111111111 284.48 L259.68888888888887 288.94 L264.1666666666667 293.20 L268.64444444444445 297.23 L273.1222222222222 301.04 L277.6 304.61 L282.0777777777778 307.93 L286.55555555555554 310.99 L291.0333333333333 313.79 L295.5111111111111 316.32 L299.9888888888889 318.56 L304.4666666666667 320.52 L308.94444444444446 322.18 L313.4222222222222 323.55 L317.9 324.62 L322.3777777777778 325.39 L326.85555555555555 325.85 L331.33333333333337 326.00 L335.81111111111113 325.85 L340.2888888888889 325.39 L344.76666666666665 324.62 L349.2444444444444 323.55 L353.72222222222223 322.18 L358.2 320.52 L362.6777777777778 318.56 L367.15555555555557 316.32 L371.6333333333333 313.79 L376.1111111111111 310.99 L380.5888888888889 307.93 L385.06666666666666 304.61 L389.5444444444445 301.04 L394.02222222222224 297.23 L398.5 293.20 L402.97777777777776 288.94 L407.4555555555555 284.48 L411.93333333333334 279.83 L416.4111111111111 275.00 L420.8888888888889 270.00 L425.3666666666667 264.85 L429.84444444444443 259.55 L434.3222222222222 254.14 L438.8 248.61 L443.27777777777777 242.99 L447.7555555555556 237.29 L452.23333333333335 231.52 L456.7111111111111 225.71 L461.18888888888887 219.86 L465.6666666666667 214.00 L470.14444444444445 208.14 L474.6222222222222 202.29 L479.1 196.48 L483.5777777777778 190.71 L488.05555555555554 185.01 L492.53333333333336 179.39 L497.0111111111111 173.86 L501.4888888888889 168.45 L505.96666666666664 163.15 L510.44444444444446 158.00 L514.9222222222222 153.00 L519.4 148.17 L523.8777777777777 143.52 L528.3555555555556 139.06 L532.8333333333333 134.80 L537.3111111111111 130.77 L541.7888888888889 126.96 L546.2666666666667 123.39 L550.7444444444445 120.07 L555.2222222222222 117.01 L559.7 114.21 L564.1777777777778 111.68 L568.6555555555556 109.44 L573.1333333333333 107.48 L577.6111111111111 105.82 L582.088888888889 104.45 L586.5666666666666 103.38 L591.0444444444445 102.61 L595.5222222222222 102.15 L600 102.00 L604.4777777777778 102.15 L608.9555555555555 102.61 L613.4333333333334 103.38 L617.911111111111 104.45 L622.3888888888889 105.82 L626.8666666666667 107.48 L631.3444444444444 109.44 L635.8222222222222 111.68 L640.3 114.21 L644.7777777777778 117.01 L649.2555555555555 120.07 L653.7333333333333 123.39 L658.2111111111111 126.96 L662.6888888888889 130.77 L667.1666666666667 134.80 L671.6444444444444 139.06 L676.1222222222223 143.52 L680.6 148.17 L685.0777777777778 153.00 L689.5555555555555 158.00 L694.0333333333333 163.15 L698.5111111111112 168.45 L702.9888888888888 173.86 L707.4666666666667 179.39 L711.9444444444445 185.01 L716.4222222222222 190.71 L720.9 196.48 L725.3777777777777 202.29 L729.8555555555556 208.14 L734.3333333333334 214.00 L738.8111111111111 219.86 L743.2888888888889 225.71 L747.7666666666667 231.52 L752.2444444444444 237.29 L756.7222222222222 242.99 L761.2 248.61 L765.6777777777778 254.14 L770.1555555555556 259.55 L774.6333333333333 264.85 L779.1111111111111 270.00 L783.5888888888888 275.00 L788.0666666666667 279.83 L792.5444444444445 284.48 L797.0222222222222 288.94 L801.5 293.20 L805.9777777777778 297.23 L810.4555555555555 301.04 L814.9333333333333 304.61 L819.4111111111112 307.93 L823.8888888888889 310.99 L828.3666666666667 313.79 L832.8444444444444 316.32 L837.3222222222222 318.56 L841.8 320.52 L846.2777777777778 322.18 L850.7555555555556 323.55 L855.2333333333333 324.62 L859.7111111111111 325.39 L864.1888888888889 325.85 L868.6666666666666 326.00 L873.1444444444444 325.85 L877.6222222222223 325.39 L882.1 324.62 L886.5777777777778 323.55 L891.0555555555555 322.18 L895.5333333333333 320.52 L900.0111111111111 318.56 L904.4888888888889 316.32 L908.9666666666667 313.79 L913.4444444444445 310.99 L917.9222222222222 307.93 L922.4 304.61 L926.8777777777777 301.04 L931.3555555555556 297.23 L935.8333333333334 293.20 L940.3111111111111 288.94 L944.7888888888889 284.48 L949.2666666666667 279.83 L953.7444444444444 275.00 L958.2222222222222 270.00 L962.7 264.85 L967.1777777777778 259.55 L971.6555555555556 254.14 L976.1333333333333 248.61 L980.6111111111111 242.99 L985.0888888888888 237.29 L989.5666666666667 231.52 L994.0444444444445 225.71 L998.5222222222222 219.86 L1003 214.00",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 29,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M189 214 C189 203.36 205 203.36 205 214 C205 224.64 189 224.64 189 214Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 31,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M457.6666666666667 214 C457.6666666666667 203.36 473.6666666666667 203.36 473.6666666666667 214 C473.6666666666667 224.64 457.6666666666667 224.64 457.6666666666667 214Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 33,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M726.3333333333334 214 C726.3333333333334 203.36 742.3333333333334 203.36 742.3333333333334 214 C742.3333333333334 224.64 726.3333333333334 224.64 726.3333333333334 214Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 36,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M995 214 C995 203.36 1011 203.36 1011 214 C1011 224.64 995 224.64 995 214Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-4",
+     "atWord": 38,
+     "untilWord": 41,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 392,
+      "text": "Three loops",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 43,
+     "untilWord": 53,
+     "el": {
+      "type": "arrow",
+      "x1": 854,
+      "y1": 66,
+      "x2": 740,
+      "y2": 204,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 51,
+     "untilWord": 61,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 456,
+      "text": "Count nodes and antinodes",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 62,
+     "untilWord": 68,
+     "el": {
+      "type": "path",
+      "d": "M442 519 Q615 513 758 519",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 66,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/apparatus.mp3",
+    "durationMs": 29247,
+    "wordStartsMs": [
+     0,
+     205,
+     451,
+     1570,
+     1792,
+     2338,
+     2606,
+     2921,
+     3646,
+     3868,
+     4275,
+     4498,
+     4720,
+     5560,
+     5761,
+     5962,
+     6288,
+     6530,
+     6939,
+     7348,
+     7508,
+     7708,
+     7951,
+     8360,
+     9460,
+     9678,
+     9896,
+     10338,
+     10668,
+     11700,
+     11913,
+     12170,
+     12515,
+     12817,
+     13118,
+     13616,
+     14006,
+     14395,
+     14825,
+     15303,
+     15604,
+     15817,
+     16251,
+     17420,
+     17553,
+     17875,
+     18244,
+     18707,
+     18887,
+     19304,
+     19673,
+     19853,
+     20128,
+     21630,
+     22322,
+     23014,
+     23306,
+     23998,
+     24239,
+     24882,
+     25574,
+     26015,
+     27110,
+     27381,
+     27792,
+     28063,
+     28241,
+     28512
+    ],
+    "textHash": "f816f4ca8ec9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "idea",
+   "title": "Choose the relationship",
+   "kind": "teach",
+   "say": "Use integer harmonic numbers beginning at one for two fixed ends. A tube closed at one end obeys different boundary conditions. Each extra half wavelength that fits the string raises frequency by another fifty hertz when wave speed is fixed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Count nodes and antinodes",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 38,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/model.mp3",
+    "durationMs": 15524,
+    "wordStartsMs": [
+     20,
+     275,
+     741,
+     1260,
+     1726,
+     2298,
+     2500,
+     2754,
+     3009,
+     3264,
+     3624,
+     4930,
+     5061,
+     5332,
+     5695,
+     5873,
+     6097,
+     6321,
+     6638,
+     7140,
+     7597,
+     9030,
+     9306,
+     9630,
+     9906,
+     10467,
+     10743,
+     11019,
+     11248,
+     11619,
+     11990,
+     12503,
+     12685,
+     13103,
+     13427,
+     13750,
+     14027,
+     14303,
+     14626,
+     14808
+    ],
+    "textHash": "42ab988d04fb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "first",
+   "role": "example",
+   "title": "Work through the starting case",
+   "kind": "teach",
+   "say": "Take a two meter string with wave speed two hundred meters per second. Fit one loop. One half wavelength spans two meters, so the full wavelength is four meters. The shortest allowed frequency uses the longest wavelength. Higher harmonics add loops.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "1 harmonic number",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 29,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "f_1=200/4=50\\,\\mathrm{Hz}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 29,
+     "untilWord": 37,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M449 470 Q602 464 751 470",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 39,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/first.mp3",
+    "durationMs": 15609,
+    "wordStartsMs": [
+     10,
+     259,
+     380,
+     587,
+     879,
+     1214,
+     1463,
+     1713,
+     2005,
+     2212,
+     2589,
+     2925,
+     3131,
+     4380,
+     4621,
+     4861,
+     5424,
+     5665,
+     5956,
+     6546,
+     6887,
+     7127,
+     7663,
+     7854,
+     8095,
+     8385,
+     8976,
+     9166,
+     9457,
+     10780,
+     10961,
+     11328,
+     11659,
+     12064,
+     12282,
+     12463,
+     12793,
+     14080,
+     14402,
+     14847,
+     15045
+    ],
+    "textHash": "e8da6d431346",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Make a prediction",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Two"
+     },
+     {
+      "text": "Three",
+      "misconception": "Three counts loops.",
+      "audio": {
+       "url": "audio/14-6-wave-interference-and-standing-waves/predict-hint-1.mp3",
+       "durationMs": 3042,
+       "wordStartsMs": [
+        80,
+        432,
+        836,
+        1950,
+        2145,
+        2502
+       ],
+       "textHash": "7c616ae8fa4d",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Four",
+      "misconception": "Exclude the endpoints.",
+      "audio": {
+       "url": "audio/14-6-wave-interference-and-standing-waves/predict-hint-2.mp3",
+       "durationMs": 3996,
+       "wordStartsMs": [
+        30,
+        599,
+        910,
+        2610,
+        2857,
+        3309
+       ],
+       "textHash": "e8f63c24b7de",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "One",
+      "misconception": "One internal node gives two loops.",
+      "audio": {
+       "url": "audio/14-6-wave-interference-and-standing-waves/predict-hint-3.mp3",
+       "durationMs": 4109,
+       "wordStartsMs": [
+        20,
+        275,
+        795,
+        1104,
+        1465,
+        1720,
+        3010,
+        3189,
+        3517
+       ],
+       "textHash": "2de00a569fc8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "How many internal nodes occur in the third harmonic of a fixed string?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "How many internal nodes occur in the third harmonic of a fixed string?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 11,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/predict.mp3",
+    "durationMs": 5411,
+    "wordStartsMs": [
+     0,
+     261,
+     576,
+     1107,
+     1476,
+     1845,
+     2052,
+     2313,
+     2682,
+     3213,
+     3420,
+     3573,
+     3942
+    ],
+    "textHash": "c5c2acff4774",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Four nodes total minus the two fixed ends leaves two inside.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 12,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Two",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/14-6-wave-interference-and-standing-waves/predict-reveal.mp3",
+     "durationMs": 5420,
+     "wordStartsMs": [
+      50,
+      700,
+      1068,
+      1499,
+      1931,
+      2362,
+      2667,
+      2972,
+      3403,
+      3771,
+      4266,
+      4570
+     ],
+     "textHash": "e924fb5311fd",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check your assumptions",
+   "kind": "teach",
+   "say": "Are the two curves two separate strings? They are snapshots half a period apart. Each point between fixed nodes oscillates vertically.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Count nodes and antinodes",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 17,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/trap.mp3",
+    "durationMs": 8423,
+    "wordStartsMs": [
+     60,
+     283,
+     506,
+     729,
+     1091,
+     1314,
+     1769,
+     3200,
+     3437,
+     3632,
+     4072,
+     4309,
+     4423,
+     4741,
+     5930,
+     6147,
+     6401,
+     6729,
+     6983,
+     7237,
+     7677
+    ],
+    "textHash": "68ed5f9095a7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "observations",
+   "role": "idea",
+   "title": "Compare the readings",
+   "kind": "teach",
+   "say": "Let’s put the measurements side by side. Follow the horizontal scale first. Each mark is a setting we can compare. Here are the first two readings. Read the height against the vertical scale. What would you expect at the last setting? Each extra half wavelength that fits the string raises frequency by another fifty hertz when wave speed is fixed. Use integer harmonic numbers beginning at one for two fixed ends. A tube closed at one end obeys different boundary conditions. Check the conditions one more time.",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 300,
+      "y": 34,
+      "text": "Frequency (Hz)",
+      "color": "teal",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M300 100V410 H932 M291 110L300 100L309 110 M921 400L932 410L921 420",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 495,
+      "text": "Harmonic",
+      "color": "blue",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 300,
+      "y": 430,
+      "text": "1",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M300 410v-290",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 430,
+      "text": "2",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M600 410v-290",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 900,
+      "y": 430,
+      "text": "3",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M900 410v-290",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 398,
+      "text": "0",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M300 410H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 325.5,
+      "text": "37.5",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M300 337.5H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-13",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 253,
+      "text": "75",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-14",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M300 265H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-15",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 180.5,
+      "text": "112.5",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-16",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M300 192.5H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-17",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 108,
+      "text": "150",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-18",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M300 120H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 20,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M300 313.3333333333333H300V410",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 24,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M292 313.3333333333333 C292 302.6933333333333 308 302.6933333333333 308 313.3333333333333 C308 323.9733333333333 292 323.9733333333333 292 313.3333333333333Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 29,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M300 216.66666666666666H600V410",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 34,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M592 216.66666666666666 C592 206.02666666666664 608 206.02666666666664 608 216.66666666666666 C608 227.30666666666667 592 227.30666666666667 592 216.66666666666666Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 41,
+     "untilWord": 48,
+     "el": {
+      "type": "path",
+      "d": "M300 120H900V410",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 46,
+     "untilWord": 53,
+     "el": {
+      "type": "path",
+      "d": "M892 120 C892 109.36 908 109.36 908 120 C908 130.64 892 130.64 892 120Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 52,
+     "untilWord": 59,
+     "el": {
+      "type": "arrow",
+      "x1": 1010,
+      "y1": 215,
+      "x2": 913,
+      "y2": 120,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 60,
+     "untilWord": 81,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 580,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 81,
+     "untilWord": 87,
+     "el": {
+      "type": "path",
+      "d": "M442 669 Q615 663 758 669",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 85,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/observations.mp3",
+    "durationMs": 31175,
+    "wordStartsMs": [
+     40,
+     246,
+     417,
+     588,
+     1078,
+     1285,
+     1420,
+     2450,
+     2744,
+     2926,
+     3371,
+     3628,
+     4760,
+     4974,
+     5188,
+     5329,
+     5432,
+     5757,
+     5897,
+     6075,
+     7500,
+     7718,
+     7899,
+     8079,
+     8335,
+     8516,
+     9088,
+     9307,
+     9487,
+     9780,
+     10111,
+     10292,
+     10660,
+     11730,
+     11902,
+     12104,
+     12247,
+     12479,
+     12592,
+     12735,
+     12907,
+     13950,
+     14229,
+     14556,
+     14836,
+     15403,
+     15682,
+     15961,
+     16192,
+     16567,
+     16943,
+     17462,
+     17645,
+     18068,
+     18395,
+     18722,
+     19002,
+     19281,
+     19608,
+     19791,
+     21020,
+     21252,
+     21677,
+     22151,
+     22576,
+     23097,
+     23281,
+     23513,
+     23746,
+     23978,
+     24307,
+     25490,
+     25606,
+     25846,
+     26169,
+     26327,
+     26525,
+     26724,
+     27006,
+     27452,
+     27857,
+     29440,
+     29693,
+     29871,
+     30309,
+     30487,
+     30703
+    ],
+    "textHash": "b74df634fd52",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "second",
+   "role": "example",
+   "title": "Change the experiment",
+   "kind": "teach",
+   "say": "Keep the original conditions except for the change indicated here. Drive the string at the second harmonic. Two loops fit one full wavelength in two meters. Divide two hundred by two for one hundred hertz. Each extra half wavelength that fits the string raises frequency by another fifty hertz when wave speed is fixed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "2 harmonic number",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 35,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "f_2=200/2=100\\,\\mathrm{Hz}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 50,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M449 470 Q602 464 751 470",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 52,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/second.mp3",
+    "durationMs": 19898,
+    "wordStartsMs": [
+     0,
+     238,
+     435,
+     837,
+     1321,
+     1641,
+     1838,
+     2036,
+     2356,
+     2799,
+     3910,
+     4144,
+     4310,
+     4579,
+     4710,
+     4876,
+     5145,
+     6290,
+     6502,
+     6803,
+     7015,
+     7227,
+     7484,
+     8005,
+     8173,
+     8385,
+     9130,
+     9606,
+     9899,
+     10435,
+     10668,
+     10961,
+     11254,
+     11547,
+     12083,
+     13460,
+     13738,
+     14064,
+     14341,
+     14906,
+     15184,
+     15462,
+     15692,
+     16065,
+     16439,
+     16955,
+     17138,
+     17559,
+     17884,
+     18210,
+     18488,
+     18766,
+     19091,
+     19274
+    ],
+    "textHash": "c7adbea6be32",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apply",
+   "title": "Try a different case",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "150 Hz"
+     },
+     {
+      "text": "50 Hz",
+      "misconception": "This was the initial reading. Update the input first.",
+      "audio": {
+       "url": "audio/14-6-wave-interference-and-standing-waves/apply-hint-1.mp3",
+       "durationMs": 5618,
+       "wordStartsMs": [
+        20,
+        237,
+        417,
+        597,
+        927,
+        2100,
+        2499,
+        2745,
+        3093,
+        4350,
+        4576,
+        4989
+       ],
+       "textHash": "b754a9bbe06c",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "100 Hz",
+      "misconception": "That belongs to the middle setting. Recheck the horizontal axis.",
+      "audio": {
+       "url": "audio/14-6-wave-interference-and-standing-waves/apply-hint-2.mp3",
+       "durationMs": 6180,
+       "wordStartsMs": [
+        50,
+        271,
+        605,
+        750,
+        932,
+        1229,
+        2410,
+        2893,
+        3156,
+        3803,
+        5060,
+        5261,
+        5628
+       ],
+       "textHash": "c12ef84328f9",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "250 Hz",
+      "misconception": "That goes beyond our last observation. Check the scale.",
+      "audio": {
+       "url": "audio/14-6-wave-interference-and-standing-waves/apply-hint-3.mp3",
+       "durationMs": 5418,
+       "wordStartsMs": [
+        50,
+        324,
+        599,
+        967,
+        1194,
+        1469,
+        2890,
+        3112,
+        3270,
+        4300,
+        4499,
+        4863
+       ],
+       "textHash": "00648460807f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "At 3 harmonic number, which reading follows from our model?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At 3 harmonic number, which reading follows from our model?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 8,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/apply.mp3",
+    "durationMs": 4176,
+    "wordStartsMs": [
+     30,
+     241,
+     396,
+     937,
+     1529,
+     1905,
+     2391,
+     2877,
+     3198,
+     3463
+    ],
+    "textHash": "e67087ccef51",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "You connected the final setting with its measured output. The shortest allowed frequency uses the longest wavelength. Higher harmonics add loops.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 21,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "150 Hz",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/14-6-wave-interference-and-standing-waves/apply-reveal.mp3",
+     "durationMs": 8863,
+     "wordStartsMs": [
+      30,
+      203,
+      592,
+      765,
+      1010,
+      1327,
+      1537,
+      1710,
+      2063,
+      3180,
+      3378,
+      3782,
+      4145,
+      4590,
+      4829,
+      5027,
+      5390,
+      6950,
+      7350,
+      7905,
+      8151
+     ],
+     "textHash": "56cafb0decdf",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "evidence",
+   "role": "exam-tip",
+   "title": "Make your explanation testable",
+   "kind": "teach",
+   "say": "Yes. Four nodes total minus the two fixed ends leaves two inside. When you justify an answer, point out what would change if you removed one assumption. They are snapshots half a period apart. Each point between fixed nodes oscillates vertically.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Count nodes and antinodes",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 12,
+     "untilWord": 37,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M449 312 Q602 306 751 312",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 39,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/evidence.mp3",
+    "durationMs": 15835,
+    "wordStartsMs": [
+     30,
+     550,
+     845,
+     1190,
+     1535,
+     1881,
+     2125,
+     2369,
+     2714,
+     3009,
+     3404,
+     3648,
+     4321,
+     4615,
+     4859,
+     5306,
+     5499,
+     6042,
+     6388,
+     6632,
+     6926,
+     7272,
+     7667,
+     7861,
+     8105,
+     8551,
+     8795,
+     10310,
+     10550,
+     10749,
+     11195,
+     11435,
+     11551,
+     11874,
+     13080,
+     13322,
+     13606,
+     13973,
+     14256,
+     14540,
+     15031
+    ],
+    "textHash": "a27bfb3a062b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Counts half wavelengths and uses frequency times wavelength.",
+     "Obtains 240 m/s with appropriate units or an equivalent explanation."
+    ],
+    "expected": "Three half wavelengths fill three meters. Each wavelength spans two meters. Multiply by one hundred twenty hertz for two hundred forty meters per second."
+   },
+   "say": "A 3 m string fixed at both ends shows three loops at 120 Hz. Find wavelength and wave speed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A 3 m string fixed at both ends shows three loops at 120 Hz.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 8,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Find wavelength and wave speed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 17,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/transfer.mp3",
+    "durationMs": 7658,
+    "wordStartsMs": [
+     30,
+     211,
+     392,
+     573,
+     1075,
+     1513,
+     1758,
+     2132,
+     2506,
+     2944,
+     3382,
+     3820,
+     4065,
+     4374,
+     5880,
+     6127,
+     6628,
+     6833,
+     7079
+    ],
+    "textHash": "a981fb25253b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Three half wavelengths fill three meters. Each wavelength spans two meters. Multiply by one hundred twenty hertz for two hundred forty meters per second.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 24,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "240 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/14-6-wave-interference-and-standing-waves/transfer-reveal.mp3",
+     "durationMs": 11015,
+     "wordStartsMs": [
+      10,
+      372,
+      682,
+      1363,
+      1672,
+      2035,
+      3380,
+      3585,
+      4002,
+      4242,
+      4412,
+      5450,
+      6033,
+      6260,
+      6546,
+      7070,
+      7535,
+      7940,
+      8226,
+      8512,
+      9036,
+      9441,
+      9905,
+      10192
+     ],
+     "textHash": "6ae4f97da09f",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "A fixed string supports an integer number of half wavelengths. Constructive interference adds displacement and destructive interference cancels it. Next we’ll let waves pass through a gap and watch how their contributions spread.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Count nodes and antinodes",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 29,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "L=n\\lambda/2,\\qquad f_n=nv/(2L)",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M449 312 Q602 306 751 312",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/14-6-wave-interference-and-standing-waves/recap.mp3",
+    "durationMs": 13748,
+    "wordStartsMs": [
+     30,
+     167,
+     499,
+     879,
+     1357,
+     1543,
+     1972,
+     2352,
+     2538,
+     2821,
+     4340,
+     4967,
+     5593,
+     5857,
+     6483,
+     6702,
+     7283,
+     7910,
+     8310,
+     9360,
+     9619,
+     9879,
+     10094,
+     10397,
+     10657,
+     11050,
+     11176,
+     11390,
+     11605,
+     11909,
+     12124,
+     12428,
+     13088
+    ],
+    "textHash": "e1328846b888",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

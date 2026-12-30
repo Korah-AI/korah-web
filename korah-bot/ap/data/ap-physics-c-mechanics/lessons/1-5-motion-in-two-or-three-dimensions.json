@@ -1,0 +1,1859 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "1-5-motion-in-two-or-three-dimensions",
+ "unit": 1,
+ "topic": "1.5",
+ "title": "Motion in Two or Three Dimensions",
+ "objectives": [
+  {
+   "code": "1.5",
+   "statement": "Can we predict a three dimensional trajectory one direction at a time? Integrate each component of acceleration with its own initial velocity."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Motion in Two or Three Dimensions",
+   "kind": "teach",
+   "say": "The deck added a horizontal velocity. Suppose a ball leaves it while moving upward too. Can we predict a three dimensional trajectory one direction at a time?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Motion in Two or Three Dimensions",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Separate the components",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/start.mp3",
+    "durationMs": 10077,
+    "wordStartsMs": [
+     0,
+     220,
+     485,
+     796,
+     925,
+     1463,
+     2800,
+     3165,
+     3282,
+     3523,
+     3847,
+     4005,
+     4287,
+     4611,
+     4935,
+     6130,
+     6350,
+     6524,
+     6926,
+     7055,
+     7366,
+     7951,
+     8490,
+     8710,
+     9203,
+     9377,
+     9506
+    ],
+    "textHash": "1cfea8d70cc8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Separate the components",
+   "kind": "teach",
+   "say": "We’ll draw the vertical plane containing the launch. The ball starts at our height origin. Resolve the launch velocity into horizontal and vertical components. Neglect air resistance. At the top the vertical speed vanishes. Gravity continues downward, and horizontal motion continues. Take the third axis upward and approximate gravity by ten meters per second squared. Keep that relationship beside the sketch.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M166 362L323 233H414V362Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 3,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M346 211 C346 183.07 388 183.07 388 211 C388 238.93 346 238.93 346 211Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 6,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M357.55 203.86 C357.55 199.39120000000003 364.27000000000004 199.39120000000003 364.27000000000004 203.86 C364.27000000000004 208.3288 357.55 208.3288 357.55 203.86Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 9,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M150 362H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M367 211 Q590 -94 958 362",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 18,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M367 211L474 65M472.26136410201156 81.91085879588101L474 65L458.3977490672042 71.75053818817973",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M367 211 H474V65",
+      "color": "muted",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 27,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M636 97L754 97M739.3322798012491 105.59406680048241L754 97L739.3322798012491 88.4059331995176",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 29,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M636 97L636 210M627.4059331995176 195.33227980124906L636 210L644.5940668004824 195.33227980124906",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 31,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M625 97 C625 82.37 647 82.37 647 97 C647 111.63 625 111.63 625 97Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 34,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M631.05 93.26 C631.05 90.9192 634.5699999999999 90.9192 634.5699999999999 93.26 C634.5699999999999 95.6008 631.05 95.6008 631.05 93.26Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-4",
+     "atWord": 36,
+     "untilWord": 39,
+     "el": {
+      "type": "label",
+      "x": 841,
+      "y": 178,
+      "text": "Gravity",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 41,
+     "untilWord": 48,
+     "el": {
+      "type": "arrow",
+      "x1": 549,
+      "y1": 286,
+      "x2": 636,
+      "y2": 199,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 47,
+     "untilWord": 54,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "\\vec a=(0,0,-10),\\quad\\vec v=(3,4,20-10t)",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 55,
+     "untilWord": 61,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 59,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/apparatus.mp3",
+    "durationMs": 24329,
+    "wordStartsMs": [
+     20,
+     234,
+     449,
+     626,
+     988,
+     1239,
+     1674,
+     1851,
+     2980,
+     3178,
+     3417,
+     3738,
+     3895,
+     4093,
+     4414,
+     4960,
+     5322,
+     5520,
+     5841,
+     6244,
+     6483,
+     6969,
+     7167,
+     7570,
+     8920,
+     9279,
+     9475,
+     10178,
+     10333,
+     10529,
+     10725,
+     10921,
+     11321,
+     11598,
+     12850,
+     13299,
+     13849,
+     14497,
+     14742,
+     15344,
+     15742,
+     17310,
+     17565,
+     17776,
+     18075,
+     18329,
+     18672,
+     18883,
+     19444,
+     19831,
+     19998,
+     20209,
+     20551,
+     20762,
+     21105,
+     22360,
+     22575,
+     22790,
+     23302,
+     23591,
+     23769
+    ],
+    "textHash": "76edb6a99b97",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "Integrate each component of acceleration with its own initial velocity. Take the third axis upward and approximate gravity by ten meters per second squared.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\vec a=(0,0,-10),\\quad\\vec v=(3,4,20-10t)",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 10,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Separate the components",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/law.mp3",
+    "durationMs": 9801,
+    "wordStartsMs": [
+     30,
+     558,
+     842,
+     1370,
+     1556,
+     2230,
+     2514,
+     2749,
+     2984,
+     3415,
+     4910,
+     5191,
+     5424,
+     5754,
+     6035,
+     6414,
+     6647,
+     7266,
+     7693,
+     7878,
+     8111,
+     8489,
+     8722,
+     9100
+    ],
+    "textHash": "7696cd69629b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "After one second, horizontal changes are three and four meters. Integrate vertical velocity separately. The ball rises fifteen meters. Its horizontal displacement has magnitude five meters, just like our rover diagonal.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\vec r(1)=(3,4,20-5)\\,\\mathrm m",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 31,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 s     →     15 m",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 29,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/trial.mp3",
+    "durationMs": 14618,
+    "wordStartsMs": [
+     30,
+     328,
+     538,
+     1007,
+     1523,
+     1908,
+     2118,
+     2416,
+     2626,
+     2880,
+     4110,
+     4547,
+     4944,
+     5342,
+     6680,
+     6927,
+     7226,
+     7576,
+     8029,
+     9350,
+     9596,
+     10200,
+     10906,
+     11152,
+     11705,
+     12002,
+     12550,
+     12848,
+     13145,
+     13391,
+     13740
+    ],
+    "textHash": "29f13c4617f5",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "5 m/s"
+     },
+     {
+      "text": "0 m/s",
+      "misconception": "Only the vertical component vanished.",
+      "audio": {
+       "url": "audio/1-5-motion-in-two-or-three-dimensions/predict-hint-1.mp3",
+       "durationMs": 4765,
+       "wordStartsMs": [
+        30,
+        351,
+        617,
+        1159,
+        1757,
+        3360,
+        3607,
+        4059
+       ],
+       "textHash": "63316171f136",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "7 m/s",
+      "misconception": "Combine perpendicular components quadratically.",
+      "audio": {
+       "url": "audio/1-5-motion-in-two-or-three-dimensions/predict-hint-2.mp3",
+       "durationMs": 5289,
+       "wordStartsMs": [
+        30,
+        513,
+        1324,
+        1970,
+        3850,
+        4106,
+        4575
+       ],
+       "textHash": "81ae63be8d22",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "20 m/s",
+      "misconception": "That was the initial vertical component.",
+      "audio": {
+       "url": "audio/1-5-motion-in-two-or-three-dimensions/predict-hint-3.mp3",
+       "durationMs": 4241,
+       "wordStartsMs": [
+        30,
+        275,
+        478,
+        681,
+        1052,
+        1465,
+        2800,
+        3052,
+        3515
+       ],
+       "textHash": "fed9204386fe",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What is the speed at the highest point?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What is the speed at the highest point?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 6,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/predict.mp3",
+    "durationMs": 2861,
+    "wordStartsMs": [
+     20,
+     336,
+     543,
+     805,
+     1175,
+     1383,
+     1644,
+     2123
+    ],
+    "textHash": "f9b129d6fb1e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Integrate each component of acceleration with its own initial velocity. Take the third axis upward and approximate gravity by ten meters per second squared.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 25,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "5 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-5-motion-in-two-or-three-dimensions/predict-reveal.mp3",
+     "durationMs": 11013,
+     "wordStartsMs": [
+      30,
+      603,
+      1206,
+      1530,
+      2133,
+      2346,
+      3116,
+      3440,
+      3709,
+      3977,
+      4469,
+      6000,
+      6288,
+      6526,
+      6863,
+      7151,
+      7537,
+      7776,
+      8410,
+      8846,
+      9034,
+      9273,
+      9659,
+      9898,
+      10284
+     ],
+     "textHash": "9bc64b1698de",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "If you were tempted by this answer, let’s unpack it. Only the vertical component vanished. At the top the vertical speed vanishes. Gravity continues downward, and horizontal motion continues.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "0 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 10,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\vec a=(0,0,-10),\\quad\\vec v=(3,4,20-10t)",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 15,
+     "untilWord": 29,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Separate the components",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/mistake.mp3",
+    "durationMs": 11965,
+    "wordStartsMs": [
+     20,
+     157,
+     329,
+     537,
+     852,
+     989,
+     1197,
+     1581,
+     1789,
+     2068,
+     2990,
+     3230,
+     3429,
+     3834,
+     4280,
+     5550,
+     5714,
+     5920,
+     6126,
+     6333,
+     6754,
+     7046,
+     8350,
+     8781,
+     9309,
+     9931,
+     10166,
+     10743,
+     11125
+    ],
+    "textHash": "5d76e6907d41",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "Height (m) against Time (s)",
+   "kind": "teach",
+   "say": "Our equation makes a whole family of predictions. Here’s the horizontal input scale and the vertical output scale. Integrate each component of acceleration with its own initial velocity. The ball rises fifteen meters. Its horizontal displacement has magnitude five meters, just like our rover diagonal. At two seconds vertical velocity is zero. Evaluate height using the same time. Check the second point against the first before reaching for a calculator. Keep those two readings in mind.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "Time (s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "Height (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "10",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "20",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 413.16 L298.61 406.39 L302.92 399.7 L307.22 393.07 L311.53 386.52 L315.83 380.04 L320.14 373.63 L324.44 367.29 L328.75 361.02 L333.06 354.83 L337.36 348.71 L341.67 342.66 L345.97 336.68 L350.28 330.77 L354.58 324.93 L358.89 319.17 L363.19 313.47 L367.5 307.85 L371.81 302.3 L376.11 296.82 L380.42 291.41 L384.72 286.08 L389.03 280.81 L393.33 275.62 L397.64 270.5 L401.94 265.45 L406.25 260.48 L410.56 255.57 L414.86 250.74 L419.17 245.97 L423.47 241.28 L427.78 236.66 L432.08 232.12 L436.39 227.64 L440.69 223.24 L445 218.9 L449.31 214.64 L453.61 210.45 L457.92 206.33 L462.22 202.29 L466.53 198.31 L470.83 194.41 L475.14 190.58 L479.44 186.82 L483.75 183.13 L488.06 179.51 L492.36 175.97 L496.67 172.5 L500.97 169.09 L505.28 165.76 L509.58 162.51 L513.89 159.32 L518.19 156.2 L522.5 153.16 L526.81 150.19 L531.11 147.29 L535.42 144.46 L539.72 141.7 L544.03 139.02 L548.33 136.4 L552.64 133.86 L556.94 131.39 L561.25 128.99 L565.56 126.66 L569.86 124.41 L574.17 122.22 L578.47 120.11 L582.78 118.07 L587.08 116.1 L591.39 114.2 L595.69 112.37 L600 110.62 L604.31 108.94 L608.61 107.33 L612.92 105.79 L617.22 104.32 L621.53 102.92 L625.83 101.6 L630.14 100.34 L634.44 99.16 L638.75 98.05 L643.06 97.01 L647.36 96.05 L651.67 95.15 L655.97 94.33 L660.28 93.58 L664.58 92.9 L668.89 92.29 L673.19 91.75 L677.5 91.28 L681.81 90.89 L686.11 90.57 L690.42 90.32 L694.72 90.14 L699.03 90.03 M707.64 90.03 L711.94 90.14 L716.25 90.32 L720.56 90.57 L724.86 90.89 L729.17 91.28 L733.47 91.75 L737.78 92.29 L742.08 92.9 L746.39 93.58 L750.69 94.33 L755 95.15 L759.31 96.05 L763.61 97.01 L767.92 98.05 L772.22 99.16 L776.53 100.34 L780.83 101.6 L785.14 102.92 L789.44 104.32 L793.75 105.79 L798.06 107.33 L802.36 108.94 L806.67 110.62 L810.97 112.37 L815.28 114.2 L819.58 116.1 L823.89 118.07 L828.19 120.11 L832.5 122.22 L836.81 124.41 L841.11 126.66 L845.42 128.99 L849.72 131.39 L854.03 133.86 L858.33 136.4 L862.64 139.02 L866.94 141.7 L871.25 144.46 L875.56 147.29 L879.86 150.19 L884.17 153.16 L888.47 156.2 L892.78 159.32 L897.08 162.51 L901.39 165.76 L905.69 169.09 L910 172.5",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 28,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 410.48 M496.67 400.96 L496.67 391.44 M496.67 381.92 L496.67 372.4 M496.67 362.88 L496.67 353.36 M496.67 343.84 L496.67 334.33 M496.67 324.81 L496.67 315.29 M496.67 305.77 L496.67 296.25 M496.67 286.73 L496.67 277.21 M496.67 267.69 L496.67 258.17 M496.67 248.65 L496.67 239.13 M496.67 229.61 L496.67 220.09 M496.67 210.57 L496.67 201.05 M496.67 191.53 L496.67 182.02",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 33,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M290 172.5 L297.95 172.5 M305.9 172.5 L313.85 172.5 M321.79 172.5 L329.74 172.5 M337.69 172.5 L345.64 172.5 M353.59 172.5 L361.54 172.5 M369.49 172.5 L377.44 172.5 M385.38 172.5 L393.33 172.5 M401.28 172.5 L409.23 172.5 M417.18 172.5 L425.13 172.5 M433.08 172.5 L441.03 172.5 M448.97 172.5 L456.92 172.5 M464.87 172.5 L472.82 172.5 M480.77 172.5 L488.72 172.5",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 38,
+     "untilWord": 44,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 172.5,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 45,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 407.31 M703.33 394.61 L703.33 381.92 M703.33 369.23 L703.33 356.54 M703.33 343.84 L703.33 331.15 M703.33 318.46 L703.33 305.77 M703.33 293.07 L703.33 280.38 M703.33 267.69 L703.33 255 M703.33 242.3 L703.33 229.61 M703.33 216.92 L703.33 204.23 M703.33 191.53 L703.33 178.84 M703.33 166.15 L703.33 153.46 M703.33 140.76 L703.33 128.07 M703.33 115.38 L703.33 102.69",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M290 89.99 L305.9 89.99 M321.79 89.99 L337.69 89.99 M353.59 89.99 L369.49 89.99 M385.38 89.99 L401.28 89.99 M417.18 89.99 L433.08 89.99 M448.97 89.99 L464.87 89.99 M480.77 89.99 L496.67 89.99 M512.56 89.99 L528.46 89.99 M544.36 89.99 L560.26 89.99 M576.15 89.99 L592.05 89.99 M607.95 89.99 L623.85 89.99 M639.74 89.99 L655.64 89.99 M671.54 89.99 L687.44 89.99",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 50,
+     "untilWord": 54,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 89.99,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 53,
+     "untilWord": 57,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 205.49,
+      "x2": 703.33,
+      "y2": 89.99,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 58,
+     "untilWord": 70,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "1 s   →   15 m       2 s   →   20 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 70,
+     "untilWord": 76,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 74,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/graph.mp3",
+    "durationMs": 30588,
+    "wordStartsMs": [
+     20,
+     240,
+     689,
+     1001,
+     1130,
+     1442,
+     1800,
+     1974,
+     3450,
+     3712,
+     3896,
+     4350,
+     4611,
+     4873,
+     5058,
+     5243,
+     5619,
+     5919,
+     7030,
+     7495,
+     7745,
+     8211,
+     8375,
+     8969,
+     9219,
+     9427,
+     9634,
+     10013,
+     11310,
+     11536,
+     11809,
+     12129,
+     12542,
+     13165,
+     13391,
+     13945,
+     14593,
+     14819,
+     15326,
+     15599,
+     16102,
+     16375,
+     16648,
+     16874,
+     17194,
+     18360,
+     18572,
+     18840,
+     19330,
+     19876,
+     20421,
+     20634,
+     21890,
+     22280,
+     22590,
+     22861,
+     23052,
+     23283,
+     24360,
+     24640,
+     24838,
+     25160,
+     25440,
+     25803,
+     26001,
+     26281,
+     26602,
+     27006,
+     27204,
+     27320,
+     28860,
+     29093,
+     29367,
+     29560,
+     29954,
+     30108
+    ],
+    "textHash": "735d4c06c5e8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "At two seconds vertical velocity is zero. Evaluate height using the same time. Twenty meters is the maximum. Horizontal speed remains five meters per second throughout.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "z(2)=20(2)-5(2)^2=20\\,\\mathrm m",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 s   →   15 m       2 s   →   20 m",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/compare.mp3",
+    "durationMs": 11191,
+    "wordStartsMs": [
+     20,
+     210,
+     450,
+     890,
+     1379,
+     1868,
+     2058,
+     3260,
+     3754,
+     4148,
+     4491,
+     4734,
+     5027,
+     5594,
+     5988,
+     6382,
+     6574,
+     6817,
+     7535,
+     8130,
+     8473,
+     8917,
+     9210,
+     9604,
+     9847,
+     10240
+    ],
+    "textHash": "0a28ee132dbc",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "15 m"
+     },
+     {
+      "text": "20 m",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/1-5-motion-in-two-or-three-dimensions/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 m",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/1-5-motion-in-two-or-three-dimensions/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "30 m",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/1-5-motion-in-two-or-three-dimensions/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Use the new input shown here. Keep all the other conditions unchanged. Which reading fits?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At Time = 3 s, find Height.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/measure.mp3",
+    "durationMs": 5943,
+    "wordStartsMs": [
+     20,
+     204,
+     387,
+     571,
+     831,
+     1090,
+     2150,
+     2401,
+     2608,
+     2816,
+     3110,
+     3619,
+     4950,
+     5186,
+     5490
+    ],
+    "textHash": "108cd33337bd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 15 m. Twenty meters is the maximum. Horizontal speed remains five meters per second throughout.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 30,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "3 s     →     15 m",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-5-motion-in-two-or-three-dimensions/measure-reveal.mp3",
+     "durationMs": 11939,
+     "wordStartsMs": [
+      80,
+      480,
+      650,
+      821,
+      1134,
+      1269,
+      1511,
+      1752,
+      1923,
+      2165,
+      3240,
+      3733,
+      3975,
+      4268,
+      4560,
+      4903,
+      5094,
+      6160,
+      6442,
+      6724,
+      6862,
+      7035,
+      8190,
+      8766,
+      9098,
+      9528,
+      9811,
+      10192,
+      10427,
+      10808
+     ],
+     "textHash": "a501303b0363",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "For written credit, start with the physical law before substituting measured values. Take the third axis upward and approximate gravity by ten meters per second squared. Twenty meters is the maximum. Horizontal speed remains five meters per second throughout.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\vec a=(0,0,-10),\\quad\\vec v=(3,4,20-10t)",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 12,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Separate the components",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 26,
+     "untilWord": 39,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "z(2)=20(2)-5(2)^2=20\\,\\mathrm m",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/justify.mp3",
+    "durationMs": 15618,
+    "wordStartsMs": [
+     10,
+     228,
+     627,
+     1113,
+     1421,
+     1685,
+     1903,
+     2347,
+     2565,
+     2919,
+     3545,
+     3989,
+     5230,
+     5504,
+     5731,
+     6052,
+     6325,
+     6694,
+     6920,
+     7524,
+     7939,
+     8119,
+     8345,
+     8713,
+     8940,
+     9308,
+     10760,
+     11106,
+     11452,
+     11621,
+     11835,
+     12467,
+     12990,
+     13292,
+     13682,
+     13940,
+     14286,
+     14499,
+     14845
+    ],
+    "textHash": "334d102abee7",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. The nonzero return time is four seconds and the range is twenty meters.",
+     "Justifies the conclusion using the relevant model. Set twenty times time minus five times time squared to zero. Multiply the positive root by horizontal speed five."
+    ],
+    "expected": "The nonzero return time is four seconds and the range is twenty meters. Set twenty times time minus five times time squared to zero. Multiply the positive root by horizontal speed five."
+   },
+   "say": "When does it return to launch height, and what is the horizontal range? Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "When does it return to launch height, and what is the horizontal range?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 9,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 18,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/transfer.mp3",
+    "durationMs": 7510,
+    "wordStartsMs": [
+     10,
+     276,
+     542,
+     717,
+     1074,
+     1249,
+     1606,
+     2097,
+     2317,
+     2583,
+     2758,
+     2978,
+     3519,
+     4870,
+     5242,
+     5445,
+     5859,
+     6315,
+     6645,
+     6890
+    ],
+    "textHash": "02f28fa03e90",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The nonzero return time is four seconds and the range is twenty meters. Set twenty times time minus five times time squared to zero. Multiply the positive root by horizontal speed five.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 32,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Separate the components",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/1-5-motion-in-two-or-three-dimensions/transfer-reveal.mp3",
+     "durationMs": 11246,
+     "wordStartsMs": [
+      20,
+      250,
+      670,
+      1042,
+      1320,
+      1502,
+      1779,
+      2199,
+      2429,
+      2658,
+      2983,
+      3165,
+      3538,
+      4810,
+      5007,
+      5326,
+      5604,
+      5842,
+      6120,
+      6358,
+      6636,
+      6874,
+      7234,
+      7390,
+      8490,
+      8901,
+      9103,
+      9514,
+      9758,
+      9918,
+      10412,
+      10698
+     ],
+     "textHash": "0ef6b2dab056",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "The nonzero return time is four seconds and the range is twenty meters. Set twenty times time minus five times time squared to zero. Multiply the positive root by horizontal speed five. If you can explain these two readings in words, you have the central idea.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Separate the components",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 32,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\vec a=(0,0,-10),\\quad\\vec v=(3,4,20-10t)",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 32,
+     "untilWord": 46,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "1 s   →   15 m       2 s   →   20 m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 44,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/1-5-motion-in-two-or-three-dimensions/recap.mp3",
+    "durationMs": 14980,
+    "wordStartsMs": [
+     40,
+     276,
+     709,
+     1092,
+     1377,
+     1564,
+     1850,
+     2282,
+     2518,
+     2754,
+     3089,
+     3276,
+     3659,
+     4960,
+     5159,
+     5481,
+     5762,
+     6002,
+     6283,
+     6523,
+     6804,
+     7044,
+     7408,
+     7565,
+     8470,
+     8868,
+     9063,
+     9460,
+     9696,
+     9850,
+     10329,
+     10605,
+     11062,
+     11216,
+     11411,
+     11606,
+     11963,
+     12240,
+     12435,
+     12832,
+     12987,
+     13381,
+     13576,
+     13811,
+     14006,
+     14364
+    ],
+    "textHash": "46848a344675",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

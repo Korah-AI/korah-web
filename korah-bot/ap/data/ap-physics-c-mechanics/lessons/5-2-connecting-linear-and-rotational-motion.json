@@ -1,0 +1,1885 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "5-2-connecting-linear-and-rotational-motion",
+ "unit": 5,
+ "topic": "5.2",
+ "title": "Connecting Linear and Rotational Motion",
+ "objectives": [
+  {
+   "code": "5.2",
+   "statement": "Do both dots cover the same distance in one second? Differentiate arc length at fixed radius to obtain tangential velocity."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Connecting Linear and Rotational Motion",
+   "kind": "teach",
+   "say": "Our encoder read six radians per second. Keep that rate fixed and compare two painted dots. Do both dots cover the same distance in one second?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Connecting Linear and Rotational Motion",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Radius converts angle into length",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/start.mp3",
+    "durationMs": 9732,
+    "wordStartsMs": [
+     30,
+     284,
+     749,
+     1056,
+     1310,
+     1776,
+     2030,
+     3370,
+     3632,
+     3894,
+     4156,
+     4464,
+     4681,
+     5078,
+     5295,
+     5692,
+     6840,
+     7010,
+     7268,
+     7526,
+     7829,
+     8043,
+     8301,
+     8737,
+     8907,
+     9121
+    ],
+    "textHash": "db1bb0058fcb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Radius converts angle into length",
+   "kind": "teach",
+   "say": "Draw one rigid wheel. All its radii sweep the same angle during a given interval. Mark one dot at the rim and another halfway from the axle. The outer point travels twice as far along its circle. The velocity arrows are tangent to those circles. The radial acceleration remains present even when the angular speed is constant. Which part of the picture sets the sign?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M445 232 C445 25.849999999999994 755 25.849999999999994 755 232 C755 438.15 445 438.15 445 232Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M458 232 C458 43.139999999999986 742 43.139999999999986 742 232 C742 420.86 458 420.86 458 232Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M600 232l142 0 M600 232l115 83 M600 232l44 135 M600 232l-44 135 M600 232l-115 83 M600 232l-142 0 M600 232l-115 -83 M600 232l-44 -135 M600 232l44 -135 M600 232l115 -83",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M585 232 C585 212.05 615 212.05 615 232 C615 251.95 585 251.95 585 232Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M593.25 226.9 C593.25 223.708 598.05 223.708 598.05 226.9 C598.05 230.092 593.25 230.092 593.25 226.9Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M748 232 C748 221.36 764 221.36 764 232 C764 242.64 748 242.64 748 232Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M752.4 229.28 C752.4 227.5776 754.9599999999999 227.5776 754.9599999999999 229.28 C754.9599999999999 230.9824 752.4 230.9824 752.4 229.28Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 19,
+     "untilWord": 22,
+     "el": {
+      "type": "path",
+      "d": "M670 232 C670 221.36 686 221.36 686 232 C686 242.64 670 242.64 670 232Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 21,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M674.4 229.28 C674.4 227.5776 676.9599999999999 227.5776 676.9599999999999 229.28 C676.9599999999999 230.9824 674.4 230.9824 674.4 229.28Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M600 232 H756",
+      "color": "pink",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 27,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M756 232L756 68M764.5940668004824 82.66772019875094L756 68L747.4059331995176 82.66772019875094",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 31,
+     "untilWord": 36,
+     "el": {
+      "type": "path",
+      "d": "M678 232L678 150M686.5940668004824 164.66772019875094L678 150L669.4059331995176 164.66772019875094",
+      "color": "blue",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 35,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 911,
+      "y": 145,
+      "text": "Rim",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-3",
+     "atWord": 39,
+     "untilWord": 44,
+     "el": {
+      "type": "label",
+      "x": 313,
+      "y": 226,
+      "text": "Half radius",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 45,
+     "untilWord": 51,
+     "el": {
+      "type": "arrow",
+      "x1": 591,
+      "y1": 259,
+      "x2": 678,
+      "y2": 172,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 50,
+     "untilWord": 56,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "s=r\\theta,\\quad v_t=r\\omega,\\quad a_t=r\\alpha",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 57,
+     "untilWord": 65,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 63,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/apparatus.mp3",
+    "durationMs": 21247,
+    "wordStartsMs": [
+     0,
+     263,
+     480,
+     788,
+     1343,
+     1560,
+     1778,
+     2086,
+     2394,
+     2611,
+     2874,
+     3182,
+     3535,
+     3662,
+     3970,
+     5430,
+     5659,
+     5850,
+     6040,
+     6190,
+     6380,
+     6570,
+     6760,
+     7108,
+     7456,
+     7685,
+     7875,
+     9030,
+     9204,
+     9450,
+     9696,
+     10014,
+     10260,
+     10398,
+     10571,
+     10817,
+     10991,
+     12110,
+     12289,
+     12655,
+     12946,
+     13125,
+     13453,
+     13595,
+     13849,
+     15030,
+     15220,
+     15529,
+     16074,
+     16422,
+     16770,
+     17000,
+     17229,
+     17419,
+     17767,
+     18037,
+     18187,
+     19450,
+     19682,
+     19880,
+     20010,
+     20174,
+     20474,
+     20672,
+     20836
+    ],
+    "textHash": "0ae70dcab4b4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "Differentiate arc length at fixed radius to obtain tangential velocity. The radial acceleration remains present even when the angular speed is constant.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "s=r\\theta,\\quad v_t=r\\omega,\\quad a_t=r\\alpha",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 10,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Radius converts angle into length",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 20,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/law.mp3",
+    "durationMs": 9334,
+    "wordStartsMs": [
+     10,
+     777,
+     1026,
+     1431,
+     1628,
+     1981,
+     2386,
+     2583,
+     2988,
+     3600,
+     5310,
+     5513,
+     5843,
+     6426,
+     6798,
+     7170,
+     7416,
+     7661,
+     7865,
+     8237,
+     8524,
+     8686
+    ],
+    "textHash": "f9558a85178c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "Place the inner dot at twenty centimeters and convert that length to meters. The inner dot travels one point two meters along its circular path per second.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 13,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "v=0.2(6)=1.2\\,\\mathrm{m/s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 13,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "0.2 m     →     1.2 m/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/trial.mp3",
+    "durationMs": 9474,
+    "wordStartsMs": [
+     70,
+     389,
+     615,
+     934,
+     1159,
+     1338,
+     1704,
+     2304,
+     2529,
+     2942,
+     3214,
+     3580,
+     3759,
+     5090,
+     5309,
+     5620,
+     5839,
+     6240,
+     6460,
+     6770,
+     6989,
+     7345,
+     7656,
+     7875,
+     8322,
+     8587,
+     8806
+    ],
+    "textHash": "4c1de7d436a5",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Directly proportional"
+     },
+     {
+      "text": "Inversely proportional",
+      "misconception": "Substitute radius times angular speed for linear speed.",
+      "audio": {
+       "url": "audio/5-2-connecting-linear-and-rotational-motion/predict-hint-1.mp3",
+       "durationMs": 5570,
+       "wordStartsMs": [
+        20,
+        680,
+        1116,
+        1497,
+        1989,
+        2370,
+        2639,
+        3075,
+        4400,
+        4608,
+        4988
+       ],
+       "textHash": "e5ed99b943c0",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Constant",
+      "misconception": "The two points have different speeds.",
+      "audio": {
+       "url": "audio/5-2-connecting-linear-and-rotational-motion/predict-hint-2.mp3",
+       "durationMs": 4092,
+       "wordStartsMs": [
+        30,
+        278,
+        526,
+        929,
+        1229,
+        1786,
+        3110,
+        3285,
+        3607
+       ],
+       "textHash": "ebc5099a5367",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Zero",
+      "misconception": "Only tangential acceleration vanishes here.",
+      "audio": {
+       "url": "audio/5-2-connecting-linear-and-rotational-motion/predict-hint-3.mp3",
+       "durationMs": 5161,
+       "wordStartsMs": [
+        40,
+        352,
+        987,
+        1728,
+        2255,
+        3590,
+        3864,
+        4365
+       ],
+       "textHash": "b29c8ba4e4b0",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "At fixed angular speed, how does radial acceleration vary with radius?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At fixed angular speed, how does radial acceleration vary with radius?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 9,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/predict.mp3",
+    "durationMs": 5189,
+    "wordStartsMs": [
+     40,
+     261,
+     656,
+     1166,
+     1729,
+     2008,
+     2345,
+     2798,
+     3598,
+     3935,
+     4272
+    ],
+    "textHash": "4a0c1daa3f30",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Differentiate arc length at fixed radius to obtain tangential velocity. The radial acceleration remains present even when the angular speed is constant.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 23,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Directly proportional",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-2-connecting-linear-and-rotational-motion/predict-reveal.mp3",
+     "durationMs": 10315,
+     "wordStartsMs": [
+      60,
+      624,
+      1437,
+      1702,
+      2131,
+      2341,
+      2715,
+      3144,
+      3354,
+      3783,
+      4432,
+      6010,
+      6223,
+      6570,
+      7182,
+      7572,
+      7963,
+      8221,
+      8478,
+      8692,
+      9082,
+      9384,
+      9554
+     ],
+     "textHash": "53beb8df7d12",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "This alternative can look convincing at first. Substitute radius times angular speed for linear speed. The outer point travels twice as far along its circle. The velocity arrows are tangent to those circles.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Inversely proportional",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 7,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "s=r\\theta,\\quad v_t=r\\omega,\\quad a_t=r\\alpha",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 15,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Radius converts angle into length",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/mistake.mp3",
+    "durationMs": 12599,
+    "wordStartsMs": [
+     0,
+     240,
+     769,
+     968,
+     1208,
+     1696,
+     1853,
+     3000,
+     3545,
+     3906,
+     4220,
+     4627,
+     4941,
+     5163,
+     5524,
+     6710,
+     6912,
+     7197,
+     7482,
+     7851,
+     8136,
+     8296,
+     8498,
+     8783,
+     8985,
+     10180,
+     10371,
+     10761,
+     11071,
+     11262,
+     11611,
+     11763,
+     12033
+    ],
+    "textHash": "a19570b6a0ef",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "v (m/s) against r (m)",
+   "kind": "teach",
+   "say": "Our equation makes a whole family of predictions. Here’s the horizontal input scale and the vertical output scale. Differentiate arc length at fixed radius to obtain tangential velocity. The inner dot travels one point two meters along its circular path per second. Move the mark to a radius of forty centimeters while holding the encoder reading fixed. Check the second point against the first before reaching for a calculator. Keep those two readings in mind.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "r (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "v (m/s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "0.3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "0.6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "1.8",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "3.6",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 417.71 L298.61 415.42 L302.92 413.13 L307.22 410.83 L311.53 408.54 L315.83 406.25 L320.14 403.96 L324.44 401.67 L328.75 399.38 L333.06 397.08 L337.36 394.79 L341.67 392.5 L345.97 390.21 L350.28 387.92 L354.58 385.63 L358.89 383.33 L363.19 381.04 L367.5 378.75 L371.81 376.46 L376.11 374.17 L380.42 371.88 L384.72 369.58 L389.03 367.29 L393.33 365 L397.64 362.71 L401.94 360.42 L406.25 358.13 L410.56 355.83 L414.86 353.54 L419.17 351.25 L423.47 348.96 L427.78 346.67 L432.08 344.38 L436.39 342.08 L440.69 339.79 L445 337.5 L449.31 335.21 L453.61 332.92 L457.92 330.63 L462.22 328.33 L466.53 326.04 L470.83 323.75 L475.14 321.46 L479.44 319.17 L483.75 316.88 L488.06 314.58 L492.36 312.29 L496.67 310 L500.97 307.71 L505.28 305.42 L509.58 303.13 L513.89 300.83 L518.19 298.54 L522.5 296.25 L526.81 293.96 L531.11 291.67 L535.42 289.38 L539.72 287.08 L544.03 284.79 L548.33 282.5 L552.64 280.21 L556.94 277.92 L561.25 275.63 L565.56 273.33 L569.86 271.04 L574.17 268.75 L578.47 266.46 L582.78 264.17 L587.08 261.88 L591.39 259.58 L595.69 257.29 L600 255 L604.31 252.71 L608.61 250.42 L612.92 248.13 L617.22 245.83 L621.53 243.54 L625.83 241.25 L630.14 238.96 L634.44 236.67 L638.75 234.38 L643.06 232.08 L647.36 229.79 L651.67 227.5 L655.97 225.21 L660.28 222.92 L664.58 220.63 L668.89 218.33 L673.19 216.04 L677.5 213.75 L681.81 211.46 L686.11 209.17 L690.42 206.88 L694.72 204.58 L699.03 202.29 L703.33 200 L707.64 197.71 L711.94 195.42 L716.25 193.13 L720.56 190.83 L724.86 188.54 L729.17 186.25 L733.47 183.96 L737.78 181.67 L742.08 179.38 L746.39 177.08 L750.69 174.79 L755 172.5 L759.31 170.21 L763.61 167.92 L767.92 165.63 L772.22 163.33 L776.53 161.04 L780.83 158.75 L785.14 156.46 L789.44 154.17 L793.75 151.88 L798.06 149.58 L802.36 147.29 L806.67 145 L810.97 142.71 L815.28 140.42 L819.58 138.13 L823.89 135.83 L828.19 133.54 L832.5 131.25 L836.81 128.96 L841.11 126.67 L845.42 124.38 L849.72 122.08 L854.03 119.79 L858.33 117.5 L862.64 115.21 L866.94 112.92 L871.25 110.63 L875.56 108.33 L879.86 106.04 L884.17 103.75 L888.47 101.46 L892.78 99.17 L897.08 96.88 L901.39 94.58 L905.69 92.29 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 28,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 415.77 M496.67 411.54 L496.67 407.31 M496.67 403.08 L496.67 398.85 M496.67 394.62 L496.67 390.38 M496.67 386.15 L496.67 381.92 M496.67 377.69 L496.67 373.46 M496.67 369.23 L496.67 365 M496.67 360.77 L496.67 356.54 M496.67 352.31 L496.67 348.08 M496.67 343.85 L496.67 339.62 M496.67 335.38 L496.67 331.15 M496.67 326.92 L496.67 322.69 M496.67 318.46 L496.67 314.23",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 32,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M290 310 L297.95 310 M305.9 310 L313.85 310 M321.79 310 L329.74 310 M337.69 310 L345.64 310 M353.59 310 L361.54 310 M369.49 310 L377.44 310 M385.38 310 L393.33 310 M401.28 310 L409.23 310 M417.18 310 L425.13 310 M433.08 310 L441.03 310 M448.97 310 L456.92 310 M464.87 310 L472.82 310 M480.77 310 L488.72 310",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 36,
+     "untilWord": 41,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 310,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 42,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 411.54 M703.33 403.08 L703.33 394.62 M703.33 386.15 L703.33 377.69 M703.33 369.23 L703.33 360.77 M703.33 352.31 L703.33 343.85 M703.33 335.38 L703.33 326.92 M703.33 318.46 L703.33 310 M703.33 301.54 L703.33 293.08 M703.33 284.62 L703.33 276.15 M703.33 267.69 L703.33 259.23 M703.33 250.77 L703.33 242.31 M703.33 233.85 L703.33 225.38 M703.33 216.92 L703.33 208.46",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 45,
+     "untilWord": 49,
+     "el": {
+      "type": "path",
+      "d": "M290 200 L305.9 200 M321.79 200 L337.69 200 M353.59 200 L369.49 200 M385.38 200 L401.28 200 M417.18 200 L433.08 200 M448.97 200 L464.87 200 M480.77 200 L496.67 200 M512.56 200 L528.46 200 M544.36 200 L560.26 200 M576.15 200 L592.05 200 M607.95 200 L623.85 200 M639.74 200 L655.64 200 M671.54 200 L687.44 200",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 48,
+     "untilWord": 52,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 200,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 51,
+     "untilWord": 55,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 315.5,
+      "x2": 703.33,
+      "y2": 200,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 57,
+     "untilWord": 69,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "0.2 m   →   1.2 m/s       0.4 m   →   2.4 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 69,
+     "untilWord": 75,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 73,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/graph.mp3",
+    "durationMs": 27643,
+    "wordStartsMs": [
+     30,
+     227,
+     630,
+     909,
+     1025,
+     1304,
+     1625,
+     1781,
+     3170,
+     3438,
+     3627,
+     4091,
+     4359,
+     4627,
+     4816,
+     5005,
+     5391,
+     5698,
+     6810,
+     7472,
+     7687,
+     8036,
+     8207,
+     8511,
+     8860,
+     9031,
+     9380,
+     9908,
+     11230,
+     11435,
+     11724,
+     11929,
+     12303,
+     12508,
+     12797,
+     13002,
+     13334,
+     13623,
+     13828,
+     14245,
+     14492,
+     14696,
+     15900,
+     16129,
+     16319,
+     16549,
+     16699,
+     16811,
+     17119,
+     17269,
+     17538,
+     18044,
+     18313,
+     18661,
+     18851,
+     19198,
+     19546,
+     20670,
+     21033,
+     21289,
+     21705,
+     22068,
+     22537,
+     22793,
+     23156,
+     23572,
+     24095,
+     24351,
+     24501,
+     26070,
+     26283,
+     26532,
+     26709,
+     27068,
+     27208
+    ],
+    "textHash": "3db24a252007",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Move the mark to a radius of forty centimeters while holding the encoder reading fixed. The rim travels two point four meters per second. Doubling radius doubles the tangential speed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "v=0.4(6)=2.4\\,\\mathrm{m/s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 30,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "0.2 m   →   1.2 m/s       0.4 m   →   2.4 m/s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/compare.mp3",
+    "durationMs": 11102,
+    "wordStartsMs": [
+     0,
+     266,
+     486,
+     753,
+     927,
+     1056,
+     1414,
+     1588,
+     1900,
+     2486,
+     2798,
+     3202,
+     3422,
+     3825,
+     4229,
+     5430,
+     5626,
+     5821,
+     6179,
+     6375,
+     6652,
+     6888,
+     7205,
+     7401,
+     8670,
+     9099,
+     9441,
+     9826,
+     10037,
+     10554
+    ],
+    "textHash": "ddef3724e3fa",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "3.6 m/s"
+     },
+     {
+      "text": "1.2 m/s",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/5-2-connecting-linear-and-rotational-motion/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2.4 m/s",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/5-2-connecting-linear-and-rotational-motion/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 m/s",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/5-2-connecting-linear-and-rotational-motion/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Use the new input shown here. Keep all the other conditions unchanged. Which reading fits?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At r = 0.6 m, find v.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/measure.mp3",
+    "durationMs": 5943,
+    "wordStartsMs": [
+     20,
+     204,
+     387,
+     571,
+     831,
+     1090,
+     2150,
+     2401,
+     2608,
+     2816,
+     3110,
+     3619,
+     4950,
+     5186,
+     5490
+    ],
+    "textHash": "108cd33337bd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 3.6 m/s. The rim travels two point four meters per second. Doubling radius doubles the tangential speed.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 32,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "0.6 m     →     3.6 m/s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-2-connecting-linear-and-rotational-motion/measure-reveal.mp3",
+     "durationMs": 12778,
+     "wordStartsMs": [
+      80,
+      623,
+      855,
+      1087,
+      1512,
+      1696,
+      2025,
+      2353,
+      2585,
+      2914,
+      3505,
+      3978,
+      4210,
+      4491,
+      4771,
+      5099,
+      5283,
+      6360,
+      6621,
+      6882,
+      7360,
+      7621,
+      7991,
+      8306,
+      8730,
+      8991,
+      10540,
+      10927,
+      11234,
+      11582,
+      11771,
+      12237
+     ],
+     "textHash": "5818c013c7d7",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "For written credit, start with the physical law before substituting measured values. The radial acceleration remains present even when the angular speed is constant. The rim travels two point four meters per second. Doubling radius doubles the tangential speed.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "s=r\\theta,\\quad v_t=r\\omega,\\quad a_t=r\\alpha",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 12,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Radius converts angle into length",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 24,
+     "untilWord": 39,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "v=0.4(6)=2.4\\,\\mathrm{m/s}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/justify.mp3",
+    "durationMs": 16048,
+    "wordStartsMs": [
+     40,
+     265,
+     676,
+     1177,
+     1495,
+     1766,
+     1991,
+     2449,
+     2674,
+     3038,
+     3683,
+     4141,
+     5410,
+     5624,
+     5971,
+     6585,
+     6976,
+     7368,
+     7626,
+     7884,
+     8098,
+     8490,
+     8792,
+     8962,
+     10290,
+     10496,
+     10702,
+     11078,
+     11284,
+     11575,
+     11824,
+     12157,
+     12363,
+     13620,
+     14046,
+     14385,
+     14767,
+     14976,
+     15488
+    ],
+    "textHash": "f4c28a5a6d11",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. The radius at the rotation axis is zero.",
+     "Justifies the conclusion using the relevant model. Multiply the angular speed by zero lever distance. A point on the fixed axis sweeps no arc."
+    ],
+    "expected": "The radius at the rotation axis is zero. Multiply the angular speed by zero lever distance. A point on the fixed axis sweeps no arc."
+   },
+   "say": "Why does a point at the axle have zero linear speed? Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Why does a point at the axle have zero linear speed?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 8,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 16,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/transfer.mp3",
+    "durationMs": 6211,
+    "wordStartsMs": [
+     30,
+     242,
+     499,
+     623,
+     924,
+     1092,
+     1305,
+     1561,
+     1818,
+     2074,
+     2419,
+     3780,
+     4123,
+     4310,
+     4692,
+     5113,
+     5417,
+     5644
+    ],
+    "textHash": "321c2e280e6f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The radius at the rotation axis is zero. Multiply the angular speed by zero lever distance. A point on the fixed axis sweeps no arc.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 25,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Radius converts angle into length",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-2-connecting-linear-and-rotational-motion/transfer-reveal.mp3",
+     "durationMs": 9324,
+     "wordStartsMs": [
+      40,
+      263,
+      626,
+      803,
+      1026,
+      1481,
+      1751,
+      1928,
+      3090,
+      3571,
+      3808,
+      4240,
+      4574,
+      4762,
+      5047,
+      5381,
+      6770,
+      6903,
+      7226,
+      7407,
+      7635,
+      7958,
+      8233,
+      8603,
+      8784
+     ],
+     "textHash": "8cc4772a66ea",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "The radius at the rotation axis is zero. Multiply the angular speed by zero lever distance. A point on the fixed axis sweeps no arc. If you can explain these two readings in words, you have the central idea.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Radius converts angle into length",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 8,
+     "untilWord": 25,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "s=r\\theta,\\quad v_t=r\\omega,\\quad a_t=r\\alpha",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 25,
+     "untilWord": 39,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "0.2 m   →   1.2 m/s       0.4 m   →   2.4 m/s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-2-connecting-linear-and-rotational-motion/recap.mp3",
+    "durationMs": 12926,
+    "wordStartsMs": [
+     50,
+     283,
+     662,
+     847,
+     1081,
+     1557,
+     1839,
+     2024,
+     3210,
+     3667,
+     3891,
+     4301,
+     4618,
+     4796,
+     5067,
+     5384,
+     6094,
+     6226,
+     6543,
+     6720,
+     6945,
+     7262,
+     7532,
+     7896,
+     8074,
+     8552,
+     8729,
+     8954,
+     9178,
+     9588,
+     9905,
+     10129,
+     10586,
+     10764,
+     11216,
+     11440,
+     11711,
+     11935,
+     12346
+    ],
+    "textHash": "41a37ebb09b8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

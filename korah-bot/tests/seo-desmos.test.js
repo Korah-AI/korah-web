@@ -8,7 +8,6 @@ const publicPages = new Map([
   ['index.html', 'https://korah.app/'],
   ['sat/index.html', 'https://korah.app/sat/'],
   ['college-prep/index.html', 'https://korah.app/college-prep/'],
-  ['potd/index.html', 'https://korah.app/potd/'],
   ['opportunities/opportunities.html', 'https://korah.app/opportunities/opportunities.html'],
   ['support/index.html', 'https://korah.app/support/'],
   ['code/code.html', 'https://korah.app/code/code.html'],

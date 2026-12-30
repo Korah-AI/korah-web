@@ -1,0 +1,21 @@
+const {make,ground,ball,coil,rover,vec,txt,note,arc,eq,p,o,seq,I,M,B,P,V,G,Y}=require('../phys-lab.cjs');
+module.exports=make(
+"2-4-first-law",
+"Newton’s First Law",
+"Separate the two bumper rovers after their push. The contact force is gone, yet both keep moving.",
+"What force keeps a gliding rover going?",
+["Imagine an ideal level track with negligible resistance. After release, no horizontal interaction remains.",ground,rover(239,320),txt(239,386,'0 s')],
+["Take pictures one second apart. The rover crosses equal distances in equal times without a continuing push.",rover(576,320),rover(913,320),txt(576,386,'1 s'),txt(913,386,'2 s')],
+["Its vertical forces balance. The horizontal arrow above the track represents velocity, separate from any force diagram.",vec(240,577,123,V),txt(401,63,'Constant velocity'),arc(805,81,584,123)],
+"Zero net force preserves velocity",
+"In an inertial frame a zero net force keeps both speed and direction unchanged.|An object initially at rest stays there. One already moving continues in a straight line.",
+"\\sum\\vec F=0\\ \\Rightarrow\\ \\vec v=\\mathrm{constant}",
+"If velocity happens to be zero, must the forces balance?|At the top of a vertical toss velocity is momentarily zero but gravity still acts.",
+"A puck glides east with no net force. What happens?",
+"The same eastward velocity continues. A change of direction alone would require a net force.|Straight path at constant speed",
+[["Same velocity"],["Slows down","What interaction would slow it?"],["Turns north","A turn changes velocity."],["Accelerates east","A forward force would be needed."]],
+"Time (s)|Position (m)|s|m",
+[2,5,9,13],
+"Start a glider at one meter with velocity two meters per second east. Let it coast freely for two seconds.|x=1+2(2)=5\\,\\mathrm m|The glider travels four meters. Add its initial coordinate to reach five meters.",
+"Wait four seconds total from release. The vertical forces continue balancing.|x=1+2(4)=9\\,\\mathrm m|Four more meters brings the position to nine. Position and displacement differ by one meter.",
+"Start at 1 m, coast at +2 m/s for 6 s. Find position.|1 m plus 12 m gives 13 m.|With no net force velocity stays constant. Six seconds adds twelve meters to the original one meter.");

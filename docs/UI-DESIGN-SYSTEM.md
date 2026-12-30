@@ -9,7 +9,7 @@ Reference pages, in order of how cleanly they show the style:
 | File | Use it for |
 | --- | --- |
 | `korah-bot/index.html` | The landing page. The `--ln-*` tokens at the top are the source of the whole palette. |
-| `korah-bot/home.html` | The app version: shell, filled tone cards, watermark icons, buttons, onboarding modal. |
+| `korah-bot/home.html` | The app version: shell, two-column layout, filled cards, chips, onboarding modal. |
 | `korah-bot/ap/home.html` and `ap/css/ap.css` | The page shell and spacing the other pages copy. |
 | `korah-bot/app/chat-ui.css` | The chat surface shared by `chat.html` and `sat/math-chat.html`. |
 | `korah-bot/app/toast.css` | Toasts. |
@@ -19,8 +19,9 @@ Reference pages, in order of how cleanly they show the style:
 - **Flat and neutral.** Surfaces are `--bg`, `--sf`, `--sf2` with a hairline `--bd` border.
   No gradients, glows, glass blur, spotlight or tilt scripts, pulsing or shimmer loops,
   gradient text, purple halos, 3D bottom-edge shadows or emoji labels.
-- **Colour lives in text, icons and button fills.** Keep it vibrant. A card is neutral
-  unless it is a headline stat card, which may be a flat solid tone fill with white text.
+- **Colour lives in text, icons and button fills.** Stat cells,
+  countdowns, banners and focus cards are solid vivid tone fills with white text. Do not
+  use soft tints for them.
 - **Sentence case.** No uppercase, no letter-spaced labels. Tight tracking (`-0.02em` to
   `-0.035em`) on headings only.
 - **Plain copy.** Direct, no marketing tone, no filler, no em dashes, no exclamation marks
@@ -48,8 +49,8 @@ Defined at the top of `korah-bot/app/korah-chat.css` under `[data-theme="dark"]`
 
 ### Tones
 
-A tone is a pair: a bright colour for text and icons, and a fill for buttons and
-stat cards. `home.html` defines them under `.korah-grey`:
+A tone is a pair: a bright colour for text and icons, and a fill for buttons, bars and
+selected options. `home.html` defines them under `.korah-grey`:
 
 | Tone | Text (dark) | Text (light) | Fill |
 | --- | --- | --- | --- |
@@ -78,12 +79,12 @@ body > #bg-canvas (stars)  + #sidebar-root
 ```
 
 - **Gutter on the scroller, cap on the inner wrapper.** The scroller (`.home-scroll`,
-  `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.potd-page`, `.rush-page`) carries the
+  `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.rush-page`) carries the
   padding, so the scrollbar stays at the window edge. The inner wrapper caps content at
-  74rem. Wizard and reading pages (Rush, POTD, practice tests) keep a centered 46rem
+  74rem. Wizard and reading pages (Rush, study plan, practice tests) keep a centered 46rem
   column with the same gutter. Chat uses a 48rem message column.
-- **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 0.875rem, weight 700,
-  `margin: 0 0 .875rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
+- **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 1.0625rem, weight 500, with a
+  grey icon, `margin: 0 0 .75rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
   end with margin-bottom 2.5rem.
 - **Stars.** Pages with `<canvas id="bg-canvas">` use `class="fixed inset-0 -z-10
   pointer-events-none"` and `#bg-canvas { background: transparent; }`. The canvas sits
@@ -129,22 +130,30 @@ pair for dark and light). Rules:
 - Default: `background: var(--sf); border: 1px solid var(--bd); border-radius: 1rem`.
   Title and icon in the tone text colour. Hover: `scale(1.01)` with a lift shadow
   (`0 .75rem 2rem rgba(0,0,0,.45)` dark, `.12` light).
-- **Filled tone card** (headline stats, countdown, focus, momentum, tip, result cards):
-  `background: var(--acc-fill)`, border the same, all text `#fff`, buttons inside invert to
-  white with fill-coloured text. Set `--acc: #fff; --tx: #fff; --tx2: #fff` on the card so
-  child rules that read those variables turn white. A per-card tone rule that sets `--acc`
-  at the same specificity will win, so raise the specificity of the filled rule
-  (`.korah-grey.korah-grey .stat-card`).
-- **Corner watermark:** a Material icon at 5.5rem, `rgba(255,255,255,.25)`, absolute at the
-  bottom-right, behind the content (`.card-watermark`; siblings get `position: relative;
-  z-index: 1`).
+- **Header row** (`.k-topline`, `app/ux.css`): the first thing on every tool page. A 2.25rem
+  Korah logo, the page name as `h1`, then actions on the right, across the full 74rem even when
+  the content below is a 46rem wizard column. Home and the dashboard use the greeting instead.
+  `.sat-bank-topline` and `.pt-topline` are older names for the same row.
+- **Titles:** page titles are weight 600 at `clamp(1.625rem, 3vw, 2rem)`; the greeting is
+  the same weight, up to 2.625rem, with the name in grey. Both are set in `app/ux.css`.
+- **Filled cells** (`.k-panel` grid with `.k-cell` children, `app/ux.css`): solid tone fill,
+  white text, `1rem` gap, `1.125rem` radius. Each cell takes a tone class (`.k-blue`,
+  `.k-green`, `.k-amber`, `.k-pink`, `.k-orange`, `.k-teal`, `.k-red`) that sets `--acc-fill`.
+  Buttons inside are white with tone-coloured text. `.stats-grid` (dashboard) and
+  `.sat-stats-grid` (question bank) get the same treatment.
+- **Stat card** (`.stat-card`, `.sat-stat-card`): label (weight 500), number (2.375rem, weight 600, `-0.045em`), then a
+  note or white button, with a 5.5rem faint white icon in the corner (`.card-watermark`).
+  Four per page at most.
+- **Chip** (`.k-chip`): 2.25rem tall, fully rounded, `--sf2` background, weight 500. For
+  secondary actions and "View all" links in section headings. `.is-tone` is the solid
+  tone version for the one chip that matters in a panel.
 - Selected option cards (wizards, choices): a solid tone fill with white text.
 
 ### Buttons
 
-Solid tone fill, white text, `border-radius: .5rem`, height 2.25 to 2.5rem, weight 600.
-Hover `scale(1.03)` plus `brightness(1.12)`, press `scale(.98)`. On a filled card the
-button is white with fill-coloured text. Ghost buttons use a `--bd` border and fill with
+Solid tone fill, white text, `.75rem` radius, weight 600, up to 2.75rem tall. The shape for the
+main button on each page is set once in `app/ux.css`. Small buttons inside cards are `.5rem`.
+Hover `scale(1.03)`, press `scale(.98)`. Ghost buttons use a `--bd` border and fill with
 `--cu` on hover. Primary actions are blue unless the page has a stronger tone (green for
 "Start", red for destructive).
 
@@ -157,9 +166,8 @@ tone-coloured text.
 ### Modals
 
 Backdrop `rgba(0,0,0,.6)` with no blur. The card is `--sf` with a `--bd` border, `.875rem`
-radius, shadow `0 .75rem 2rem rgba(0,0,0,.45)`. Open with a fade plus `scale(.97)` to 1
-over .16 to .18s using `cubic-bezier(.23,1,.32,1)` (`@keyframes modalIn` in
-`korah-chat.css`). No spring overshoot, no `translateY` slide. Use the existing
+radius, shadow `0 .75rem 2rem rgba(0,0,0,.45)`. Opens and closes with the fade and slight
+rise in `UX.md` ("Modals"). No spring overshoot. Use the existing
 `.delete-modal` markup for confirm, rename and alert popups; never `alert()` or `confirm()`.
 The settings and logout modals use the blue tone for accents and red for danger.
 
@@ -189,7 +197,7 @@ One component, `korah-bot/app/toast.css`. Link it on any page that shows a toast
 
 ### Dropdowns and toggles
 
-Dropdowns follow the shell in `korah-bot/CLAUDE.md` (grows from the trigger, `.is-open`
+Dropdowns follow the shell in `korah-bot/CLAUDE.md` (clip roll from the trigger, `.is-open`
 class, accent bar on the option). Panel surface is `--sf`, no blur. Toggles: a solid grey
 track (`color-mix(in srgb, var(--tx) 22%, var(--sf2))`) that turns the tone fill when on.
 
@@ -201,11 +209,15 @@ consistent across a page (for example Reading and Writing is blue, Math is green
 
 ## 5. Motion
 
+Patterns, timing tokens and toast and dropdown motion are in [`UX.md`](UX.md).
+
 | Interaction | Value |
 | --- | --- |
 | Hover, press | `transform: scale()`: cards 1.01, buttons 1.03, small icons 1.05 to 1.08; press .97 to .98 |
 | Duration and curve | .16 to .2s, `cubic-bezier(.23, 1, .32, 1)` |
-| Modals, popovers | fade plus `scale(.97)` to 1 |
+| Modals | fade, card rises 8px from `scale(.98)` |
+| Dropdowns | clip roll from the trigger |
+| Unprompted toasts | spring in, leave fast |
 | Entrances | a short fade, with `animation-fill-mode: backwards` so the final `transform: none` does not block the hover scale |
 | Reduced motion | respect `prefers-reduced-motion` for anything that loops or slides |
 
@@ -259,7 +271,7 @@ practicing"). No exclamation marks on routine UI text. No em dashes.
 - `app/korah-chat-grey.css` and the dead `.ap-qb-*` rules in `ap/css/ap.css` are unused and
   still hold old styles.
 - The question players (`sat/questions.html`, `ap/practice.html`, `ap/mcq-player.html`,
-  `sat/practice-test/player.html`) keep their own player chrome with the new tokens but no
-  stars.
+  `ap/exam.html`, `sat/practice-test/player.html`) keep their own player chrome with the new
+  tokens but no stars. The two AP ones share `ap/css/player.css`.
 - `ap/css/ask-korah.css` (the Ask Korah panel on `mcq-player.html`) still has a purple
   gradient and 3D shadows.

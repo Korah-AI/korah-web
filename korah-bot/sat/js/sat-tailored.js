@@ -6,9 +6,8 @@
   const RECENT_ATTEMPT_LIMIT = 50;
   const SIMILAR_SET_SIZE = 10;
   const DIFFICULTIES = ["E", "M", "H"];
-  const DIFFICULTY_LABELS = { E: "Easy", M: "Medium", H: "Hard" };
-  // Difficulty is meaningful state, so the chips carry the house tones.
-  const DIFFICULTY_TONES = { E: "tone-green", M: "tone-amber", H: "tone-red" };
+  // One tone per priority card, in ranked order.
+  const RANK_TONES = ["k-red", "k-amber", "k-pink", "k-teal"];
 
   const state = {
     uid: "",
@@ -92,7 +91,6 @@
         smoothedMissRate,
         confidence,
         priorityScore,
-        lastSeen: raw?.lastSeen || "",
         byDifficulty: {
           E: normalizeDifficulty(raw?.byDifficulty?.E),
           M: normalizeDifficulty(raw?.byDifficulty?.M),
@@ -174,73 +172,27 @@
     });
   }
 
-  function difficultyTotals(allocations) {
-    const totals = { E: 0, M: 0, H: 0 };
-    for (const allocation of allocations) {
-      for (const difficulty of DIFFICULTIES) totals[difficulty] += allocation.mix[difficulty] || 0;
-    }
-    return totals;
-  }
-
   function sectionLabel(section) {
     return section === "math" ? "Math" : "Reading and Writing";
-  }
-
-  function formatLastSeen(value) {
-    if (!value) return "";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-  }
-
-  function recommendationText(skill, index) {
-    return `You missed ${skill.incorrect} of ${skill.attempts} questions, so this is ${index === 0 ? "the first skill to practice" : `priority ${index + 1}`}.`;
-  }
-
-  // Accuracy is state, so its chip carries a meaningful tone rather than the
-  // section's identity fill.
-  function accuracyTone(accuracy) {
-    if (accuracy < 0.5) return "tone-red";
-    if (accuracy < 0.7) return "tone-amber";
-    return "tone-green";
   }
 
   function renderPriorityCards() {
     byId("tailoredPriorityList").innerHTML = state.selected.map((skill, index) => {
       const allocation = state.allocations.find((item) => item.skill.skillCd === skill.skillCd);
       const accuracy = Math.round(skill.accuracy * 100);
-      const lastSeen = formatLastSeen(skill.lastSeen);
       const menuId = `tailoredSkillMenu${index}`;
       return `
-        <li class="tailored-priority-card is-${escapeHtml(skill.section)} rank-${index + 1}" data-skill="${escapeHtml(skill.skillCd)}">
-          <div class="tailored-card-top">
-            <span class="tailored-rank">${index + 1}</span>
-            <div class="tailored-card-title">
-              <h3>${escapeHtml(skill.skillName)}</h3>
-              <div class="tailored-card-meta">${escapeHtml(skill.domain)} | ${sectionLabel(skill.section)}</div>
-            </div>
-            <div class="tailored-plan"><strong>${allocation.count}</strong><span>questions | ${DIFFICULTY_LABELS[allocation.target]}</span></div>
-          </div>
-          <div class="tailored-result-line">
-            <span class="${accuracyTone(skill.accuracy)}">${accuracy}% accuracy</span>
-            <span class="is-section">${skill.correct} of ${skill.attempts} correct</span>
-            ${lastSeen ? `<span class="is-muted">Last practiced ${escapeHtml(lastSeen)}</span>` : ""}
-          </div>
-          <p class="tailored-explanation">${escapeHtml(recommendationText(skill, index))}</p>
+        <li class="tailored-priority-card k-cell ${RANK_TONES[index]}">
+          <div class="tailored-card-sub">${sectionLabel(skill.section)}</div>
+          <h3>${escapeHtml(skill.skillName)}</h3>
+          <div class="tailored-card-sub">${accuracy}% accuracy, ${allocation.count} questions in this set</div>
           <div class="tailored-card-actions">
-            <button class="tailored-skill-toggle" type="button" data-menu-toggle="${menuId}" aria-expanded="false" aria-controls="${menuId}">
-              <span>Practice this skill only</span>
-              <i class="tailored-caret" aria-hidden="true"></i>
+            <button class="k-chip" type="button" data-menu-toggle="${menuId}" aria-expanded="false" aria-controls="${menuId}">
+              Practice only this <i class="tailored-caret" aria-hidden="true"></i>
             </button>
             <div class="tailored-skill-menu" id="${menuId}" role="group" aria-label="Practice options for ${escapeHtml(skill.skillName)}">
-              <button class="tailored-skill-option tone-green" type="button" data-action="missed" data-skill="${escapeHtml(skill.skillCd)}">
-                <strong>Practice missed problems</strong>
-                <span>The questions you got wrong in this skill</span>
-              </button>
-              <button class="tailored-skill-option tone-blue" type="button" data-action="similar" data-skill="${escapeHtml(skill.skillCd)}">
-                <strong>Get similar problems</strong>
-                <span>10 new ${DIFFICULTY_LABELS[allocation.target].toLowerCase()}-weighted questions</span>
-              </button>
+              <button class="tailored-skill-option" type="button" data-action="missed" data-skill="${escapeHtml(skill.skillCd)}">Redo questions I missed</button>
+              <button class="tailored-skill-option" type="button" data-action="similar" data-skill="${escapeHtml(skill.skillCd)}">Get ${SIMILAR_SET_SIZE} similar questions</button>
               <p class="tailored-skill-note" role="status" hidden></p>
             </div>
           </div>
@@ -249,38 +201,18 @@
   }
 
   function renderLimitedSkills() {
-    const section = byId("tailoredLimited");
     const limited = state.limited
       .slice()
       .sort((a, b) => b.attempts - a.attempts || a.skillCd.localeCompare(b.skillCd));
-    section.hidden = !limited.length;
+    byId("tailoredLimited").hidden = !limited.length;
     byId("tailoredLimitedList").innerHTML = limited.map((skill) => `
-      <li class="tailored-limited-row is-${escapeHtml(skill.section)}">
-        <div class="tailored-limited-name">${escapeHtml(skill.skillName)}</div>
-        <div class="tailored-limited-meta">${escapeHtml(skill.domain)} | ${sectionLabel(skill.section)}</div>
-        <div class="tailored-limited-numbers">${skill.correct} of ${skill.attempts} answered correctly</div>
-      </li>`).join("");
-  }
-
-  function renderSetSummary() {
-    byId("tailoredSetTotal").textContent = state.totalQuestions;
-    // Same order as the priority list, so each row carries that rank's tone.
-    byId("tailoredSetSkills").innerHTML = state.allocations.map((item, index) => `
-      <div class="tailored-set-skill rank-${index + 1}"><strong>${escapeHtml(item.skill.skillName)}</strong><span>${item.count}</span></div>
-    `).join("");
-    const totals = difficultyTotals(state.allocations);
-    byId("tailoredSetDifficulty").innerHTML = DIFFICULTIES
-      .filter((difficulty) => totals[difficulty] > 0)
-      .map((difficulty) => `<span class="tailored-diff ${DIFFICULTY_TONES[difficulty]}"><strong>${DIFFICULTY_LABELS[difficulty]}</strong> ${totals[difficulty]}</span>`)
-      .join("");
-    byId("tailoredSetNote").textContent = state.selected.length === 1
-      ? "This set has 10 questions. Keep practicing other skills to unlock a broader recommendation."
-      : "Korah will prefer questions you have not answered recently and keep this set stable until your results change.";
+      <li><span>${escapeHtml(skill.skillName)}</span><span>${skill.correct} of ${skill.attempts} correct</span></li>`).join("");
   }
 
   function renderSourceLine() {
     const totalAttempts = state.normalized.reduce((sum, skill) => sum + skill.attempts, 0);
-    byId("tailoredSource").textContent = `${state.totalQuestions} questions across ${state.selected.length} priorit${state.selected.length === 1 ? "y" : "ies"}, based on ${totalAttempts} SAT answer${totalAttempts === 1 ? "" : "s"}.`;
+    byId("tailoredSetTotal").textContent = state.totalQuestions;
+    byId("tailoredSource").textContent = `From your ${state.selected.length === 1 ? "weakest skill" : `${state.selected.length} weakest skills`}, based on ${totalAttempts} answer${totalAttempts === 1 ? "" : "s"}.`;
   }
 
   function showReady() {
@@ -289,7 +221,6 @@
     byId("tailoredReady").hidden = false;
     renderSourceLine();
     renderPriorityCards();
-    renderSetSummary();
     renderLimitedSkills();
     announce("Your tailored SAT priorities are ready.");
   }
@@ -494,7 +425,6 @@
     applyActualCounts(selected);
     renderSourceLine();
     renderPriorityCards();
-    renderSetSummary();
     const notice = byId("tailoredSetShortNotice");
     notice.textContent = `The question bank only has ${selected.length} matching question${selected.length === 1 ? "" : "s"} right now. Select the button again to practice this set.`;
     notice.hidden = false;

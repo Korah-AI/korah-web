@@ -50,10 +50,9 @@
   .home-page { max-width: 74rem; margin: 0 auto; }
 
   /* Dashboard follows home.html: flat --sf cards, hairline --bd borders, no
-     gradients, glows, blur, spotlight or tilt. Colour lives in text, icons and
-     button fills (the --acc / --acc-fill pair on each card). The headline cards
-     (countdown, focus banner, stat row, section scores) are flat solid tone fills
-     with white text. Hover and press scale, they never translate. */
+     gradients, glows, blur, spotlight or tilt. Colour lives in bars, charts and
+     button fills. Title, section heads, chips and the stat row come from
+     app/ux.css. Hover and press scale, they never translate. */
 
   /* Transparent so the stars sit on the body colour behind the content, not over it. */
   #bg-canvas { background: transparent; }
@@ -82,23 +81,18 @@
   }
 
   /* One tone per card. Reading & Writing is blue and Math is green everywhere. */
-  .korah-grey .countdown-card,
   .korah-grey .pacing-panel               { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
   .korah-grey .score-banner,
-  .korah-grey .stat-card:nth-child(1),
   .korah-grey .section-card.reading,
   .korah-grey .trend-panel,
   .korah-grey .suggestions-panel,
   .korah-grey .reading-skills-panel       { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
-  .korah-grey .stat-card:nth-child(2),
   .korah-grey .section-card.math,
   .korah-grey .pace-panel,
   .korah-grey .domain-panel,
   .korah-grey .math-skills-panel,
   .korah-grey .heatmap-panel              { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
-  .korah-grey .stat-card:nth-child(3),
   .korah-grey .retry-panel                { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
-  .korah-grey .stat-card:nth-child(4),
   .korah-grey .time-panel,
   .korah-grey .recent-panel               { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
   .korah-grey .progress-card,
@@ -109,72 +103,50 @@
   /* ── Hero ── */
   .home-hero {
     display: grid; grid-template-columns: 1fr minmax(17.5rem, 22.5rem); gap: 1.5rem;
-    align-items: center; margin-bottom: 1.5rem;
+    align-items: center; margin-bottom: 2rem;
   }
   @media (max-width: 55rem) { .home-hero { grid-template-columns: 1fr; } }
 
-  .greeting-title {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em;
-    color: var(--tx); line-height: 1.05; margin: 0;
-  }
-  .greeting-title .name { color: var(--tx2); font-weight: 700; }
   .greeting-sub { color: var(--tx2); font-size: 0.9375rem; margin: 0.625rem 0 1.375rem; }
 
   /* ── Cards: one flat surface ── */
-  .countdown-card, .score-banner, .stat-card, .section-card, .progress-card, .panel-card {
+  .score-banner, .section-card, .progress-card, .panel-card {
     background: var(--sf);
     border: 0.0625rem solid var(--bd);
     border-radius: 1rem;
     color: var(--tx);
   }
-  .countdown-card, .stat-card, .section-card {
-    transition: border-color .18s ease, transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
-  }
-  .countdown-card:hover, .stat-card:hover, .section-card:hover {
-    border-color: var(--bd-hi); transform: scale(1.01); box-shadow: var(--lift);
-  }
-  .stat-card:hover { transform: scale(1.02); }
-  .progress-card, .panel-card { transition: border-color .18s ease; }
-  .progress-card:hover, .panel-card:hover { border-color: var(--bd-hi); }
 
   /* ── Buttons: solid tone fill, white text ── */
-  .cta-primary, .banner-cta, .practice-btn, .sec-btn {
+  .cta-primary, .banner-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-    border: 0.0625rem solid transparent; border-radius: 0.5rem;
+    border: 0.0625rem solid transparent; border-radius: 0.75rem;
     background: var(--acc-fill); color: #fff;
-    font-family: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+    font-family: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease,
                 background .18s ease, border-color .18s ease;
   }
-  .cta-primary:hover, .banner-cta:hover, .practice-btn:hover, .sec-btn:hover { transform: scale(1.03); filter: brightness(1.12); }
-  .cta-primary:active, .banner-cta:active, .practice-btn:active, .sec-btn:active { transform: scale(0.98); }
-  .cta-primary { height: 2.5rem; padding: 0 1.25rem; font-size: 0.875rem; }
+  .cta-primary:hover, .banner-cta:hover { transform: scale(1.03); filter: brightness(1.12); }
+  .cta-primary:active, .banner-cta:active { transform: scale(0.98); }
+  .cta-primary { height: 2.75rem; padding: 0 1.25rem; font-size: 0.9375rem; }
   .banner-cta { height: 2.25rem; padding: 0 1rem; font-size: 0.8125rem; }
-  .practice-btn { padding: 0.3125rem 0.75rem; font-size: 0.75rem; }
-  .sec-btn { padding: 0.375rem 0.75rem; font-size: 0.75rem; }
+  .practice-btn, .sec-btn {
+    display: inline-flex; align-items: center; height: 2rem; padding: 0 0.875rem; border-radius: 1rem;
+    background: var(--acc-fill); color: #fff; font-size: 0.8125rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1);
+  }
+  .practice-btn:hover, .sec-btn:hover { transform: scale(1.03); }
 
   .cta-ghost {
     display: inline-flex; align-items: center; justify-content: center;
-    height: 2.5rem; padding: 0 1.25rem; margin-left: 0.625rem;
-    border-radius: 0.5rem; background: var(--sf2); border: 0.0625rem solid var(--bd);
-    color: var(--tx); font-family: inherit; font-weight: 600; font-size: 0.875rem;
+    height: 2.75rem; padding: 0 1.125rem; margin: 0.25rem 0 0.25rem 0.375rem;
+    border-radius: 0.75rem; background: var(--sf2); border: 0;
+    color: var(--tx); font-family: inherit; font-weight: 500; font-size: 0.875rem;
     cursor: pointer; text-decoration: none;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .18s ease;
   }
-  .cta-ghost:hover { transform: scale(1.03); border-color: var(--bd-hi); }
+  .cta-ghost:hover { transform: scale(1.03); }
   .cta-ghost:active { transform: scale(0.98); }
-
-  /* ── Countdown ── */
-  .countdown-card {
-    padding: 1.375rem 1.5rem 2rem; border-radius: 1.125rem;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 10.75rem;
-  }
-  .countdown-card .label { font-size: 0.8125rem; font-weight: 600; color: var(--acc); margin-bottom: 0.875rem; }
-  .countdown-grid { display: flex; gap: 0.75rem; align-items: baseline; justify-content: flex-start; }
-  .countdown-num { font-size: 1.75rem; font-weight: 800; color: var(--tx); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .countdown-unit { font-size: 0.6875rem; color: var(--tx2); margin-left: 0.125rem; font-weight: 600; }
-  .countdown-date { margin-top: 1rem; color: var(--tx2); font-size: 0.875rem; }
 
   /* ── Focus banner ── */
   .score-banner {
@@ -183,39 +155,20 @@
   }
   .score-banner .banner-icon {
     width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: 0.5rem;
-    background: var(--sf2); border: 0.0625rem solid var(--bd);
+    background: rgba(255, 255, 255, .2);
     display: flex; align-items: center; justify-content: center; font-size: 1.125rem;
   }
   .score-banner .banner-text { flex: 1; min-width: 15rem; font-size: 0.875rem; color: var(--tx); }
-  .score-banner .banner-text strong { font-weight: 700; color: var(--acc); }
-
-  .home-section-head {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.875rem; font-weight: 700; color: var(--tx);
-    margin: 0 0 0.875rem;
-  }
-  .home-section-head .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
-  .home-section-head .head-cta {
-    margin-left: auto; font-size: 0.75rem; font-weight: 600;
-    color: var(--tx); text-decoration: none;
-    padding: 0.375rem 0.75rem; border-radius: 0.5rem;
-    background: var(--sf2); border: 0.0625rem solid var(--bd);
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .18s ease;
-  }
-  .home-section-head .head-cta:hover { transform: scale(1.03); border-color: var(--bd-hi); }
+  .score-banner .banner-text strong { font-weight: 500; color: var(--acc); }
 
   /* ── Stats ── */
   .stats-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
     margin-bottom: 2.5rem;
   }
   @media (max-width: 61.25rem) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 32.5rem) { .stats-grid { grid-template-columns: 1fr; } }
 
-  .stat-card { padding: 1.125rem 1.25rem; min-height: 7.375rem; }
-  .stat-card .stat-label { font-size: 1rem; font-weight: 600; color: var(--acc); }
-  .stat-card .stat-value { font-size: 2.25rem; font-weight: 800; color: var(--tx); margin-top: 0.375rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .stat-card .stat-sub { font-size: 0.75rem; color: var(--tx2); margin-top: 0.25rem; }
 
   /* ── Score progress (current to goal) ── */
   .score-progress-grid {
@@ -236,9 +189,9 @@
   .progress-circle img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
   .progress-circle.reached { background: color-mix(in srgb, var(--fill-green) 18%, var(--sf2)); }
   .progress-text-block { flex: 1; min-width: 0; }
-  .progress-pct { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; color: var(--tx); font-variant-numeric: tabular-nums; line-height: 1; }
-  .progress-label { font-size: 1.25rem; font-weight: 700; color: var(--tx2); margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
-  .score-bar { height: 1.25rem; background: var(--sf2); border-radius: 0.5rem; overflow: hidden; position: relative; }
+  .progress-pct { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; color: var(--tx); font-variant-numeric: tabular-nums; line-height: 1; }
+  .progress-label { font-size: 1rem; font-weight: 500; color: var(--tx2); margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
+  .score-bar { height: 0.5rem; background: var(--sf2); border-radius: 0.5rem; overflow: hidden; position: relative; }
   .score-bar-fill { height: 100%; background: var(--acc-fill); transition: width .5s ease; border-radius: 0.5rem; }
 
   .section-stack { display: flex; flex-direction: column; gap: 0.875rem; }
@@ -246,8 +199,8 @@
     padding: 1rem 1.125rem;
     display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   }
-  .section-card .sec-label { font-size: 0.8125rem; font-weight: 600; color: var(--acc); }
-  .section-card .sec-value { font-size: 1.5rem; font-weight: 800; color: var(--tx); margin-top: 0.125rem; font-variant-numeric: tabular-nums; }
+  .section-card .sec-label { font-size: 0.875rem; font-weight: 500; color: var(--acc); }
+  .section-card .sec-value { font-size: 1.5rem; font-weight: 500; color: var(--tx); margin-top: 0.125rem; font-variant-numeric: tabular-nums; }
   .section-card .sec-sub   { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.125rem; }
 
   /* ── Panels ── */
@@ -259,7 +212,7 @@
 
   .panel-card { padding: 1.25rem 1.375rem; }
   .panel-card h3 {
-    font-size: 0.9375rem; font-weight: 700; color: var(--acc);
+    font-size: 0.9375rem; font-weight: 500; color: var(--acc);
     margin: 0 0 0.875rem;
   }
 
@@ -273,13 +226,13 @@
   .skill-row:last-child { border-bottom: none; }
   .skill-row .rank {
     width: 1.5rem; height: 1.5rem; border-radius: 0.5rem;
-    background: var(--acc-fill); color: #fff; font-size: 0.6875rem; font-weight: 700;
+    background: var(--acc-fill); color: #fff; font-size: 0.75rem; font-weight: 500;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .skill-meta { flex: 1; min-width: 0; }
   .skill-name { font-size: 0.8125rem; font-weight: 600; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .skill-sub { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.125rem; }
-  .skill-acc { font-size: 0.75rem; font-weight: 700; color: var(--tx2); font-variant-numeric: tabular-nums; }
+  .skill-acc { font-size: 0.75rem; font-weight: 600; color: var(--tx2); font-variant-numeric: tabular-nums; }
 
   .domain-bar-row { margin-bottom: 0.875rem; }
   .domain-bar-row:last-child { margin-bottom: 0; }
@@ -302,21 +255,23 @@
   /* ── Progress report ── */
   .range-chips { margin-left: auto; display: inline-flex; gap: 0.375rem; }
   .range-chips button {
-    font-size: 0.75rem; font-weight: 600; color: var(--tx); font-family: inherit;
-    background: var(--sf2); border: 0.0625rem solid var(--bd); border-radius: 0.5rem;
-    padding: 0.375rem 0.75rem; cursor: pointer;
+    font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--tx); font-family: inherit;
+    background: var(--sf2); border: 0; border-radius: 1.125rem;
+    height: 2.25rem; padding: 0 0.875rem; cursor: pointer;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .18s ease, border-color .18s ease;
   }
-  .range-chips button:hover { transform: scale(1.03); border-color: var(--bd-hi); }
+  .range-chips button:hover { transform: scale(1.03); }
   .range-chips button:active { transform: scale(0.98); }
-  .range-chips button.active { background: var(--acc-fill); border-color: var(--acc-fill); color: #fff; }
+  .range-chips button.active { background: var(--acc-fill); color: #fff; }
 
   .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2.5rem; align-items: stretch; }
   @media (max-width: 55rem) { .report-grid { grid-template-columns: 1fr; } }
   .report-span2 { grid-column: 1 / -1; }
   .report-hint { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.75rem; }
 
-  .trend-legend { display: flex; gap: 0.625rem; margin-bottom: 0.875rem; }
+  .trend-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .trend-head h3 { margin: 0; }
+  .trend-legend { display: flex; gap: 0.5rem; }
   .trend-chip {
     display: inline-flex; align-items: center; gap: 0.375rem;
     font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.75rem; border-radius: 0.5rem;
@@ -327,23 +282,27 @@
 
   .trend-ycap { font-size: 0.6875rem; font-weight: 600; color: var(--tx2); margin-bottom: 0.25rem; }
   .trend-plot { display: flex; gap: 0.5rem; }
-  .trend-yaxis { position: relative; flex: none; width: 1.75rem; height: 10rem; }
+  .trend-yaxis { position: relative; flex: none; width: 1.75rem; height: 12rem; }
   .trend-yaxis span {
     position: absolute; right: 0; transform: translateY(50%);
-    font-size: 0.625rem; color: var(--tx2); font-variant-numeric: tabular-nums;
+    font-size: 0.6875rem; color: var(--tx2); font-variant-numeric: tabular-nums;
   }
   .trend-chart {
     flex: 1; min-width: 0;
-    display: flex; align-items: flex-end; gap: 0.25rem; height: 10rem;
+    display: flex; align-items: flex-end; justify-content: center; gap: 0.25rem; height: 12rem;
     background-image: repeating-linear-gradient(to top,
       color-mix(in srgb, var(--tx) 12%, transparent) 0 1px, transparent 1px 25%);
   }
-  .trend-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-  .trend-seg { width: 100%; border-radius: 0.125rem; margin-top: 1px; min-height: 0.125rem; }
+  /* Slim bars: the column caps at 5rem so a few weeks sit together in the
+     middle, and the bar inside it at 1.5rem. .trend-axis span shares the cap. */
+  .trend-col { flex: 1; min-width: 0; max-width: 5rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .trend-seg { width: 100%; max-width: 1.5rem; border-radius: 0.25rem; margin-top: 0.125rem; min-height: 0.125rem; }
+  .trend-seg.good { background: var(--fill-green); }
+  .trend-seg.bad  { background: var(--fill-red); }
   /* One cell per bar. Only every nth cell carries a date, and the text may
      overflow into its empty neighbours so it stays centred under its bar. */
-  .trend-axis { display: flex; gap: 0.25rem; font-size: 0.625rem; color: var(--tx2); margin: 0.5rem 0 0 2.25rem; font-variant-numeric: tabular-nums; }
-  .trend-axis span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
+  .trend-axis { display: flex; justify-content: center; gap: 0.25rem; font-size: 0.6875rem; color: var(--tx2); margin: 0.5rem 0 0 2.25rem; font-variant-numeric: tabular-nums; }
+  .trend-axis span { flex: 1; min-width: 0; max-width: 5rem; display: flex; justify-content: center; white-space: nowrap; }
 
   .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
   .mini-grid.three { grid-template-columns: 1fr 1fr 1fr; }
@@ -353,9 +312,9 @@
   }
   .mini-stat.hl { border-color: var(--acc); }
   .mini-stat .m-label { font-size: 0.75rem; font-weight: 600; color: var(--tx2); }
-  .mini-stat .m-value { font-size: 1.375rem; font-weight: 800; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .mini-stat .m-value { font-size: 1.375rem; font-weight: 500; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .mini-stat .m-sub { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.125rem; }
-  .pace-target { font-size: 0.9375rem; font-weight: 700; color: var(--acc); margin-top: 0.875rem; }
+  .pace-target { font-size: 0.9375rem; font-weight: 600; color: var(--acc); margin-top: 0.875rem; }
   .delta-row { display: flex; gap: 0.875rem; margin-top: 0.75rem; flex-wrap: wrap; }
   .delta-chip { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; }
   .delta-chip .material-icons-round { font-size: 0.875rem; }
@@ -369,55 +328,33 @@
   }
   .report-donut::after { content: ''; position: absolute; inset: 0.9375rem; border-radius: 50%; background: var(--sf); }
   .donut-center { position: relative; z-index: 1; text-align: center; }
-  .donut-center .d-value { font-size: 1rem; font-weight: 800; color: var(--tx); font-variant-numeric: tabular-nums; }
+  .donut-center .d-value { font-size: 1rem; font-weight: 500; color: var(--tx); font-variant-numeric: tabular-nums; }
   .donut-center .d-label { font-size: 0.625rem; color: var(--tx2); }
   .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
   .donut-legend .l-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--tx2); }
   .donut-legend .l-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; flex-shrink: 0; }
-  .donut-legend .l-val { margin-left: auto; font-weight: 700; color: var(--tx); font-variant-numeric: tabular-nums; }
+  .donut-legend .l-val { margin-left: auto; font-weight: 600; color: var(--tx); font-variant-numeric: tabular-nums; }
 
   .difficulty-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.125rem; }
-  .difficulty-cols .d-col-head { font-size: 0.8125rem; font-weight: 700; margin-bottom: 0.625rem; }
+  .difficulty-cols .d-col-head { font-size: 0.8125rem; font-weight: 600; margin-bottom: 0.625rem; }
   .difficulty-cols .d-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--tx2); padding: 0.375rem 0; }
   .difficulty-cols .d-row .material-icons-round { font-size: 0.9375rem; }
-  .difficulty-cols .d-row .d-val { margin-left: auto; font-weight: 700; color: var(--tx); font-variant-numeric: tabular-nums; }
+  .difficulty-cols .d-row .d-val { margin-left: auto; font-weight: 600; color: var(--tx); font-variant-numeric: tabular-nums; }
 
   .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .quad-tile { border-radius: 0.75rem; padding: 0.75rem 0.875rem; background: var(--sf2); border: 0.0625rem solid var(--bd); }
   .quad-tile .q-label { display: flex; align-items: center; gap: 0.3125rem; font-size: 0.75rem; font-weight: 600; }
   .quad-tile .q-label .material-icons-round { font-size: 0.875rem; }
-  .quad-tile .q-value { font-size: 1.25rem; font-weight: 800; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+  .quad-tile .q-value { font-size: 1.25rem; font-weight: 500; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
   .quad-tile .q-sub { font-size: 0.625rem; color: var(--tx2); margin-top: 0.125rem; }
 
-  .heat-grid { display: flex; gap: 0.25rem; }
-  .heat-week { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; }
-  .heat-cell { width: 100%; aspect-ratio: 1; border-radius: 0.1875rem; background: var(--sf2); }
-  .heat-scale { display: flex; align-items: center; gap: 0.3125rem; justify-content: flex-end; margin-top: 0.625rem; font-size: 0.625rem; color: var(--tx2); }
-  .heat-scale .heat-cell { width: 0.625rem; flex: none; }
-
-  /* ── Filled tone cards ──
-     The countdown, focus banner, stat row and section scores carry their tone as
-     a flat solid fill with white text. --acc flips to white so every label that
-     reads var(--acc) turns white, and buttons invert to white with fill-coloured
-     text. .korah-grey twice: the per-card tone rules set --acc at the same
-     specificity as a single .korah-grey and would leave those labels tinted. */
-  .korah-grey.korah-grey .countdown-card, .korah-grey.korah-grey .score-banner,
-  .korah-grey.korah-grey .stat-card, .korah-grey.korah-grey .section-card {
-    --acc: #fff; --tx: #fff; --tx2: #fff;
-    background: var(--acc-fill); border-color: var(--acc-fill); color: #fff;
-  }
-  .korah-grey .score-banner .banner-icon { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .3); }
-  .korah-grey .score-banner .banner-cta, .korah-grey .section-card .sec-btn, .korah-grey .stat-card .practice-btn {
-    background: #fff; color: color-mix(in srgb, var(--acc-fill) 72%, #000);
-  }
-
-  /* Large faint icon in the corner of a filled card, behind its content */
-  .korah-grey .countdown-card, .korah-grey .stat-card { position: relative; overflow: hidden; }
-  .korah-grey .card-watermark {
-    position: absolute; right: 0.5rem; bottom: 0.25rem; z-index: 0;
-    font-size: 5.5rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none;
-  }
-  .korah-grey :is(.countdown-card, .stat-card) > :not(.card-watermark) { position: relative; z-index: 1; }
+  .heatmap-panel { padding: 1.75rem 1.375rem; }
+  .heatmap-panel h3 { text-align: center; margin-bottom: 1.25rem; }
+  .heat-grid { display: flex; justify-content: center; gap: 0.25rem; }
+  .heat-week { display: flex; flex-direction: column; gap: 0.25rem; }
+  .heat-cell { width: 1.25rem; height: 1.25rem; border-radius: 0.25rem; background: var(--sf2); }
+  .heat-scale { display: flex; align-items: center; justify-content: center; gap: 0.375rem; margin-top: 1.25rem; font-size: 0.75rem; color: var(--tx2); }
+  .heat-scale .heat-cell { width: 0.875rem; height: 0.875rem; border-radius: 0.1875rem; }
 
   .korah-grey input, .korah-grey textarea, .korah-grey select, .korah-grey button {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -433,7 +370,7 @@
     background: var(--sf); border-radius: 1rem; box-shadow: none;
     animation: dashModalIn .18s cubic-bezier(.23, 1, .32, 1) both;
   }
-  .delete-modal-title { font-weight: 700; letter-spacing: -0.02em; }
+  .delete-modal-title { font-weight: 600; letter-spacing: -0.02em; }
   .delete-modal-btn {
     border-radius: 0.5rem; font-weight: 600;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease, border-color .18s ease;
@@ -459,6 +396,8 @@
     .korah-grey * , .delete-modal-content { transition: none !important; animation: none !important; }
   }
 </style>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body class="korah-grey">
@@ -662,7 +601,7 @@
 
     <!-- Score Progress -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">trending_up</span> Score Progress
+      <span class="material-icons-round">trending_up</span> Score progress
     </h2>
     <section class="score-progress-grid">
       <div class="progress-card">
@@ -679,7 +618,7 @@
         <div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.375rem;">
             <span style="font-size:0.75rem; font-weight:600; color:var(--tone-blue);">Reading &amp; Writing</span>
-            <span style="font-size:0.75rem; font-weight:700; color:var(--tx); font-variant-numeric:tabular-nums;" id="dash-english-label">— / —</span>
+            <span style="font-size:0.75rem; font-weight: 600; color:var(--tx); font-variant-numeric:tabular-nums;" id="dash-english-label">— / —</span>
           </div>
           <div class="score-bar">
             <div class="score-bar-fill" id="dash-english-bar" style="width:0%; background:var(--fill-blue);"></div>
@@ -689,7 +628,7 @@
         <div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.375rem;">
             <span style="font-size:0.75rem; font-weight:600; color:var(--tone-green);">Math</span>
-            <span style="font-size:0.75rem; font-weight:700; color:var(--tx); font-variant-numeric:tabular-nums;" id="dash-math-label">— / —</span>
+            <span style="font-size:0.75rem; font-weight: 600; color:var(--tx); font-variant-numeric:tabular-nums;" id="dash-math-label">— / —</span>
           </div>
           <div class="score-bar">
             <div class="score-bar-fill" id="dash-math-bar" style="width:0%; background:var(--fill-green);"></div>
@@ -719,31 +658,31 @@
 
     <!-- My SAT Stats -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">insert_chart_outlined</span> My SAT Stats
+      <span class="material-icons-round">insert_chart_outlined</span> My stats
     </h2>
     <section class="stats-grid">
-      <div class="stat-card">
+      <div class="stat-card k-blue">
         <div class="stat-label">Questions answered</div>
         <div class="stat-value" id="stat-answered">0</div>
         <div class="stat-sub" id="stat-answered-sub">Start practicing</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">check_circle</span> -->
         <span class="card-watermark material-icons-round">check_circle</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card k-green">
         <div class="stat-label">Overall accuracy</div>
         <div class="stat-value" id="stat-accuracy">—</div>
         <div class="stat-sub" id="stat-accuracy-sub">No data yet</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">bar_chart</span> -->
         <span class="card-watermark material-icons-round">bar_chart</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card k-pink">
         <div class="stat-label">Total XP</div>
         <div class="stat-value" id="stat-xp">0</div>
         <div class="stat-sub" id="stat-xp-sub">Level 0</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">bolt</span> -->
         <span class="card-watermark material-icons-round">bolt</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card k-orange">
         <div class="stat-label">Practice time</div>
         <div class="stat-value" id="stat-time">0<span style="font-size:1.125rem; color:var(--tx2); margin-left:0.25rem;">min</span></div>
         <div class="stat-sub" id="stat-time-sub">All-time</div>
@@ -754,7 +693,7 @@
 
     <!-- Progress Report (mirrors the mobile Analytics tab) -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">query_stats</span> Progress Report
+      <span class="material-icons-round">query_stats</span> Progress report
       <span class="range-chips" id="reportRangeChips">
         <button type="button" data-days="7">7 days</button>
         <button type="button" data-days="30">30 days</button>
@@ -763,8 +702,10 @@
     </h2>
     <section class="report-grid" id="reportGrid">
       <div class="panel-card trend-panel report-span2">
-        <h3>Activity trend</h3>
-        <div class="trend-legend" id="trendLegend"></div>
+        <div class="trend-head">
+          <h3>Activity trend</h3>
+          <div class="trend-legend" id="trendLegend"></div>
+        </div>
         <div class="trend-ycap">Questions</div>
         <div class="trend-plot">
           <div class="trend-yaxis" id="trendYAxis"></div>
@@ -828,13 +769,13 @@
         <h3>Consistency</h3>
         <div class="heat-grid" id="heatGrid"></div>
         <div class="heat-scale" id="heatScale"></div>
-        <div class="report-hint">Last 12 weeks of practice. One column per week.</div>
+        <!-- <div class="report-hint">Last 12 weeks of practice. One column per week.</div> -->
       </div>
     </section>
 
     <!-- What to study next + Domain breakdown -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">flag</span> Study These Next
+      <span class="material-icons-round">flag</span> Study these next
       <a href="./index.html" class="head-cta">Open question bank</a>
     </h2>
     <section class="focus-grid">
@@ -855,7 +796,7 @@
 
     <!-- Skills insights split -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">psychology</span> Skill Insights
+      <span class="material-icons-round">psychology</span> Skill insights
     </h2>
     <section class="focus-grid" style="grid-template-columns: 1fr 1fr;">
       <div class="panel-card reading-skills-panel">
@@ -874,8 +815,8 @@
 
     <!-- Saved Questions -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">bookmark</span> Saved Questions
-      <span id="savedCountBadge" style="display:none; margin-left:0.25rem; font-size:0.75rem; font-weight:700; background:var(--sf2); color:var(--tone-teal); padding:0.125rem 0.5rem; border-radius:0.5rem; border:1px solid var(--bd);"></span>
+      <span class="material-icons-round">bookmark</span> Saved questions
+      <span id="savedCountBadge" style="display:none; margin-left:0.25rem; font-size:0.75rem; font-weight: 600; background:var(--sf2); color:var(--tone-teal); padding:0.125rem 0.5rem; border-radius:0.5rem; border:1px solid var(--bd);"></span>
       <a id="practiceAllSavedLink" href="#" class="head-cta" style="display:none;">Practice all saved</a>
     </h2>
     <section style="margin-bottom: 2.5rem;">
@@ -888,7 +829,7 @@
 
     <!-- Recent activity -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">history</span> Recent Activity
+      <span class="material-icons-round">history</span> Recent activity
     </h2>
     <section style="margin-bottom: 2.5rem;">
       <div class="panel-card recent-panel">
@@ -1464,8 +1405,8 @@
     const weekMap = new Map();
     for (const r of filtered) {
       const k = weekKey(r._d);
-      const b = weekMap.get(k) || { correct: { E: 0, M: 0, H: 0 }, wrong: { E: 0, M: 0, H: 0 } };
-      (r.correct ? b.correct : b.wrong)[diffOf(r)]++;
+      const b = weekMap.get(k) || { correct: 0, wrong: 0 };
+      b[r.correct ? "correct" : "wrong"]++;
       weekMap.set(k, b);
     }
     const chartEl = document.getElementById("trendChart");
@@ -1483,22 +1424,17 @@
         buckets.push({ t: cursor.getTime(), b: weekMap.get(cursor.getTime()) || null });
         cursor.setDate(cursor.getDate() + 7);
       }
-      const totalOf = (b) => b ? ["E", "M", "H"].reduce((s, d) => s + b.correct[d] + b.wrong[d], 0) : 0;
+      const totalOf = (b) => b ? b.correct + b.wrong : 0;
       const top = niceMax(Math.max(1, ...buckets.map((x) => totalOf(x.b))));
       yAxisEl.innerHTML = [4, 3, 2, 1, 0]
         .map((step) => `<span style="bottom:${step * 25}%;">${(top / 4) * step}</span>`)
         .join("");
-      // Stack (bottom → top): wrong H/M/E, then correct H/M/E — DOM renders
-      // top-first, so emit in reverse. Harder = darker.
-      const SEGS = [
-        ["correct", "E", "rgba(34,197,94,.45)"], ["correct", "M", "rgba(34,197,94,.72)"], ["correct", "H", "rgba(34,197,94,1)"],
-        ["wrong", "E", "rgba(239,68,68,.45)"], ["wrong", "M", "rgba(239,68,68,.72)"], ["wrong", "H", "rgba(239,68,68,1)"],
-      ];
+      // Correct sits on top of wrong.
       chartEl.innerHTML = buckets.map(({ b }) => {
-        const segs = SEGS.map(([kind, d, color]) => {
-          const n = b ? b[kind][d] : 0;
+        const segs = [["correct", "good"], ["wrong", "bad"]].map(([kind, tone]) => {
+          const n = b ? b[kind] : 0;
           if (!n) return "";
-          return `<div class="trend-seg" style="height:${(n / top * 100).toFixed(1)}%; background:${color};"></div>`;
+          return `<div class="trend-seg ${tone}" style="height:${(n / top * 100).toFixed(1)}%;"></div>`;
         }).join("");
         return `<div class="trend-col">${segs}</div>`;
       }).join("");
@@ -1714,15 +1650,13 @@
       perDay.set(d.getTime(), (perDay.get(d.getTime()) || 0) + 1);
     }
     const today = new Date(); today.setHours(0, 0, 0, 0);
-    const thisWeekStart = new Date(today); thisWeekStart.setDate(thisWeekStart.getDate() - thisWeekStart.getDay());
     const maxHeat = Math.max(1, ...perDay.values());
     let heatHtml = "";
-    for (let w = -11; w <= 0; w++) {
-      const ws = new Date(thisWeekStart); ws.setDate(ws.getDate() + w * 7);
+    // Rolling 84 days ending today, so every column is full.
+    for (let w = 0; w < 12; w++) {
       let cells = "";
       for (let d = 0; d < 7; d++) {
-        const day = new Date(ws); day.setDate(day.getDate() + d);
-        if (day.getTime() > today.getTime()) { cells += `<div class="heat-cell" style="background:transparent;"></div>`; continue; }
+        const day = new Date(today); day.setDate(day.getDate() - 83 + w * 7 + d);
         const n = perDay.get(day.getTime()) || 0;
         const bg = n ? `rgba(34,197,94,${(0.25 + (n / maxHeat) * 0.75).toFixed(2)})` : "";
         cells += `<div class="heat-cell"${bg ? ` style="background:${bg};"` : ""} title="${day.toLocaleDateString()} · ${n} question${n === 1 ? "" : "s"}"></div>`;
@@ -1760,6 +1694,12 @@
       maGoalIn.value = p?.mathGoal     ?? "";
       modal.classList.add("show");
     });
+    // Home links here as #goal to edit the scores.
+    if (location.hash === "#goal") {
+      const open = () => document.getElementById("editGoalBtn").click();
+      if (window.KorahSATAnalytics) open();
+      else window.addEventListener("korahSATAnalyticsReady", open, { once: true });
+    }
     document.getElementById("sat-onboarding-skip").addEventListener("click", () => modal.classList.remove("show"));
     document.getElementById("sat-onboarding-save").addEventListener("click", async () => {
       const englishScore = enCurIn.value  ? Number(enCurIn.value)  : null;

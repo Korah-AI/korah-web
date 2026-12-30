@@ -1,0 +1,1874 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "5-4-rotational-inertia",
+ "unit": 5,
+ "topic": "5.4",
+ "title": "Rotational Inertia",
+ "objectives": [
+  {
+   "code": "5.4",
+   "statement": "How do we sum contributions along an entire rod? Integrate over the rod with constant density equal to total mass divided by length."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Rotational Inertia",
+   "kind": "teach",
+   "say": "Moving your hand away from the bolt increased torque. Moving mass outward changes resistance to rotation too. How do we sum contributions along an entire rod?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Rotational Inertia",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 26,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Weight each slice by distance squared",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 24,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/start.mp3",
+    "durationMs": 9481,
+    "wordStartsMs": [
+     10,
+     316,
+     545,
+     773,
+     1001,
+     1229,
+     1418,
+     1646,
+     2070,
+     3230,
+     3593,
+     3863,
+     4272,
+     4682,
+     5230,
+     5407,
+     5863,
+     7030,
+     7219,
+     7369,
+     7519,
+     7709,
+     8291,
+     8559,
+     8709,
+     9016
+    ],
+    "textHash": "e3f077503204",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Weight each slice by distance squared",
+   "kind": "teach",
+   "say": "Pivot a uniform rod about one end with the axis perpendicular to its length. Take a thin slice at distance x. Its mass equals linear density times thickness. Multiply that tiny mass by the square of its distance from the axis. Then include every slice. The result is smaller than mass times length squared because most material sits closer than the far tip. Now compare that with your first prediction.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M212 211 H988 V240 H212 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M240 211 v18 M260 211 v8 M280 211 v8 M300 211 v8 M320 211 v8 M340 211 v8 M360 211 v18 M380 211 v8 M400 211 v8 M420 211 v8 M440 211 v8 M460 211 v8 M480 211 v18 M500 211 v8 M520 211 v8 M540 211 v8 M560 211 v8 M580 211 v8 M600 211 v18 M620 211 v8 M640 211 v8 M660 211 v8 M680 211 v8 M700 211 v8 M720 211 v18 M740 211 v8 M760 211 v8 M780 211 v8 M800 211 v8 M820 211 v8 M840 211 v18 M860 211 v8 M880 211 v8 M900 211 v8 M920 211 v8 M940 211 v8 M960 211 v18",
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M212 225l-70 130 h140Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M199 225 C199 207.71 225 207.71 225 225 C225 242.29 199 242.29 199 225Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M206.14999999999998 220.58 C206.14999999999998 217.8136 210.31 217.8136 210.31 220.58 C210.31 223.34640000000002 206.14999999999998 223.34640000000002 206.14999999999998 220.58Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 19,
+     "el": {
+      "type": "path",
+      "d": "M636 211H666V240H636Z",
+      "color": "pink",
+      "width": 3,
+      "fill": "pink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M212 200V138H651V200",
+      "color": "blue",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 22,
+     "untilWord": 27,
+     "el": {
+      "type": "label",
+      "x": 432,
+      "y": 79,
+      "text": "Distance from pivot",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 28,
+     "untilWord": 34,
+     "el": {
+      "type": "path",
+      "d": "M650 331L650 244M658.5940668004824 258.66772019875094L650 244L641.4059331995176 258.66772019875094",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 33,
+     "untilWord": 39,
+     "el": {
+      "type": "label",
+      "x": 776,
+      "y": 346,
+      "text": "Mass slice",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 38,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M316 225q0 -104 -104 -104l20 -10 M212 121l23 13",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 45,
+     "untilWord": 54,
+     "el": {
+      "type": "arrow",
+      "x1": 563,
+      "y1": 156,
+      "x2": 650,
+      "y2": 243,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 53,
+     "untilWord": 62,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "I=\\int_0^L x^2\\frac{M}{L}\\,dx=\\frac{ML^2}{3}",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 63,
+     "untilWord": 70,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 68,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/apparatus.mp3",
+    "durationMs": 25129,
+    "wordStartsMs": [
+     70,
+     377,
+     505,
+     902,
+     1120,
+     1427,
+     1644,
+     1862,
+     2124,
+     2341,
+     2604,
+     3272,
+     3444,
+     3661,
+     5010,
+     5270,
+     5396,
+     5656,
+     5961,
+     6131,
+     6570,
+     7580,
+     7817,
+     8103,
+     8487,
+     8871,
+     9305,
+     9640,
+     11090,
+     11541,
+     11808,
+     12076,
+     12343,
+     12519,
+     12740,
+     13099,
+     13275,
+     13496,
+     13947,
+     14215,
+     14436,
+     14954,
+     15221,
+     15627,
+     15940,
+     16504,
+     16725,
+     17084,
+     17260,
+     17665,
+     17932,
+     18200,
+     18513,
+     18872,
+     19278,
+     19683,
+     19950,
+     20401,
+     20669,
+     21028,
+     21295,
+     21517,
+     21738,
+     23110,
+     23285,
+     23604,
+     23815,
+     24026,
+     24237,
+     24484
+    ],
+    "textHash": "b189114dde05",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "Integrate over the rod with constant density equal to total mass divided by length. The result is smaller than mass times length squared because most material sits closer than the far tip.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I=\\int_0^L x^2\\frac{M}{L}\\,dx=\\frac{ML^2}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 32,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Weight each slice by distance squared",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 30,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/law.mp3",
+    "durationMs": 10989,
+    "wordStartsMs": [
+     70,
+     567,
+     834,
+     1056,
+     1277,
+     1544,
+     1995,
+     2401,
+     2714,
+     2889,
+     3202,
+     3470,
+     3875,
+     4050,
+     5440,
+     5654,
+     6002,
+     6171,
+     6563,
+     6822,
+     7081,
+     7384,
+     7731,
+     8123,
+     8515,
+     8774,
+     9210,
+     9469,
+     9816,
+     10075,
+     10289,
+     10503
+    ],
+    "textHash": "e77a42b40d9e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "A uniform three kilogram rod measures one meter. Substitute into the expression. One kilogram meter squared is one third the value for a point mass at the end.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I=3(1)^2/3=1\\,\\mathrm{kg\\,m^2}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 12,
+     "untilWord": 28,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 m     →     1 kg m²",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/trial.mp3",
+    "durationMs": 9833,
+    "wordStartsMs": [
+     50,
+     178,
+     578,
+     887,
+     1332,
+     1550,
+     1995,
+     2214,
+     3350,
+     3775,
+     3985,
+     4158,
+     5420,
+     5630,
+     6057,
+     6353,
+     6737,
+     6903,
+     7113,
+     7409,
+     7619,
+     7915,
+     8125,
+     8248,
+     8544,
+     8797,
+     8964,
+     9173
+    ],
+    "textHash": "3c250e53eb84",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Center of mass axis"
+     },
+     {
+      "text": "Any two axes",
+      "misconception": "One must pass through the center of mass.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/predict-hint-1.mp3",
+       "durationMs": 4404,
+       "wordStartsMs": [
+        10,
+        224,
+        482,
+        740,
+        1131,
+        1344,
+        1691,
+        1860,
+        3120,
+        3347,
+        3764
+       ],
+       "textHash": "8f36f4f7c13e",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The far tip only",
+      "misconception": "Identify the center first.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/predict-hint-2.mp3",
+       "durationMs": 4800,
+       "wordStartsMs": [
+        30,
+        742,
+        1092,
+        1659,
+        3210,
+        3491,
+        4006
+       ],
+       "textHash": "a23b36908914",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The floor",
+      "misconception": "The reference is fixed by mass distribution.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/predict-hint-3.mp3",
+       "durationMs": 5487,
+       "wordStartsMs": [
+        110,
+        374,
+        966,
+        1175,
+        1548,
+        1757,
+        2075,
+        3900,
+        4172,
+        4670
+       ],
+       "textHash": "8b0196db22d3",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Where is the parallel axis theorem shift measured from?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Where is the parallel axis theorem shift measured from?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 7,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/predict.mp3",
+    "durationMs": 3857,
+    "wordStartsMs": [
+     10,
+     396,
+     612,
+     885,
+     1441,
+     1770,
+     2270,
+     2656,
+     3212
+    ],
+    "textHash": "41755a456509",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Integrate over the rod with constant density equal to total mass divided by length. The result is smaller than mass times length squared because most material sits closer than the far tip.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 33,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Center of mass axis",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-4-rotational-inertia/predict-reveal.mp3",
+     "durationMs": 11699,
+     "wordStartsMs": [
+      50,
+      569,
+      1116,
+      1410,
+      1654,
+      1897,
+      2192,
+      2688,
+      3134,
+      3478,
+      3671,
+      4016,
+      4310,
+      4756,
+      4949,
+      6360,
+      6565,
+      6897,
+      7060,
+      7435,
+      7682,
+      7929,
+      8219,
+      8552,
+      8927,
+      9301,
+      9549,
+      9966,
+      10214,
+      10546,
+      10793,
+      10998,
+      11203
+     ],
+     "textHash": "b4247dfe0dc6",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "If this caught you, pause and revisit the sketch. One must pass through the center of mass. Multiply that tiny mass by the square of its distance from the axis. Then include every slice.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Any two axes",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "I=\\int_0^L x^2\\frac{M}{L}\\,dx=\\frac{ML^2}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 17,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Weight each slice by distance squared",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 32,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/mistake.mp3",
+    "durationMs": 12326,
+    "wordStartsMs": [
+     20,
+     209,
+     496,
+     883,
+     1265,
+     1602,
+     1840,
+     2276,
+     2514,
+     3800,
+     3987,
+     4213,
+     4440,
+     4782,
+     4970,
+     5273,
+     5422,
+     6500,
+     6937,
+     7195,
+     7454,
+     7713,
+     7883,
+     8097,
+     8445,
+     8615,
+     8829,
+     9266,
+     9524,
+     9739,
+     10870,
+     11108,
+     11469,
+     11748
+    ],
+    "textHash": "8b0618c7058f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "I (kg m²) against L (m)",
+   "kind": "teach",
+   "say": "Let’s vary the input and keep the rest of the model fixed. Look at both axis labels before reading a slope. Integrate over the rod with constant density equal to total mass divided by length. One kilogram meter squared is one third the value for a point mass at the end. Redistribute that same three kilograms uniformly along two meters. Follow both guides. What would you predict from the curve alone? Now let’s check that algebraically.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "L (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "I (kg m²)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "4.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "9",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 419.98 L298.61 419.94 L302.92 419.86 L307.22 419.75 L311.53 419.6 L315.83 419.43 L320.14 419.22 L324.44 418.98 L328.75 418.71 L333.06 418.41 L337.36 418.07 L341.67 417.71 L345.97 417.31 L350.28 416.88 L354.58 416.42 L358.89 415.93 L363.19 415.4 L367.5 414.84 L371.81 414.25 L376.11 413.63 L380.42 412.98 L384.72 412.3 L389.03 411.58 L393.33 410.83 L397.64 410.05 L401.94 409.24 L406.25 408.4 L410.56 407.52 L414.86 406.62 L419.17 405.68 L423.47 404.71 L427.78 403.7 L432.08 402.67 L436.39 401.6 L440.69 400.5 L445 399.38 L449.31 398.21 L453.61 397.02 L457.92 395.79 L462.22 394.54 L466.53 393.25 L470.83 391.93 L475.14 390.57 L479.44 389.19 L483.75 387.77 L488.06 386.33 L492.36 384.85 L496.67 383.33 L500.97 381.79 L505.28 380.21 L509.58 378.61 L513.89 376.97 L518.19 375.3 L522.5 373.59 L526.81 371.86 L531.11 370.09 L535.42 368.29 L539.72 366.46 L544.03 364.6 L548.33 362.71 L552.64 360.78 L556.94 358.83 L561.25 356.84 L565.56 354.81 L569.86 352.76 L574.17 350.68 L578.47 348.56 L582.78 346.41 L587.08 344.23 L591.39 342.02 L595.69 339.78 L600 337.5 L604.31 335.19 L608.61 332.85 L612.92 330.48 L617.22 328.08 L621.53 325.64 L625.83 323.18 L630.14 320.68 L634.44 318.15 L638.75 315.59 L643.06 312.99 L647.36 310.37 L651.67 307.71 L655.97 305.02 L660.28 302.3 L664.58 299.54 L668.89 296.76 L673.19 293.94 L677.5 291.09 L681.81 288.21 L686.11 285.3 L690.42 282.36 L694.72 279.38 L699.03 276.37 L703.33 273.33 L707.64 270.26 L711.94 267.16 L716.25 264.02 L720.56 260.86 L724.86 257.66 L729.17 254.43 L733.47 251.16 L737.78 247.87 L742.08 244.54 L746.39 241.19 L750.69 237.8 L755 234.38 L759.31 230.92 L763.61 227.44 L767.92 223.92 L772.22 220.37 L776.53 216.79 L780.83 213.18 L785.14 209.53 L789.44 205.86 L793.75 202.15 L798.06 198.41 L802.36 194.64 L806.67 190.83 L810.97 187 L815.28 183.13 L819.58 179.23 L823.89 175.3 L828.19 171.34 L832.5 167.34 L836.81 163.32 L841.11 159.26 L845.42 155.17 L849.72 151.05 L854.03 146.89 L858.33 142.71 L862.64 138.49 L866.94 134.24 L871.25 129.96 L875.56 125.65 L879.86 121.3 L884.17 116.93 L888.47 112.52 L892.78 108.08 L897.08 103.61 L901.39 99.1 L905.69 94.57 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 418.59 M496.67 417.18 L496.67 415.77 M496.67 414.36 L496.67 412.95 M496.67 411.54 L496.67 410.13 M496.67 408.72 L496.67 407.31 M496.67 405.9 L496.67 404.49 M496.67 403.08 L496.67 401.67 M496.67 400.26 L496.67 398.85 M496.67 397.44 L496.67 396.03 M496.67 394.62 L496.67 393.21 M496.67 391.79 L496.67 390.38 M496.67 388.97 L496.67 387.56 M496.67 386.15 L496.67 384.74",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 39,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M290 383.33 L297.95 383.33 M305.9 383.33 L313.85 383.33 M321.79 383.33 L329.74 383.33 M337.69 383.33 L345.64 383.33 M353.59 383.33 L361.54 383.33 M369.49 383.33 L377.44 383.33 M385.38 383.33 L393.33 383.33 M401.28 383.33 L409.23 383.33 M417.18 383.33 L425.13 383.33 M433.08 383.33 L441.03 383.33 M448.97 383.33 L456.92 383.33 M464.87 383.33 L472.82 383.33 M480.77 383.33 L488.72 383.33",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 44,
+     "untilWord": 50,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 383.33,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 51,
+     "untilWord": 54,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 414.36 M703.33 408.72 L703.33 403.08 M703.33 397.44 L703.33 391.79 M703.33 386.15 L703.33 380.51 M703.33 374.87 L703.33 369.23 M703.33 363.59 L703.33 357.95 M703.33 352.31 L703.33 346.67 M703.33 341.03 L703.33 335.38 M703.33 329.74 L703.33 324.1 M703.33 318.46 L703.33 312.82 M703.33 307.18 L703.33 301.54 M703.33 295.9 L703.33 290.26 M703.33 284.62 L703.33 278.97",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 52,
+     "untilWord": 55,
+     "el": {
+      "type": "path",
+      "d": "M290 273.33 L305.9 273.33 M321.79 273.33 L337.69 273.33 M353.59 273.33 L369.49 273.33 M385.38 273.33 L401.28 273.33 M417.18 273.33 L433.08 273.33 M448.97 273.33 L464.87 273.33 M480.77 273.33 L496.67 273.33 M512.56 273.33 L528.46 273.33 M544.36 273.33 L560.26 273.33 M576.15 273.33 L592.05 273.33 M607.95 273.33 L623.85 273.33 M639.74 273.33 L655.64 273.33 M671.54 273.33 L687.44 273.33",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 54,
+     "untilWord": 57,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 273.33,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 56,
+     "untilWord": 59,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 157.83,
+      "x2": 703.33,
+      "y2": 273.33,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 60,
+     "untilWord": 71,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "1 m   →   1 kg m²       2 m   →   4 kg m²",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 71,
+     "untilWord": 76,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 74,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/graph.mp3",
+    "durationMs": 26994,
+    "wordStartsMs": [
+     40,
+     249,
+     457,
+     630,
+     874,
+     1047,
+     1255,
+     1428,
+     1636,
+     1773,
+     1946,
+     2190,
+     3290,
+     3508,
+     3651,
+     3869,
+     4087,
+     4381,
+     4674,
+     5004,
+     5110,
+     6200,
+     6672,
+     6926,
+     7136,
+     7347,
+     7600,
+     8029,
+     8414,
+     8711,
+     8878,
+     9175,
+     9429,
+     9814,
+     9981,
+     11210,
+     11450,
+     11938,
+     12277,
+     12715,
+     12905,
+     13144,
+     13483,
+     13723,
+     14062,
+     14302,
+     14442,
+     14781,
+     15070,
+     15260,
+     15499,
+     16660,
+     17300,
+     17569,
+     17839,
+     18155,
+     18656,
+     19156,
+     19472,
+     19695,
+     20870,
+     21129,
+     21321,
+     22390,
+     22628,
+     22907,
+     23104,
+     23464,
+     23702,
+     23899,
+     24178,
+     25490,
+     25650,
+     25844,
+     26071,
+     26265
+    ],
+    "textHash": "1aecf8774221",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Redistribute that same three kilograms uniformly along two meters. Doubling length at fixed mass quadruples rotational inertia. Linear density has halved.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I=3(2)^2/3=4\\,\\mathrm{kg\\,m^2}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 m   →   1 kg m²       2 m   →   4 kg m²",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/compare.mp3",
+    "durationMs": 11336,
+    "wordStartsMs": [
+     0,
+     770,
+     1094,
+     1418,
+     1798,
+     2400,
+     3003,
+     3382,
+     3651,
+     5050,
+     5578,
+     5998,
+     6203,
+     6570,
+     6882,
+     7518,
+     8153,
+     9850,
+     10183,
+     10559,
+     10764
+    ],
+    "textHash": "c2ae4afe8468",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "9 kg m²"
+     },
+     {
+      "text": "1 kg m²",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 kg m²",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 kg m²",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/5-4-rotational-inertia/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Now extend the same model to this third setting. Which output do you predict?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 7,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At L = 3 m, find I.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 13,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 12,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/measure.mp3",
+    "durationMs": 5070,
+    "wordStartsMs": [
+     0,
+     226,
+     592,
+     818,
+     1091,
+     1410,
+     1589,
+     1862,
+     2181,
+     3580,
+     3832,
+     4122,
+     4263,
+     4442
+    ],
+    "textHash": "07c7dbfff863",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 9 kg m². Doubling length at fixed mass quadruples rotational inertia. Linear density has halved.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 30,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "3 m     →     9 kg m²",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-4-rotational-inertia/measure-reveal.mp3",
+     "durationMs": 13151,
+     "wordStartsMs": [
+      30,
+      573,
+      806,
+      1038,
+      1463,
+      1647,
+      1976,
+      2305,
+      2537,
+      2866,
+      3458,
+      3931,
+      4163,
+      4444,
+      4724,
+      5053,
+      5189,
+      5373,
+      6360,
+      7000,
+      7509,
+      7758,
+      8202,
+      8581,
+      9350,
+      10120,
+      11700,
+      12024,
+      12390,
+      12590
+     ],
+     "textHash": "b0b3163f7159",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Imagine a reader who can see your equation but missed your diagram. Tell them why it applies. The result is smaller than mass times length squared because most material sits closer than the far tip. Doubling length at fixed mass quadruples rotational inertia. Linear density has halved.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I=\\int_0^L x^2\\frac{M}{L}\\,dx=\\frac{ML^2}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Weight each slice by distance squared",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 47,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "I=3(2)^2/3=4\\,\\mathrm{kg\\,m^2}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 45,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/justify.mp3",
+    "durationMs": 17123,
+    "wordStartsMs": [
+     50,
+     421,
+     539,
+     868,
+     1071,
+     1273,
+     1476,
+     1721,
+     2134,
+     2336,
+     2665,
+     2910,
+     4150,
+     4352,
+     4554,
+     4722,
+     4854,
+     5990,
+     6192,
+     6520,
+     6680,
+     7050,
+     7294,
+     7539,
+     7825,
+     8153,
+     8523,
+     8892,
+     9137,
+     9549,
+     9793,
+     10121,
+     10365,
+     10567,
+     10769,
+     11880,
+     12278,
+     12595,
+     12750,
+     13027,
+     13263,
+     13742,
+     14221,
+     15470,
+     15830,
+     16236,
+     16458
+    ],
+    "textHash": "f6f38d1fe35c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. One kilogram meter squared.",
+     "Justifies the conclusion using the relevant model. Subtract mass times the squared one meter shift from the end value of four. Moving toward the center reduces inertia."
+    ],
+    "expected": "One kilogram meter squared. Subtract mass times the squared one meter shift from the end value of four. Moving toward the center reduces inertia."
+   },
+   "say": "Find the inertia of the two meter rod about its center, parallel to the first axis. Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Find the inertia of the two meter rod about its center, parallel to the first axis.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 10,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/transfer.mp3",
+    "durationMs": 8400,
+    "wordStartsMs": [
+     130,
+     406,
+     635,
+     1053,
+     1235,
+     1463,
+     1692,
+     2015,
+     2244,
+     2568,
+     2796,
+     3306,
+     3772,
+     3953,
+     4181,
+     4505,
+     5710,
+     6091,
+     6298,
+     6722,
+     7189,
+     7526,
+     7777
+    ],
+    "textHash": "17ea34891ef0",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "One kilogram meter squared. Subtract mass times the squared one meter shift from the end value of four. Moving toward the center reduces inertia.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 24,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Weight each slice by distance squared",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-4-rotational-inertia/transfer-reveal.mp3",
+     "durationMs": 9923,
+     "wordStartsMs": [
+      20,
+      237,
+      680,
+      987,
+      2280,
+      2767,
+      3056,
+      3394,
+      3633,
+      4071,
+      4310,
+      4648,
+      4986,
+      5275,
+      5514,
+      5753,
+      6091,
+      6281,
+      7480,
+      7844,
+      8208,
+      8432,
+      8796,
+      9206
+     ],
+     "textHash": "da69aceb2d2b",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "One kilogram meter squared. Subtract mass times the squared one meter shift from the end value of four. Moving toward the center reduces inertia. You’ve connected the model to two observations. Check that you can explain the change without the arithmetic.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 4,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Weight each slice by distance squared",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 4,
+     "untilWord": 24,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "I=\\int_0^L x^2\\frac{M}{L}\\,dx=\\frac{ML^2}{3}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 24,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "1 m   →   1 kg m²       2 m   →   4 kg m²",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 39,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-4-rotational-inertia/recap.mp3",
+    "durationMs": 15178,
+    "wordStartsMs": [
+     20,
+     235,
+     674,
+     978,
+     1616,
+     2054,
+     2314,
+     2618,
+     2833,
+     3227,
+     3442,
+     3747,
+     4051,
+     4311,
+     4526,
+     4742,
+     5046,
+     5217,
+     5890,
+     6284,
+     6679,
+     6922,
+     7316,
+     7761,
+     8481,
+     8825,
+     9370,
+     9614,
+     9957,
+     10150,
+     10393,
+     11365,
+     11709,
+     12003,
+     12246,
+     12489,
+     12933,
+     13177,
+     13571,
+     14016,
+     14259
+    ],
+    "textHash": "32d8ae2c0b3d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

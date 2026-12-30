@@ -1,5 +1,5 @@
 import { Moon, Sun, X } from "lucide-react";
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import {
   AnimatedSidebar,
   AnimatedSidebarClose,
@@ -24,6 +24,8 @@ interface Destination {
   icon: string;
   /** [dark theme, light theme] label and icon colour. */
   accent: [string, string];
+  /** Another page that also lights up this item. */
+  also?: string;
 }
 
 interface Group {
@@ -36,7 +38,6 @@ interface Group {
 const home: Destination = { label: "Home", path: "/home.html", icon: "home", accent: ["#c4b5fd", "#6d28d9"] };
 const apHub: Destination = { label: "AP Hub", path: "/ap/home.html", icon: "home", accent: ["#c4b5fd", "#6d28d9"] };
 const ask: Destination = { label: "Ask Korah Tutor", path: "/chat.html", icon: "chat", accent: ["#22d3ee", "#0d6e88"] };
-const potd: Destination = { label: "Problem of the Day", path: "/potd/index.html", icon: "emoji_objects", accent: ["#34d399", "#037252"] };
 
 const satGroups: Group[] = [
   {
@@ -65,16 +66,17 @@ const satGroups: Group[] = [
   },
 ];
 
-const apGroups: Group[] = [
-  {
-    label: "AP practice",
-    items: [
-      { label: "FRQ Practice", path: "/ap/index.html", icon: "assignment", accent: ["#fda4af", "#9f1239"] },
-      { label: "Mock Exams", path: "/ap/exams.html", icon: "functions", accent: ["#fcd6a4", "#854d0e"] },
-      { label: "AP Progress", path: "/ap/progress.html", icon: "trending_up", accent: ["#5eead4", "#0e7068"] },
-    ],
-  },
-];
+// These are all ap/home.html, told apart by the part after the #.
+const learnGroup: Group = {
+  label: "Learn",
+  items: [
+    { label: "Study Guides", path: "/ap/home.html#guides", icon: "menu_book", accent: ["#fbbf24", "#92400e"] },
+    { label: "Lessons", path: "/ap/home.html#lessons", icon: "co_present", accent: ["#fb923c", "#9a3412"], also: "/ap/lessons.html" },
+    { label: "Flashcards", path: "/ap/home.html#flashcards", icon: "style", accent: ["#93c5fd", "#1d4ed8"] },
+    { label: "Cheatsheets", path: "/ap/home.html#cheatsheets", icon: "summarize", accent: ["#4ade80", "#127236"] },
+  ],
+};
+const apGroups: Group[] = [learnGroup];
 
 const collegeGroups: Group[] = [
   {
@@ -92,13 +94,19 @@ const tabs = [
   { key: "college-prep", label: "College Prep", path: "/college-prep/index.html" },
 ];
 
+// "#guides" and "#ap-biology/guides/1.1" are both the Study Guides page. "" on every other page.
+function learnPage(hash: string) {
+  const parts = hash.slice(1).split("/");
+  return learnGroup.items.map((item) => item.path.split("#")[1]).find((name) => parts.slice(0, 2).includes(name)) ?? "";
+}
+
 function isCurrent(path: string, base: string) {
   try {
     const target = new URL(base + path, window.location.href).pathname;
     const here = window.location.pathname.endsWith("/")
       ? window.location.pathname + "index.html"
       : window.location.pathname;
-    return target === here;
+    return target === here && learnPage(new URL(path, window.location.href).hash) === learnPage(window.location.hash);
   } catch {
     return false;
   }
@@ -118,7 +126,7 @@ function NavGroup({ group, base, first }: { group: Group; base: string; first?: 
               <AnimatedSidebarMenuButton
                 className="ksb-nav"
                 href={base + item.path}
-                isActive={isCurrent(item.path, base)}
+                isActive={isCurrent(item.path, base) || (!!item.also && isCurrent(item.also, base))}
                 icon={<span className="material-icons-round ksb-icon">{item.icon}</span>}
               >
                 {item.label}
@@ -133,11 +141,19 @@ function NavGroup({ group, base, first }: { group: Group; base: string; first?: 
 
 export function KorahSidebar({ base }: { base: string }) {
   const host = useHostState();
+  // Redraws when the part after the # changes. ap-home.js sends korahApRoute.
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    const events = ["hashchange", "popstate", "korahApRoute"];
+    const update = () => redraw((n) => n + 1);
+    events.forEach((name) => window.addEventListener(name, update));
+    return () => events.forEach((name) => window.removeEventListener(name, update));
+  }, []);
   const tab = host.activeTab;
   const groups = tab === "ap" ? apGroups : tab === "college-prep" ? collegeGroups : satGroups;
   const homeGroup: Group = {
     label: "Home",
-    items: [tab === "ap" ? apHub : home, ask, potd],
+    items: [tab === "ap" ? apHub : home, ask],
   };
 
   return (

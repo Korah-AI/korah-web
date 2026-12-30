@@ -1,0 +1,1964 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-2",
+ "slug": "11-6-kirchhoff-s-loop-rule",
+ "unit": 3,
+ "topic": "11.6",
+ "title": "Kirchhoff’s Loop Rule",
+ "objectives": [
+  {
+   "code": "11.6",
+   "statement": "Sum signed potential changes around a loop. Choose a traversal direction first. Going against current through a resistor changes a drop into a rise in your accounting."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "What would you expect?",
+   "kind": "teach",
+   "say": "Our last circuit combined two ohms in series with two more. Now keep the individual voltage changes visible. What should the total be after one complete trip?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Kirchhoff’s Loop Rule",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 23,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Sum signed potential changes around a loop",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 23,
+     "untilWord": 27,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 25,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/hook.mp3",
+    "durationMs": 10038,
+    "wordStartsMs": [
+     60,
+     285,
+     557,
+     968,
+     1427,
+     1652,
+     1924,
+     2102,
+     2467,
+     2739,
+     2964,
+     4190,
+     4402,
+     4657,
+     4869,
+     5388,
+     5776,
+     6163,
+     7610,
+     7836,
+     8139,
+     8326,
+     8591,
+     8739,
+     9004,
+     9191,
+     9572
+    ],
+    "textHash": "097651380dd9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Follow the mechanism",
+   "kind": "teach",
+   "say": "Start at the short battery plate and move across the source to the longer positive plate. Cross each resistor in the current direction. Each step is a potential drop because energy goes into heating. Finish at the same location. You must recover the starting potential regardless of how many components you crossed. The algebraic sum of voltage changes around a closed loop is zero. This is energy conservation per charge. Take another look at that change.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M576 334v-42m0 42v42 M611 308v52",
+      "color": "ink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 3,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 544,
+      "y": 274,
+      "text": "+",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 7,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 645,
+      "y": 274,
+      "text": "−",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 10,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M576 334H190V116H320 M490 116H702 M872 116H1010V334H611",
+      "color": "ink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M320 116h25l10 -20 20 40 20 -40 20 40 20 -40 20 40 10 -20h25",
+      "color": "ink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 20,
+     "untilWord": 25,
+     "el": {
+      "type": "path",
+      "d": "M702 116h25l10 -20 20 40 20 -40 20 40 20 -40 20 40 10 -20h25",
+      "color": "ink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 24,
+     "untilWord": 29,
+     "el": {
+      "type": "label",
+      "x": 404,
+      "y": 49,
+      "text": "First drop",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 28,
+     "untilWord": 33,
+     "el": {
+      "type": "label",
+      "x": 786,
+      "y": 49,
+      "text": "Second drop",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M525 116 L674 116 M658 106 L674 116 L658 126",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 39,
+     "untilWord": 45,
+     "el": {
+      "type": "path",
+      "d": "M490 334 L318 334 M334 324 L318 334 L334 344",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 44,
+     "untilWord": 50,
+     "el": {
+      "type": "path",
+      "d": "M1010 161L1010 279 M1017.191383079063 265.8362615716444L1010 279L1002.808616920937 265.8362615716444",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 52,
+     "untilWord": 61,
+     "el": {
+      "type": "arrow",
+      "x1": 755,
+      "y1": 216,
+      "x2": 849,
+      "y2": 143,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 60,
+     "untilWord": 69,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 456,
+      "text": "Sum signed potential changes around a loop",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 70,
+     "untilWord": 76,
+     "el": {
+      "type": "path",
+      "d": "M442 519 Q615 513 758 519",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 74,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/apparatus.mp3",
+    "durationMs": 26679,
+    "wordStartsMs": [
+     50,
+     302,
+     443,
+     620,
+     872,
+     1198,
+     1449,
+     1627,
+     1842,
+     2131,
+     2309,
+     2597,
+     2738,
+     2916,
+     3205,
+     3567,
+     4650,
+     4890,
+     5095,
+     5441,
+     5576,
+     5746,
+     6057,
+     7270,
+     7514,
+     7759,
+     7919,
+     8037,
+     8492,
+     8736,
+     9107,
+     9435,
+     9679,
+     9924,
+     10523,
+     10851,
+     11012,
+     11214,
+     11459,
+     12740,
+     12983,
+     13276,
+     13720,
+     13963,
+     14458,
+     15003,
+     15598,
+     15790,
+     16033,
+     16326,
+     16922,
+     17164,
+     17884,
+     18126,
+     18671,
+     18914,
+     19106,
+     19551,
+     19995,
+     20389,
+     20531,
+     20925,
+     21218,
+     21410,
+     21978,
+     22271,
+     22464,
+     22858,
+     23554,
+     23797,
+     24465,
+     24758,
+     25203,
+     25496,
+     25688,
+     25981
+    ],
+    "textHash": "b553bc57a9ed",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "model",
+   "role": "idea",
+   "title": "Choose the relationship",
+   "kind": "teach",
+   "say": "Choose a traversal direction first. Going against current through a resistor changes a drop into a rise in your accounting. The second resistor takes two thirds of the available voltage because its resistance is twice the first.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 20,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 20,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Sum signed potential changes around a loop",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 33,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 35,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/model.mp3",
+    "durationMs": 13809,
+    "wordStartsMs": [
+     0,
+     328,
+     447,
+     901,
+     1355,
+     2480,
+     2788,
+     3186,
+     3584,
+     3983,
+     4110,
+     4553,
+     4952,
+     5079,
+     5342,
+     5605,
+     5732,
+     5995,
+     6167,
+     6430,
+     7850,
+     8081,
+     8455,
+     8926,
+     9252,
+     9483,
+     9858,
+     10041,
+     10271,
+     10790,
+     11212,
+     11635,
+     11865,
+     12432,
+     12615,
+     12941,
+     13172
+    ],
+    "textHash": "5d44ec0201eb",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "first",
+   "role": "example",
+   "title": "Work through the starting case",
+   "kind": "teach",
+   "say": "Put one and two ohms in series across six volts. We need the drop across two ohms. Three ohms total draws two amperes. The first drop is two volts, leaving four. The two drops must reconstruct the battery rise. Two plus four gives six.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "6 V",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 31,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "6-2-V_2=0,\\quad V_2=4\\,\\mathrm V",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 31,
+     "untilWord": 40,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 40,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M449 470 Q602 464 751 470",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 42,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/first.mp3",
+    "durationMs": 16135,
+    "wordStartsMs": [
+     10,
+     249,
+     488,
+     727,
+     966,
+     1255,
+     1444,
+     1832,
+     2220,
+     2459,
+     3068,
+     3257,
+     3546,
+     3785,
+     4074,
+     4462,
+     4701,
+     5890,
+     6114,
+     6305,
+     6529,
+     6753,
+     6911,
+     8000,
+     8198,
+     8479,
+     8718,
+     8875,
+     9073,
+     9473,
+     9836,
+     10750,
+     11017,
+     11283,
+     11660,
+     11982,
+     12692,
+     12958,
+     13446,
+     14710,
+     14908,
+     15148,
+     15387,
+     15667
+    ],
+    "textHash": "080aa8c67f00",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Make a prediction",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Positive"
+     },
+     {
+      "text": "Negative",
+      "misconception": "That is the change along current.",
+      "audio": {
+       "url": "audio/11-6-kirchhoff-s-loop-rule/predict-hint-1.mp3",
+       "durationMs": 4417,
+       "wordStartsMs": [
+        40,
+        385,
+        611,
+        897,
+        1360,
+        1764,
+        3250,
+        3459,
+        3841
+       ],
+       "textHash": "792929552b06",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Zero",
+      "misconception": "A conducting resistor with current has a drop.",
+      "audio": {
+       "url": "audio/11-6-kirchhoff-s-loop-rule/predict-hint-2.mp3",
+       "durationMs": 4764,
+       "wordStartsMs": [
+        30,
+        168,
+        747,
+        1227,
+        1512,
+        1944,
+        2180,
+        2318,
+        3520,
+        3728,
+        4108
+       ],
+       "textHash": "c0ef7f0e03e8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Always unknown",
+      "misconception": "Direction fixes the sign for a passive resistor.",
+      "audio": {
+       "url": "audio/11-6-kirchhoff-s-loop-rule/predict-hint-3.mp3",
+       "durationMs": 5800,
+       "wordStartsMs": [
+        50,
+        654,
+        1035,
+        1304,
+        1629,
+        1898,
+        2055,
+        2547,
+        4570,
+        4788,
+        5188
+       ],
+       "textHash": "407bb0df7ff4",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Cross a resistor opposite conventional current. Signed change?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Cross a resistor opposite conventional current. Signed change?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 6,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/predict.mp3",
+    "durationMs": 5292,
+    "wordStartsMs": [
+     30,
+     431,
+     596,
+     1173,
+     1750,
+     2562,
+     4040,
+     4489
+    ],
+    "textHash": "2cc8b07b7f0b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Reversing your route changes the sign of the step.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 10,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Positive",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/11-6-kirchhoff-s-loop-rule/predict-reveal.mp3",
+     "durationMs": 4016,
+     "wordStartsMs": [
+      60,
+      610,
+      1188,
+      1500,
+      1864,
+      2336,
+      2594,
+      2905,
+      3109,
+      3367
+     ],
+     "textHash": "a65b6f9e5a7a",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "Check your assumptions",
+   "kind": "teach",
+   "say": "Can two batteries always be added as positive rises? Trace both polarities. A battery crossed from positive to negative contributes a negative change.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 9,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Sum signed potential changes around a loop",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 19,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/trap.mp3",
+    "durationMs": 8841,
+    "wordStartsMs": [
+     30,
+     260,
+     491,
+     1008,
+     1382,
+     1565,
+     1891,
+     2073,
+     2543,
+     3130,
+     3456,
+     3734,
+     4560,
+     4695,
+     5116,
+     5538,
+     5816,
+     6286,
+     6468,
+     6938,
+     7551,
+     7686,
+     8155
+    ],
+    "textHash": "acd7bb583702",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "observations",
+   "role": "idea",
+   "title": "Compare the readings",
+   "kind": "teach",
+   "say": "Let’s put the measurements side by side. Follow the horizontal scale first. Each mark is a setting we can compare. Here are the first two readings. Read the height against the vertical scale. What would you expect at the last setting? The second resistor takes two thirds of the available voltage because its resistance is twice the first. Choose a traversal direction first. Going against current through a resistor changes a drop into a rise in your accounting. Check the conditions one more time.",
+   "draw": [
+    {
+     "id": "s0-1",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "label",
+      "x": 300,
+      "y": 34,
+      "text": "Second drop (V)",
+      "color": "teal",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M300 100V410 H932 M291 110L300 100L309 110 M921 400L932 410L921 420",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 495,
+      "text": "Supply (V)",
+      "color": "blue",
+      "size": 24,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 300,
+      "y": 430,
+      "text": "6",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M300 410v-290",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 430,
+      "text": "9",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "path",
+      "d": "M600 410v-290",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 900,
+      "y": 430,
+      "text": "12",
+      "color": "ink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M900 410v-290",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 398,
+      "text": "0",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M300 410H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 325.5,
+      "text": "2",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "path",
+      "d": "M300 337.5H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-13",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 253,
+      "text": "4",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-14",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M300 265H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-15",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 180.5,
+      "text": "6",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-16",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M300 192.5H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s0-17",
+     "atWord": 16,
+     "untilWord": 19,
+     "el": {
+      "type": "label",
+      "x": 235,
+      "y": 108,
+      "text": "8",
+      "color": "ink",
+      "size": 20,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-18",
+     "atWord": 17,
+     "untilWord": 20,
+     "el": {
+      "type": "path",
+      "d": "M300 120H900",
+      "color": "muted",
+      "width": 1
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 20,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M300 265H300V410",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 24,
+     "untilWord": 30,
+     "el": {
+      "type": "path",
+      "d": "M292 265 C292 254.36 308 254.36 308 265 C308 275.64 292 275.64 292 265Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 29,
+     "untilWord": 35,
+     "el": {
+      "type": "path",
+      "d": "M300 192.5H600V410",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 34,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M592 192.5 C592 181.86 608 181.86 608 192.5 C608 203.14 592 203.14 592 192.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 41,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M300 120H900V410",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 46,
+     "untilWord": 52,
+     "el": {
+      "type": "path",
+      "d": "M892 120 C892 109.36 908 109.36 908 120 C908 130.64 892 130.64 892 120Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 51,
+     "untilWord": 57,
+     "el": {
+      "type": "arrow",
+      "x1": 1010,
+      "y1": 215,
+      "x2": 913,
+      "y2": 120,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 58,
+     "untilWord": 78,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 580,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 78,
+     "untilWord": 84,
+     "el": {
+      "type": "path",
+      "d": "M442 669 Q615 663 758 669",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 82,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/observations.mp3",
+    "durationMs": 30184,
+    "wordStartsMs": [
+     30,
+     257,
+     445,
+     634,
+     1173,
+     1401,
+     1550,
+     2620,
+     2961,
+     3171,
+     3687,
+     3985,
+     5150,
+     5385,
+     5620,
+     5774,
+     5888,
+     6244,
+     6399,
+     6593,
+     7810,
+     7986,
+     8131,
+     8277,
+     8483,
+     8629,
+     9710,
+     9919,
+     10093,
+     10374,
+     10692,
+     10865,
+     11218,
+     12290,
+     12493,
+     12730,
+     12898,
+     13170,
+     13303,
+     13471,
+     13673,
+     14940,
+     15142,
+     15470,
+     15881,
+     16167,
+     16369,
+     16696,
+     16856,
+     17058,
+     17512,
+     17881,
+     18251,
+     18453,
+     18948,
+     19108,
+     19394,
+     19596,
+     20750,
+     21010,
+     21103,
+     21463,
+     21822,
+     22870,
+     23164,
+     23543,
+     23923,
+     24303,
+     24424,
+     24847,
+     25227,
+     25348,
+     25599,
+     25849,
+     25971,
+     26221,
+     26386,
+     26636,
+     28420,
+     28685,
+     28871,
+     29330,
+     29517,
+     29743
+    ],
+    "textHash": "758be1a20c3e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "second",
+   "role": "example",
+   "title": "Change the experiment",
+   "kind": "teach",
+   "say": "Keep the original conditions except for the change indicated here. Change the source to nine volts. Nine volts across three ohms drives three amperes. Subtract the first three volt drop to obtain six volts. The second resistor takes two thirds of the available voltage because its resistance is twice the first.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 16,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "9 V",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 16,
+     "untilWord": 34,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "9-3-V_2=0,\\quad V_2=6\\,\\mathrm V",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 47,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 47,
+     "untilWord": 51,
+     "el": {
+      "type": "path",
+      "d": "M449 470 Q602 464 751 470",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 49,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/second.mp3",
+    "durationMs": 18714,
+    "wordStartsMs": [
+     0,
+     262,
+     478,
+     920,
+     1451,
+     1802,
+     2019,
+     2235,
+     2587,
+     3073,
+     4230,
+     4588,
+     4809,
+     5167,
+     5342,
+     5608,
+     6800,
+     7033,
+     7305,
+     7618,
+     7891,
+     8124,
+     8436,
+     8709,
+     9920,
+     10339,
+     10545,
+     10836,
+     11127,
+     11375,
+     11624,
+     11787,
+     12120,
+     12326,
+     13490,
+     13693,
+     14022,
+     14435,
+     14722,
+     14924,
+     15253,
+     15414,
+     15616,
+     16072,
+     16443,
+     16814,
+     17016,
+     17513,
+     17674,
+     17961,
+     18164
+    ],
+    "textHash": "d245e7c7aa2c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apply",
+   "title": "Try a different case",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "8 V"
+     },
+     {
+      "text": "4 V",
+      "misconception": "This was the initial reading. Update the input first.",
+      "audio": {
+       "url": "audio/11-6-kirchhoff-s-loop-rule/apply-hint-1.mp3",
+       "durationMs": 5618,
+       "wordStartsMs": [
+        20,
+        237,
+        417,
+        597,
+        927,
+        2100,
+        2499,
+        2745,
+        3093,
+        4350,
+        4576,
+        4989
+       ],
+       "textHash": "b754a9bbe06c",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "6 V",
+      "misconception": "That belongs to the middle setting. Recheck the horizontal axis.",
+      "audio": {
+       "url": "audio/11-6-kirchhoff-s-loop-rule/apply-hint-2.mp3",
+       "durationMs": 6180,
+       "wordStartsMs": [
+        50,
+        271,
+        605,
+        750,
+        932,
+        1229,
+        2410,
+        2893,
+        3156,
+        3803,
+        5060,
+        5261,
+        5628
+       ],
+       "textHash": "c12ef84328f9",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "12 V",
+      "misconception": "That goes beyond our last observation. Check the scale.",
+      "audio": {
+       "url": "audio/11-6-kirchhoff-s-loop-rule/apply-hint-3.mp3",
+       "durationMs": 5418,
+       "wordStartsMs": [
+        50,
+        324,
+        599,
+        967,
+        1194,
+        1469,
+        2890,
+        3112,
+        3270,
+        4300,
+        4499,
+        4863
+       ],
+       "textHash": "00648460807f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "At 12 V, which reading follows from our model?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At 12 V, which reading follows from our model?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 7,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/apply.mp3",
+    "durationMs": 3220,
+    "wordStartsMs": [
+     30,
+     230,
+     430,
+     730,
+     1087,
+     1549,
+     2010,
+     2315,
+     2567
+    ],
+    "textHash": "a3af98c60e02",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "You connected the final setting with its measured output. The two drops must reconstruct the battery rise. Two plus four gives six.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 22,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "8 V",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/11-6-kirchhoff-s-loop-rule/apply-reveal.mp3",
+     "durationMs": 9126,
+     "wordStartsMs": [
+      20,
+      221,
+      672,
+      873,
+      1157,
+      1524,
+      1767,
+      1968,
+      2377,
+      3560,
+      3761,
+      3962,
+      4246,
+      4488,
+      5022,
+      5223,
+      5590,
+      6750,
+      7089,
+      7498,
+      7908,
+      8387
+     ],
+     "textHash": "0390cc87eb33",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "evidence",
+   "role": "exam-tip",
+   "title": "Make your explanation testable",
+   "kind": "teach",
+   "say": "Yes. Reversing your route changes the sign of the step. When you justify an answer, point out what would change if you removed one assumption. Trace both polarities. A battery crossed from positive to negative contributes a negative change.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Sum signed potential changes around a loop",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 10,
+     "untilWord": 35,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 39,
+     "el": {
+      "type": "path",
+      "d": "M449 312 Q602 306 751 312",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 37,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/evidence.mp3",
+    "durationMs": 14877,
+    "wordStartsMs": [
+     10,
+     510,
+     1037,
+     1321,
+     1653,
+     2082,
+     2317,
+     2600,
+     2786,
+     3021,
+     4200,
+     4435,
+     4630,
+     4986,
+     5141,
+     5574,
+     5850,
+     6045,
+     6280,
+     6555,
+     6872,
+     7026,
+     7221,
+     7577,
+     7772,
+     9110,
+     9379,
+     9609,
+     10930,
+     11052,
+     11435,
+     11818,
+     12071,
+     12497,
+     12663,
+     13089,
+     13645,
+     13768,
+     14194
+    ],
+    "textHash": "17e9072b1cdd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Writes a consistent signed loop sum.",
+     "Obtains 5 V drop with appropriate units or an equivalent explanation."
+    ],
+    "expected": "Add positive fifteen and subtract four and six. The remaining resistor must drop five volts to return to zero."
+   },
+   "say": "A loop has a 15 V rise and drops of 4 V and 6 V. Find the remaining drop using signs.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 11,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "A loop has a 15 V rise and drops of 4 V and 6 V.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 9,
+     "untilWord": 20,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Find the remaining drop using signs.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 19,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/transfer.mp3",
+    "durationMs": 7131,
+    "wordStartsMs": [
+     30,
+     217,
+     603,
+     923,
+     1109,
+     1363,
+     1550,
+     1936,
+     2255,
+     2708,
+     2961,
+     3148,
+     3335,
+     3654,
+     3841,
+     5180,
+     5418,
+     5616,
+     6059,
+     6298,
+     6577
+    ],
+    "textHash": "fb2b471608d8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Add positive fifteen and subtract four and six. The remaining resistor must drop five volts to return to zero.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 19,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "5 V drop",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/11-6-kirchhoff-s-loop-rule/transfer-reveal.mp3",
+     "durationMs": 7373,
+     "wordStartsMs": [
+      10,
+      266,
+      789,
+      1258,
+      1515,
+      2037,
+      2347,
+      2603,
+      3790,
+      4015,
+      4520,
+      4979,
+      5250,
+      5522,
+      5794,
+      6112,
+      6290,
+      6655,
+      6834
+     ],
+     "textHash": "eb1d78d841bb",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Connect the evidence",
+   "kind": "teach",
+   "say": "The algebraic sum of voltage changes around a closed loop is zero. This is energy conservation per charge. Our loop balanced volts. Next we’ll keep a separate account of amperes at a branch.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Sum signed potential changes around a loop",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 29,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\sum_{\\rm loop}\\Delta V=0",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 29,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M449 312 Q602 306 751 312",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/11-6-kirchhoff-s-loop-rule/recap.mp3",
+    "durationMs": 12969,
+    "wordStartsMs": [
+     50,
+     275,
+     781,
+     1006,
+     1185,
+     1597,
+     2010,
+     2375,
+     2507,
+     2872,
+     3144,
+     3323,
+     4480,
+     4762,
+     4947,
+     5325,
+     5994,
+     6227,
+     7640,
+     7884,
+     8178,
+     8675,
+     9295,
+     9590,
+     9884,
+     10178,
+     10321,
+     10818,
+     11264,
+     11457,
+     11903,
+     12096,
+     12239
+    ],
+    "textHash": "4aaf9bdc5ba9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

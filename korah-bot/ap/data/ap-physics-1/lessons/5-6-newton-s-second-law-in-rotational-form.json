@@ -1,0 +1,1853 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-1",
+ "slug": "5-6-newton-s-second-law-in-rotational-form",
+ "topic": "5.6",
+ "unit": 5,
+ "title": "Newton’s Second Law in Rotational Form",
+ "objectives": [
+  {
+   "code": "5.6.A",
+   "statement": "What determines angular acceleration?"
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "title": "A prediction before the math",
+   "kind": "teach",
+   "say": "When the beam lost a rider, balance disappeared. Let’s measure the resulting rotational response more precisely with a pulley. Try a prediction before we put numbers on the picture.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "What determines angular acceleration?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "An unbalanced pulley",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 25,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/hook.mp3",
+    "durationMs": 11486,
+    "wordStartsMs": [
+     10,
+     298,
+     536,
+     823,
+     1111,
+     1250,
+     1731,
+     2167,
+     3710,
+     3989,
+     4412,
+     4643,
+     5162,
+     5730,
+     6201,
+     6480,
+     6999,
+     7278,
+     7413,
+     8810,
+     8994,
+     9101,
+     9552,
+     9850,
+     9996,
+     10180,
+     10516,
+     10662,
+     10846
+    ],
+    "textHash": "5622b662795c",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "An unbalanced pulley",
+   "kind": "teach",
+   "say": "Mount a massive pulley on a fixed axle. The axle supports it without friction. Wind a light cord over its right edge and suspend a block. Tension acts downward on the pulley there. Take clockwise as positive in this trial. The tension produces a clockwise angular acceleration. Divide the net external torque by rotational inertia about the fixed axis. A larger inertia makes the same torque less effective. What determines angular acceleration? Increasing net torque increases the rate of change of angular velocity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M190 227 C190 94 390 94 390 227 C390 360 190 360 190 227Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M203 227 C203 111.28999999999999 377 111.28999999999999 377 227 C377 342.71000000000004 203 342.71000000000004 203 227Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M290 227 L377 227 M290 227 L317 310 M290 227 L220 278 M290 227 L220 176 M290 227 L317 144",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M273 227 C273 204.39 307 204.39 307 227 C307 249.61 273 249.61 273 227Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M284 227 C284 219.02 296 219.02 296 227 C296 234.98 284 234.98 284 227Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "path",
+      "d": "M290 227 l-56 105 h112 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "path",
+      "d": "M280 227 C280 213.7 300 213.7 300 227 C300 240.3 280 240.3 280 227Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M200 332 h180",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 24,
+     "el": {
+      "type": "path",
+      "d": "M390 227 V354 M375 354 h30",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 22,
+     "untilWord": 32,
+     "el": {
+      "type": "path",
+      "d": "M355 354 h70 v55 h-70 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 33,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M427 227 v96 l-11 -15 m11 15 l11 -15",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 39,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M191 116 Q294 54 386 123 l-27 0 M386 123 l-5 -23",
+      "color": "teal",
+      "width": 5
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 47,
+     "untilWord": 54,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 118,
+      "text": "Clockwise positive",
+      "color": "blue",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 53,
+     "untilWord": 60,
+     "el": {
+      "type": "label",
+      "x": 920,
+      "y": 220,
+      "text": "Net torque drives change",
+      "color": "pink",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 59,
+     "untilWord": 66,
+     "el": {
+      "type": "arrow",
+      "x1": 803,
+      "y1": 296,
+      "x2": 489,
+      "y2": 270,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 68,
+     "untilWord": 72,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 486,
+      "text": "An unbalanced pulley",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 72,
+     "untilWord": 83,
+     "el": {
+      "type": "path",
+      "d": "M442 557 Q615 551 758 557",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 81,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/apparatus.mp3",
+    "durationMs": 31629,
+    "wordStartsMs": [
+     30,
+     319,
+     438,
+     812,
+     1143,
+     1304,
+     1424,
+     1713,
+     2820,
+     2998,
+     3214,
+     3577,
+     3718,
+     4045,
+     5240,
+     5458,
+     5563,
+     5818,
+     6035,
+     6253,
+     6433,
+     6688,
+     6906,
+     7086,
+     7416,
+     7521,
+     8620,
+     8909,
+     9099,
+     9420,
+     9545,
+     9703,
+     9958,
+     11000,
+     11222,
+     11634,
+     11780,
+     12154,
+     12300,
+     12522,
+     13630,
+     13824,
+     14180,
+     14576,
+     14690,
+     15127,
+     15482,
+     16880,
+     17216,
+     17424,
+     17631,
+     18053,
+     18389,
+     18554,
+     19062,
+     19441,
+     19735,
+     19942,
+     20235,
+     21360,
+     21463,
+     21748,
+     22070,
+     22319,
+     22495,
+     22708,
+     22993,
+     23206,
+     24450,
+     24734,
+     25310,
+     25740,
+     27450,
+     28021,
+     28254,
+     28632,
+     29155,
+     29388,
+     29669,
+     29853,
+     30231,
+     30416,
+     30842
+    ],
+    "textHash": "b342c879d36f",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "rule",
+   "role": "idea",
+   "title": "Build the relationship",
+   "kind": "teach",
+   "say": "Divide the net external torque by rotational inertia about the fixed axis. A larger inertia makes the same torque less effective. Double the net torque on this same pulley.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\sum\\tau=I\\alpha",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 25,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Clockwise positive   •   Net torque drives change",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 25,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 27,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/rule.mp3",
+    "durationMs": 10390,
+    "wordStartsMs": [
+     50,
+     395,
+     608,
+     820,
+     1254,
+     1599,
+     1767,
+     2289,
+     2678,
+     2979,
+     3192,
+     3492,
+     4630,
+     4758,
+     5112,
+     5512,
+     5821,
+     6040,
+     6304,
+     6658,
+     6922,
+     8470,
+     8747,
+     8917,
+     9087,
+     9364,
+     9499,
+     9705,
+     9911
+    ],
+    "textHash": "f28124bfb5c6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "baseline",
+   "role": "example",
+   "title": "First measurement",
+   "kind": "teach",
+   "say": "A tension sensor reads eight newtons. The pulley radius is half a meter and its inertia is two kilogram meters squared. The perpendicular force gives four newton meters. Divide by two to find the angular acceleration. The acceleration points clockwise in our convention. If the cord unwinds without slipping, its linear acceleration is one meter per second squared.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 21,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "4 N·m   •   Net torque",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 21,
+     "untilWord": 36,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "\\alpha=\\frac{8(0.5)}{2}=2\\,\\mathrm{rad/s^2}",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 36,
+     "untilWord": 54,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Angular acceleration   •   2 rad/s²",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 54,
+     "untilWord": 58,
+     "el": {
+      "type": "path",
+      "d": "M449 435 Q602 429 751 435",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 56,
+     "point": "s3-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/baseline.mp3",
+    "durationMs": 21086,
+    "wordStartsMs": [
+     40,
+     160,
+     534,
+     866,
+     1155,
+     1444,
+     2690,
+     2877,
+     3181,
+     3486,
+     3634,
+     3860,
+     3970,
+     4235,
+     4423,
+     4610,
+     4953,
+     5101,
+     5289,
+     5671,
+     5975,
+     7170,
+     7361,
+     7950,
+     8221,
+     8491,
+     8722,
+     9033,
+     10200,
+     10506,
+     10656,
+     10844,
+     10994,
+     11222,
+     11410,
+     11755,
+     13120,
+     13318,
+     13887,
+     14209,
+     14654,
+     14811,
+     15009,
+     16360,
+     16517,
+     16715,
+     16954,
+     17316,
+     17679,
+     18202,
+     18400,
+     18721,
+     19289,
+     19446,
+     19644,
+     19924,
+     20122,
+     20443
+    ],
+    "textHash": "2ddbf903d960",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Check the reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Net torque and rotational inertia"
+     },
+     {
+      "text": "The hanging weight alone",
+      "misconception": "The cord tension can differ from the weight when the block accelerates.",
+      "audio": {
+       "url": "audio/5-6-newton-s-second-law-in-rotational-form/concept-hint-1.mp3",
+       "durationMs": 5211,
+       "wordStartsMs": [
+        30,
+        233,
+        479,
+        851,
+        1054,
+        1384,
+        1629,
+        1833,
+        2163,
+        2408,
+        2611,
+        2899,
+        4300,
+        4463,
+        4761
+       ],
+       "textHash": "3b2e3c478117",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "The pulley speed alone",
+      "misconception": "A stationary pulley can begin accelerating.",
+      "audio": {
+       "url": "audio/5-6-newton-s-second-law-in-rotational-form/concept-hint-2.mp3",
+       "durationMs": 5126,
+       "wordStartsMs": [
+        30,
+        179,
+        806,
+        1221,
+        1476,
+        1838,
+        3520,
+        3789,
+        4280
+       ],
+       "textHash": "dbbfa2649a0a",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Just the axle force",
+      "misconception": "That force acts through the axis.",
+      "audio": {
+       "url": "audio/5-6-newton-s-second-law-in-rotational-form/concept-hint-3.mp3",
+       "durationMs": 4206,
+       "wordStartsMs": [
+        50,
+        349,
+        700,
+        999,
+        1453,
+        1700,
+        2950,
+        3172,
+        3578
+       ],
+       "textHash": "b0d6148fbb59",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "What determines angular acceleration?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 4,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "What determines angular acceleration?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 2,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/concept.mp3",
+    "durationMs": 3627,
+    "wordStartsMs": [
+     30,
+     414,
+     1195,
+     1777
+    ],
+    "textHash": "a62fe6ca646a",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Divide the net external torque by rotational inertia about the fixed axis. A larger inertia makes the same torque less effective.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 21,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Net torque and rotational inertia",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-6-newton-s-second-law-in-rotational-form/concept-reveal.mp3",
+     "durationMs": 8086,
+     "wordStartsMs": [
+      10,
+      386,
+      617,
+      849,
+      1321,
+      1696,
+      1880,
+      2448,
+      2871,
+      3199,
+      3431,
+      3758,
+      5270,
+      5388,
+      5716,
+      6085,
+      6371,
+      6573,
+      6817,
+      7144,
+      7388
+     ],
+     "textHash": "5b48434ba8b5",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "role": "mistake",
+   "title": "A tempting shortcut",
+   "kind": "teach",
+   "say": "Suppose a lab partner offers this idea. The hanging weight alone. Can you spot the missing detail? The cord tension can differ from the weight when the block accelerates. Increasing net torque increases the rate of change of angular velocity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 17,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "The hanging weight alone",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 17,
+     "untilWord": 36,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Net torque and rotational inertia",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 36,
+     "untilWord": 40,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 38,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/trap.mp3",
+    "durationMs": 14437,
+    "wordStartsMs": [
+     0,
+     364,
+     480,
+     679,
+     1043,
+     1365,
+     1605,
+     2650,
+     2834,
+     3172,
+     3471,
+     4570,
+     4782,
+     4993,
+     5249,
+     5460,
+     5848,
+     6431,
+     6642,
+     6898,
+     7285,
+     7497,
+     7840,
+     8096,
+     8307,
+     8651,
+     8906,
+     9118,
+     9417,
+     10930,
+     11413,
+     11609,
+     11929,
+     12371,
+     12567,
+     12805,
+     12961,
+     13280,
+     13436,
+     13796
+    ],
+    "textHash": "48ce2762ac5b",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "example",
+   "title": "Change one measurement",
+   "kind": "teach",
+   "say": "Double the net torque on this same pulley. Here is our starting pair. Locate the first observation on the graph. Now double the input. How far should we move vertically? Use the direct relationship in our equation. The new output is twice the original. Follow the second point back to the scale. Double the net torque on this same pulley. Do those two readings fit your prediction?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M690 110 V369 H1062",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "label",
+      "x": 875,
+      "y": 64,
+      "text": "Angular acceleration (rad/s²)",
+      "color": "teal",
+      "size": 23,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "label",
+      "x": 864,
+      "y": 427,
+      "text": "Net torque (N·m)",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "path",
+      "d": "M690 369 v9 M733.125 369 v9 M776.25 369 v9 M819.375 369 v9 M862.5 369 v9 M905.625 369 v9 M948.75 369 v9 M991.875 369 v9 M1035 369 v9",
+      "color": "muted",
+      "width": 1.6
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 102,
+      "text": "Trial A",
+      "color": "blue",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 5,
+     "untilWord": 8,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 163,
+      "text": "4 N·m   →   2 rad/s²",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 862.5,
+      "y": 381,
+      "text": "4",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 10,
+     "untilWord": 13,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 248.5,
+      "text": "2",
+      "color": "blue",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "path",
+      "d": "M690 258.5 H862.5 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 15,
+     "untilWord": 18,
+     "el": {
+      "type": "path",
+      "d": "M855.5 258.5 C855.5 249.19 869.5 249.19 869.5 258.5 C869.5 267.81 855.5 267.81 855.5 258.5Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "blue"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 20,
+     "untilWord": 29,
+     "el": {
+      "type": "path",
+      "d": "M690 369 L698.625 363.475 L707.25 357.95 L715.875 352.425 L724.5 346.9 L733.125 341.375 L741.75 335.85 L750.375 330.325 L759 324.8 L767.625 319.275 L776.25 313.75 L784.875 308.225 L793.5 302.7 L802.125 297.175 L810.75 291.65 L819.375 286.125 L828 280.6 L836.625 275.075 L845.25 269.55 L853.875 264.025 L862.5 258.5 L871.125 252.975 L879.75 247.45 L888.375 241.925 L897 236.4 L905.625 230.875 L914.25 225.35 L922.875 219.825 L931.5 214.3 L940.125 208.775 L948.75 203.25 L957.375 197.725 L966 192.2 L974.625 186.675 L983.25 181.15 L991.875 175.625 L1000.5 170.1 L1009.125 164.575 L1017.75 159.05 L1026.375 153.525 L1035 148",
+      "color": "teal",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 27,
+     "untilWord": 36,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 262,
+      "text": "Trial B",
+      "color": "pink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 37,
+     "untilWord": 40,
+     "el": {
+      "type": "label",
+      "x": 1035,
+      "y": 381,
+      "text": "8",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 39,
+     "untilWord": 42,
+     "el": {
+      "type": "label",
+      "x": 634,
+      "y": 138,
+      "text": "4",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 41,
+     "untilWord": 44,
+     "el": {
+      "type": "path",
+      "d": "M690 148 H1035 V369",
+      "color": "muted",
+      "width": 1.5
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 43,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M1028 148 C1028 138.69 1042 138.69 1042 148 C1042 157.31 1028 157.31 1028 148Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s3-4",
+     "atWord": 45,
+     "untilWord": 48,
+     "el": {
+      "type": "label",
+      "x": 288,
+      "y": 322,
+      "text": "8 N·m   →   4 rad/s²",
+      "color": "ink",
+      "size": 26,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s3-5",
+     "atWord": 47,
+     "untilWord": 50,
+     "el": {
+      "type": "arrow",
+      "x1": 935,
+      "y1": 101,
+      "x2": 1029,
+      "y2": 138,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 52,
+     "untilWord": 60,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 488,
+      "text": "Net torque doubles   •   Angular acceleration × 2",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 60,
+     "untilWord": 67,
+     "el": {
+      "type": "path",
+      "d": "M442 555 Q615 549 758 555",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 65,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/graph.mp3",
+    "durationMs": 22116,
+    "wordStartsMs": [
+     20,
+     368,
+     583,
+     798,
+     1146,
+     1316,
+     1575,
+     1835,
+     2426,
+     2685,
+     2856,
+     3070,
+     3508,
+     4690,
+     5038,
+     5252,
+     5555,
+     6125,
+     6295,
+     6509,
+     7054,
+     7269,
+     7616,
+     7830,
+     8376,
+     8590,
+     8805,
+     9152,
+     9322,
+     9581,
+     10348,
+     10563,
+     10777,
+     11124,
+     11739,
+     11909,
+     12123,
+     12802,
+     13016,
+     13230,
+     13578,
+     13748,
+     14051,
+     14265,
+     14944,
+     15292,
+     15506,
+     15853,
+     16156,
+     16415,
+     16585,
+     16799,
+     17345,
+     17692,
+     17907,
+     18121,
+     18468,
+     18638,
+     18897,
+     19155,
+     19746,
+     19915,
+     20218,
+     20433,
+     20869,
+     21083,
+     21342
+    ],
+    "textHash": "239681afc9be",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "title": "Predict the reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "1 rad/s²",
+      "misconception": "That falls short. Compare the two inputs first, then use the direct relationship.",
+      "audio": {
+       "url": "audio/5-6-newton-s-second-law-in-rotational-form/compare-hint-0.mp3",
+       "durationMs": 7715,
+       "wordStartsMs": [
+        50,
+        321,
+        638,
+        1860,
+        2310,
+        2556,
+        2802,
+        3201,
+        3698,
+        3995,
+        4241,
+        4487,
+        4886,
+        6710,
+        6889,
+        7217
+       ],
+       "textHash": "f2b9a0ade1c8",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2 rad/s²",
+      "misconception": "That repeats the original reading. Check which quantity just changed.",
+      "audio": {
+       "url": "audio/5-6-newton-s-second-law-in-rotational-form/compare-hint-1.mp3",
+       "durationMs": 6828,
+       "wordStartsMs": [
+        50,
+        309,
+        702,
+        917,
+        1354,
+        2580,
+        2901,
+        3222,
+        3684,
+        3958,
+        5390,
+        5642,
+        6105
+       ],
+       "textHash": "ac5edf0b3938",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "4 rad/s²"
+     },
+     {
+      "text": "8 rad/s²",
+      "misconception": "That overshoots the prediction. Apply the direct relationship once to the input ratio.",
+      "audio": {
+       "url": "audio/5-6-newton-s-second-law-in-rotational-form/compare-hint-3.mp3",
+       "durationMs": 7203,
+       "wordStartsMs": [
+        50,
+        300,
+        809,
+        1017,
+        2400,
+        2699,
+        2910,
+        3253,
+        3859,
+        4114,
+        4282,
+        4493,
+        4792,
+        6060,
+        6262,
+        6633
+       ],
+       "textHash": "b3254b1310de",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 2
+   },
+   "say": "Let’s check that prediction without the graph. Double the net torque on this same pulley. We started at 2 radians per second squared. What is the new reading?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Net torque   •   4 to 8 N·m",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 13,
+     "untilWord": 27,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Angular acceleration starts at 2 rad/s²",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 26,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/compare.mp3",
+    "durationMs": 10423,
+    "wordStartsMs": [
+     40,
+     228,
+     449,
+     638,
+     1021,
+     1306,
+     1462,
+     2640,
+     2976,
+     3183,
+     3390,
+     3726,
+     3890,
+     4140,
+     4390,
+     5600,
+     5808,
+     6288,
+     6496,
+     6649,
+     7129,
+     7391,
+     7817,
+     8594,
+     8911,
+     9119,
+     9381,
+     9643
+    ],
+    "textHash": "6d498dd81e7e",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes, the input doubled. Multiply the starting output by 2 to get 4 radians per second squared.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 17,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "2 × 2 = 4 rad/s²",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-6-newton-s-second-law-in-rotational-form/compare-reveal.mp3",
+     "durationMs": 8065,
+     "wordStartsMs": [
+      20,
+      489,
+      781,
+      1194,
+      2700,
+      3308,
+      3606,
+      4214,
+      4698,
+      4934,
+      5109,
+      5345,
+      5644,
+      5818,
+      6364,
+      6662,
+      7146
+     ],
+     "textHash": "0778f8f4da5b",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "exam",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "Write the relationship before inserting the numbers. Name what stays fixed so someone else can follow your comparison. If your prediction disagrees with the graph, go back to this clue. Increasing net torque increases the rate of change of angular velocity.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 18,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "\\sum\\tau=I\\alpha",
+      "size": 34,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 37,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Net torque drives change",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 37,
+     "untilWord": 41,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 39,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/exam.mp3",
+    "durationMs": 14598,
+    "wordStartsMs": [
+     10,
+     328,
+     553,
+     1198,
+     1564,
+     2069,
+     2294,
+     3520,
+     3754,
+     3988,
+     4262,
+     4536,
+     4690,
+     5044,
+     5278,
+     5472,
+     5787,
+     6020,
+     6715,
+     6869,
+     7103,
+     7578,
+     8013,
+     8247,
+     8441,
+     8832,
+     8985,
+     9219,
+     9373,
+     9607,
+     10760,
+     11277,
+     11488,
+     11830,
+     12304,
+     12515,
+     12769,
+     12936,
+     13279,
+     13446,
+     13832
+    ],
+    "textHash": "904d0c3171c6",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Subtract the opposing torque to leave three newton meters.",
+     "Divide by one point five to get 2 rad/s².",
+     "The sign follows the larger applied torque."
+    ],
+    "expected": "Subtract the opposing torque to leave three newton meters. Divide by one point five to get 2 rad/s². The sign follows the larger applied torque."
+   },
+   "say": "With 4 N·m applied and 1 N·m opposing, find alpha for I = 1.5 kg·m².",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "With 4 N·m applied and 1 N·m opposing, find alpha for I = 1.5 kg·m².",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/transfer.mp3",
+    "durationMs": 8249,
+    "wordStartsMs": [
+     100,
+     668,
+     943,
+     1316,
+     2177,
+     2648,
+     2923,
+     3296,
+     4539,
+     5107,
+     5773,
+     6243,
+     6519,
+     6696,
+     7069
+    ],
+    "textHash": "c80e4eaf8835",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Subtract the opposing torque to leave three newton meters. Divide by one point five to get 2 rad/s². The sign follows the larger applied torque.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 25,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Divide by one point five to get 2 rad/s².",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/5-6-newton-s-second-law-in-rotational-form/transfer-reveal.mp3",
+     "durationMs": 9830,
+     "wordStartsMs": [
+      40,
+      463,
+      670,
+      1093,
+      1430,
+      1594,
+      1888,
+      2182,
+      2518,
+      3740,
+      4129,
+      4319,
+      4559,
+      4899,
+      5189,
+      5379,
+      5619,
+      5759,
+      6590,
+      6872,
+      7212,
+      7728,
+      8010,
+      8468,
+      8983
+     ],
+     "textHash": "2c7ba2f49cec",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Back to the apparatus",
+   "kind": "teach",
+   "say": "Increasing net torque increases the rate of change of angular velocity. The acceleration points clockwise in our convention. If the cord unwinds without slipping, its linear acceleration is one meter per second squared. Our pulley is speeding up. How much energy is now stored in its spin?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "An unbalanced pulley",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 33,
+     "untilWord": 43,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Net torque drives change",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 43,
+     "untilWord": 47,
+     "el": {
+      "type": "path",
+      "d": "M449 277 Q602 271 751 277",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 45,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/5-6-newton-s-second-law-in-rotational-form/recap.mp3",
+    "durationMs": 17445,
+    "wordStartsMs": [
+     80,
+     579,
+     783,
+     1113,
+     1570,
+     1774,
+     2019,
+     2181,
+     2511,
+     2672,
+     3045,
+     4270,
+     4458,
+     4999,
+     5304,
+     5727,
+     5876,
+     6065,
+     7380,
+     7555,
+     7776,
+     8043,
+     8447,
+     8851,
+     9435,
+     9656,
+     10014,
+     10648,
+     10823,
+     11044,
+     11356,
+     11577,
+     11936,
+     13220,
+     13403,
+     13700,
+     13845,
+     14218,
+     15200,
+     15397,
+     15635,
+     15954,
+     16110,
+     16307,
+     16626,
+     16782,
+     16979
+    ],
+    "textHash": "5b10c31a4dcd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

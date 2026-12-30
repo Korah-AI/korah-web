@@ -1,0 +1,685 @@
+/* Player look for ap/mcq-player.html and ap/exam.html. Derived from the inline styles in
+   sat/questions.html; if those change, copy the change here. */
+
+  /* Dark mode - white text outside question container (player pages only) */
+html[data-theme="dark"] {
+    --bg: #000;
+    --sf: #121212;
+    --sf2: #1a1a1a;
+    --bd: #242424;
+    --tx: #ffffff;
+    --tx2: #ffffff;
+    --tx3: #8b8b8b;
+    --p4: #3b82f6;
+    --p5: #60a5fa;
+    --glow: transparent;
+}
+
+/* Dark mode: override tx-p5/tx-p4 utility classes to show white instead of purple */
+html[data-theme="dark"] .tx-p5 { color: #ffffff !important; }
+html[data-theme="dark"] .tx-p4 { color: rgba(255, 255, 255, 0.85) !important; }
+
+/* Light mode - black text outside question container (player pages only) */
+html[data-theme="light"] {
+    --bg: #fff;
+    --sf: #fff;
+    --sf2: #f4f4f5;
+    --bd: #e4e4e7;
+    --tx: #09090b;
+    --tx2: #09090b;
+    --tx3: #6c6c76;
+    --p4: #3b82f6;
+    --p5: #2563eb;
+    --glow: transparent;
+}
+
+  /* ══ Color blocking — SAT practice player ══════════════════════════════════
+     The system from docs/WIZARD-UI-PATTERNS.md, applied to this page only.
+
+     Every resting surface is a solid opaque grey. The app tokens --sf/--sf2/--bd
+     are translucent and purple-tinted, so a card wearing them reads as "the same
+     color as the background" rather than as a control; the panel/passage/answer
+     stack below points at --pl-* instead, and the blur on the dropdown and the
+     question navigator is switched off.
+
+     Color only marks identity or state:
+       · purple  — Korah's own marks: the question number, a selected choice,
+                   the Ask Korah button. Solid, never a 12%-alpha wash.
+       · pink    — Check Answer, the one grading action in the footer
+       · green / red   — graded correct / incorrect
+       · amber   — marked for review
+     Everything else (Previous, Next, the toolbar, the counter) is grey.
+
+     Scoped to .sat-player-grey on <body>, so the other pages sharing sat.css
+     and sat-player-theme.css are untouched. Rules that fight a rule carrying
+     !important (the light theme's footer, timer and question number) repeat it. */
+  body.sat-player-grey {
+    --pl-page: #000;     /* page behind the panel  */
+    --pl-sf:   #121212;  /* panels, cards, bubbles */
+    --pl-sf2:  #1a1a1a;  /* inner controls, chips  */
+    --pl-sf3:  #242424;  /* raised: Korah's reply  */
+    --pl-bd:   #242424;  /* hairline borders       */
+    /* ui-redesign: the old purple tone is now the blue primary. The variable
+       names stay so every rule below keeps working. */
+    --tone-purple: #3b82f6; --tone-purple-fill: #3b82f6;
+    --tone-pink:   #f9a8d4; --tone-pink-fill:   #f472b6;
+    --tone-green:  #22c55e; --tone-green-fill:  #15803d;
+    --tone-red:    #ef4444; --tone-red-fill:    #b91c1c;
+    --tone-amber:  #f59e0b; --tone-amber-fill:  #b45309;
+    --tone-blue:   #3b82f6; --tone-blue-fill:   #1d4ed8;
+    --tone-teal:   #14b8a6; --tone-teal-fill:   #0f766e;
+    /* Sky marks the choice you are on. It is the only color the answer list
+       carries before grading, and it is a border, never a fill. */
+    --tone-sky:    #3b82f6; --tone-sky-fill:    #3b82f6;
+    --pl-card: var(--pl-sf);    /* answer cards, panes  */
+    --pl-bar:  var(--pl-sf2);   /* question header bar  */
+    --pl-line: var(--pl-bd);    /* card outlines        */
+    /* The passage and the question read as a document, so they are set in a
+       serif; the chrome around them stays in the app's sans. */
+    --pl-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    background: var(--pl-page) !important;
+  }
+  html[data-theme="light"] body.sat-player-grey {
+    --pl-page: #fff;
+    --pl-sf:   #ffffff;
+    --pl-sf2:  #f4f4f5;
+    --pl-sf3:  #f4f4f5;
+    --pl-bd:   #e4e4e7;
+    --pl-card: #ffffff;
+    --pl-bar:  #f4f4f5;
+    --pl-line: #e4e4e7;
+    /* Darker tone text for contrast on white */
+    --tone-green: #16a34a; --tone-red: #dc2626; --tone-amber: #d97706;
+  }
+  /* Flat page — the starfield sits behind opaque surfaces anyway */
+  body.sat-player-grey #bg-canvas { display: none; }
+
+  /* No dimmed text: --tx2/--tx3 disappear against the greys */
+  body.sat-player-grey .sat-player-topbar,
+  body.sat-player-grey .sat-player-split,
+  body.sat-player-grey .sat-player-footer,
+  body.sat-player-grey .q-nav-panel,
+  body.sat-player-grey .more-dropdown-menu,
+  body.sat-player-grey .reference-panel,
+  body.sat-player-grey .settings-modal,
+  body.sat-player-grey .delete-modal { --tx2: var(--tx); --tx3: var(--tx); }
+
+  /* ── Topbar ─────────────────────────────────────────────────────────────── */
+  body.sat-player-grey .sat-player-topbar {
+    background: var(--pl-sf);
+    border: none;
+    border-bottom: 0.0625rem solid var(--pl-bd);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  body.sat-player-grey #stopwatchContainer {
+    background: var(--pl-sf2) !important;
+    border: 0.0625rem solid var(--pl-bd) !important;
+    box-shadow: none !important;
+  }
+  body.sat-player-grey .sat-timer-display { color: var(--tx) !important; }
+  body.sat-player-grey .sat-stopwatch-btn { color: var(--tx); }
+  body.sat-player-grey .sat-stopwatch-btn:hover { color: var(--tone-purple); }
+  body.sat-player-grey #clockIcon { color: var(--tone-purple) !important; }
+
+  /* Toolbar controls carry no button chrome at all — no fill, no border, no
+     rounded box. They are icon + label, and hover reads as the pair growing
+     and brightening rather than a background appearing under them. Each tool
+     keeps its own accent for the grown/active state, so the row is a set of
+     distinct colors rather than one repeated highlight. */
+  body.sat-player-grey .sat-player-topbar .sat-button,
+  body.sat-player-grey .sat-player-topbar .nav-labeled-btn,
+  body.sat-player-grey .sat-topbar-left .sat-button {
+    --acc: var(--tone-purple);
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--tx) !important;
+    transition: transform .18s ease, color .18s ease;
+  }
+  body.sat-player-grey #referenceBtn   { --acc: var(--tone-teal); }
+  body.sat-player-grey #toggleCalcBtn  { --acc: var(--tone-blue); }
+  body.sat-player-grey #markReviewBtn  { --acc: var(--tone-amber); }
+  body.sat-player-grey #showExplanationBtn { --acc: var(--tone-green); }
+  body.sat-player-grey .sat-player-topbar .sat-button svg,
+  body.sat-player-grey .sat-player-topbar .sat-button .material-icons-round { color: currentColor; }
+  body.sat-player-grey .sat-player-topbar .sat-button:hover,
+  body.sat-player-grey .sat-player-topbar .nav-labeled-btn:hover {
+    background: transparent !important;
+    border: none !important;
+    color: var(--acc) !important;
+    transform: scale(1.08) !important;
+  }
+  /* Back to Bank is navigation, not a tool, so it grows on hover but never
+     takes an accent — and being an <a>, it needs the link states pinned too. */
+  body.sat-player-grey .sat-topbar-left .sat-button,
+  body.sat-player-grey .sat-topbar-left .sat-button:hover,
+  body.sat-player-grey .sat-topbar-left .sat-button:active,
+  body.sat-player-grey .sat-topbar-left .sat-button:focus,
+  body.sat-player-grey .sat-topbar-left .sat-button:visited {
+    background: transparent !important;
+    border: none !important;
+    color: var(--tx) !important;
+  }
+  body.sat-player-grey .sat-topbar-left .sat-button:hover { transform: scale(1.08) !important; }
+  /* Open / on: the accent stays, still with nothing drawn behind it */
+  body.sat-player-grey .sat-player-topbar .sat-button.is-active,
+  body.sat-player-grey .sat-player-topbar .nav-labeled-btn.is-active {
+    background: transparent !important;
+    border: none !important;
+    color: var(--acc) !important;
+    opacity: 1;
+  }
+  body.sat-player-grey .sat-player-topbar .sat-button.is-active svg,
+  body.sat-player-grey .sat-player-topbar .sat-button.is-active .material-icons-round { color: currentColor; }
+
+  /* ── More dropdown ──────────────────────────────────────────────────────── */
+  body.sat-player-grey .more-dropdown-menu {
+    background: var(--pl-sf);
+    border: 0.0625rem solid var(--pl-bd);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 0.75rem 2rem rgba(0,0,0,0.35);
+  }
+  body.sat-player-grey .more-dropdown-item { color: var(--tx); }
+  body.sat-player-grey .more-dropdown-item .material-icons-round { color: var(--tx); }
+  body.sat-player-grey .more-dropdown-item:hover { background: var(--pl-sf2); }
+  body.sat-player-grey .more-dropdown-item:hover .material-icons-round { color: var(--tone-purple); }
+  body.sat-player-grey .more-dropdown-item::before { background: var(--tone-purple); }
+  body.sat-player-grey .more-dropdown-check { color: var(--tone-purple); }
+
+  /* ── Question panel ─────────────────────────────────────────────────────── */
+  /* ── Question pane ────────────────────────────────────────────────────────
+     Bluebook geometry: the question is a plain pane, not a card. The only
+     drawn boxes are the header bar, the answer cards and the divider to the
+     passage, so nothing competes with the text. */
+  body.sat-player-grey .sat-player-content-panel,
+  body.sat-player-grey .sat-player-passage-panel { background: var(--pl-card); }
+  body.sat-player-grey .sat-question-panel {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    gap: 1.25rem;
+  }
+  body.sat-player-grey .sat-question-panel:hover { box-shadow: none; }
+
+  /* Passage pane: its own scroll, divided from the question by one line */
+  .sat-player-passage-panel {
+    display: none;               /* setPassage() opens it per question */
+    min-width: 0; min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sat-player-split.has-passage:not(.has-desmos) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100%;
+  }
+  .sat-player-split.has-desmos .sat-player-passage-panel { display: none !important; }
+  /* Narrow screens stack: passage above the question, same as Desmos does */
+  @media (max-width: 56.25rem) {
+    .sat-player-split.has-passage:not(.has-desmos) {
+      display: flex;
+      flex-direction: column;
+      grid-template-columns: unset;
+      grid-template-rows: unset;
+    }
+    .sat-player-split.has-passage .sat-player-passage-panel { flex: 0 0 40%; }
+    body.sat-player-grey .sat-player-passage-panel {
+      border-right: none;
+      border-bottom: 0.0625rem solid var(--pl-line);
+    }
+  }
+  .sat-player-passage-scroll {
+    flex: 1 1 0; overflow-y: auto; overflow-x: hidden;
+    padding: 1.75rem 2rem; box-sizing: border-box; min-height: 0;
+  }
+  body.sat-player-grey .sat-player-passage-panel {
+    border-right: 0.0625rem solid var(--pl-line);
+  }
+  body.sat-player-grey .sat-passage-card {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+  }
+  body.sat-player-grey .sat-passage-text,
+  body.sat-player-grey .sat-question-stem,
+  body.sat-player-grey .sat-answer-choice,
+  body.sat-player-grey .sat-question-title {
+    font-family: var(--pl-serif);
+    color: var(--tx) !important;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  body.sat-player-grey .sat-question-stem {
+    margin: 0; padding: 0; font-weight: 400;
+  }
+
+  /* ── Header bar ───────────────────────────────────────────────────────────
+     One full-width grey strip: black number badge, Mark for Review, and the
+     question's identity chips pushed to the right end. */
+  body.sat-player-grey .sat-question-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: nowrap;
+    background: var(--pl-bar);
+    border-radius: 0.5rem;
+    padding: 0.3125rem;
+    min-height: 2.875rem;
+  }
+  body.sat-player-grey .sat-question-number {
+    background: var(--tone-blue) !important;
+    border: none !important;
+    color: #ffffff !important;
+    width: 2.25rem; min-width: 2.25rem; height: 2.25rem;
+    border-radius: 0.375rem;
+    font-size: 1rem; font-weight: 700;
+  }
+  /* Mark for Review is text + icon, no button box; it fills in when set */
+  body.sat-player-grey .sat-inline-review-btn {
+    background: transparent;
+    border: none;
+    color: var(--tx);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.25rem 0.375rem;
+    border-radius: 0.375rem;
+    transition: transform .18s ease, color .18s ease, background .18s ease;
+  }
+  body.sat-player-grey .sat-inline-review-btn:hover {
+    background: transparent; color: var(--tone-amber); transform: scale(1.03);
+  }
+  body.sat-player-grey .sat-inline-review-btn.is-active {
+    background: transparent;
+    border: none;
+    color: var(--tone-amber);
+  }
+  body.sat-player-grey .sat-domain-label,
+  body.sat-player-grey .sat-filter-chip-row { margin-left: auto; }
+  body.sat-player-grey .sat-domain-label { flex-shrink: 0; }
+  body.sat-player-grey .sat-filter-chip-row:not(:empty) { margin-left: 0.375rem; }
+  body.sat-player-grey .sat-filter-chip {
+    background: var(--pl-card);
+    border: 0.0625rem solid var(--pl-line);
+    color: var(--tx);
+  }
+  /* The domain label carries the question's identity, so it is filled in a
+     tone of its own — one per SAT domain, keyed off the data-domain slug
+     setDomainLabel() writes in js/sat-player.js. Grey is the fallback for a
+     domain the catalog gains later. */
+  body.sat-player-grey .sat-domain-label {
+    --acc-fill: var(--pl-sf2);
+    background: var(--acc-fill);
+    border: 0.0625rem solid var(--acc-fill);
+    color: var(--tx);
+  }
+  body.sat-player-grey .sat-domain-label[data-domain] { color: #ffffff; }
+  /* Sentence case: the light theme sheet ships uppercase tracked pills */
+  body.sat-player-grey .sat-domain-label { text-transform: none; letter-spacing: normal; }
+  /* English */
+  body.sat-player-grey .sat-domain-label[data-domain="information-and-ideas"]          { --acc-fill: var(--tone-blue-fill); }
+  body.sat-player-grey .sat-domain-label[data-domain="craft-and-structure"]            { --acc-fill: var(--tone-teal-fill); }
+  body.sat-player-grey .sat-domain-label[data-domain="expression-of-ideas"]            { --acc-fill: #db2777; }
+  body.sat-player-grey .sat-domain-label[data-domain="standard-english-conventions"]   { --acc-fill: var(--tone-green-fill); }
+  /* Math */
+  body.sat-player-grey .sat-domain-label[data-domain="algebra"]                        { --acc-fill: var(--tone-amber-fill); }
+  body.sat-player-grey .sat-domain-label[data-domain="advanced-math"]                  { --acc-fill: var(--tone-red-fill); }
+  body.sat-player-grey .sat-domain-label[data-domain="problem-solving-and-data-analysis"] { --acc-fill: #0369a1; }
+  body.sat-player-grey .sat-domain-label[data-domain="geometry-and-trigonometry"]      { --acc-fill: #ea580c; }
+
+  /* ── Answer choices ───────────────────────────────────────────────────────
+     Outlined cards, never filled: the letter sits in a ring on the left and
+     the row keeps its own surface. Selection is the border turning sky blue,
+     which is why a graded answer can still be read at a glance — green and
+     red are the only fills the list ever takes, and only after Check. */
+  body.sat-player-grey .sat-answer-list { gap: 0.75rem; }
+  body.sat-player-grey .sat-answer-row { gap: 0.875rem; }
+  body.sat-player-grey .sat-answer-choice {
+    --acc: var(--tone-sky);
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--pl-card);
+    border: 0.09375rem solid var(--pl-line);
+    color: var(--tx);
+    border-radius: 1rem;
+    padding: 0.8125rem 1rem;
+    min-height: 3.5rem;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  body.sat-player-grey .sat-answer-choice:hover {
+    background: var(--pl-card);
+    border-color: var(--acc);
+    transform: none;
+  }
+  /* Selected: the border alone, plus the letter ring filling in */
+  body.sat-player-grey .sat-answer-choice.is-selected {
+    background: var(--pl-card);
+    border-color: var(--tone-sky);
+    color: var(--tx);
+  }
+  /* Graded: the grade colour is worth a fill */
+  body.sat-player-grey .sat-answer-choice.is-correct {
+    --acc: var(--tone-green);
+    background: color-mix(in srgb, var(--tone-green) 12%, var(--pl-card));
+    border-color: var(--tone-green);
+  }
+  body.sat-player-grey .sat-answer-choice.is-incorrect {
+    --acc: var(--tone-red);
+    background: color-mix(in srgb, var(--tone-red) 12%, var(--pl-card));
+    border-color: var(--tone-red);
+  }
+
+  /* Letter ring */
+  body.sat-player-grey .sat-answer-key {
+    background: transparent;
+    border: 0.09375rem solid var(--tx);
+    color: var(--tx);
+    width: 1.875rem; height: 1.875rem;
+    margin-right: 0;
+    flex-shrink: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.8125rem;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  body.sat-player-grey .sat-answer-choice.is-selected .sat-answer-key {
+    background: var(--tone-sky); border-color: var(--tone-sky); color: #ffffff;
+  }
+  body.sat-player-grey .sat-answer-choice.is-correct .sat-answer-key {
+    background: var(--tone-green); border-color: var(--tone-green); color: #ffffff;
+  }
+  body.sat-player-grey .sat-answer-choice.is-incorrect .sat-answer-key {
+    background: var(--tone-red); border-color: var(--tone-red); color: #ffffff;
+  }
+  body.sat-player-grey .sat-answer-choice.is-eliminated { opacity: 0.5; }
+
+  /* Eliminate button: sits outside the card, and always draws the strike so
+     the affordance reads before you click it. Active darkens it. */
+  body.sat-player-grey .sat-elim-btn {
+    background: transparent;
+    border: 0.09375rem solid var(--tx);
+    color: var(--tx);
+    width: 1.75rem; height: 1.75rem;
+    opacity: .65;
+    transition: transform .18s ease, opacity .18s ease, background .18s ease;
+  }
+  body.sat-player-grey .sat-elim-btn::after { opacity: 1; }
+  body.sat-player-grey .sat-elim-btn:hover {
+    background: transparent; border-color: var(--tx); color: var(--tx);
+    opacity: 1; transform: scale(1.08);
+  }
+  body.sat-player-grey .sat-elim-btn.is-active {
+    background: var(--tx); border-color: var(--tx); color: var(--pl-card);
+    opacity: 1;
+  }
+
+  /* Student-response input */
+  body.sat-player-grey .sat-spr-input {
+    background: var(--pl-sf2);
+    border: 0.125rem solid var(--pl-bd);
+    color: var(--tx);
+  }
+  body.sat-player-grey .sat-spr-input:focus {
+    background: var(--pl-sf2);
+    border-color: var(--tone-purple);
+    box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--tone-purple) 22%, transparent);
+  }
+  body.sat-player-grey .sat-spr-input.is-correct   { background: var(--tone-green-fill); border-color: var(--tone-green-fill); color: #fff; }
+  body.sat-player-grey .sat-spr-input.is-incorrect { background: var(--tone-red-fill);   border-color: var(--tone-red-fill);   color: #fff; }
+
+  /* Feedback panel — opaque tint of the grade color over the card grey */
+  body.sat-player-grey .sat-feedback-panel {
+    background: var(--pl-sf2);
+    border: 0.0625rem solid var(--pl-bd);
+    color: var(--tx);
+  }
+  body.sat-player-grey .sat-feedback-panel.is-correct {
+    background: color-mix(in srgb, var(--tone-green) 12%, var(--pl-sf2));
+    border-color: var(--tone-green);
+  }
+  body.sat-player-grey .sat-feedback-panel.is-incorrect {
+    background: color-mix(in srgb, var(--tone-red) 12%, var(--pl-sf2));
+    border-color: var(--tone-red);
+  }
+
+  /* ── Footer ─────────────────────────────────────────────────────────────────
+     Buttons are filled, or grey — never translucent purple. Check Answer is the
+     grading action and wears pink; Previous/Next stay grey. */
+  body.sat-player-grey .sat-player-footer {
+    background: var(--pl-sf) !important;
+    border-top: 0.0625rem solid var(--pl-bd) !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  body.sat-player-grey .sat-player-footer .sat-button-ghost,
+  body.sat-player-grey #sessionInfoBtn,
+  body.sat-player-grey .q-nav-trigger {
+    background: var(--pl-sf2) !important;
+    border: 0.0625rem solid var(--pl-bd) !important;
+    color: var(--tx) !important;
+    border-radius: 0.5rem;
+    box-shadow: none !important;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .18s ease, border-color .18s ease;
+  }
+  body.sat-player-grey .sat-player-footer .sat-button-ghost:hover,
+  body.sat-player-grey #sessionInfoBtn:hover,
+  body.sat-player-grey .q-nav-trigger:hover,
+  body.sat-player-grey .q-nav-trigger.is-open {
+    background: var(--pl-bd) !important;
+    border-color: var(--pl-bd) !important;
+    color: var(--tx) !important;
+    transform: scale(1.03) !important;
+  }
+  /* Next is the advance action, so it is filled blue; Previous stays grey. */
+  body.sat-player-grey #nextQuestionBtn,
+  body.sat-player-grey #nextQuestionBtn:hover {
+    background: var(--tone-blue) !important;
+    border: 0.0625rem solid var(--tone-blue) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+  body.sat-player-grey #nextQuestionBtn:active { transform: scale(0.98) !important; }
+  /* Previous and the question counter are flat grey surfaces, and they do not
+     move or shift on hover. */
+  body.sat-player-grey #prevQuestionBtn,
+  body.sat-player-grey #prevQuestionBtn:hover,
+  body.sat-player-grey .q-nav-trigger,
+  body.sat-player-grey .q-nav-trigger:hover,
+  body.sat-player-grey .q-nav-trigger.is-open {
+    background: var(--pl-sf2) !important;
+    border: 0.0625rem solid var(--pl-bd) !important;
+    color: var(--tx) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  body.sat-player-grey #prevQuestionBtn:hover,
+  body.sat-player-grey .q-nav-trigger:hover,
+  body.sat-player-grey .q-nav-trigger.is-open { background: var(--pl-bd) !important; }
+  body.sat-player-grey #prevQuestionBtn svg,
+  body.sat-player-grey .q-nav-trigger svg { color: var(--tx); }
+
+  /* Check sits at the end of the answer list, right-aligned under the last
+     choice, so grading reads as the end of the question rather than a footer
+     control. Light pink — the one grading action on the card. */
+  .sat-check-row { display: flex; justify-content: flex-end; }
+  .sat-check-row:empty { display: none; }
+  /* When an answer is picked, sat-player.js moves this button into that row
+     (a move, not a re-render, so its click handler survives) and it becomes a
+     pill at the right end of the card, the way Bluebook does it. */
+  body.sat-player-grey .sat-answer-row { position: relative; }
+  body.sat-player-grey #checkAnswerBtn.is-inline {
+    /* The choice itself is a <button>, so Check cannot nest inside it. It is
+       laid over the card's right end instead, clear of the eliminate circle
+       (1.75rem) and the row gap (0.875rem). */
+    position: absolute;
+    right: 3.375rem;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 2rem !important;
+    padding: 0 0.9375rem !important;
+    border-radius: 62.4375rem !important;
+    font-size: 0.875rem;
+    box-shadow: none !important;
+    z-index: 2;
+  }
+  body.sat-player-grey #checkAnswerBtn.is-inline:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.05) !important;
+  }
+  /* Reserve the space it covers so long choices do not run under it */
+  body.sat-player-grey .sat-answer-choice.is-selected:not(.is-correct):not(.is-incorrect) {
+    padding-right: 6.5rem;
+  }
+  body.sat-player-grey #checkAnswerBtn,
+  body.sat-player-grey .sat-button-primary {
+    background: #ec4899 !important;
+    border: 0.0625rem solid #ec4899 !important;
+    color: #ffffff !important;
+    border-radius: 0.5rem !important;
+    box-shadow: none !important;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1);
+  }
+  body.sat-player-grey #checkAnswerBtn { height: 2.5rem; padding: 0 1.75rem; }
+  body.sat-player-grey #checkAnswerBtn:hover:not(:disabled),
+  body.sat-player-grey .sat-button-primary:hover {
+    filter: none;
+    transform: scale(1.03) !important;
+  }
+  body.sat-player-grey #checkAnswerBtn:disabled {
+    filter: none;
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* ── Question navigator ─────────────────────────────────────────────────── */
+  body.sat-player-grey .q-nav-panel {
+    background: var(--pl-sf);
+    border: 0.0625rem solid var(--pl-bd);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 1rem;
+    box-shadow: 0 0.75rem 2rem rgba(0,0,0,0.4);
+  }
+  /* Flat panel: no accent line, and it scales in instead of sliding up. The
+     phone bottom sheet in sat.css keeps its own !important slide. */
+  body.sat-player-grey .q-nav-panel::before { background: transparent; }
+  @media (min-width: 30.0625rem) {
+    body.sat-player-grey .q-nav-panel { transform: translateX(-50%) scale(0.97); transform-origin: bottom center; }
+    body.sat-player-grey .q-nav-panel.is-open { transform: translateX(-50%) scale(1); }
+  }
+  body.sat-player-grey .q-nav-stats { border-bottom-color: var(--pl-bd); }
+  body.sat-player-grey .q-stat-item,
+  body.sat-player-grey .q-nav-section-label,
+  body.sat-player-grey .q-legend-item { color: var(--tx); }
+  body.sat-player-grey .q-nav-section-label,
+  body.sat-player-grey .sat-stopwatch-btn {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  body.sat-player-grey .q-nav-section-label { font-size: 0.8125rem; font-weight: 600; }
+  body.sat-player-grey .sat-stopwatch-btn { font-size: 0.75rem !important; font-weight: 600; }
+  body.sat-player-grey .q-nav-section-label::after { background: var(--pl-bd); }
+  body.sat-player-grey .q-stat-total {
+    background: var(--pl-sf2); border-color: var(--pl-bd); color: var(--tx);
+  }
+  body.sat-player-grey .q-nav-legend { border-top-color: var(--pl-bd); }
+  body.sat-player-grey .q-nav-inner::-webkit-scrollbar-thumb { background: var(--pl-bd); }
+
+  /* Pills: grey at rest, filled in their state's color */
+  body.sat-player-grey .q-pill {
+    background: var(--pl-sf2);
+    border: 0.0625rem solid var(--pl-bd);
+    color: var(--tx);
+  }
+  body.sat-player-grey .q-pill:hover {
+    background: var(--pl-bd); border-color: var(--pl-bd); color: var(--tx);
+  }
+  body.sat-player-grey .q-pill.is-attempted { background: color-mix(in srgb, var(--tone-amber) 14%, var(--pl-sf2)); border-color: var(--tone-amber); color: var(--tone-amber); }
+  body.sat-player-grey .q-pill.is-correct   { background: color-mix(in srgb, var(--tone-green) 14%, var(--pl-sf2)); border-color: var(--tone-green); color: var(--tone-green); }
+  body.sat-player-grey .q-pill.is-incorrect { background: color-mix(in srgb, var(--tone-red) 14%, var(--pl-sf2));   border-color: var(--tone-red);   color: var(--tone-red); }
+  body.sat-player-grey .q-pill.is-current {
+    border-color: var(--tone-purple);
+    box-shadow: 0 0 0 0.125rem var(--tone-purple);
+  }
+  body.sat-player-grey .q-pill.is-current::after { background: var(--tone-purple); }
+  body.sat-player-grey .q-legend-unanswered { background: var(--pl-sf2);         border-color: var(--pl-bd); }
+  body.sat-player-grey .q-legend-attempted,
+  body.sat-player-grey .q-legend-icon-attempted { background: color-mix(in srgb, var(--tone-amber) 14%, var(--pl-sf2)); border-color: var(--tone-amber); }
+  body.sat-player-grey .q-legend-correct,
+  body.sat-player-grey .q-legend-icon-correct   { background: color-mix(in srgb, var(--tone-green) 14%, var(--pl-sf2)); border-color: var(--tone-green); color: var(--tone-green); }
+  body.sat-player-grey .q-legend-incorrect,
+  body.sat-player-grey .q-legend-icon-incorrect { background: color-mix(in srgb, var(--tone-red) 14%, var(--pl-sf2));   border-color: var(--tone-red);   color: var(--tone-red); }
+  body.sat-player-grey .q-legend-current    { background: var(--pl-sf2); border-color: var(--tone-purple); }
+
+  /* ── Reference panel, modals ────────────────────────────────────────────── */
+  body.sat-player-grey .reference-panel {
+    background: var(--pl-sf);
+    border: 0.0625rem solid var(--pl-bd);
+  }
+  body.sat-player-grey .reference-drag-handle {
+    background: var(--tone-teal-fill);
+    border-bottom: 0.0625rem solid var(--tone-teal-fill);
+    color: #ffffff;
+  }
+  body.sat-player-grey .reference-content { background: var(--pl-sf2); }
+  body.sat-player-grey .reference-collapse-btn { color: #ffffff; }
+  body.sat-player-grey .settings-modal-content,
+  body.sat-player-grey .delete-modal-content {
+    background: var(--pl-sf);
+    border: 0.0625rem solid var(--pl-bd);
+    color: var(--tx);
+  }
+  /* .settings-section ships with --sf2 (translucent purple) and a purple
+     title; both go grey and opaque. It sits on --pl-sf, so it steps up. */
+  body.sat-player-grey .settings-section {
+    background: var(--pl-sf2);
+    border: 0.0625rem solid var(--pl-bd);
+  }
+  body.sat-player-grey .settings-section-title,
+  body.sat-player-grey .settings-item-label { color: var(--tx); }
+  body.sat-player-grey .settings-header { border-bottom-color: var(--pl-bd); }
+  body.sat-player-grey .settings-close,
+  body.sat-player-grey .create-input,
+  body.sat-player-grey .delete-modal-btn.cancel {
+    background: var(--pl-sf2);
+    border: 0.0625rem solid var(--pl-bd);
+    color: var(--tx);
+  }
+  body.sat-player-grey .settings-close:hover,
+  body.sat-player-grey .delete-modal-btn.cancel:hover { background: var(--pl-bd); color: var(--tx); }
+  body.sat-player-grey .delete-modal-btn.confirm {
+    background: var(--tone-red-fill) !important;
+    border-color: var(--tone-red-fill) !important;
+    color: #ffffff !important;
+  }
+  /* Flat modals: scale-in, no blur, no spring (the shared delete-modal ships
+     all three) */
+  body.sat-player-grey .delete-modal { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.sat-player-grey .delete-modal.show { animation: fadeIn .16s ease both; }
+  body.sat-player-grey .delete-modal-content {
+    border-radius: 1rem;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+    animation: modalIn .18s cubic-bezier(.23, 1, .32, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.sat-player-grey .delete-modal.show,
+    body.sat-player-grey .delete-modal-content,
+    body.sat-player-grey .settings-modal-content { animation: none; }
+  }
+  body.sat-player-grey #rename-modal-confirm {
+    background: var(--tone-purple-fill) !important;
+    border-color: var(--tone-purple-fill) !important;
+    color: #ffffff !important;
+  }
+  /* The modal readouts are hard-coded to the purple utility class */
+  body.sat-player-grey .settings-item-control.tx-p5 { color: var(--tx) !important; }
+
+  /* Scrollbars follow the greys, not the purple */
+  body.sat-player-grey ::-webkit-scrollbar-thumb { background: var(--pl-bd) !important; }
+  body.sat-player-grey ::-webkit-scrollbar-thumb:hover { background: var(--pl-bd) !important; }

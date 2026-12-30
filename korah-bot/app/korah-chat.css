@@ -1310,12 +1310,11 @@ html[data-theme="light"] .sat-more-dropdown .more-dropdown-item::before {
     z-index: 100;
     backdrop-filter: blur(1.25rem);
     -webkit-backdrop-filter: blur(1.25rem);
+    clip-path: inset(0 0 100% round 0.875rem);
+    transition: clip-path var(--ux-open, 280ms) var(--ux-ease-in-out, ease-in-out), display var(--ux-open, 280ms) allow-discrete;
 }
-.mode-dropdown.show { display: flex; animation: dropIn .2s ease both }
-@keyframes dropIn {
-    from { opacity: 0; transform: translateY(-0.5rem) }
-    to { opacity: 1; transform: translateY(0) }
-}
+.mode-dropdown.show { display: flex; clip-path: inset(-64px round 0.875rem); }
+@starting-style { .mode-dropdown.show { clip-path: inset(0 0 100% round 0.875rem); } }
 
 @keyframes toolsMenuIn {
     from { opacity: 0; transform: translateY(0.5rem) scale(0.96) }
@@ -2192,7 +2191,6 @@ body.korah-home-chat .send-btn-circle {
 }
 .settings-modal.show {
     display: flex;
-    animation: fadeIn .16s ease;
 }
 .settings-modal-content {
     background: var(--cb);
@@ -2203,7 +2201,6 @@ body.korah-home-chat .send-btn-circle {
     max-height: 85vh;
     overflow-y: auto;
     box-shadow: 0 0.75rem 2rem rgba(0,0,0,.45);
-    animation: modalIn .18s cubic-bezier(.23, 1, .32, 1) both;
 }
 @keyframes modalIn {
     from { opacity: 0; transform: scale(.97) }
@@ -3229,7 +3226,6 @@ body.korah-home-chat .send-btn-circle {
 .delete-modal.show,
 .goal-modal.show {
     display: flex;
-    animation: fadeIn .2s ease both;
 }
 .delete-modal-content {
     background: var(--cb);
@@ -3244,7 +3240,24 @@ body.korah-home-chat .send-btn-circle {
     text-align: center;
     gap: 0.625rem;
     box-shadow: 0 1.25rem 3.75rem rgba(0,0,0,.4);
-    animation: toolsMenuIn .25s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Modals fade with a slight rise, in and out (docs/UX.md, "Alert") */
+.settings-modal, .delete-modal, .goal-modal {
+    opacity: 0;
+    transition: opacity var(--ux-open, 280ms) var(--ux-ease-in-out, ease-in-out), display var(--ux-open, 280ms) allow-discrete;
+}
+.settings-modal.show, .delete-modal.show, .goal-modal.show { opacity: 1; }
+:is(.settings-modal, .delete-modal, .goal-modal) > :is(.settings-modal-content, .delete-modal-content) {
+    transform: translateY(8px) scale(0.98);
+    transition: transform var(--ux-open, 280ms) var(--ux-ease-in-out, ease-in-out);
+}
+:is(.settings-modal, .delete-modal, .goal-modal).show > :is(.settings-modal-content, .delete-modal-content) { transform: none; }
+/* The question players open this one with inline styles, not .show */
+#sessionInfoModal > .settings-modal-content { transform: none; }
+@starting-style {
+    .settings-modal.show, .delete-modal.show, .goal-modal.show { opacity: 0; }
+    :is(.settings-modal, .delete-modal, .goal-modal).show > :is(.settings-modal-content, .delete-modal-content) { transform: translateY(8px) scale(0.98); }
 }
 .delete-modal-icon {
     font-size: 2.25rem;
@@ -4184,10 +4197,14 @@ html[data-theme="light"] {
     gap: 0.125rem;
     box-shadow: 0 -0.25rem 1rem rgba(0,0,0,0.18);
     z-index: 200;
+    clip-path: inset(100% 0 0 round 0.625rem);
+    transition: clip-path var(--ux-open, 280ms) var(--ux-ease-in-out, ease-in-out), display var(--ux-open, 280ms) allow-discrete;
 }
 .mood-dropdown.mood-dropdown-open {
     display: flex;
+    clip-path: inset(-64px round 0.625rem);
 }
+@starting-style { .mood-dropdown.mood-dropdown-open { clip-path: inset(100% 0 0 round 0.625rem); } }
 .mood-option {
     display: flex;
     align-items: center;
@@ -5244,7 +5261,6 @@ html[data-theme="light"] {
    Keep the same hue in every state; light theme uses deeper shades. */
 .sidebar-nav-link[data-nav="home"] { --nav-accent: #c4b5fd; }
 .sidebar-nav-link[data-nav="chat"] { --nav-accent: #22d3ee; }
-.sidebar-nav-link[data-nav="potd"] { --nav-accent: #34d399; }
 .sidebar-nav-link[data-nav="study"] { --nav-accent: #a3e635; }
 .sidebar-nav-link[data-nav="question-bank"] { --nav-accent: #fbbf24; }
 .sidebar-nav-link[data-nav="latest-questions"] { --nav-accent: #4ade80; }
@@ -5256,14 +5272,10 @@ html[data-theme="light"] {
 .sidebar-nav-link[data-nav="college-match"] { --nav-accent: #d4e157; }
 .sidebar-nav-link[data-nav="desmos"] { --nav-accent: #38bdf8; }
 .sidebar-nav-link[data-nav="study-plan"] { --nav-accent: #f87171; }
-.sidebar-nav-link[data-nav="ap-practice"] { --nav-accent: #fda4af; }
-.sidebar-nav-link[data-nav="ap-exams"] { --nav-accent: #fcd6a4; }
-.sidebar-nav-link[data-nav="ap-progress"] { --nav-accent: #5eead4; }
 .sidebar-nav-link[data-nav="essays"] { --nav-accent: #d8b4fe; }
 
 html[data-theme="light"] .sidebar-nav-link[data-nav="home"] { --nav-accent: #6d28d9; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="chat"] { --nav-accent: #0d6e88; }
-html[data-theme="light"] .sidebar-nav-link[data-nav="potd"] { --nav-accent: #037252; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="study"] { --nav-accent: #456f0d; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="question-bank"] { --nav-accent: #92400e; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="latest-questions"] { --nav-accent: #127236; }
@@ -5275,9 +5287,6 @@ html[data-theme="light"] .sidebar-nav-link[data-nav="vocab"] { --nav-accent: #a2
 html[data-theme="light"] .sidebar-nav-link[data-nav="college-match"] { --nav-accent: #626b08; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="desmos"] { --nav-accent: #0369a1; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="study-plan"] { --nav-accent: #b91c1c; }
-html[data-theme="light"] .sidebar-nav-link[data-nav="ap-practice"] { --nav-accent: #9f1239; }
-html[data-theme="light"] .sidebar-nav-link[data-nav="ap-exams"] { --nav-accent: #854d0e; }
-html[data-theme="light"] .sidebar-nav-link[data-nav="ap-progress"] { --nav-accent: #0e7068; }
 html[data-theme="light"] .sidebar-nav-link[data-nav="essays"] { --nav-accent: #7e22ce; }
 
 /* Hover and the current page fill the whole button with the accent instead of
