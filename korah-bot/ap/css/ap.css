@@ -1026,3 +1026,15 @@ body.ap-flat .sat-modal-panel { border-radius: 1rem; animation: apPanelIn .2s cu
 body.ap-flat .sat-modal-title { font-weight: 700; letter-spacing: -0.02em; }
 body.ap-flat .sat-modal-back { border-radius: 0.5rem; font-weight: 600; }
 body.ap-flat .sat-bank-shell > .sat-bank-topline { margin-bottom: 0.375rem; }
+
+/* Study materials that are not open yet (SOON in ap-home.js): blurred and inert, with a note on top. */
+.ap-soon { position: relative; display: grid; min-height: 13rem; }
+.ap-soon[hidden] { display: none; }
+.ap-soon > * { grid-area: 1 / 1; min-width: 0; }
+.ap-soon > [inert] { filter: blur(0.375rem); opacity: .55; user-select: none; }
+.ap-soon-note {
+    position: sticky; top: 1.5rem; z-index: 1; place-self: start center; max-width: min(100%, 24rem); margin: 2.5rem 0; padding: 1.25rem 1.5rem;
+    display: grid; gap: 0.25rem; border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf); color: var(--tx2);
+    font-size: 0.9375rem; line-height: 1.45; text-align: center;
+}
+.ap-soon-note b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--tx); }
