@@ -8,7 +8,7 @@ Reference pages, in order of how cleanly they show the style:
 
 | File | Use it for |
 | --- | --- |
-| `korah-bot/index.html` | The landing page. The `--ln-*` tokens at the top are the source of the whole palette. |
+| `korah-bot/index.html` and `landing/landing.css` | The landing page: hero, solid colour blocks around recordings, class tiles, stat cards. |
 | `korah-bot/home.html` | The app version: shell, two-column layout, filled cards, chips, onboarding modal. |
 | `korah-bot/ap/home.html` and `ap/css/ap.css` | The page shell and spacing the other pages copy. |
 | `korah-bot/app/chat-ui.css` | The chat surface shared by `chat.html` and `sat/math-chat.html`. |

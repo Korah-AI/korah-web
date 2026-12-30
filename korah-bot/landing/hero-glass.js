@@ -1,9 +1,9 @@
 /*
- * Landing hero: the Korah mascot lands in a liquid-glass tile, the glass lets go, the headline
- * comes in, then the glass forms back round the mascot and it floats in the right column.
+ * Landing hero: the Korah mascot lands in a liquid-glass tile at the centre of the screen, the glass
+ * lets go, the headline comes in underneath, then the glass forms back round the mascot and it floats.
  * Glass shader and spring timeline ported from the liquid-glass-logo-reveal component, itself from
  * zanwei/glass-icon-reveal (MIT): https://github.com/zanwei/glass-icon-reveal
- * One WebGL2 pass, no dependencies. Markup and styles live in index.html under "GLASS HERO".
+ * One WebGL2 pass, no dependencies. Styles live in landing.css under "Hero".
  */
 (function () {
 const LIGHT = {
@@ -23,9 +23,9 @@ const DARK = {
   background: "#000000", plateColor: "#05070b", logoColor: "#ffffff",
 };
 // Korah: keep the mascot's own colours and end on it a little larger than the stock look.
-// No icon plate in the dark look, so the dot grid behind the glass shows through it there too.
+// No icon plate in the dark look, so the waves behind the glass show through it there too.
 // tileSize is only a ceiling here: the page sizes the stage so the tile matches its column.
-const OWN = { originalColors: true, tileSize: 640, logoScale: 0.7, finalScale: 0.9, iconPlate: false, dots: 1 };
+const OWN = { originalColors: true, tileSize: 640, logoScale: 0.7, finalScale: 0.9, iconPlate: false, shadow: 0, dots: 0 };
 const LOGO = "logo-images/newlogo2.png";
 
 /* Logo → texture + signed distance field */
@@ -283,10 +283,10 @@ vec4 waveAt(vec2 q) {
   vec2 fc = uWaveK * (uCenter + q / px) + uWaveB;
   vec2 p = (fc * 2.0 - uWaveRes) / min(uWaveRes.x, uWaveRes.y);
   float d = length(p) * uWaveScale.z;
-  float r = 0.05 / abs(p.y + sin((p.x * (1.0 + d) + uWaveTime) * uWaveScale.x) * uWaveScale.y);
-  float g = 0.05 / abs(p.y + sin((p.x + uWaveTime) * uWaveScale.x) * uWaveScale.y);
-  float b = 0.05 / abs(p.y + sin((p.x * (1.0 - d) + uWaveTime) * uWaveScale.x) * uWaveScale.y);
-  float a = clamp(max(max(r, g), b) * 1.8, 0.0, 1.0);
+  float r = 0.026 / abs(p.y + sin((p.x * (1.0 + d) + uWaveTime) * uWaveScale.x) * uWaveScale.y);
+  float g = 0.026 / abs(p.y + sin((p.x + uWaveTime) * uWaveScale.x) * uWaveScale.y);
+  float b = 0.026 / abs(p.y + sin((p.x * (1.0 - d) + uWaveTime) * uWaveScale.x) * uWaveScale.y);
+  float a = clamp(max(max(r, g), b), 0.0, 1.0);
   float t = 1.0 - fc.y / uWaveH;
   float m = clamp(t / 0.14, 0.0, 1.0) * clamp((1.0 - t) / 0.14, 0.0, 1.0);
   return vec4(min(vec3(r, g, b), vec3(1.0)), a) * m;
@@ -762,15 +762,14 @@ const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function currentSettings() {
-  const bg = getComputedStyle(root).getPropertyValue("--ln-bg").trim() || "#000";
+  const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || "#000";
   const base = luminance(hexToRgb(bg)) > 0.5 ? LIGHT : DARK;
-  // Tint the glass with the same violet as "Dream Score" in the headline.
-  const tint = getComputedStyle(root).getPropertyValue("--ln-rot-3").trim();
+  const tint = getComputedStyle(root).getPropertyValue("--gl-tint").trim();
   return { ...base, ...OWN, background: bg, tint };
 }
 let P = currentSettings();
 
-// "Achieve your" comes in letter by letter, so number the letters for the stagger.
+// The headline comes in letter by letter, so number the letters for the stagger.
 let n = 0;
 hero.querySelectorAll(".gl-split").forEach((line) => {
   const words = line.textContent.trim().split(/\s+/);
@@ -821,19 +820,20 @@ if (!renderer) {
   return;
 }
 
-// The intro plays in the middle of the hero, so shift the stage there from its column. The column
-// is measured rather than the stage because the stage is the thing being shifted.
+// The intro plays in the middle of the hero, so measure how far that is below the stage's place. The
+// column is measured rather than the stage because the stage is the thing being shifted. The waves use
+// the same distance to stay level with the glass.
 const col = stage.parentElement;
 function centerStage() {
-  if (revealed) return;
   const h = hero.getBoundingClientRect();
   const c = col.getBoundingClientRect();
-  stage.style.setProperty("--gl-dx", `${h.left + h.width / 2 - (c.left + c.width / 2)}px`);
+  hero.style.setProperty("--gl-dy", `${h.top + h.height / 2 - (c.top + c.height / 2)}px`);
 }
+centerStage();
 if (!reduceMotion) {
-  centerStage();
   hero.classList.add("gl-intro");
   setTimeout(reveal, 9000); // never leave the copy hidden if the reveal stalls
+  window.addEventListener("scroll", reveal, { once: true, passive: true }); // or if the visitor moves on
 }
 
 // wait → reveal → rest → return → float, or straight to still with reduced motion.
@@ -880,7 +880,7 @@ function draw() {
   if (wave) {
     const r = canvas.getBoundingClientRect();
     const wr = wave.canvas.getBoundingClientRect();
-    const wd = window.devicePixelRatio || 1; // the wave renderer's own pixel ratio
+    const wd = wave.canvas.width / wr.width; // the wave renderer's own pixel ratio
     const u = wave.uniforms;
     fr.uWaveOn = 1;
     fr.uWaveTime = u.time.value;
