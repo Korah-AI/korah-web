@@ -23,7 +23,6 @@
   const entryCards = document.getElementById("entryCards");
   const sectionModal = document.getElementById("sectionModal");
   const sectionModalTitle = document.getElementById("sectionModalTitle");
-  const sectionModalBack = document.getElementById("sectionModalBack");
   const sectionModalClose = document.getElementById("sectionModalClose");
   const practiceAllBtn = document.getElementById("practiceAllBtn");
   const practiceAllDesc = document.getElementById("practiceAllDesc");
@@ -461,7 +460,7 @@
                         : `<span class="sat-acc-val sat-acc-empty">–</span>`;
 
                       return `
-                        <div class="sat-topic-row">
+                        <div class="sat-topic-row" data-select-skill="${section.key}::${domain.key}::${skill.code}">
                           <button class="sat-check ${skillSelected ? "is-active" : ""}" type="button" data-select-skill="${section.key}::${domain.key}::${skill.code}" aria-label="Select ${skill.key}"></button>
                           <span class="sat-topic-heading">${skill.key}${isLatest && state.statsStatus === "ready" ? " (" + totalQ + ")" : ""}</span>
                           ${isLatest ? "" : `<div class="sat-topic-progress">${progressCol}</div>`}
@@ -815,7 +814,6 @@
     if (card) openSectionModal(card.dataset.openSection);
   });
 
-  sectionModalBack.addEventListener("click", closeSectionModal);
   sectionModalClose.addEventListener("click", closeSectionModal);
   sectionModal.addEventListener("click", (event) => {
     if (event.target === sectionModal) closeSectionModal();
