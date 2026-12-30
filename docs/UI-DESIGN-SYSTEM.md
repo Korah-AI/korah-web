@@ -271,7 +271,7 @@ practicing"). No exclamation marks on routine UI text. No em dashes.
 - `app/korah-chat-grey.css` and the dead `.ap-qb-*` rules in `ap/css/ap.css` are unused and
   still hold old styles.
 - The question players (`sat/questions.html`, `ap/practice.html`, `ap/mcq-player.html`,
-  `sat/practice-test/player.html`) keep their own player chrome with the new tokens but no
-  stars.
+  `ap/exam.html`, `sat/practice-test/player.html`) keep their own player chrome with the new
+  tokens but no stars. The two AP ones share `ap/css/player.css`.
 - `ap/css/ask-korah.css` (the Ask Korah panel on `mcq-player.html`) still has a purple
   gradient and 3D shadows.

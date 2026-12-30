@@ -9,15 +9,21 @@ Everything here is on the `thanmaya/ap-learn` branch. No backend is connected ye
 korah-bot/ap/
   home.html                    AP hub and course page
   mcq-player.html              Question player and its results popup
+  exam.html                    Timed mock exam, in the same player
 
   css/
     ap.css                     Hub, class picker, tabs, flashcards, study guides
     mcq.css                    Question player and its results popup
+    player.css                 Player colors and layout, shared by mcq-player.html and exam.html
+    exam.css                   Mock exam start and results pages
 
   js/
     ap-home.js                 Hub, class picker popup, course page tabs
     ap-learn.js                Study guides, Flashcards and Make your own tabs
     mcq-player.js              Questions, timer, results popup
+    ap-exam.js                 Mock exam: parts, countdown, scoring, results
+    player-ui.js               Answer rows and question navigator for both players
+    ap-motion.js               Slides, fades and roll-open animations the pages share
     ap-time.js                 Turns seconds into "2 min 5 sec"
     ap-classes-store.js        SAVING: class picks and "how you learn" answers
     ap-sets-store.js           SAVING: flashcard sets and study guides students make
@@ -41,6 +47,7 @@ korah-bot/ap/
 | Flashcards tab | `ap/home.html#ap-biology/flashcards` | `ap-learn.js` |
 | Make your own tab | `ap/home.html#ap-biology/make` | `ap-learn.js` |
 | Flashcard and study guide results | shown in the tab after studying | `ap-learn.js` |
+| Mock exam | `ap/exam.html?exam=calc-ab-mock-1` | `ap-exam.js` |
 | Question results | popup in `ap/mcq-player.html` | `mcq-player.js` |
 
 ## Saving (Ian)

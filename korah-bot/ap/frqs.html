@@ -123,7 +123,7 @@
 
     <div class="chat-title-area">
       <div class="korah-status-dot"></div>
-      <span class="font-semibold tx text-sm" id="chat-title">AP FRQ Practice</span>
+      <span class="font-semibold tx text-sm" id="chat-title">FRQ Practice</span>
     </div>
   </header>
 
@@ -149,6 +149,11 @@
         <h1 class="sat-bank-title" id="frq-course-title">Loading course...</h1>
         <a href="./index.html" class="sat-bank-backlink">All courses <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
       </header>
+      <div id="frq-list" class="ap-panel-card ap-panel-rows">
+        <div class="ap-loading"><div class="ap-spinner"></div><div class="ap-loading-text">Loading questions...</div></div>
+      </div>
+
+      <!-- Replaced by the single list above:
       <p class="ap-page-desc" id="frq-course-desc"></p>
 
       <div class="ap-frq-list">
@@ -160,6 +165,7 @@
           <div class="ap-loading"><div class="ap-spinner"></div><div class="ap-loading-text">Loading questions...</div></div>
         </div>
       </div>
+      -->
 
     </div>
   </div>
@@ -200,14 +206,12 @@
 
     if (!course) {
       document.getElementById('frq-course-title').textContent = 'Unknown course';
-      list.innerHTML = '<p class="ap-panel-empty">That course does not exist yet. <a href="./index.html">Back to courses</a>.</p>';
+      list.innerHTML = '<p class="ap-panel-empty">We do not have that course yet. <a href="./index.html">See all courses</a></p>';
       return;
     }
 
-    document.title = 'Korah AI — ' + course.name + ' · AP FRQ';
+    document.title = 'Korah AI | ' + course.name + ' ' + course.frqLabel;
     document.getElementById('frq-course-title').textContent = course.name;
-    document.getElementById('frq-course-desc').textContent = course.description;
-    document.getElementById('frq-list-title').textContent = course.shortName + ' ' + course.frqLabel.toLowerCase();
 
     function countPoints(frq) {
       return (frq.parts || []).reduce((n, p) => n + (p.rubricPoints || []).length, 0);
@@ -215,30 +219,16 @@
 
     let attemptsById = new Map(); // frqId -> { count, lastScore, totalPoints }
 
-    function badgeFor(frq) {
-      const a = attemptsById.get(frq.id);
-      if (!a) return '';
-      const last = a.totalPoints ? ` · ${a.lastScore}/${a.totalPoints} last` : '';
-      return `<span class="ap-badge ap-badge-attempted"><span class="material-icons-round" style="font-size:0.8125rem;">check_circle</span>Attempted${last}</span>`;
-    }
-
     function renderRows(frqs) {
-      list.innerHTML = frqs.map((frq, i) => `
+      list.innerHTML = frqs.map((frq, i) => {
+        const last = attemptsById.get(frq.id);
+        return `
         <a class="ap-frq-row" href="./attempt.html?course=${encodeURIComponent(courseSlug)}&frq=${encodeURIComponent(frq.id)}">
-          <div class="ap-frq-idx">${frq.questionNumber != null ? frq.questionNumber : i + 1}</div>
-          <div class="ap-frq-body">
-            <div class="ap-frq-name">${window.KorahAP.frqLabel(frq)} · ${frq.title}</div>
-            <div class="ap-frq-topic">${frq.topic || 'Mixed topics'} · ${countPoints(frq)} rubric points</div>
-          </div>
-          <div class="ap-frq-meta">
-            <span class="ap-badge ap-badge-timer"><span class="material-icons-round" style="font-size:0.8125rem;">schedule</span>${frq.timeAllottedMin} min</span>
-            ${frq.calculatorAllowed
-              ? '<span class="ap-badge"><span class="material-icons-round" style="font-size:0.8125rem;">calculate</span>Calculator allowed</span>'
-              : '<span class="ap-badge"><span class="material-icons-round" style="font-size:0.8125rem;">block</span>No calculator</span>'}
-            ${badgeFor(frq)}
-          </div>
-        </a>`).join('');
-      document.getElementById('frq-list-count').textContent = frqs.length + ' available';
+          <span class="ap-frq-idx">${i + 1}</span>
+          <span class="ap-list-text"><b>${frq.title}</b><span>${frq.topic || 'Mixed topics'}</span></span>
+          <span class="ap-frq-meta">${last ? `<b>Last score ${last.lastScore}/${last.totalPoints}</b>` : ''}<span>${countPoints(frq)} points, ${frq.timeAllottedMin} min</span></span>
+        </a>`;
+      }).join('');
     }
 
     function applyAttempts(map) {

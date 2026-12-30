@@ -2,16 +2,16 @@
  * AP attempt — the state machine behind ap/attempt.html.
  *
  * States (single page, sections toggled):
- *   pre        -> time/pacing info + meta chips, Start button (no question yet)
+ *   pre        -> time, points and calculator rule, Start button (no question yet)
  *   active     -> timer running, prompt stays on screen, typed box + photo upload
  *   transcribe -> thumbnails + editable transcription, Confirm and grade
  *   grading    -> spinner while KorahAPGrader works
- *   feedback   -> score head, rubric ledger, priority fix, sample comparison
+ *   feedback   -> score card, rubric points, priority fix, sample comparison
  *
  * Timer: reuses KorahTimer (app/timer-manager.js) for start + persistence.
  * KorahTimer clamps remaining at 0 and resets startedAt on completion, so we
  * keep our own attemptStartAt to compute a real timeSpentSec that can run past
- * the allotted time. The timer never hard-locks; it just turns the pill red.
+ * the allotted time. The timer never hard-locks; it turns red and counts up.
  *
  * Photos: downscaled client-side (longest edge ~2000px, JPEG 0.8) to stay well
  * under the 4.5MB /api/r cap. Tiny images are rejected up front; blurry ones
@@ -108,11 +108,10 @@
 
   function renderPrompt(frq) {
     const activePrompt = el('frq-active-prompt');
-    const title = `${frq.year} | ${frq.title}`;
-    document.title = `Korah AI — ${title} · AP FRQ` ;
+    document.title = `Korah AI | ${frq.title}`;
 
     $('ap-page-title').textContent = frq.title;
-    $('ap-frq-breadcrumb').textContent = `${state.course.name} · ${window.KorahAP.frqLabel(frq)}`;
+    $('ap-frq-breadcrumb').textContent = `${state.course.name}, ${window.KorahAP.frqLabel(frq).replace(/^M/, 'm')}`;
 
     const body = (p) => `
       ${safeHtml(p.prompt || '')}
@@ -133,22 +132,8 @@
     activePrompt.innerHTML = body(frq);
     renderMath(activePrompt);
 
-    const chips = el('frq-meta-chips');
-    chips.innerHTML = [
-      `<span class="ap-chip"><span class="material-icons-round" style="font-size:1rem">schedule</span> ${frq.timeAllottedMin} minutes</span>`,
-      frq.calculatorAllowed
-        ? '<span class="ap-chip"><span class="material-icons-round" style="font-size:1rem">calculate</span> Calculator allowed</span>'
-        : '<span class="ap-chip"><span class="material-icons-round" style="font-size:1rem">block</span> No calculator</span>',
-      `<span class="ap-chip"><span class="material-icons-round" style="font-size:1rem">auto_stories</span> ${esc(state.course.name)}</span>`,
-    ].join('');
-    const chips2 = el('frq-meta-chips-2');
-    if (chips2) chips2.innerHTML = chips.innerHTML;
-
-    const qType = state.course.format === 'math' ? 'work it out on paper, then photograph it, or type it below.' : 'type your answer below, or photograph a handwritten response.';
-    el('answer-box-note').textContent = `You can ${qType} The timer keeps running past zero; use the time to finish your thoughts.`;
-
-    el('pre-total-points').textContent = `${countPoints(frq)} points · official-style rubric`;
-    el('pre-allotted-time').textContent = `${frq.timeAllottedMin} minute${frq.timeAllottedMin === 1 ? '' : 's'}`;
+    const points = countPoints(frq);
+    el('pre-facts').textContent = `${frq.timeAllottedMin} minutes, ${points} point${points === 1 ? '' : 's'}, ${frq.calculatorAllowed ? 'calculator allowed' : 'no calculator'}`;
   }
 
   // The stimulus (source excerpts, data tables) as plain text. When its first paragraph
@@ -186,24 +171,17 @@
     if (!window.KorahTimer) return;
     state.attemptStartAt = Date.now();
     window.KorahTimer.start(state.frq.timeAllottedMin);
-    window.KorahTimer.addListener((eventType) => {
-      if (eventType === 'update' || eventType === 'complete') tickClock();
-    });
+    // Its own tick: KorahTimer goes quiet at zero, and this clock counts past it.
+    state.clockId = setInterval(tickClock, 1000);
     tickClock();
   }
 
   function tickClock() {
+    const remaining = (state.frq.timeAllottedMin || 0) * 60 - timeSpentSec();
     const pill = el('timer-pill');
-    const spare = el('timer-spare');
-    if (!pill) return;
-    const allottedSec = (state.frq.timeAllottedMin || 0) * 60;
-    const spent = state.attemptStartAt ? Math.floor((Date.now() - state.attemptStartAt) / 1000) : 0;
-    const remaining = allottedSec - spent;
-    const overtime = remaining < 0;
-    pill.innerHTML = `<span class="material-icons-round">${overtime ? 'alarm_on' : 'timer'}</span>${formatTime(remaining)}`;
-    pill.classList.toggle('overtime', overtime);
-    pill.classList.toggle('pulsing', overtime);
-    if (spare) spare.innerHTML = overtime ? 'over time' : '';
+    pill.textContent = remaining < 0 ? `${formatTime(-remaining)} over` : formatTime(remaining);
+    pill.classList.toggle('k-red', remaining < 0);
+    pill.classList.toggle('k-blue', remaining >= 0);
   }
 
   function timeSpentSec() {
@@ -277,25 +255,22 @@
     el('photo-drop').hidden = true;
     let warn = null;
     grid.innerHTML = state.images.map((im, i) => {
-      const tiny = im.tiny ? '<span class="ap-badge ap-badge-todo">too small</span>' : '';
+      const tiny = im.tiny ? '<span class="ap-badge ap-badge-todo">Too small</span>' : '';
       return `
         <div class="ap-photo-thumb">
           <img src="${im.dataUrl}" alt="Page ${i + 1}"/>
           <button type="button" class="ap-photo-remove" data-remove="${i}" aria-label="Remove page ${i + 1}">&times;</button>
-          <div class="ap-photo-page">page ${i + 1}${im.blur < BLUR_BLOCK ? ' · blurry' : ''}</div>
+          <div class="ap-photo-page">Page ${i + 1}${im.blur < BLUR_BLOCK ? ', blurry' : ''}</div>
         </div>`;
     }).join('') + `
-      <div class="ap-photo-drop" id="photo-drop-more" style="padding:1rem">
-        <div class="ap-photo-drop-icon"><span class="material-icons-round">add_a_photo</span></div>
-        <div class="ap-photo-drop-title">Add another page</div>
-      </div>`;
+      <button type="button" class="ap-photo-drop" id="photo-drop-more"><span class="material-icons-round">add_a_photo</span> Add a page</button>`;
 
     const tinyCount = state.images.filter((i) => i.tiny).length;
     const blurLow = state.images.filter((i) => i.blur < BLUR_WARN);
     if (tinyCount > 0) {
-      warn = 'Some pages are too small to read accurately. Remove them and re-photograph closer to the page.';
+      warn = 'Some pages are too small to read. Remove them and take the photo closer to the page.';
     } else if (blurLow.length > 0) {
-      warn = 'One or more pages look blurry. The model may misread the work. You can retake them or continue and correct the transcription next.';
+      warn = 'Some pages look blurry. Retake them, or fix any mistakes in the next step.';
     }
     const w = el('photo-warning');
     w.hidden = !warn;
@@ -330,8 +305,8 @@
     if (editor) editor.setValue(state.transcript);
     updateTranscriptCount();
     el('transcribe-note').textContent = state.images.length
-      ? 'This is what the model read from your photos. Fix anything it got wrong, then confirm.'
-      : 'This is your typed response. Review it before grading.';
+      ? 'Fix anything we misread from your photos.'
+      : 'Review your answer before grading.';
   }
 
   /* ── Feedback rendering ────────────────────────────────────────────────── */
@@ -341,40 +316,35 @@
 
     // Score head
     const head = el('feedback-head');
+    const share = result.totalPoints ? result.score / result.totalPoints : 0;
     head.innerHTML = `
-      <div class="ap-score-big">${result.score}<em> / ${result.totalPoints}</em></div>
-      <div class="ap-score-meta">
-        <b>${result.score} of ${result.totalPoints} points</b> on ${frq.title} (${frq.year}).<br/>
-        ${esc(feedbackTimeLine())}
-        ${result.canned ? '<br/><span style="color:var(--tx3)">Demo mode: canned feedback used because the grading API is unreachable.</span>' : ''}
+      <div class="ap-score-card k-cell ${share >= 0.7 ? 'k-green' : share >= 0.4 ? 'k-orange' : 'k-red'}">
+        <div class="ap-score-big">${result.score}/${result.totalPoints}</div>
+        <div class="ap-exam-text">
+          <div class="ap-score-pips" aria-hidden="true">${result.verdicts.map((v) => `<i${v.earned ? ' class="is-earned"' : ''}></i>`).join('')}</div>
+          <span>${esc(feedbackTimeLine())}</span>
+          ${result.canned ? '<span>This is sample feedback. We could not reach the grader.</span>' : ''}
+        </div>
       </div>`;
 
     // Rubric ledger
     const ledger = el('feedback-ledger');
     ledger.innerHTML = result.verdicts.map((v) => {
       const cls = v.earned ? 'earned' : 'missed';
-      const icon = v.earned ? 'check_circle' : 'cancel';
+      const icon = v.earned ? 'check' : 'close';
       const cat = state.course ? window.KorahAP.categoryLabel(courseSlug, v.category) : v.category;
-      const evidence = v.earned && v.evidence
-        ? `<div class="ap-ledger-evidence"><b>Earned from your work:</b> “${esc(v.evidence)}”</div>`
-        : '';
-      const missing = !v.earned
-        ? `<div class="ap-ledger-missing"><b>Missing:</b> ${esc(v.feedback || 'No feedback provided.')}</div>`
-        : '';
+      const note = v.earned
+        ? (v.evidence ? `<div class="ap-ledger-note">You wrote “${esc(v.evidence)}”</div>` : '')
+        : `<div class="ap-ledger-note">${esc(v.feedback || 'No feedback for this point.')}</div>`;
       const disputed = state.disputed.has(v.rubricPointId);
       return `
         <div class="ap-ledger-row ${cls}" data-point="${esc(v.rubricPointId)}">
-          <div class="ap-ledger-top">
-            <span class="ap-ledger-status"><span class="material-icons-round">${icon}</span></span>
-            <div>
-              <div class="ap-ledger-criterion">${esc(v.partLabel ? v.partLabel + ' ' : '')}${esc(v.criterion || v.rubricPointId)}<span class="ap-ledger-cat">${esc(cat)}</span></div>
-              ${evidence}
-              ${missing}
-              <button type="button" class="ap-dispute-btn ${disputed ? 'is-disputed' : ''}" data-dispute="${esc(v.rubricPointId)}">
-                <span class="material-icons-round">flag</span>
-                ${disputed ? 'Disputed' : 'I disagree with this point'}
-              </button>
-            </div>
+          <span class="ap-ledger-status"><span class="material-icons-round" aria-label="${v.earned ? 'Earned' : 'Missed'}">${icon}</span></span>
+          <div class="ap-ledger-body">
+            <div class="ap-ledger-criterion">${esc(v.partLabel ? v.partLabel + ' ' : '')}${esc(v.criterion || v.rubricPointId)}</div>
+            ${note}
+            <div class="ap-ledger-foot"><span>${esc(cat)}</span>
+              <button type="button" class="ap-dispute-btn${disputed ? ' is-disputed' : ''}" data-dispute="${esc(v.rubricPointId)}" aria-pressed="${disputed}">${disputed ? 'Flagged' : 'I disagree'}</button></div>
           </div>
         </div>`;
     }).join('');
@@ -388,7 +358,7 @@
     /* Sample comparison */
     el('compare-student').innerHTML = safeHtml(state.transcript || '');
     renderMath(el('compare-student'));
-    el('compare-sample').innerHTML = safeHtml(frq.sampleResponse || 'No sample response authored for this FRQ yet.');
+    el('compare-sample').innerHTML = safeHtml(frq.sampleResponse || 'This question has no sample answer yet.');
     renderMath(el('compare-sample'));
 
     el('btn-try-another').href = `./frqs.html?course=${encodeURIComponent(courseSlug)}`;
@@ -403,15 +373,7 @@
     const spent = timeSpentSec();
     const m = Math.floor(spent / 60);
     const s = spent % 60;
-    let tail = '';
-    if (spent > allotted) {
-      tail = ` on a ${state.frq.timeAllottedMin} minute question. Pacing is part of the skill.`;
-    } else if (spent < allotted * 0.5) {
-      tail = ` on a ${state.frq.timeAllottedMin} minute question. Fast, but check your justifications.`;
-    } else {
-      tail = ` on a ${state.frq.timeAllottedMin} minute question.`;
-    }
-    return `You took ${m}:${s.toString().padStart(2, '0')}${tail}`;
+    return `You took ${m}:${s.toString().padStart(2, '0')} of ${state.frq.timeAllottedMin}:00`;
   }
 
   function bindFeedback() {
@@ -421,10 +383,10 @@
       const pointId = btn.getAttribute('data-dispute');
       if (state.disputed.has(pointId)) state.disputed.delete(pointId);
       else state.disputed.add(pointId);
-      btn.classList.toggle('is-disputed', state.disputed.has(pointId));
-      btn.innerHTML = state.disputed.has(pointId)
-        ? '<span class="material-icons-round">flag</span>Disputed'
-        : '<span class="material-icons-round">flag</span>I disagree with this point';
+      const on = state.disputed.has(pointId);
+      btn.classList.toggle('is-disputed', on);
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? 'Flagged' : 'I disagree';
       maybeSaveDisputes();
     });
   }
@@ -471,16 +433,19 @@
 
   async function runGrade(transcript) {
     state.transcript = transcript;
+    el('submit-panel').textContent = '';
+    el('photo-feedback').textContent = '';
     showView('grading');
     try {
       const result = await window.KorahAPGrader.grade(state.frq, transcript, courseSlug);
       state.gradeResult = result;
-      state.disputed = new Set(result.verdicts.filter((v) => !v.earned).map((v) => v.rubricPointId));
+      state.disputed = new Set();
+      clearInterval(state.clockId);
       await submitAttempt();
       renderFeedback(result);
     } catch (e) {
       alertPanel('Grading failed. ' + (e && e.message ? e.message : 'Please try again.'));
-      showView(state.transcript ? 'transcribe' : 'active');
+      showView(state.images.length ? 'transcribe' : 'active');
     }
   }
 
@@ -495,12 +460,12 @@
 
   async function init() {
     if (!window.KorahAP) {
-      $('ap-app-root').innerHTML = '<div class="ap-page" style="padding:1.25rem"><p>AP loader not available.</p></div>';
+      $('ap-app-root').innerHTML = '<p class="ap-panel-empty">This page could not load. Refresh to try again.</p>';
       return;
     }
 
     if (!state.course) {
-      $('ap-app-root').innerHTML = '<div class="ap-page" style="padding:1.25rem"><p>Unknown course. <a href="./index.html" style="color:var(--tone-blue)">Back to courses</a>.</p></div>';
+      $('ap-app-root').innerHTML = '<p class="ap-panel-empty">We do not have that course yet. <a href="./index.html">See all courses</a></p>';
       return;
     }
 
@@ -531,7 +496,7 @@
 
     const frq = await window.KorahAP.getFrq(courseSlug, frqId);
     if (!frq) {
-      $('ap-app-root').innerHTML = `<div class="ap-page" style="padding:1.25rem"><p>FRQ not found. <a href="./frqs.html?course=${encodeURIComponent(courseSlug)}" style="color:var(--tone-blue)">Back to ${esc(state.course.name)}</a>.</p></div>`;
+      $('ap-app-root').innerHTML = `<p class="ap-panel-empty">We could not find that question. <a href="./frqs.html?course=${encodeURIComponent(courseSlug)}">See all ${esc(state.course.name)} questions</a></p>`;
       return;
     }
     state.frq = frq;
@@ -550,9 +515,8 @@
   function wireEvents() {
     el('btn-start').addEventListener('click', () => {
       startAttemptClock();
-      el('active-timer-bar').hidden = false;
-      el('answer-box').focus();
       showView('active');
+      el('answer-box').focus();
     });
 
     // answer-box typing is handled by the math editor's onInput (state.typed).
@@ -589,7 +553,7 @@
       } else {
         const typed = (answerEditor ? answerEditor.getValue() : el('answer-box').textContent || '').trim();
         if (!typed) {
-          el('submit-panel').textContent = 'Type an answer or add a photo of your work first.';
+          el('submit-panel').textContent = 'Type an answer or add a photo first.';
           return;
         }
         const check = answerEditor ? answerEditor.validate() : { ok: true };
@@ -605,7 +569,7 @@
     el('btn-confirm-transcript').addEventListener('click', () => {
       const edited = (editor ? editor.getValue() : '').trim();
       if (!edited) {
-        el('submit-panel').textContent = 'The transcription is empty. Add your work or edit it above.';
+        el('submit-panel').textContent = 'There is nothing to grade yet.';
         return;
       }
       const check = editor ? editor.validate() : { ok: true };
