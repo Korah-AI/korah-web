@@ -1,5 +1,14 @@
 // Shared behavior (docs/UX.md). Replaces the browser's "Please fill out this field" bubble on every page (docs/UX.md, "Field alerts").
 (function () {
+  // --ui-scale for ux.css: this window against a full-size one on a 13-inch MacBook (1470 x 920).
+  // Outer size, not inner, so zooming the browser in still makes things bigger.
+  const scaleUi = () => {
+    if (!window.outerWidth) return; // tab opened in the background; resize fires once it is shown
+    document.documentElement.style.setProperty('--ui-scale', Math.min(outerWidth / 1470, outerHeight / 920));
+  };
+  scaleUi();
+  addEventListener('resize', scaleUi);
+
   let dismiss = () => {};
 
   function message(field) {

@@ -146,7 +146,7 @@ working local preview — you commit and check the deployed site).
 
 **Building any page, card, modal or toast?** Read `../docs/UI-DESIGN-SYSTEM.md` first. It is the
 UI source of truth: the flat neutral palette and tone pairs (colour only in text, icons and
-button fills), the page shell (topbar, scroller gutter, 74rem cap, stars behind the page),
+button fills), the page shell (topbar, scroller gutter, `--page-max` cap, stars behind the page),
 cards, buttons, modals, `.k-toast`, motion, scrollbars, the React sidebar island, and a new
 page checklist. Reference pages are `index.html`, `home.html` and `ap/home.html`.
 

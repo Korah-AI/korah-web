@@ -11,6 +11,7 @@
   --ux-open: 280ms;
   --ux-roll: 440ms;
   --ux-glass: rgba(18, 18, 18, 0.92);
+  --page-max: 56rem; /* content width on every tool page, centered in the space beside the sidebar */
   --k-mute: #8b8b8b; /* labels and headings; .sat-grey turns --tx2 white, so this stays separate */
 }
 html[data-theme="light"] {
@@ -18,6 +19,12 @@ html[data-theme="light"] {
   --ux-bad: #dc2626;
   --ux-glass: rgba(255, 255, 255, 0.94);
   --k-mute: #6c6c76;
+}
+
+/* Desktop windows smaller than a 13-inch MacBook's get the same layout, scaled down, down to 80%.
+   ux.js sets --ui-scale. Only sizes in rem scale. Phones, tablets and narrow windows stay at 100%. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html { font-size: calc(100% * clamp(0.8, var(--ui-scale, 1), 1)); }
 }
 
 /* Press and hover */
@@ -43,7 +50,7 @@ html[data-theme="light"] {
 }
 .k-topline, .sat-bank-topline, .pt-topline {
   display: flex; align-items: center; flex: 0 0 auto; flex-wrap: wrap; gap: 0.75rem;
-  width: 100%; max-width: 74rem; padding: 0;
+  width: 100%; max-width: var(--page-max); padding: 0;
 }
 .k-topline, .pt-topline, .sat-bank-topline.is-standalone { margin: 0 auto 1.5rem; }
 :is(.k-topline, .sat-bank-topline, .pt-topline) > img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
