@@ -243,7 +243,7 @@ function studyView() {
   const { set, cards, queue, flipped, done } = study;
   const head = `<div class="ap-learn-head"><button class="ap-cls-btn ghost" type="button" data-do="exit">${icon('arrow_back')}Back</button><h2 id="learnStudyTitle" tabindex="-1">${done ? 'Your results: ' : ''}${esc(set.title)}</h2></div>`;
   if (done) return head + resultsView();
-  if (set.type === 'guide') return `${head}<article class="ap-learn-guide">${parseGuide(set.text).map(s => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.body.map(p => `<p>${esc(p)}</p>`).join('')}`).join('')}</article>
+  if (set.type === 'guide') return `${head}<article class="ap-learn-guide ap-paper">${parseGuide(set.text).map(s => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.body.map(p => `<p>${esc(p)}</p>`).join('')}`).join('')}</article>
     <div class="ap-learn-actions"><button class="ap-cls-btn success" type="button" data-do="finish">${icon('check')}I finished this guide</button></div>`;
   const card = queue[0], known = cards.length - queue.length;
   return `${head}
