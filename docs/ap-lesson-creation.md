@@ -248,7 +248,7 @@ Use plain spaced bases for a sequence when that is clearer. Align the complement
 
 ### Live captions
 
-Follow [lesson-captions.js](../korah-bot/ap/js/lesson-captions.js) and [lessons.css](../korah-bot/ap/css/lessons.css). Keep the centered box sticky at the top of the board. Its current width is `min(100%,54rem)`, with normal sans-serif type sized using `clamp(1.18rem,2.1vw,1.7rem)`. Highlight the current word in purple and keep upcoming words quiet but legible.
+Follow [lesson-captions.js](../korah-bot/ap/js/lesson-captions.js) and [lessons.css](../korah-bot/ap/css/lessons.css). The caption is plain centered text on the page, sticky above the sheet and as wide as it (`--lp-sheet`, 54rem). It keeps a fixed two-line height (`--lp-caption`) so the sheet never jumps. Type is Plus Jakarta Sans sized using `clamp(1.125rem,2vw,1.5rem)`. Spoken words use `--tx` and upcoming words stay quiet but legible in `--tx3`.
 
 Show **4–9 displayed words per phrase**, preferably breaking at punctuation. A whole segment shorter than four tokens stays together. Avoid creating awkward one-word endings. Timing follows the spoken word starts and respects math tokens. Before recording, check the estimated timing with captions enabled. After recording, Umer should check actual pauses, breaths, word highlights, playback speed and seek behavior. A fixed interval per slide will drift.
 

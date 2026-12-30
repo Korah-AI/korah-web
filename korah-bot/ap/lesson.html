@@ -113,18 +113,22 @@
 <div id="main-area-wrapper" class="main-area-wrapper">
 <main id="main-content" class="main-content">
   <header class="chat-topbar bg-sf glass-sm t-theme bd" style="opacity: 0.95;">
+    <!-- Replaced by the close link: a lesson is a focus view with no sidebar.
     <button id="sidebar-toggle" @click="toggleSidebar()" class="sidebar-toggle-btn t-btn tx" aria-label="Toggle sidebar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
     </button>
+    -->
+    <a id="lpClose" class="lp-close" href="./lessons.html" aria-label="Close lesson" title="Back to all lessons"><span class="material-icons-round" aria-hidden="true">close</span></a>
     <div class="chat-title-area">
       <div class="korah-status-dot"></div>
       <span class="font-semibold tx text-sm" id="chat-title">Lessons</span>
     </div>
   </header>
-  <div class="ap-page lp-page" style="padding: 1.25rem clamp(.75rem, 1.5vw, 1.5rem) 0;">
+  <div class="ap-page lp-page">
     <div class="lp-inner">
+      <!-- Moved into the start screen below.
       <nav class="lp-crumb" aria-label="Breadcrumb">
         <a href="./home.html">AP Hub</a>
         <span class="material-icons-round">chevron_right</span>
@@ -135,6 +139,23 @@
         <h1 class="lp-title" id="lpTitle">Loading lesson</h1>
         <ul class="lp-objectives" id="lpObjectives"></ul>
       </header>
+      -->
+      <section class="lp-start" id="lpStart" aria-labelledby="lpTitle">
+        <div class="lp-start-card">
+          <div class="lp-start-korah" id="lpKorah" aria-hidden="true"></div>
+          <p class="lp-kicker" id="lpKicker"></p>
+          <h1 class="lp-title" id="lpTitle">Loading lesson</h1>
+          <ul class="lp-objectives" id="lpObjectives"></ul>
+          <div class="lp-start-actions" id="lpStartActions" hidden>
+            <button type="button" class="lp-start-btn" id="lpStartBtn">
+              <span class="material-icons-round" aria-hidden="true">play_arrow</span>
+              <span id="lpStartLabel">Start lesson</span>
+            </button>
+            <button type="button" class="lp-link" id="lpStartOver" hidden>Start from the beginning</button>
+          </div>
+          <p class="lp-start-meta" id="lpMeta"></p>
+        </div>
+      </section>
 
       <div class="lp-stage" id="lpStage" hidden>
         <div class="lp-tools" id="lpTools" role="toolbar" aria-label="Drawing tools" aria-orientation="vertical">
@@ -155,19 +176,9 @@
           <div class="lp-board" id="lpBoard" aria-label="Lesson board"></div>
 
           <div class="lp-dock" id="lpDock">
-            <div class="lp-start" id="lpStart">
-              <button type="button" class="lp-start-btn" id="lpStartBtn">
-                <span class="material-icons-round" aria-hidden="true">play_arrow</span>
-                <span id="lpStartLabel">Start lesson</span>
-              </button>
-              <span class="lp-start-meta" id="lpMeta"></span>
-              <button type="button" class="lp-link" id="lpStartOver" hidden>Start from the beginning</button>
-            </div>
+            <button type="button" class="lp-follow" id="lpFollow" hidden><span class="material-icons-round" aria-hidden="true">south</span>Follow along</button>
             <div class="lp-caption" id="lpCaption" aria-live="off"></div>
             <div class="lp-dock-row">
-              <div class="lp-dock-left">
-                <button type="button" class="lp-follow" id="lpFollow" hidden><span class="material-icons-round" aria-hidden="true">south</span>Follow along</button>
-              </div>
               <form class="lp-ask-form" id="lpAskForm">
                 <span class="material-icons-round" aria-hidden="true">forum</span>
                 <textarea id="lpAskInput" rows="1" placeholder="Ask Korah about this lesson" aria-label="Ask Korah a question"></textarea>
