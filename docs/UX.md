@@ -52,9 +52,10 @@ colors over `--ux-fast` without extra CSS. Hover scales, never translates.
 | Anything a button drops down | [Clip roll](#clip-roll) |
 | Small confirmation or question | [Modal](#modals) |
 | Unprompted notice | [Spring toast](#spring-toast) |
-| Large dialog or sheet | [Unroll](#not-built-yet) |
+| Intro dialog | [Unroll](#unroll-and-carousel) |
 | Panel opened by a floating button | [Grow from the button](#not-built-yet) |
-| Steps in a wizard or carousel | Side slide, `WIZARD-UI-PATTERNS.md` |
+| Slides in an intro carousel | [Track slide](#unroll-and-carousel) |
+| Steps in a wizard | Side slide, `WIZARD-UI-PATTERNS.md` |
 
 ### Reveal
 
@@ -71,7 +72,8 @@ Set space above it with `--gap`, not a margin on the child, so the space rolls t
 ### Clip roll
 
 The menu is already in place and a clip uncovers it from the edge at its trigger. Used by
-`.sat-filter-menu`, `.create-study-dropdown`, `.mode-dropdown` and `.mood-dropdown`.
+`.sat-filter-menu`, `.create-study-dropdown`, `.mode-dropdown`, `.mood-dropdown`, `.more-dropdown-menu`,
+`.settings-select-menu` and the vocab menus.
 
 ```css
 .x-menu {
@@ -95,6 +97,13 @@ Toggle a class. Never set `style.display` from JS, which skips the exit.
 For anything that appears without being asked for. `.k-toast` rises out of a soft blur and
 overshoots a little, then leaves fast without the overshoot. Add `.show` or `.is-visible` to an
 element that stays mounted. Wait about 700ms after page load before adding it.
+
+### Unroll and carousel
+
+The six intro carousels unroll upward from the bottom edge over 900ms and roll back in 460ms. Their
+slides sit on one track (800ms), and the title then body follow in. Both are in `ux.css`, keyed on
+the class names, so a carousel script only has to move `.is-active` between slides. A new carousel
+adds its `-slides`, `-slide`, `-title`, `-desc` and `-content` classes to those lists.
 
 ### Field alerts
 
@@ -134,10 +143,10 @@ New UI follows these. Existing UI has not been moved over.
 
 - **One border for dropdowns.** The button and its menu share one outline: no gap, no line between,
   same border, background and radius. The button keeps its open shape until the menu has closed.
-- **Unroll.** A large dialog unrolls upward from its bottom edge over 900ms and rolls down in 460ms.
 - **Grow from the button.** A panel expands out of its button's outline and shrinks back into it,
   by animating `width`, `height` and `border-radius`.
-- **Carousel text.** Panels sit side by side on a sliding track, with title then body following in.
+- **Wizard on a track.** Steps sit side by side and the surface eases to each step's height. Today
+  the old step slides out before the next slides in.
 
 ## Checklist
 

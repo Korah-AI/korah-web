@@ -272,7 +272,7 @@
                           @click="toggleSetMenu(set.id)" aria-label="Set options">
                     <span class="material-icons-round">more_vert</span>
                   </button>
-                  <div class="vocab-kebab-menu" x-show="menuSet === set.id" x-transition.opacity.duration.150ms x-cloak>
+                  <div class="vocab-kebab-menu" x-show="menuSet === set.id" x-cloak>
                     <template x-if="renameId !== set.id">
                       <div class="vocab-kebab-stack">
                         <div class="vocab-kebab-head">Set options</div>
@@ -319,7 +319,7 @@
                 <span class="material-icons-round">bookmarks</span><span>Practice a set</span>
               </button>
               <!-- the same menu the kebabs use: pick a set and go straight to it -->
-              <div class="vocab-kebab-menu is-left" x-show="practiceSetOpen" x-transition.opacity.duration.150ms x-cloak>
+              <div class="vocab-kebab-menu is-left" x-show="practiceSetOpen" x-cloak>
                 <div class="vocab-kebab-head">Practice a set</div>
                 <template x-for="set in studySets" :key="set.id">
                   <a class="vocab-kebab-opt t-btn" :class="{ 'is-locked': !canPractice(set) }"
@@ -340,7 +340,7 @@
                 <span class="material-icons-round">playlist_add</span><span>Add selected words to a set</span>
               </button>
               <!-- same menu the per-word kebabs use, applied to the whole selection -->
-              <div class="vocab-kebab-menu" x-show="newSetOpen" x-transition.opacity.duration.150ms x-cloak @click.stop>
+              <div class="vocab-kebab-menu" x-show="newSetOpen" x-cloak @click.stop>
                 <div class="vocab-kebab-head"
                      x-text="`Add ${learntWords.length} selected word${learntWords.length === 1 ? '' : 's'} to`"></div>
                 <template x-for="set in studySets" :key="set.id">
@@ -435,7 +435,7 @@
                                   :class="{ 'is-open': menuWord === w.word }" aria-label="Word options">
                             <span class="material-icons-round">more_vert</span>
                           </button>
-                          <div class="vocab-kebab-menu" x-show="menuWord === w.word" x-transition.opacity.duration.150ms x-cloak @click.stop>
+                          <div class="vocab-kebab-menu" x-show="menuWord === w.word" x-cloak @click.stop>
                             <div class="vocab-kebab-head">Add to set</div>
                             <template x-for="set in studySets" :key="set.id">
                               <button class="vocab-kebab-opt t-btn" @click="addWordToSet(set.id, w.word)">
@@ -489,7 +489,7 @@
                                   :class="{ 'is-open': menuWord === w.word }" aria-label="Word options">
                             <span class="material-icons-round">more_vert</span>
                           </button>
-                          <div class="vocab-kebab-menu" x-show="menuWord === w.word" x-transition.opacity.duration.150ms x-cloak @click.stop>
+                          <div class="vocab-kebab-menu" x-show="menuWord === w.word" x-cloak @click.stop>
                             <div class="vocab-kebab-head">Add to set</div>
                             <template x-for="set in studySets" :key="set.id">
                               <button class="vocab-kebab-opt t-btn" @click="addWordToSet(set.id, w.word)">
@@ -567,7 +567,7 @@
                               :class="{ 'is-open': menuWord === w.word }" aria-label="Word options">
                         <span class="material-icons-round">more_vert</span>
                       </button>
-                      <div class="vocab-kebab-menu" x-show="menuWord === w.word" x-transition.opacity.duration.150ms x-cloak @click.stop>
+                      <div class="vocab-kebab-menu" x-show="menuWord === w.word" x-cloak @click.stop>
                         <div class="vocab-kebab-head">Add to set</div>
                         <template x-for="set in studySets" :key="set.id">
                           <button class="vocab-kebab-opt t-btn" @click="addWordToSet(set.id, w.word)">
