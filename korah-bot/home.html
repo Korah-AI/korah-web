@@ -1774,15 +1774,21 @@
 </script>
 -->
 
-<!-- Question bank drop toast -->
+<!-- AP lessons toast -->
 <link rel="stylesheet" href="app/toast.css"/>
 <style>
   /* Look comes from app/toast.css (.k-toast); only placement lives here. */
-  #qb-drop-toast {
-    position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 9999;
+  #ap-lessons-toast {
+    position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 9999;
     display: none; width: 24rem; cursor: pointer;
   }
-  @media (max-width: 30rem) { #qb-drop-toast { left: 0.75rem; right: 0.75rem; width: auto; max-width: none; } }
+  /* Signed out, the sign up toast (guest-gate.js) has the corner, so sit above it. */
+  body:has(#guest-toast.is-visible) #ap-lessons-toast { bottom: 8.25rem; }
+  @media (max-width: 30rem) {
+    #ap-lessons-toast { left: 0.75rem; right: 0.75rem; width: auto; max-width: none; }
+    /* On phones the sign up toast is at the top. */
+    body:has(#guest-toast.is-visible) #ap-lessons-toast { bottom: 1.5rem; }
+  }
 </style>
 <!-- Replaced by the .k-toast markup below (app/toast.css).
 <a id="qb-drop-toast" href="sat/latest-questions.html">
@@ -1794,6 +1800,7 @@
   <button type="button" class="qb-drop-close" aria-label="Dismiss">&times;</button>
 </a>
 -->
+<!-- Replaced by the AP lessons toast below.
 <a id="qb-drop-toast" class="k-toast k-toast--info" href="sat/latest-questions.html">
   <img class="k-toast__logo" src="logo-images/newlogo12.png" alt="Korah"/>
   <span class="k-toast__body qb-drop-body">
@@ -1802,12 +1809,21 @@
   </span>
   <button type="button" class="k-toast__close qb-drop-close" aria-label="Dismiss"><span class="material-icons-round">close</span></button>
 </a>
+-->
+<a id="ap-lessons-toast" class="k-toast k-toast--info" href="ap/home.html#lessons">
+  <img class="k-toast__logo" src="logo-images/newlogo12.png" alt="Korah"/>
+  <span class="k-toast__body">
+    <span class="k-toast__title">AP lessons are here</span>
+    <span class="k-toast__desc">Short voiced lessons for 11 AP classes. <span class="k-toast__link">Start a lesson</span></span>
+  </span>
+  <button type="button" class="k-toast__close" aria-label="Dismiss"><span class="material-icons-round">close</span></button>
+</a>
 <script>
 (function () {
-  var KEY = 'korah-qb-drop-toast-seen';
+  var KEY = 'korah-ap-lessons-toast-seen';
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}
 
-  var toast = document.getElementById('qb-drop-toast');
+  var toast = document.getElementById('ap-lessons-toast');
   if (!toast) return;
 
   function dismiss() {
@@ -1816,7 +1832,7 @@
     setTimeout(function () { toast.style.display = 'none'; }, 350);
   }
 
-  toast.querySelector('.qb-drop-close').addEventListener('click', function (e) {
+  toast.querySelector('.k-toast__close').addEventListener('click', function (e) {
     e.preventDefault();
     e.stopPropagation();
     dismiss();

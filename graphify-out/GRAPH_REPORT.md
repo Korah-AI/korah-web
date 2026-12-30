@@ -1,7 +1,7 @@
 # Graph Report - ap-learn-redesign  (2026-12-30)
 
 ## Corpus Check
-- 2078 files · ~6,220,169 words
+- 2078 files · ~6,220,252 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 83 file(s) not represented in the graph (top: (none) 36, .woff2 22, .zip 13)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `542c14b8`
+- Built from commit: `31d74e92`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -444,14 +444,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `14 · Verification plan (manual — repo has no test runner)` --references--> `classify()`  [INFERRED]
   docs/Collegematch.spec.md → korah-bot/sat/college-match/js/college-match.js
+- `State Variables` --references--> `currentQ()`  [INFERRED]
+  docs/ask-korah-chat.md → korah-bot/sat/js/sat-rush.js
+- `Step shell` --references--> `goToStep()`  [INFERRED]
+  docs/WIZARD-UI-PATTERNS.md → korah-bot/sat/js/sat-rush.js
 - `Adding a new metric — checklist` --references--> `initSatAnalytics()`  [INFERRED]
   docs/sat-analytics-architecture.md → korah-bot/sat/js/sat-analytics.js
 - `15 · "Done when" (close criteria, from the issue)` --references--> `getProfile()`  [INFERRED]
   docs/Collegematch.spec.md → korah-bot/sat/js/sat-analytics.js
-- `9.1 No saved profile` --references--> `getProfile()`  [INFERRED]
-  docs/Collegematch.spec.md → korah-bot/sat/js/sat-analytics.js
-- `Profile / goals` --references--> `getProfile()`  [INFERRED]
-  docs/sat-analytics-architecture.md → korah-bot/sat/js/sat-analytics.js
 
 ## Import Cycles
 - None detected.
@@ -1841,15 +1841,15 @@ Nodes (6): allQuestionsWithModule(), computeResults(), isCorrect(), normalizeSpr
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `c()` connect `o` to `QM`, `I`, `mount`, `lesson-format.js`, `o`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Should `sidebar-react.js` be split into smaller, more focused modules?**
   _Cohesion score 0.014814133235185867 - nodes in this community are weakly interconnected._
 - **Why does `esbuild` connect `sidebar-react/package.json` to `ref_node_url`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `QM` be split into smaller, more focused modules?**
   _Cohesion score 0.08534850640113797 - nodes in this community are weakly interconnected._
-- **Why does `motion` connect `animated-sidebar.tsx` to `sidebar-react/package.json`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `co`, `oo`, `qt`, `Wt`, `rn`, `Z`, `_n`, `f`, `I`, `j`, `U`, `W`, `Y`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `math-chat.js` be split into smaller, more focused modules?**
   _Cohesion score 0.050580997949419004 - nodes in this community are weakly interconnected._
 - **Should `player.js` be split into smaller, more focused modules?**
