@@ -42,8 +42,8 @@
 </head>
 <body>
   <style>
-    html:not(.korah-page-ready) { background: #06040f !important; }
-    html[data-theme="light"]:not(.korah-page-ready) { background: #d2d2d2 !important; }
+    html:not(.korah-page-ready) { background: #000 !important; }
+    html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
     html:not(.korah-page-ready) body { opacity: 0 !important; }
   </style>
 
@@ -148,6 +148,49 @@
 
           <div id="tailoredLive" class="tailored-sr-only" aria-live="polite"></div>
 
+          <section id="tailoredLoading" aria-label="Loading your SAT priorities">
+            <span class="tailored-skeleton is-set"></span>
+            <div class="k-panel is-stacking">
+              <span class="tailored-skeleton"></span>
+              <span class="tailored-skeleton"></span>
+              <span class="tailored-skeleton"></span>
+              <span class="tailored-skeleton"></span>
+            </div>
+          </section>
+
+          <section id="tailoredState" class="tailored-state" hidden>
+            <span id="tailoredStateIcon" class="material-icons-round">insights</span>
+            <h2 id="tailoredStateTitle">We need a little more practice history</h2>
+            <p id="tailoredStateText"></p>
+            <div class="tailored-state-actions">
+              <a class="tailored-btn" href="./index.html">Open Question Bank</a>
+              <a class="tailored-btn is-ghost" href="./rush.html">Try Practice Rush</a>
+              <button id="tailoredRetry" class="tailored-btn is-ghost" type="button" hidden>Try again</button>
+            </div>
+          </section>
+
+          <section id="tailoredReady" hidden>
+            <div class="tailored-set k-cell k-blue">
+              <div class="tailored-set-text">
+                <h2><span id="tailoredSetTotal">20</span> questions picked for you</h2>
+                <p id="tailoredSource">Based on your Korah SAT activity.</p>
+              </div>
+              <button id="tailoredBuild" class="tailored-btn" type="button">
+                <span>Start tailored practice</span>
+              </button>
+              <p id="tailoredSetShortNotice" class="tailored-set-notice" hidden></p>
+              <p id="tailoredBuildError" class="tailored-set-notice" role="alert" hidden></p>
+            </div>
+
+            <h2 class="home-section-head"><span class="material-icons-round">my_location</span> Practice priorities</h2>
+            <ol id="tailoredPriorityList" class="k-panel is-stacking"></ol>
+
+            <details id="tailoredLimited" class="tailored-limited" hidden>
+              <summary class="home-section-head"><span class="material-icons-round">hourglass_empty</span> Not enough data yet</summary>
+              <ul id="tailoredLimitedList"></ul>
+            </details>
+          </section>
+          <!-- Replaced by the banner and priority cards above, and the shorter skeleton:
           <section id="tailoredLoading" class="tailored-loading" aria-label="Loading your SAT priorities">
             <span class="tailored-skeleton tailored-skeleton-source"></span>
             <div class="tailored-content-grid">
@@ -224,17 +267,6 @@
             </div>
           </section>
 
-          <section id="tailoredState" class="tailored-state" hidden>
-            <span id="tailoredStateIcon" class="material-icons-round">insights</span>
-            <h2 id="tailoredStateTitle">We need a little more practice history</h2>
-            <p id="tailoredStateText"></p>
-            <div class="tailored-state-actions">
-              <a class="tailored-btn" href="./index.html">Open Question Bank</a>
-              <a class="tailored-btn is-ghost" href="./rush.html">Try Practice Rush</a>
-              <button id="tailoredRetry" class="tailored-btn is-ghost" type="button" hidden>Try again</button>
-            </div>
-          </section>
-
           <section id="tailoredReady" hidden>
             <p class="tailored-source" id="tailoredSource">Based on your Korah SAT activity.</p>
 
@@ -275,6 +307,7 @@
               <ul id="tailoredLimitedList" class="tailored-limited-list"></ul>
             </section>
           </section>
+          -->
         </div>
       </div>
     </main>

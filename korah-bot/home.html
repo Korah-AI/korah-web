@@ -78,27 +78,34 @@
     --lift: 0 0.75rem 2rem rgba(0, 0, 0, 0.12);
   }
 
-  .korah-grey .flashcard-back { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
+  .korah-grey .flashcard-back { --acc-fill: var(--fill-green); }
 
   /* ── Hero ── Title, section heads, chips and .k-panel come from app/ux.css. */
   .home-hero {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem;
-    align-items: center; margin: 1rem 0 2rem;
+    display: grid; grid-template-columns: 1fr minmax(17.5rem, 22.5rem); gap: 1.5rem;
+    align-items: center; margin-bottom: 2rem;
   }
   @media (max-width: 55rem) { .home-hero { grid-template-columns: 1fr; } }
-  .greeting-sub { color: var(--tx2); font-size: 1rem; margin: 0.625rem 0 1.375rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+  .greeting-sub strong { font-weight: 500; }
+  .greeting-sub { color: var(--tx2); font-size: 1rem; letter-spacing: -0.01em; margin: 0.625rem 0 1.375rem; }
 
-  .countdown .home-section-head { margin-bottom: 0; }
-  .countdown-line { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; color: var(--tx); font-variant-numeric: tabular-nums; }
-  .countdown-date { margin-top: 0.125rem; font-size: 0.875rem; color: var(--tx2); }
+  .opportunities-banner { display: flex; align-items: center; gap: 0.875rem; flex-wrap: wrap; padding: 0.875rem 1.125rem; border-radius: 1rem; }
+  .banner-icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: 0.5rem; background: rgba(255, 255, 255, .2); border: 0.0625rem solid rgba(255, 255, 255, .3); }
+  .banner-text { flex: 1; min-width: 8.75rem; font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.01em; }
+  .banner-text strong { font-weight: 600; }
+  .banner-cta { display: inline-flex; align-items: center; height: 2.25rem; padding: 0 1rem; border-radius: 0.5rem; font-size: 0.8125rem; text-decoration: none; transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
+  .banner-cta:hover { transform: scale(1.03); }
 
-  /* ── Outlined rows and cards ── */
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 55rem) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 32.5rem) { .stats-grid { grid-template-columns: 1fr; } }
+
+  /* ── Rows and cards ── */
   .home-row, .pt-card, .tip-card, .flashcard-face {
-    background: var(--sf); border: 0.0625rem solid var(--bd); border-radius: 1.125rem; color: var(--tx);
+    border: 0.0625rem solid; border-radius: 1.125rem;
   }
   .home-row { display: flex; align-items: center; gap: 0.875rem; padding: 0.875rem 1.125rem; font-size: 0.9375rem; text-decoration: none; }
-  .home-row .material-icons-round { font-size: 1.25rem; color: var(--tx2); }
+  .home-row .material-icons-round { font-size: 1.25rem; color: var(--acc); }
   .home-row img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
   .home-row .row-text { flex: 1; min-width: 0; }
   .home-row .row-text small { display: block; margin-top: 0.125rem; font-size: 0.8125rem; color: var(--tx2); }
@@ -128,11 +135,11 @@
   .focus-cell { display: flex; flex-direction: column; align-items: flex-start; }
   .focus-title { margin: 0.5rem 0 0.25rem; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
   .focus-sub { font-size: 0.8125rem; color: var(--tx2); }
+  .focus-sub:first-child { font-weight: 500; color: var(--acc); }
   .focus-cell .k-chip { margin-top: auto; }
   .focus-cell .focus-sub { margin-bottom: 1.125rem; }
-  .score-track { width: 100%; height: 0.375rem; margin-top: 0.875rem; background: var(--sf2); border-radius: 62.4375rem; overflow: hidden; }
-  .score-fill { height: 100%; width: 0%; border-radius: 62.4375rem; background: var(--fill-blue); transition: width .5s cubic-bezier(.23, 1, .32, 1); }
-  .score-fill.green { background: var(--fill-green); }
+  .score-track { width: 100%; height: 0.375rem; margin-top: 0.875rem; background: rgba(255, 255, 255, .28); border-radius: 62.4375rem; overflow: hidden; }
+  .score-fill { height: 100%; width: 0%; border-radius: 62.4375rem; background: #fff; transition: width .5s cubic-bezier(.23, 1, .32, 1); }
   .score-sub { margin-top: 0.625rem; font-size: 0.8125rem; color: var(--tx2); }
 
   .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: stretch; margin-bottom: 2.5rem; }
@@ -150,16 +157,16 @@
   /* ── Learn ── */
   .tip-card { padding: 1.25rem 1.375rem; display: flex; flex-direction: column; }
   .tip-icon { margin-bottom: 0.625rem; line-height: 1; }
-  .tip-label { font-size: 0.875rem; font-weight: 500; color: var(--tx2); margin-bottom: 0.5rem; }
+  .tip-label { font-size: 0.875rem; font-weight: 500; color: var(--acc); margin-bottom: 0.5rem; }
   .tip-text { font-size: 1rem; line-height: 1.6; flex: 1; }
   .tip-nav { display: flex; gap: 0.375rem; margin-top: 1rem; align-items: center; }
   .tip-nav .k-chip { margin-left: auto; }
-  .tip-dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--bd-hi); cursor: pointer; transition: background .18s ease, transform .18s cubic-bezier(.23, 1, .32, 1); }
+  .tip-dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: rgba(255, 255, 255, .4); cursor: pointer; transition: background .18s ease, transform .18s cubic-bezier(.23, 1, .32, 1); }
   .tip-dot:hover { transform: scale(1.3); }
-  .tip-dot.active { background: var(--tx); transform: scale(1.2); }
+  .tip-dot.active { background: var(--acc); transform: scale(1.2); }
 
-  .flashcard-container { display: flex; flex-direction: column; gap: 0.625rem; }
-  .flashcard-wrapper { perspective: 62.5rem; height: 11.5625rem; }
+  .flashcard-wrapper { position: relative; height: 15rem; overflow-x: clip; }
+  .flashcard-slide { position: absolute; inset: 0; perspective: 62.5rem; }
   .flashcard {
     width: 100%; height: 100%;
     position: relative; transform-style: preserve-3d;
@@ -168,7 +175,7 @@
   }
   .flashcard.flipped { transform: rotateY(180deg); }
   .flashcard-face {
-    position: absolute; inset: 0; padding: 1.25rem 1.375rem;
+    position: absolute; inset: 0; padding: 1.25rem 1.375rem 4.25rem;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     display: flex; flex-direction: column; justify-content: center;
   }
@@ -179,8 +186,10 @@
   .fc-hint { font-size: 0.8125rem; color: var(--tx2); margin-top: auto; padding-top: 0.625rem; }
   .fc-def { font-size: 0.9375rem; line-height: 1.55; }
   .fc-ex { font-size: 0.8125rem; color: var(--tx2); margin-top: 0.5rem; line-height: 1.4; }
-  .flashcard-nav { display: flex; align-items: center; gap: 0.5rem; }
-  .fc-counter { font-size: 0.8125rem; color: var(--tx2); flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+  /* Sits over the card, outside the part that flips, so it stays readable on both sides. */
+  .flashcard-nav { position: absolute; inset: auto 1.375rem 1.125rem; display: flex; align-items: center; gap: 0.5rem; }
+  .flashcard-nav .k-chip { background: #fff; color: #18181b; font-weight: 600; }
+  .fc-counter { font-size: 0.8125rem; font-weight: 500; color: #fff; flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
 
   /* ── Onboarding modal ── */
   .onboard-modal {
@@ -220,7 +229,7 @@
   @keyframes obSlideIn { from { opacity: 0; } to { opacity: 1; } }
   .onboard-logo { width: 4.5rem; height: 4.5rem; margin-bottom: 0.25rem; }
   .onboard-icon-large { font-size: 3.5rem; line-height: 1; margin-bottom: 0.25rem; }
-  .onboard-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; color: var(--tx); margin: 0; line-height: 1.25; }
+  .onboard-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.625rem; font-weight: 600; letter-spacing: -0.03em; color: var(--tx); margin: 0; line-height: 1.25; }
   .onboard-desc { font-size: 1rem; line-height: 1.65; color: var(--tx2); margin: 0; }
 
   /* Welcome / All Set hero layout */
@@ -229,7 +238,7 @@
     gap: 2.25rem; align-items: center; width: 100%; text-align: left;
   }
   .onboard-hero-text { display: flex; flex-direction: column; gap: 0.875rem; }
-  .onboard-hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.375rem; font-weight: 700; color: var(--tx); margin: 0; line-height: 1.1; letter-spacing: -0.035em; }
+  .onboard-hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.375rem; font-weight: 600; color: var(--tx); margin: 0; line-height: 1.1; letter-spacing: -0.035em; }
   .onboard-hero-img { width: 10.625rem; height: 10.625rem; object-fit: contain; flex-shrink: 0; }
   @media (max-width: 36.25rem) {
     .onboard-hero-layout { grid-template-columns: 1fr; text-align: center; }
@@ -265,7 +274,7 @@
   .ob-field-error.show { display: block; }
   .onboard-total-row { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 0.875rem; border-radius: 0.5rem; background: var(--sf2); border: 0.0625rem solid var(--bd); }
   .onboard-total-label { font-size: 0.8125rem; font-weight: 600; color: var(--tx); }
-  .onboard-total-value { font-size: 1.25rem; font-weight: 700; color: var(--tx); font-variant-numeric: tabular-nums; }
+  .onboard-total-value { font-size: 1.25rem; font-weight: 600; color: var(--tx); font-variant-numeric: tabular-nums; }
   .onboard-divider { height: 0.0625rem; background: var(--bd); width: 100%; }
   .onboard-skip { font-size: 0.75rem; color: var(--tx2); cursor: pointer; margin-top: 0.125rem; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.1875rem; transition: color .18s ease, text-decoration-color .18s ease; align-self: center; }
   .onboard-skip:hover { color: var(--tx); text-decoration-color: var(--tx); }
@@ -462,176 +471,18 @@
     <section class="home-hero">
       <div>
         <h1 class="greeting-title"><span id="greeting-prefix">Good morning,</span> <span class="name" id="greeting-name">guest</span></h1>
-        <p class="greeting-sub">"Is it better to cook, or to get cooked?" - Korah, 2026</p>
-        <div class="hero-actions">
-          <a href="sat/study-plan.html" class="cta-primary">Open my study plan</a>
-          <a href="sat/index.html" class="k-chip" style="height: 2.75rem; padding: 0 1.125rem; border-radius: 0.75rem;">Question bank</a>
-        </div>
-      </div>
-
-      <div class="countdown">
-        <h2 class="home-section-head"><span class="material-icons-round">schedule</span> SAT countdown</h2>
-        <div class="countdown-line"><span id="cd-days">—</span> days to go</div>
-        <div class="countdown-date" id="cd-date">Set an exam date</div>
-      </div>
-    </section>
-
-    <div class="home-row">
-      <span class="material-icons-round">auto_awesome</span>
-      <span class="row-text">The AP Question Bank is here</span>
-      <a href="ap/home.html" class="k-chip is-blue">Check it out</a>
-    </div>
-
-    <div class="home-cols">
-      <div>
-        <section>
-          <h2 class="home-section-head"><span class="material-icons-round">my_location</span> Today's focus <a href="sat/tailored.html" class="k-chip">Tailored practice</a></h2>
-          <div class="k-panel is-stacking">
-            <div class="k-cell focus-cell">
-              <div class="focus-sub" style="margin-bottom: 0;">Weakest skill</div>
-              <div class="focus-title" id="weakness-skill">Start practicing</div>
-              <div class="focus-sub" id="weakness-acc">Answer a few questions to see your weaknesses</div>
-              <a class="k-chip is-blue" id="weakness-btn" href="sat/questions.html?limit=10">Start practicing</a>
-            </div>
-            <div class="k-cell">
-              <div class="focus-sub">Done today</div>
-              <div class="focus-title"><span id="today-questions">0</span> questions, <span id="today-xp">0</span> XP</div>
-              <div class="score-track"><div class="score-fill" id="momentum-fill"></div></div>
-              <div class="score-sub" id="gauge-sub">10 more to daily goal</div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="home-section-head"><span class="material-icons-round">timer</span> Full-length practice test</h2>
-          <div class="pt-widget-grid" id="pt-widgets">
-
-            <!-- Shown when a test is in progress -->
-            <div class="pt-card is-hidden" id="pt-continue-card">
-              <div class="pt-card-top">
-                <div class="pt-card-title">Resume your practice test</div>
-                <div class="pt-card-sub" id="pt-continue-detail">Pick up right where you left off.</div>
-              </div>
-              <a class="pt-card-btn" id="pt-continue-link" href="sat/practice-test/index.html">Continue</a>
-            </div>
-
-            <!-- Shown after finishing a test -->
-            <div class="pt-card is-hidden" id="pt-result-card">
-              <div class="pt-card-top">
-                <div class="pt-card-title">Most recent score</div>
-                <div class="pt-card-sub" id="pt-result-date">Your last full-length practice test.</div>
-              </div>
-              <div class="pt-result-scores" id="pt-result-scores">
-                <div><div class="k-num" id="pt-result-total">—</div><div class="k-label">Total</div></div>
-                <div><div class="k-num" id="pt-result-rw">—</div><div class="k-label">Reading &amp; Writing</div></div>
-                <div><div class="k-num" id="pt-result-math">—</div><div class="k-label">Math</div></div>
-              </div>
-              <a class="k-chip" href="sat/practice-test/index.html">New test</a>
-            </div>
-
-            <!-- Shown when no test has been started -->
-            <div class="pt-card is-hidden" id="pt-empty-card">
-              <div class="pt-card-top">
-                <div class="pt-card-title">Take your first practice test</div>
-                <div class="pt-card-sub">A timed SAT shows you where your score stands.</div>
-              </div>
-              <a class="pt-card-btn" href="sat/practice-test/index.html">Choose a test</a>
-            </div>
-
-          </div>
-        </section>
-      </div>
-
-      <div>
-        <section>
-          <h2 class="home-section-head"><span class="material-icons-round">flag</span> Score goal <a href="sat/dashboard.html#goal" class="k-chip">Edit</a></h2>
-          <div class="k-panel">
-            <div class="k-cell">
-              <div class="k-num" id="plan-english-label">— / —</div>
-              <div class="k-label">Reading &amp; Writing</div>
-              <div class="score-track"><div class="score-fill" id="plan-english-bar"></div></div>
-            </div>
-            <div class="k-cell">
-              <div class="k-num" id="plan-math-label">— / —</div>
-              <div class="k-label">Math</div>
-              <div class="score-track"><div class="score-fill green" id="plan-math-bar"></div></div>
-            </div>
-          </div>
-          <div class="score-sub" id="plan-score-sub">Set a goal to track your progress.</div>
-        </section>
-
-        <section>
-          <h2 class="home-section-head"><span class="material-icons-round">insert_chart_outlined</span> Analytics <a href="sat/dashboard.html" class="k-chip">View all</a></h2>
-          <div class="k-panel">
-            <div class="k-cell"><div class="k-num" id="stat-attempted">0</div><div class="k-label">Questions</div></div>
-            <div class="k-cell"><div class="k-num" id="stat-accuracy">—</div><div class="k-label">Accuracy</div></div>
-            <a class="k-cell" id="stat-saved-link" href="sat/dashboard.html#saved"><div class="k-num" id="stat-saved">0</div><div class="k-label">Saved <span class="material-icons-round" aria-hidden="true">chevron_right</span></div></a>
-            <a class="k-cell" id="stat-errors-link" href="sat/dashboard.html"><div class="k-num" id="stat-errors">0</div><div class="k-label">Mistakes <span class="material-icons-round" aria-hidden="true">chevron_right</span></div></a>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- Learn -->
-    <h2 class="home-section-head" style="margin-top: 2rem;"><span class="material-icons-round">lightbulb</span> Learn</h2>
-    <section class="two-col-grid" style="margin-bottom: 1.25rem;">
-      <!-- SAT strategy tip -->
-      <div class="tip-card" id="tipCard">
-        <div class="tip-label" id="tipLabel">Math strategy</div>
-        <div class="tip-text" id="tipText">If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.</div>
-        <div class="tip-nav">
-          <div id="tipDots"></div>
-          <button class="k-chip" onclick="nextTip()">Next tip</button>
-        </div>
-      </div>
-
-      <!-- Word flashcard -->
-      <div class="flashcard-container">
-        <div class="flashcard-wrapper">
-          <div class="flashcard" id="flashcard" onclick="flipCard()">
-            <div class="flashcard-face flashcard-front">
-              <div class="fc-badge">Word of the day</div>
-              <div class="fc-word" id="fc-word">Pragmatic</div>
-              <div class="fc-pos" id="fc-pos">adjective</div>
-              <div class="fc-hint">Tap to see the definition</div>
-            </div>
-            <div class="flashcard-face flashcard-back">
-              <div class="fc-def" id="fc-def">Dealing with things realistically, based on practical rather than theoretical considerations.</div>
-              <div class="fc-ex" id="fc-ex">"A pragmatic approach helped solve the budget crisis."</div>
-            </div>
-          </div>
-        </div>
-        <div class="flashcard-nav">
-          <button class="k-chip" onclick="prevCard()">Previous</button>
-          <span class="fc-counter" id="fc-counter">1 / 6</span>
-          <button class="k-chip" onclick="nextCard()">Next</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="home-row">
-      <img src="logo-images/newlogo2.png" alt=""/>
-      <span class="row-text">Learn how to use Desmos<small>Desmos Chat shows you the calculator tricks for SAT math.</small></span>
-      <a href="sat/math-chat.html" class="k-chip">Open Desmos Chat</a>
-    </div>
-
-    <!-- Replaced by the two-column layout above (solid colour cards, watermark icons):
-    [ Hero ]
-    <section class="home-hero">
-      <div>
-        <h1 class="greeting-title"><span id="greeting-prefix">Good morning,</span> <span class="name" id="greeting-name">guest</span></h1>
         <p class="greeting-sub"> <strong> "Is it better to cook, or to get cooked?" </strong> - Korah, 2026</p>
-        [ Replaced by the AP Question Bank banner below.
-        <div class="opportunities-banner" style="margin-top: 0.875rem;">
+        <!-- Replaced by the AP Question Bank banner below.
+        <div class="opportunities-banner k-green">
           <div class="banner-icon"><img src="logo-images/newlogo10.png" alt="Korah" style="width: 100%; height: 100%; object-fit: contain;"/></div>
           <div class="banner-text">
             <strong>New:</strong> <span>We just dropped a College Essay Helper. Go check it out now!</span>
           </div>
           <a href="college-prep/index.html" class="banner-cta opportunities-cta">Check it out</a>
         </div>
-        ]
-        [ AP Question Bank Banner ]
-        <div class="opportunities-banner" style="margin-top: 0.875rem;">
+        -->
+        <!-- AP Question Bank Banner -->
+        <div class="opportunities-banner k-green">
           <div class="banner-icon"><img src="logo-images/newlogo10.png" alt="Korah" style="width: 100%; height: 100%; object-fit: contain;"/></div>
           <div class="banner-text">
             <strong>New:</strong> <span>We just dropped the AP Question Bank. Go check it out now!</span>
@@ -654,27 +505,27 @@
     </section>
 
 
-    [ My Stats ]
+    <!-- My Stats -->
 
     <h2 class="home-section-head"><span class="material-icons-round">insert_chart_outlined</span> My Stats</h2>
     <section class="stats-grid">
-      <div class="stat-card">
+      <div class="stat-card k-blue">
         <div class="stat-label">Questions Attempted</div>
         <div class="stat-value" id="stat-attempted">0</div>
         <span class="card-watermark material-icons-round">check_circle</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card k-green">
         <div class="stat-label">Current Accuracy</div>
         <div class="stat-value" id="stat-accuracy">—</div>
         <span class="card-watermark material-icons-round">bar_chart</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card k-pink">
         <div class="stat-label">Saved Questions</div>
         <div class="stat-value" id="stat-saved">0</div>
         <a id="stat-saved-link" class="stat-action ghost" href="sat/dashboard.html#saved">View Saved</a>
         <span class="card-watermark material-icons-round">bookmark</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card k-orange">
         <div class="stat-label">Recent Errors</div>
         <div class="stat-value" id="stat-errors">0</div>
         <a class="stat-action danger" href="sat/dashboard.html">Start Review</a>
@@ -682,6 +533,130 @@
       </div>
     </section>
 
+    <div class="home-cols">
+      <div>
+        <section>
+          <h2 class="home-section-head"><span class="material-icons-round">my_location</span> Today's focus <a href="sat/tailored.html" class="k-chip">Tailored practice</a></h2>
+          <div class="k-panel is-stacking">
+            <div class="k-cell focus-cell k-red">
+              <div class="focus-sub" style="margin-bottom: 0;">Weakest skill</div>
+              <div class="focus-title" id="weakness-skill">Start practicing</div>
+              <div class="focus-sub" id="weakness-acc">Answer a few questions to see your weaknesses</div>
+              <a class="k-chip is-tone" id="weakness-btn" href="sat/questions.html?limit=10">Start practicing</a>
+            </div>
+            <div class="k-cell k-blue">
+              <div class="focus-sub">Done today</div>
+              <div class="focus-title"><span id="today-questions">0</span> questions, <span id="today-xp">0</span> XP</div>
+              <div class="score-track"><div class="score-fill" id="momentum-fill"></div></div>
+              <div class="score-sub" id="gauge-sub">10 more to daily goal</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2 class="home-section-head"><span class="material-icons-round">flag</span> Score goal <a href="sat/study-plan.html" class="k-chip">Study plan</a><a href="sat/dashboard.html#goal" class="k-chip" style="margin-left: 0;">Edit</a></h2>
+          <div class="k-panel">
+            <div class="k-cell k-blue">
+              <div class="k-num" id="plan-english-label">— / —</div>
+              <div class="k-label">Reading &amp; Writing</div>
+              <div class="score-track"><div class="score-fill" id="plan-english-bar"></div></div>
+            </div>
+            <div class="k-cell k-green">
+              <div class="k-num" id="plan-math-label">— / —</div>
+              <div class="k-label">Math</div>
+              <div class="score-track"><div class="score-fill" id="plan-math-bar"></div></div>
+            </div>
+          </div>
+          <div class="score-sub" id="plan-score-sub">Set a goal to track your progress.</div>
+        </section>
+      </div>
+    </div>
+
+    <section style="margin-top: 2rem;">
+      <h2 class="home-section-head"><span class="material-icons-round">timer</span> Full-length practice test</h2>
+      <div class="pt-widget-grid" id="pt-widgets">
+
+        <!-- Shown when a test is in progress -->
+        <div class="pt-card k-amber is-hidden" id="pt-continue-card">
+          <div class="pt-card-top">
+            <div class="pt-card-title">Resume your practice test</div>
+            <div class="pt-card-sub" id="pt-continue-detail">Pick up right where you left off.</div>
+          </div>
+          <a class="pt-card-btn" id="pt-continue-link" href="sat/practice-test/index.html">Continue</a>
+        </div>
+
+        <!-- Shown after finishing a test -->
+        <div class="pt-card k-blue is-hidden" id="pt-result-card">
+          <div class="pt-card-top">
+            <div class="pt-card-title">Most recent score</div>
+            <div class="pt-card-sub" id="pt-result-date">Your last full-length practice test.</div>
+          </div>
+          <div class="pt-result-scores" id="pt-result-scores">
+            <div><div class="k-num" id="pt-result-total">—</div><div class="k-label">Total</div></div>
+            <div><div class="k-num" id="pt-result-rw">—</div><div class="k-label">Reading &amp; Writing</div></div>
+            <div><div class="k-num" id="pt-result-math">—</div><div class="k-label">Math</div></div>
+          </div>
+          <a class="k-chip" href="sat/practice-test/index.html">New test</a>
+        </div>
+
+        <!-- Shown when no test has been started -->
+        <div class="pt-card k-teal is-hidden" id="pt-empty-card">
+          <div class="pt-card-top">
+            <div class="pt-card-title">Take your first practice test</div>
+            <div class="pt-card-sub">A timed SAT shows you where your score stands.</div>
+          </div>
+          <a class="pt-card-btn" href="sat/practice-test/index.html">Choose a test</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Learn -->
+    <h2 class="home-section-head" style="margin-top: 2rem;"><span class="material-icons-round">lightbulb</span> Learn</h2>
+    <section class="two-col-grid" style="margin-bottom: 1.25rem;">
+      <!-- SAT strategy tip -->
+      <div class="tip-card k-amber" id="tipCard">
+        <div class="tip-label" id="tipLabel">Math strategy</div>
+        <div class="tip-text" id="tipText">If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.</div>
+        <div class="tip-nav">
+          <div id="tipDots"></div>
+          <button class="k-chip" onclick="nextTip()">Next tip</button>
+        </div>
+      </div>
+
+      <!-- Word flashcard -->
+      <div class="flashcard-wrapper">
+        <div class="flashcard-slide" id="fc-slide">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-badge">Word of the day</div>
+              <div class="fc-word" id="fc-word">Pragmatic</div>
+              <div class="fc-pos" id="fc-pos">adjective</div>
+              <div class="fc-hint">Tap to see the definition</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-def" id="fc-def">Dealing with things realistically, based on practical rather than theoretical considerations.</div>
+              <div class="fc-ex" id="fc-ex">"A pragmatic approach helped solve the budget crisis."</div>
+            </div>
+          </div>
+          <div class="flashcard-nav">
+            <button class="k-chip" onclick="prevCard()">Previous</button>
+            <span class="fc-counter" id="fc-counter">1 / 6</span>
+            <button class="k-chip" onclick="nextCard()">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-row k-teal">
+      <img src="logo-images/newlogo2.png" alt=""/>
+      <span class="row-text">Learn how to use Desmos<small>Desmos Chat shows you the calculator tricks for SAT math.</small></span>
+      <a href="sat/math-chat.html" class="k-chip is-tone">Open Desmos Chat</a>
+    </div>
+
+    <!-- Replaced by the sections above:
     <section class="study-plan-grid">
       <a href="sat/math-chat.html" class="plan-card no-underline" style="display:block;">
         <div class="plan-icon">
@@ -1201,6 +1176,9 @@
     ];
 
     const daysEl = document.getElementById('cd-days');
+    const hrsEl = document.getElementById('cd-hours');
+    const minsEl = document.getElementById('cd-mins');
+    const secsEl = document.getElementById('cd-secs');
     const dateEl = document.getElementById('cd-date');
     const planDaysEl = document.getElementById('plan-days-exam');
 
@@ -1219,6 +1197,8 @@
       if (!target) {
         if (dateEl) dateEl.textContent = 'No upcoming dates';
         if (daysEl) daysEl.textContent = '—';
+        if (hrsEl) hrsEl.textContent = '—';
+        if (minsEl) minsEl.textContent = '—';
         if (planDaysEl) planDaysEl.textContent = '—';
         return;
       }
@@ -1228,8 +1208,14 @@
       if (diff < 0) diff = 0;
 
       const day = Math.floor(diff / 86400000);
+      const hr = Math.floor((diff % 86400000) / 3600000);
+      const mn = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
 
       if (daysEl) daysEl.textContent = day;
+      if (hrsEl) hrsEl.textContent = hr;
+      if (minsEl) minsEl.textContent = mn;
+      if (secsEl) secsEl.textContent = sec;
       if (planDaysEl) planDaysEl.textContent = day;
       if (dateEl) dateEl.textContent = target.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
     }
@@ -1271,16 +1257,19 @@
       if (savedLink && savedCount > 0) {
         const ids = bookmarks.map(b => b.questionId).slice(0, 50).join(',');
         savedLink.href = `sat/questions.html?questionIds=${ids}`;
+        savedLink.textContent = 'Practice Saved';
       }
 
-      const reviewBtn = document.getElementById('stat-errors-link');
+      const reviewBtn = document.querySelector('.stat-action.danger');
       if (reviewBtn) {
         if (missedCount > 0) {
           const params = new URLSearchParams();
           params.set("questionIds", missedIds.join(","));
           reviewBtn.href = `sat/questions.html?${params.toString()}`;
+          reviewBtn.textContent = "Start Review";
         } else {
           reviewBtn.href = "sat/dashboard.html";
+          reviewBtn.textContent = "View Stats";
         }
       }
 
@@ -1517,8 +1506,27 @@
     fcFlipped = !fcFlipped;
     document.getElementById('flashcard').classList.toggle('flipped', fcFlipped);
   }
-  function nextCard() { fcIdx = (fcIdx + 1) % fcSet.length; renderCard(); }
-  function prevCard() { fcIdx = (fcIdx - 1 + fcSet.length) % fcSet.length; renderCard(); }
+  // The current card slides out as a copy while the real one, already showing the next word, slides in.
+  function slideCard(dir) {
+    fcIdx = (fcIdx + dir + fcSet.length) % fcSet.length;
+    const slide = document.getElementById('fc-slide');
+    slide.parentElement.querySelector('.is-leaving')?.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { renderCard(); return; }
+    const old = slide.cloneNode(true);
+    old.classList.add('is-leaving');
+    old.inert = true;
+    slide.after(old);
+    const card = document.getElementById('flashcard');
+    card.style.transition = 'none'; // a flipped card must not turn back mid-slide
+    renderCard();
+    card.offsetWidth;
+    card.style.transition = '';
+    const timing = { duration: 440, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+    slide.animate([{ transform: `translateX(${dir * 104}%)` }, { transform: 'none' }], timing);
+    old.animate([{ transform: 'none' }, { transform: `translateX(${dir * -104}%)` }], timing).onfinish = () => old.remove();
+  }
+  function nextCard() { slideCard(1); }
+  function prevCard() { slideCard(-1); }
 
   // Today's 10 words, keyed by the user's local date. Past the last key it wraps.
   function fcMapWord(w) {

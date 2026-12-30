@@ -155,48 +155,21 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 .ap-back-link:hover { color: var(--tx, var(--ap-text)); }
 
 /* ── Course picker ───────────────────────────────────────────────────────── */
-.ap-course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.ap-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.875rem; }
+.ap-pick-grid > .ap-loading { grid-column: 1 / -1; }
+/* Filled by the .k-cell rules in ux.css; --acc-fill comes from the .tone-* class. */
+.ap-pick-card { position: relative; overflow: hidden; min-height: 8.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.ap-pick-card h2 { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+.ap-pick-card p { margin: 0; font-size: 0.875rem; font-weight: 500; }
+.ap-pick-card > :not(.card-watermark) { position: relative; z-index: 1; }
 
-.ap-course-card {
-  position: relative; display: flex; flex-direction: column; gap: 1rem;
-  padding: 1.375rem; border-radius: 1rem;
-  background: var(--ap-sf); border: 0.0625rem solid var(--ap-bd); color: var(--tx);
-  text-decoration: none; cursor: pointer;
-  transition: transform .18s cubic-bezier(.23,1,.32,1), border-color .18s ease, box-shadow .18s ease;
-}
-.ap-course-card:hover, .ap-course-card:focus-visible {
-  transform: scale(1.01);
-  border-color: var(--bd-hi);
-  box-shadow: var(--lift);
-  outline: none;
-}
-.ap-course-card:active { transform: scale(0.98); }
-
-.ap-course-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-/* Flat icon tile, tone-coloured glyph (home.html's .pt-card-icon). --acc comes
-   from the card's .tone-* class. */
-.ap-course-icon,
-.ap-exam-icon {
-  width: 3rem; height: 3rem; margin-top: 0; border-radius: 0.5rem; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--ap-sf2); border: 0.0625rem solid var(--ap-bd); color: var(--acc); font-size: 1.5rem;
-}
-.ap-course-card.is-disabled { opacity: 0.6; cursor: not-allowed; }
-.ap-course-card.is-disabled:hover { transform: none; border-color: var(--ap-bd); box-shadow: none; }
-
-.ap-course-name { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--tx); line-height: 1.25; }
-.ap-course-tagline { font-size: 0.875rem; color: var(--tx2); line-height: 1.55; margin: 0.25rem 0 0; }
-
-.ap-course-stats { display: flex; align-items: center; gap: 1rem; font-size: 0.8125rem; color: var(--tx2); }
-.ap-course-stats b { color: var(--tx); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-.ap-course-cta {
-  margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  width: 100%; height: 2.5rem; padding: 0 1rem; border-radius: 0.5rem;
-  background: var(--acc-fill); color: #fff; font-size: 0.875rem; font-weight: 600;
-  transition: filter .18s ease;
-}
-.ap-course-card:hover .ap-course-cta, .ap-course-card:focus-visible .ap-course-cta { filter: brightness(1.12); }
+/* Full-width filled row: the mock exams and the empty progress page. */
+.ap-exam-list { display: grid; gap: 0.875rem; }
+.ap-exam-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.875rem 1.25rem; }
+.ap-exam-row[hidden], .ap-loading[hidden] { display: none; }
+.ap-exam-text { display: grid; gap: 0.25rem; min-width: 0; }
+.ap-exam-text strong { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+.ap-exam-text span { font-size: 0.875rem; font-weight: 500; }
 
 /* ── FRQ list ────────────────────────────────────────────────────────────── */
 .ap-frq-list { margin-top: 1.5rem; }
@@ -531,66 +504,19 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 .ap-feedback-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
 /* ── Progress ───────────────────────────────────────────────────────────── */
-/* Same split as home.html:
-     · filled tone cards, white text, a faint corner icon: the four overview
-       tiles (the readouts at the top of the page).
-     · flat --sf panels for every chart or list. Their tone sits on the
-       heading, the rank badges and the row borders. */
+/* Filled stat cards come from .stats-grid in ux.css; the chart and lists sit
+   on flat --sf panels. */
+.ap-course-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.ap-demo-note { margin: 0 0 1rem; font-size: 0.8125rem; color: var(--tx2); }
+.ap-page .stats-grid { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+#progress-body .home-section-head { margin-top: 1.75rem; }
+.ap-progress-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+.ap-progress-cols > section { display: flex; flex-direction: column; min-width: 0; }
+.ap-progress-cols .ap-panel-card { flex: 1; }
+@media (max-width: 55rem) { .ap-progress-cols { grid-template-columns: 1fr; } }
 
-/* Section heads: small icon, sentence-case label, optional right-hand ghost
-   CTA. Same shape as .home-section-head. */
-.ap-section-head {
-  display: flex; align-items: center; gap: 0.5rem;
-  font-size: 0.875rem; font-weight: 700;
-  color: var(--tx); margin: 1.75rem 0 0.875rem;
-}
-.ap-section-head:first-of-type { margin-top: 0.75rem; }
-.ap-section-head .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
-.ap-head-cta {
-  margin-left: auto; display: inline-flex; align-items: center; height: 2rem; padding: 0 0.875rem; border-radius: 0.5rem;
-  font-size: 0.75rem; font-weight: 600;
-  text-decoration: none; color: var(--tx);
-  background: var(--ap-sf2); border: 0.0625rem solid var(--ap-bd);
-  transition: border-color .18s ease, transform .18s cubic-bezier(.23,1,.32,1);
-}
-.ap-head-cta:hover { transform: scale(1.03); border-color: var(--bd-hi); }
-
-/* Overview tiles: flat solid tone fills with white text and a corner icon
-   (home.html's .stat-card). --acc-fill is set here, since these tiles carry
-   no .tone-* class in the markup. */
-.ap-summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-.ap-summary-card {
-  position: relative; overflow: hidden; min-height: 7.375rem;
-  padding: 1.125rem 1.25rem; border-radius: 1rem;
-  --acc-fill: var(--fill-blue);
-  background: var(--acc-fill); border: 0.0625rem solid var(--acc-fill); color: #fff;
-  transition: transform .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease;
-}
-.ap-summary-card:nth-child(2) { --acc-fill: var(--fill-pink); }
-.ap-summary-card:nth-child(3) { --acc-fill: var(--fill-amber); }
-.ap-summary-card:nth-child(4) { --acc-fill: var(--fill-green); }
-.ap-summary-card:hover { transform: scale(1.02); box-shadow: var(--lift); }
-.ap-summary-card > :not(.ap-summary-watermark) { position: relative; z-index: 1; }
-.ap-summary-label { font-size: 1rem; font-weight: 600; color: #fff; }
-.ap-summary-value { font-weight: 800; font-size: 2.25rem; letter-spacing: -0.02em; color: #fff; margin-top: 0.375rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.ap-summary-sub { font-size: 0.75rem; color: #fff; margin-top: 0.25rem; }
-.ap-summary-watermark { position: absolute; right: 0.5rem; bottom: 0.25rem; z-index: 0; font-size: 5.5rem; line-height: 1; color: rgba(255,255,255,.25); pointer-events: none; }
-
-/* Flat panels: --sf surface, hairline border, tone on the heading. */
-.ap-panel-card {
-  padding: 1.25rem 1.375rem; border-radius: 1rem;
-  background: var(--ap-sf); border: 0.0625rem solid var(--ap-bd);
-  transition: border-color .18s ease;
-}
-.ap-panel-card:hover { border-color: var(--bd-hi); }
-.ap-panel-card > h3 {
-  font-size: 0.875rem; font-weight: 700; letter-spacing: normal; text-transform: none;
-  color: var(--acc); margin: 0 0 0.875rem;
-}
-.ap-panel-hint { font-size: 0.75rem; color: var(--tx2); margin: 0.875rem 0 0; }
-.ap-panel-trend    { --acc: var(--tone-blue);   --acc-fill: var(--fill-blue); }
-.ap-panel-weak     { --acc: var(--tone-pink);   --acc-fill: var(--fill-pink); }
-.ap-panel-attempts { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
+.ap-panel-card { padding: 1.25rem 1.375rem; border-radius: 1.125rem; background: var(--ap-sf); }
+.ap-panel-attempts { padding: 0.5rem; }
 
 .ap-panel-empty {
   padding: 2rem 1.25rem; text-align: center; border-radius: 0.75rem;
@@ -598,102 +524,71 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 }
 .ap-panel-empty a { color: var(--tone-blue); font-weight: 700; text-decoration: none; }
 
-/* The trend chart sits inside .ap-panel-card, so it brings no surface of
-   its own. */
-.ap-trend { display: flex; align-items: flex-end; gap: 0.625rem; }
-.ap-trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; min-width: 2.25rem; cursor: pointer; }
+/* The bar heights are a share of the column, so the chart needs a set height. */
+.ap-trend { display: flex; height: 13rem; gap: 0.625rem; overflow-x: auto; }
+.ap-trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.375rem; min-width: 3rem; cursor: pointer; }
 .ap-trend-bar {
   width: 100%; max-width: 2.5rem; border-radius: 0.375rem 0.375rem 0.1875rem 0.1875rem;
   background: var(--acc-fill);
   min-height: 0.25rem; transition: transform .18s cubic-bezier(.23,1,.32,1), filter .18s ease;
 }
-.ap-trend-col:hover .ap-trend-bar { transform: scaleX(1.15); filter: brightness(1.12); }
-.ap-trend-label { font-size: 0.6875rem; color: var(--tx2); text-align: center; line-height: 1.3; }
-.ap-trend-value { font-size: 0.75rem; font-weight: 700; color: var(--tx); font-variant-numeric: tabular-nums; }
+.ap-trend-col:hover .ap-trend-bar { transform: scaleX(1.08); }
+.ap-trend-label { font-size: 0.75rem; color: var(--tx2); text-align: center; line-height: 1.3; }
+.ap-trend-value { font-size: 0.75rem; font-weight: 600; color: var(--tx); font-variant-numeric: tabular-nums; }
 
-/* Rubric weakness: numbered rows in two columns on a wide screen. The rank
-   badge carries the row's tone; the meter keeps the semantic red/gold/green,
-   which is the one place color means a value rather than an identity. */
-.ap-weak-list { display: grid; gap: 0.125rem; }
-@media (min-width: 60rem) { .ap-weak-list { grid-template-columns: 1fr 1fr; column-gap: 1.75rem; } }
-.ap-weak-row {
-  display: flex; align-items: flex-start; gap: 0.625rem;
-  padding: 0.625rem 0.5rem; border-radius: 0.5rem;
-  border-bottom: 0.0625rem solid var(--ap-bd);
-  transition: background-color .15s ease;
-}
-.ap-weak-row:hover { background: var(--ap-sf2); }
-.ap-weak-rank {
-  width: 1.5rem; height: 1.5rem; flex-shrink: 0; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--acc-fill); color: #fff; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums;
-}
-.ap-weak-body { flex: 1; min-width: 0; }
+/* Rubric weakness, worst first. The meter keeps red/gold/green, the one place
+   colour means a value rather than an identity. */
+.ap-weak-list { display: grid; gap: 1rem; }
 .ap-weak-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.375rem; }
-.ap-weak-name { font-weight: 700; color: var(--tx); font-size: 0.875rem; }
+.ap-weak-name { font-weight: 500; color: var(--tx); font-size: 0.875rem; }
 .ap-weak-nums { font-size: 0.75rem; color: var(--tx2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ap-weak-bar-track { height: 0.5rem; border-radius: 999px; background: var(--ap-sf2); border: 0.0625rem solid var(--ap-bd); overflow: hidden; }
+.ap-weak-bar-track { height: 0.5rem; border-radius: 999px; background: var(--ap-sf2); overflow: hidden; }
 .ap-weak-bar-fill { height: 100%; border-radius: 999px; background: var(--acc-fill); transition: width .4s cubic-bezier(.23,1,.32,1); }
 .ap-weak-bar-fill.low { background: var(--mr); }
 .ap-weak-bar-fill.decent { background: var(--gold); }
 .ap-weak-bar-fill.good { background: var(--grn); }
 
-/* Attempts: rows inside the panel, so they rest on --ap-sf2 against the
-   panel's --ap-sf instead of floating loose on the page. */
-.ap-attempt-row-wrap { margin-bottom: 0.5rem; }
-.ap-attempt-row-wrap:last-child { margin-bottom: 0; }
+/* Attempts: one panel of rows; a row opens its detail below it. */
 .ap-attempt-row {
   width: 100%; display: flex; align-items: center; gap: 1rem; text-align: left;
-  padding: 1rem 1.25rem; border-radius: 0.75rem;
-  background: var(--ap-sf2); border: 0.0625rem solid var(--ap-bd);
-  color: inherit; cursor: pointer; font: inherit; border-left: 3px solid var(--acc-fill);
-  transition: transform .18s cubic-bezier(.23,1,.32,1), border-color .18s ease;
+  padding: 0.875rem; border: 0; border-radius: 0.75rem;
+  background: none; color: inherit; cursor: pointer; font: inherit;
+  transition: background-color .18s ease;
 }
-.ap-attempt-row:hover {
-  transform: scale(1.01);
-  border-color: var(--bd-hi);
-  border-left-color: var(--acc-fill);
+.ap-attempt-row:hover, .ap-attempt-row-wrap.open .ap-attempt-row { background: var(--ap-sf2); }
+/* White on the row's tone, set by the per-option accents below. */
+.ap-attempt-score {
+  min-width: 3.75rem; padding: 0.375rem 0.625rem; border-radius: 0.625rem; text-align: center;
+  background: var(--acc-fill); color: #fff; font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums;
 }
-.ap-attempt-row-wrap.open .ap-attempt-row { border-radius: 0.75rem 0.75rem 0 0; }
-.ap-attempt-score { font-weight: 800; font-size: 1.375rem; color: var(--tx); min-width: 3rem; font-variant-numeric: tabular-nums; }
-.ap-attempt-main { flex: 1; min-width: 0; }
-.ap-attempt-name { font-weight: 700; color: var(--tx); font-size: 0.90625rem; }
-.ap-attempt-sub { font-size: 0.75rem; color: var(--tx2); margin-top: 0.1875rem; }
+.ap-attempt-main { flex: 1; min-width: 0; display: grid; gap: 0.125rem; }
+.ap-attempt-name { font-weight: 600; color: var(--tx); font-size: 0.9375rem; }
+.ap-attempt-sub { font-size: 0.8125rem; color: var(--tx2); }
 .ap-attempt-carot { color: var(--tx2); font-size: 1.25rem; transition: transform .2s cubic-bezier(.23,1,.32,1); }
 .ap-attempt-row-wrap.open .ap-attempt-carot { transform: rotate(180deg); }
 
-.ap-attempt-detail {
-  display: none; padding: 1rem 1.25rem 1.25rem; border-radius: 0 0 0.75rem 0.75rem;
-  background: var(--ap-sf2); border: 0.0625rem solid var(--ap-bd); border-top: none;
-  border-left: 3px solid var(--acc-fill);
-}
+.ap-attempt-detail { display: none; padding: 1rem 0.875rem 1.25rem; }
 .ap-attempt-row-wrap.open .ap-attempt-detail { display: block; }
-.ap-detail-label { font-size: 0.8125rem; font-weight: 700; color: var(--tx2); margin: 0.875rem 0 0.5rem; }
+.ap-detail-label { font-size: 0.8125rem; font-weight: 600; color: var(--tx2); margin: 0.875rem 0 0.5rem; }
 .ap-detail-label:first-child { margin-top: 0; }
 .ap-detail-verdicts { display: flex; flex-direction: column; gap: 0.4375rem; }
 .ap-detail-verdict { display: flex; align-items: flex-start; gap: 0.4375rem; font-size: 0.8125rem; color: var(--tx); line-height: 1.5; }
 .ap-detail-verdict .material-icons-round { font-size: 1rem; flex-shrink: 0; margin-top: 0.125rem; }
 .ap-detail-verdict.got .material-icons-round { color: var(--grn); }
 .ap-detail-verdict.lost .material-icons-round { color: var(--mr); }
-.ap-detail-verdict.lost b { color: var(--mr); font-weight: 700; }
-.ap-detail-transcript { padding: 0.75rem 0.875rem; border-radius: 0.5rem; background: var(--ap-sf); border: 0.0625rem solid var(--ap-bd); color: var(--tx); font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; }
-
-/* Replaced by .ap-section-head + .ap-panel-card above. Nothing else on the AP
-   pages uses these two.
-.ap-panel { margin-top: 1.75rem; }
-.ap-panel-title { font-weight: 800; font-size: 1.1875rem; color: var(--tx); margin: 0 0 0.75rem; }
-*/
+.ap-detail-verdict.lost b { color: var(--mr); font-weight: 600; }
+.ap-detail-transcript { padding: 0.75rem 0.875rem; border-radius: 0.5rem; background: var(--ap-sf2); color: var(--tx); font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; }
 
 /* ── Per-option accents ────────────────────────────────────────────────────
    Lists of generic options cycle the tones so a group is never one flat
    color. Meaningful groups (course cards, course-switcher chips) set their
    tone in the markup instead. */
-.ap-frq-row:nth-child(6n+1), .ap-attempt-row-wrap:nth-child(6n+1), .ap-trend-col:nth-child(6n+1), .ap-weak-row:nth-child(6n+1) { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
-.ap-frq-row:nth-child(6n+2), .ap-attempt-row-wrap:nth-child(6n+2), .ap-trend-col:nth-child(6n+2), .ap-weak-row:nth-child(6n+2) { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
-.ap-frq-row:nth-child(6n+3), .ap-attempt-row-wrap:nth-child(6n+3), .ap-trend-col:nth-child(6n+3), .ap-weak-row:nth-child(6n+3) { --acc: var(--tone-teal); --acc-fill: var(--fill-teal); }
-.ap-frq-row:nth-child(6n+4), .ap-attempt-row-wrap:nth-child(6n+4), .ap-trend-col:nth-child(6n+4), .ap-weak-row:nth-child(6n+4) { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
-.ap-frq-row:nth-child(6n+5), .ap-attempt-row-wrap:nth-child(6n+5), .ap-trend-col:nth-child(6n+5), .ap-weak-row:nth-child(6n+5) { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
-.ap-frq-row:nth-child(6n+6), .ap-attempt-row-wrap:nth-child(6n+6), .ap-trend-col:nth-child(6n+6), .ap-weak-row:nth-child(6n+6) { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
+.ap-frq-row:nth-child(6n+1), .ap-attempt-row-wrap:nth-child(6n+1), .ap-trend-col:nth-child(6n+1) { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
+.ap-frq-row:nth-child(6n+2), .ap-attempt-row-wrap:nth-child(6n+2), .ap-trend-col:nth-child(6n+2) { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
+.ap-frq-row:nth-child(6n+3), .ap-attempt-row-wrap:nth-child(6n+3), .ap-trend-col:nth-child(6n+3) { --acc: var(--tone-teal); --acc-fill: var(--fill-teal); }
+.ap-frq-row:nth-child(6n+4), .ap-attempt-row-wrap:nth-child(6n+4), .ap-trend-col:nth-child(6n+4) { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
+.ap-frq-row:nth-child(6n+5), .ap-attempt-row-wrap:nth-child(6n+5), .ap-trend-col:nth-child(6n+5) { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
+.ap-frq-row:nth-child(6n+6), .ap-attempt-row-wrap:nth-child(6n+6), .ap-trend-col:nth-child(6n+6) { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
 
 @media (max-width: 48rem) {
   .ap-frq-row { flex-wrap: wrap; }
@@ -1190,16 +1085,6 @@ body.ap-flat .sat-bank-desc { color: var(--tx2); }
 
 /* Page head: logo, title and the link pills. */
 body.ap-flat .sat-bank-topline { padding: 0; margin-bottom: 1.5rem; }
-body.ap-flat .sat-bank-topline .sat-bank-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-body.ap-flat .sat-bank-backlink {
-  height: 2.25rem; padding: 0 0.875rem; border-radius: 0.5rem;
-  background: var(--sf2); border: 0.0625rem solid var(--bd); color: var(--tx); font-weight: 600;
-}
-body.ap-flat .sat-bank-backlink:hover { transform: scale(1.03); border-color: var(--bd-hi); }
-body.ap-flat .sat-bank-backlink:active { transform: scale(0.98); }
-body.ap-flat .sat-bank-topline + .ap-course-grid,
-body.ap-flat .ap-course-grid { margin-top: 0; }
-
 /* Controls: flat, no chunky bottom edge. */
 body.ap-flat .sat-filters-toggle,
 body.ap-flat .sat-filter-btn { height: 2.5rem; border-radius: 0.5rem; box-shadow: none; font-size: 0.875rem; font-weight: 600; }

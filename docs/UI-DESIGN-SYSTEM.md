@@ -9,7 +9,7 @@ Reference pages, in order of how cleanly they show the style:
 | File | Use it for |
 | --- | --- |
 | `korah-bot/index.html` | The landing page. The `--ln-*` tokens at the top are the source of the whole palette. |
-| `korah-bot/home.html` | The app version: shell, two-column layout, outlined panels, chips, onboarding modal. |
+| `korah-bot/home.html` | The app version: shell, two-column layout, filled cards, chips, onboarding modal. |
 | `korah-bot/ap/home.html` and `ap/css/ap.css` | The page shell and spacing the other pages copy. |
 | `korah-bot/app/chat-ui.css` | The chat surface shared by `chat.html` and `sat/math-chat.html`. |
 | `korah-bot/app/toast.css` | Toasts. |
@@ -19,8 +19,9 @@ Reference pages, in order of how cleanly they show the style:
 - **Flat and neutral.** Surfaces are `--bg`, `--sf`, `--sf2` with a hairline `--bd` border.
   No gradients, glows, glass blur, spotlight or tilt scripts, pulsing or shimmer loops,
   gradient text, purple halos, 3D bottom-edge shadows or emoji labels.
-- **Colour lives in text, icons and button fills.** Cards are neutral.
-  Stat rows, countdowns and banners are outlined, never filled.
+- **Colour lives in text, icons and button fills.** Stat cells,
+  countdowns, banners and focus cards are solid vivid tone fills with white text. Do not
+  use soft tints for them.
 - **Sentence case.** No uppercase, no letter-spaced labels. Tight tracking (`-0.02em` to
   `-0.035em`) on headings only.
 - **Plain copy.** Direct, no marketing tone, no filler, no em dashes, no exclamation marks
@@ -78,12 +79,12 @@ body > #bg-canvas (stars)  + #sidebar-root
 ```
 
 - **Gutter on the scroller, cap on the inner wrapper.** The scroller (`.home-scroll`,
-  `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.potd-page`, `.rush-page`) carries the
+  `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.rush-page`) carries the
   padding, so the scrollbar stays at the window edge. The inner wrapper caps content at
-  74rem. Wizard and reading pages (Rush, POTD, practice tests) keep a centered 46rem
+  74rem. Wizard and reading pages (Rush, study plan, practice tests) keep a centered 46rem
   column with the same gutter. Chat uses a 48rem message column.
-- **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 1.0625rem, weight 500, grey
-  (`--k-mute`), `margin: 0 0 .75rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
+- **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 1.0625rem, weight 500, with a
+  grey icon, `margin: 0 0 .75rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
   end with margin-bottom 2.5rem.
 - **Stars.** Pages with `<canvas id="bg-canvas">` use `class="fixed inset-0 -z-10
   pointer-events-none"` and `#bg-canvas { background: transparent; }`. The canvas sits
@@ -129,25 +130,30 @@ pair for dark and light). Rules:
 - Default: `background: var(--sf); border: 1px solid var(--bd); border-radius: 1rem`.
   Title and icon in the tone text colour. Hover: `scale(1.01)` with a lift shadow
   (`0 .75rem 2rem rgba(0,0,0,.45)` dark, `.12` light).
-- **Titles:** page titles are weight 600 at `clamp(1.625rem, 3vw, 2rem)`; the greeting goes
-  up to 2.5rem with the name in grey. Both are set in `app/ux.css`.
-- **Outlined panel** (`.k-panel` with `.k-cell` children, `app/ux.css`): one `--bd` border
-  around the group, cells divided by 1px lines. Use it for stats and paired facts instead of
-  separate cards. `.stats-grid` (dashboard) and `.sat-stats-grid` (question bank) get the
-  same treatment.
-- **Stat cell:** the number first (`.k-num`, 1.75rem, weight 500), its grey label under it
-  (`.k-label`). A cell that links somewhere is an `<a>` with a chevron in the label.
+- **Header row** (`.k-topline`, `app/ux.css`): the first thing on every tool page. A 2.25rem
+  Korah logo, the page name as `h1`, then actions on the right, across the full 74rem even when
+  the content below is a 46rem wizard column. Home and the dashboard use the greeting instead.
+  `.sat-bank-topline` and `.pt-topline` are older names for the same row.
+- **Titles:** page titles are weight 600 at `clamp(1.625rem, 3vw, 2rem)`; the greeting is
+  the same weight, up to 2.625rem, with the name in grey. Both are set in `app/ux.css`.
+- **Filled cells** (`.k-panel` grid with `.k-cell` children, `app/ux.css`): solid tone fill,
+  white text, `1rem` gap, `1.125rem` radius. Each cell takes a tone class (`.k-blue`,
+  `.k-green`, `.k-amber`, `.k-pink`, `.k-orange`, `.k-teal`, `.k-red`) that sets `--acc-fill`.
+  Buttons inside are white with tone-coloured text. `.stats-grid` (dashboard) and
+  `.sat-stats-grid` (question bank) get the same treatment.
+- **Stat card** (`.stat-card`, `.sat-stat-card`): label (weight 500), number (2.375rem, weight 600, `-0.045em`), then a
+  note or white button, with a 5.5rem faint white icon in the corner (`.card-watermark`).
+  Four per page at most.
 - **Chip** (`.k-chip`): 2.25rem tall, fully rounded, `--sf2` background, weight 500. For
-  secondary actions and "View all" links in section headings. `.is-blue` is the soft blue
-  version for the one chip that matters in a panel.
-- One solid blue button per screen area. Everything else is a chip.
+  secondary actions and "View all" links in section headings. `.is-tone` is the solid
+  tone version for the one chip that matters in a panel.
 - Selected option cards (wizards, choices): a solid tone fill with white text.
 
 ### Buttons
 
-Solid tone fill, white text, `border-radius: .5rem`, height 2.25 to 2.5rem, weight 600.
-Hover `scale(1.03)` plus `brightness(1.12)`, press `scale(.98)`. On the home and dashboard
-pages buttons are `.75rem` radius, weight 500, and the main one is 2.75rem tall. Ghost buttons use a `--bd` border and fill with
+Solid tone fill, white text, `.75rem` radius, weight 600, up to 2.75rem tall. The shape for the
+main button on each page is set once in `app/ux.css`. Small buttons inside cards are `.5rem`.
+Hover `scale(1.03)`, press `scale(.98)`. Ghost buttons use a `--bd` border and fill with
 `--cu` on hover. Primary actions are blue unless the page has a stronger tone (green for
 "Start", red for destructive).
 

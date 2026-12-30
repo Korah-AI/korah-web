@@ -46,8 +46,8 @@
 </head>
 <body>
 <style>
-  html:not(.korah-page-ready) { background: #06040f !important; }
-  html[data-theme="light"]:not(.korah-page-ready) { background: #d2d2d2 !important; }
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
   html:not(.korah-page-ready) body { opacity: 0 !important; }
 </style>
 
@@ -133,8 +133,8 @@
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
     </button>
-    <div class="flex items-center gap-2 tx2">
-      <span class="material-icons-round" style="font-size:1.15rem;">school</span>
+    <div class="chat-title-area">
+      <div class="korah-status-dot"></div>
       <span class="font-semibold tx text-sm">College Match</span>
     </div>
   </header>
@@ -159,6 +159,11 @@
   <div class="cm-page" x-show="ready" x-cloak>
 
     <!-- Header -->
+    <header class="k-topline">
+      <img src="../../logo-images/newlogo12.png" alt=""/>
+      <h1>College Match</h1>
+    </header>
+    <!-- Replaced by the shared header row above; the note moved to the end of the page:
     <header class="cm-head">
       <span class="cm-kicker">Korah SAT Prep</span>
       <h1 class="cm-title">College Match</h1>
@@ -166,16 +171,8 @@
         See how your SAT score lines up with what each school's admitted class actually shows up with, and try other
         scores without touching your saved one.
       </p>
-      <p class="cm-note">
-        <span class="material-icons-round">info</span>
-        <span>
-          These buckets use test scores and admission rate only. They ignore GPA, course rigor, essays, and what a school
-          happens to be looking for that year, so treat them as a starting point rather than a prediction. Built from
-          <b x-text="dataYear"></b> U.S. Department of Education College Scorecard data covering
-          <b x-text="schools.length"></b> schools, which lags about two years.
-        </span>
-      </p>
     </header>
+    -->
 
     <!-- Controls: slider + filters -->
     <section class="cm-controls">
@@ -430,6 +427,15 @@
         </div>
       </div>
     </section>
+    <p class="cm-note">
+      <span class="material-icons-round">info</span>
+      <span>
+        These buckets use test scores and admission rate only. They ignore GPA, course rigor, essays, and what a school
+        happens to be looking for that year, so treat them as a starting point rather than a prediction. Built from
+        <b x-text="dataYear"></b> U.S. Department of Education College Scorecard data covering
+        <b x-text="schools.length"></b> schools, which lags about two years.
+      </span>
+    </p>
   </div>
 </main>
 </div>

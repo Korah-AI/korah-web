@@ -27,43 +27,6 @@
     background: var(--scrollbar-thumb);
 }
 
-/* ── New Questions CTA Button ── */
-.sat-new-questions-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.125rem;
-  border-radius: 62.4375rem;
-  background: #ec4899;
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.875rem;
-  text-decoration: none;
-  border: 1px solid #ec4899;
-  margin-top: 1rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.sat-new-questions-btn:hover {
-  transform: scale(1.04);
-  box-shadow: 0 4px 16px rgba(236, 72, 153, 0.35);
-}
-.sat-new-questions-btn:active {
-  transform: scale(0.98);
-}
-.sat-new-badge {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 0.125rem 0.5rem;
-  border-radius: 62.4375rem;
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-html[data-theme="light"] .sat-new-questions-btn {
-  background: #db2777;
-  border-color: #db2777;
-}
-
 /* Matches korah-bot coding patterns: rem units, CSS variables, consistent spacing */
 /* Fully responsive with rem units */
 
@@ -4349,17 +4312,7 @@ html[data-theme="light"] .sat-more-dropdown .more-dropdown-item::before {
 /* Onboarding modal: Save is a real filled button, not the washed-out purple
    tint .goal-modal gives .confirm. Applies on both pages that host the modal
    (Question Bank index + dashboard); the id outranks the shared rule. */
-#sat-onboarding-save {
-    background: linear-gradient(180deg, #22c55e, #16a34a);
-    border-color: #15803d;
-    color: #fff;
-    font-weight: 700;
-}
-#sat-onboarding-save:hover {
-    background: linear-gradient(180deg, #2ad167, #17a94b);
-    border-color: #15803d;
-    filter: brightness(1.03);
-}
+#sat-onboarding-save { background: #22c55e; border-color: #22c55e; color: #fff; font-weight: 600; }
 
 /* ══ Grey color blocking — Question Bank + Latest Questions ═════════════════
    Same system as the Study Plan wizard: every resting surface is neutral grey
@@ -4451,18 +4404,15 @@ html[data-theme="light"] .sat-grey {
 }
 .sat-grey .sat-filters-toggle,
 .sat-grey .sat-filter-btn {
-    box-shadow: 0 0.25rem 0 0 var(--sat-card-bd);
     transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .sat-grey .sat-filters-toggle:hover,
 .sat-grey .sat-filter-btn:hover {
     border-color: var(--acc);
-    box-shadow: 0 0.25rem 0 0 color-mix(in srgb, var(--acc) 45%, var(--sat-card-bd));
 }
 .sat-grey .sat-filters-toggle:active,
 .sat-grey .sat-filter-btn:active {
-    transform: translateY(0.15rem);
-    box-shadow: 0 0.1rem 0 0 var(--sat-card-bd);
+    transform: scale(0.98);
 }
 .sat-grey .sat-limit-input:focus,
 .sat-grey .sat-filter-select:focus,
@@ -4494,7 +4444,6 @@ html[data-theme="light"] .sat-grey {
     background: var(--acc);
     border-color: var(--acc);
     color: #fff;
-    box-shadow: 0 0.25rem 0 0 color-mix(in srgb, var(--acc) 55%, #000);
 }
 .sat-grey .sat-filter-btn.is-active .sat-filter-btn-count,
 .sat-grey .sat-filters-toggle.is-set .sat-filters-badge {
@@ -4570,50 +4519,7 @@ html[data-theme="light"] .sat-grey {
    hover states that scale instead of sliding. */
 
 /* ── Compact page head (replaces the full-width hero) ── */
-.sat-bank-topline {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.25rem 0.125rem 0;
-    flex-wrap: wrap;
-}
-.sat-bank-topline-logo {
-    width: 2.25rem;
-    height: 2.25rem;
-    object-fit: contain;
-}
-.sat-bank-topline .sat-bank-title {
-    margin: 0;
-    flex: 1;
-    min-width: 8rem;
-}
-.sat-bank-topline .sat-new-questions-btn,
 .sat-bank-topline .sat-bank-backlink { margin-top: 0; }
-
-/* The topline is reused on pages that carry their own grey palette instead of
-   .sat-grey (tailored: --t-*, AP: --ap-*), so the fallbacks walk those before
-   landing on the app tokens. */
-.sat-bank-topline.is-standalone { margin-bottom: 1.5rem; }
-
-.sat-bank-backlink {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    height: 2.5rem;
-    padding: 0 0.9rem;
-    border-radius: 62.4375rem;
-    border: 0.0625rem solid var(--sat-card-bd, var(--t-bd, var(--ap-border, var(--bd))));
-    background: var(--sat-card-sf2, var(--t-sf2, var(--ap-surface-2, var(--sf2))));
-    color: var(--tx);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .15s ease;
-}
-.sat-bank-backlink:hover {
-    transform: scale(1.04);
-    border-color: var(--tone-purple, var(--p4));
-}
 
 /* ── Section tiles ── */
 .sat-entry-grid {
@@ -4636,24 +4542,22 @@ html[data-theme="light"] .sat-grey {
     border-radius: 1.125rem;
     border: 0.0625rem solid var(--acc-fill);
     background: var(--acc-fill);
-    box-shadow: 0 0.3rem 0 0 color-mix(in srgb, var(--acc-fill) 55%, #000);
     color: #fff;
     font: inherit;
     text-align: left;
     cursor: pointer;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
 }
-.sat-entry-card.is-english { --acc-fill: #d03f87; }
-.sat-entry-card.is-math { --acc-fill: #3472d9; }
+.sat-entry-card.is-english { --acc-fill: #ec4899; }
+.sat-entry-card.is-math { --acc-fill: #3b82f6; }
 .sat-entry-card:hover {
     transform: scale(1.015);
-    box-shadow: 0 0.45rem 0 0 color-mix(in srgb, var(--acc-fill) 55%, #000);
 }
 .sat-entry-card:active { transform: scale(0.995); }
 
 .sat-entry-name {
     font-size: 1.375rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
 }
@@ -4663,7 +4567,7 @@ html[data-theme="light"] .sat-grey {
     justify-content: space-between;
     gap: 0.75rem;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     color: rgba(255, 255, 255, 0.92);
 }
 .sat-entry-track {
@@ -4692,7 +4596,7 @@ html[data-theme="light"] .sat-grey {
     background: #fff;
     color: #1b1b23;
     font-size: 0.875rem;
-    font-weight: 800;
+    font-weight: 600;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1);
 }
 .sat-entry-card:hover .sat-entry-open { transform: scale(1.06); }
@@ -4706,7 +4610,7 @@ html[data-theme="light"] .sat-grey {
     pointer-events: none;
 }
 
-/* ── Section tiles, outlined style ──
+/* ── Section tiles, flat filled style ──
    Scoped by .sat-entry-grid--tiles (added in sat-bank.js renderEntries) because
    ap/mcqs.html also uses the .sat-entry-* classes above with its own styling. */
 .sat-entry-grid--tiles {
@@ -4717,52 +4621,53 @@ html[data-theme="light"] .sat-grey {
     .sat-entry-grid--tiles { grid-template-columns: 1fr; }
 }
 .sat-entry-grid--tiles .sat-entry-card {
+    --acc-fill: #3b82f6;
     gap: 0.5rem;
     min-height: 9rem;
-    padding: 1.25rem 1.375rem;
+    padding: 1.25rem;
     border-radius: 1.125rem;
-    border: 0.0625rem solid var(--sat-panel-bd);
-    background: var(--sat-panel-sf);
+    border: 0.0625rem solid var(--acc-fill);
+    background: var(--acc-fill);
     box-shadow: none;
-    color: var(--tx);
+    color: #fff;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s cubic-bezier(.23, 1, .32, 1);
 }
-.sat-entry-grid--tiles .sat-entry-card.is-english { --acc: var(--tone-pink); --acc-fill: #ec4899; }
-.sat-entry-grid--tiles .sat-entry-card.is-math { --acc: var(--tone-blue); --acc-fill: #3b82f6; }
+.sat-entry-grid--tiles .sat-entry-card.is-english { --acc-fill: #ec4899; }
+.sat-entry-grid--tiles .sat-entry-card.is-math { --acc-fill: #3b82f6; }
 .sat-entry-grid--tiles .sat-entry-card:hover {
-    transform: scale(1.01);
-    box-shadow: none;
-    background: var(--sat-panel-sf2);
+    transform: scale(1.02);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
 }
+html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12); }
 .sat-entry-grid--tiles .sat-entry-card:active { transform: scale(0.98); }
 .sat-entry-grid--tiles .sat-entry-card:focus-visible { outline: 0.125rem solid var(--tx); outline-offset: 0.125rem; }
+.sat-entry-grid--tiles .sat-entry-card > :not(.sat-entry-watermark) { position: relative; z-index: 1; }
 .sat-entry-grid--tiles .sat-entry-watermark {
     position: absolute;
-    right: 1.25rem;
-    top: 1.25rem;
-    font-size: 1.5rem;
+    right: 0.5rem;
+    bottom: 0.25rem;
+    z-index: 0;
+    font-size: 5.5rem;
     line-height: 1;
-    color: var(--acc);
+    color: rgba(255, 255, 255, 0.25);
     pointer-events: none;
 }
 .sat-entry-grid--tiles .sat-entry-name {
     font-size: 1.25rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.02em;
 }
-.sat-entry-grid--tiles .sat-entry-meta { font-weight: 500; color: var(--k-mute); }
-.sat-entry-grid--tiles .sat-entry-track { background: var(--sat-panel-sf2); }
-.sat-entry-grid--tiles .sat-entry-card:hover .sat-entry-track { background: var(--sat-panel-bd); }
-.sat-entry-grid--tiles .sat-entry-fill { background: var(--acc-fill); }
+.sat-entry-grid--tiles .sat-entry-meta { font-weight: 500; color: #fff; }
 .sat-entry-grid--tiles .sat-entry-open {
     height: 2.25rem;
     padding: 0 0.875rem;
     border-radius: 1.125rem;
-    background: var(--sat-panel-sf2);
-    color: var(--tx);
+    background: #fff;
+    color: color-mix(in srgb, var(--acc-fill) 72%, #000);
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 600;
 }
-.sat-entry-grid--tiles .sat-entry-card:hover .sat-entry-open { transform: scale(1.03); background: var(--sat-panel-bd); }
+.sat-entry-grid--tiles .sat-entry-card:hover .sat-entry-open { transform: scale(1.05); }
 
 /* ── Stats strip ── */
 .sat-stats-head {
@@ -4771,7 +4676,7 @@ html[data-theme="light"] .sat-grey {
     gap: 0.5rem;
     margin: 0.75rem 0 0;
     font-size: 0.9375rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--tx);
 }
 .sat-stats-head .material-icons-round { font-size: 1.125rem; }
@@ -4786,7 +4691,7 @@ html[data-theme="light"] .sat-grey {
     background: var(--sat-card-sf2);
     color: var(--tx);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .15s ease;
 }
@@ -4835,12 +4740,12 @@ html[data-theme="light"] .sat-grey {
     transform: scale(1.02);
     border-color: var(--acc);
 }
-.sat-stat-card.tone-blue { --acc: var(--tone-blue); --acc-fill: #3472d9; }
-.sat-stat-card.tone-green { --acc: var(--tone-green); --acc-fill: #1ead53; }
+.sat-stat-card.tone-blue { --acc: var(--tone-blue); --acc-fill: #3b82f6; }
+.sat-stat-card.tone-green { --acc: var(--tone-green); --acc-fill: #22c55e; }
 .sat-stat-card.tone-purple { --acc: var(--tone-purple); --acc-fill: #7a51d8; }
-.sat-stat-card.tone-amber { --acc: var(--tone-amber); --acc-fill: #d88b0a; }
+.sat-stat-card.tone-amber { --acc: var(--tone-amber); --acc-fill: #f59e0b; }
 .sat-stat-card.tone-teal { --acc: var(--tone-teal); --acc-fill: #12a292; }
-.sat-stat-card.tone-pink { --acc: var(--tone-pink); --acc-fill: #d03f87; }
+.sat-stat-card.tone-pink { --acc: var(--tone-pink); --acc-fill: #ec4899; }
 .sat-stat-card.tone-orange { --acc: #f97316; --acc-fill: #db6513; }
 .sat-stat-card.tone-indigo { --acc: #6366f1; --acc-fill: #5759d8; }
 .sat-stat-label {
@@ -4851,7 +4756,7 @@ html[data-theme="light"] .sat-grey {
 .sat-stat-value {
     margin-top: 0.25rem;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--tx);
     font-variant-numeric: tabular-nums;
@@ -4897,7 +4802,7 @@ html[data-theme="light"] .sat-grey {
     padding: 0.35rem 0.7rem;
     border-radius: 62.4375rem;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 .sat-trend-chip .material-icons-round { font-size: 0.875rem !important; }
@@ -4906,7 +4811,7 @@ html[data-theme="light"] .sat-grey {
 
 .sat-trend-ycap {
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--tx);
     margin-bottom: 0.25rem;
 }
@@ -5074,7 +4979,7 @@ html[data-theme="light"] .sat-grey {
     align-items: center;
     gap: 0.25rem;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 /* ── Section modal ── */
 .sat-modal {
@@ -5138,7 +5043,7 @@ html[data-theme="light"] .sat-modal { background: rgba(30, 30, 38, 0.42); }
     color: var(--tx);
     font: inherit;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .15s ease;
 }
@@ -5163,7 +5068,7 @@ html[data-theme="light"] .sat-modal { background: rgba(30, 30, 38, 0.42); }
 .sat-modal-title {
     margin: 0;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--tx);
 }
@@ -5198,7 +5103,7 @@ html[data-theme="light"] .sat-modal { background: rgba(30, 30, 38, 0.42); }
 .sat-practice-all-title {
     margin: 0;
     font-size: 0.9375rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--tx);
 }
 .sat-practice-all-desc {
@@ -5217,15 +5122,13 @@ html[data-theme="light"] .sat-modal { background: rgba(30, 30, 38, 0.42); }
     color: #fff;
     font: inherit;
     font-size: 0.875rem;
-    font-weight: 800;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 0.25rem 0 0 color-mix(in srgb, var(--acc) 55%, #000);
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
 }
 .sat-practice-all-btn:hover { transform: scale(1.04); }
 .sat-practice-all-btn:active {
     transform: scale(0.98);
-    box-shadow: 0 0.1rem 0 0 color-mix(in srgb, var(--acc) 55%, #000);
 }
 
 /* The modal owns the page scroll while it is open. */

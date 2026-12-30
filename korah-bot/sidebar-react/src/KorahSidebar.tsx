@@ -36,7 +36,6 @@ interface Group {
 const home: Destination = { label: "Home", path: "/home.html", icon: "home", accent: ["#c4b5fd", "#6d28d9"] };
 const apHub: Destination = { label: "AP Hub", path: "/ap/home.html", icon: "home", accent: ["#c4b5fd", "#6d28d9"] };
 const ask: Destination = { label: "Ask Korah Tutor", path: "/chat.html", icon: "chat", accent: ["#22d3ee", "#0d6e88"] };
-const potd: Destination = { label: "Problem of the Day", path: "/potd/index.html", icon: "emoji_objects", accent: ["#34d399", "#037252"] };
 
 const satGroups: Group[] = [
   {
@@ -137,7 +136,7 @@ export function KorahSidebar({ base }: { base: string }) {
   const groups = tab === "ap" ? apGroups : tab === "college-prep" ? collegeGroups : satGroups;
   const homeGroup: Group = {
     label: "Home",
-    items: [tab === "ap" ? apHub : home, ask, potd],
+    items: [tab === "ap" ? apHub : home, ask],
   };
 
   return (

@@ -47,8 +47,8 @@
 
 <body>
 <style>
-  html:not(.korah-page-ready) { background: #06040f !important; }
-  html[data-theme="light"]:not(.korah-page-ready) { background: #d2d2d2 !important; }
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
   html:not(.korah-page-ready) body { opacity: 0 !important; }
 </style>
 
@@ -137,9 +137,9 @@
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
     </button>
-    <div class="flex items-center gap-2 tx2">
-      <span class="material-icons-round" style="font-size:1.15rem;">menu_book</span>
-      <span class="font-semibold tx text-sm">Vocab Study</span>
+    <div class="chat-title-area">
+      <div class="korah-status-dot"></div>
+      <span class="font-semibold tx text-sm">Vocab</span>
     </div>
   </header>
 
@@ -164,6 +164,72 @@
 
   <!-- ═══ ALL WORDS MODE ═══ -->
   <div class="vocab-learn vocab-learn-wide" x-show="dataStatus === 'ready'" x-cloak>
+
+    <header class="k-topline">
+      <img src="../../logo-images/newlogo3.png" alt=""/>
+      <h1>Vocab</h1>
+      <div class="vocab-learn-hero-actions">
+        <div class="vocab-newset-wrap" @click.outside="practiceSetOpen = false">
+          <button class="vocab-practice-cta t-btn" @click="practiceSetOpen = !practiceSetOpen">
+            <span class="material-icons-round">bookmarks</span><span>Practice a set</span>
+          </button>
+          <!-- the same menu the kebabs use: pick a set and go straight to it -->
+          <div class="vocab-kebab-menu is-left" x-show="practiceSetOpen" x-cloak>
+            <div class="vocab-kebab-head">Practice a set</div>
+            <template x-for="set in studySets" :key="set.id">
+              <a class="vocab-kebab-opt t-btn" :class="{ 'is-locked': !canPractice(set) }"
+                 :href="canPractice(set) ? './practice.html?set=' + set.id : null"
+                 @click="if (!canPractice(set)) $event.preventDefault()">
+                <span class="vocab-kebab-opt-name" x-text="set.name"></span>
+                <span class="vocab-kebab-opt-note"
+                      x-text="canPractice(set) ? `${set.words.length} words` : 'needs 5 words'"></span>
+                <span class="material-icons-round" x-show="!canPractice(set)">lock</span>
+              </a>
+            </template>
+            <p class="vocab-kebab-empty" x-show="studySets.length === 0">No sets yet</p>
+          </div>
+        </div>
+        <div class="vocab-newset-wrap" x-show="learntWords.length > 0" x-cloak
+             @click.outside="newSetOpen = false">
+          <button class="vocab-start-btn is-green is-sm t-btn" @click="newSetOpen = !newSetOpen" :class="{ 'is-open': newSetOpen }">
+            <span class="material-icons-round">playlist_add</span><span>Add selected words to a set</span>
+          </button>
+          <!-- same menu the per-word kebabs use, applied to the whole selection -->
+          <div class="vocab-kebab-menu" x-show="newSetOpen" x-cloak @click.stop>
+            <div class="vocab-kebab-head"
+                 x-text="`Add ${learntWords.length} selected word${learntWords.length === 1 ? '' : 's'} to`"></div>
+            <template x-for="set in studySets" :key="set.id">
+              <button class="vocab-kebab-opt t-btn" @click="addSelectedToSet(set.id)">
+                <span class="vocab-kebab-opt-name" x-text="set.name"></span>
+                <span class="material-icons-round vocab-kebab-check" x-show="setHasAllSelected(set)">check</span>
+              </button>
+            </template>
+            <p class="vocab-kebab-empty" x-show="studySets.length === 0">No sets yet</p>
+            <button class="vocab-kebab-opt is-new t-btn" @click="addSelectedToNewSet()">
+              <span class="material-icons-round">add</span><span>New set</span>
+            </button>
+          </div>
+        </div>
+        <div class="vocab-lock-wrap" :class="{ 'is-nudged': practiceNudged }">
+          <a :href="canPracticeSelection ? practiceHref : null" class="vocab-practice-cta is-pink t-btn"
+             :class="{ 'is-locked': !canPracticeSelection, 'is-shaking': practiceShaking }"
+             @click="if (!canPracticeSelection) { $event.preventDefault(); nudgePractice(); }">
+            <span class="material-icons-round">play_arrow</span>
+            <span x-text="learntWords.length > 0 ? 'Practice Selected Words' : 'Start Practice'">Start Practice</span>
+          </a>
+          <span class="vocab-lock-hint" x-show="!canPracticeSelection" x-cloak>
+            <span class="material-icons-round">lock</span>
+            <span>Select at least 5 words to practice!</span>
+          </span>
+        </div>
+      </div>
+    </header>
+    <!-- Replaced by the shared header row above:
+          <div class="vocab-learn-title-group">
+            <h1 class="vocab-title">Build your word bank</h1>
+            <p class="vocab-sub">Search 988 SAT words and save the ones you want to master. Add at least 5 to unlock practice.</p>
+          </div>
+    -->
 
     <div class="vocab-learn-cols">
 
@@ -306,70 +372,6 @@
       </aside>
 
       <div class="vocab-main-col">
-
-        <!-- Header: title + wordbank count + practice CTA -->
-        <div class="vocab-learn-hero">
-          <div class="vocab-learn-title-group">
-            <h1 class="vocab-title">Build your word bank</h1>
-            <p class="vocab-sub">Search 988 SAT words and save the ones you want to master. Add at least 5 to unlock practice.</p>
-          </div>
-          <div class="vocab-learn-hero-actions">
-            <div class="vocab-newset-wrap" @click.outside="practiceSetOpen = false">
-              <button class="vocab-practice-cta t-btn" @click="practiceSetOpen = !practiceSetOpen">
-                <span class="material-icons-round">bookmarks</span><span>Practice a set</span>
-              </button>
-              <!-- the same menu the kebabs use: pick a set and go straight to it -->
-              <div class="vocab-kebab-menu is-left" x-show="practiceSetOpen" x-cloak>
-                <div class="vocab-kebab-head">Practice a set</div>
-                <template x-for="set in studySets" :key="set.id">
-                  <a class="vocab-kebab-opt t-btn" :class="{ 'is-locked': !canPractice(set) }"
-                     :href="canPractice(set) ? './practice.html?set=' + set.id : null"
-                     @click="if (!canPractice(set)) $event.preventDefault()">
-                    <span class="vocab-kebab-opt-name" x-text="set.name"></span>
-                    <span class="vocab-kebab-opt-note"
-                          x-text="canPractice(set) ? `${set.words.length} words` : 'needs 5 words'"></span>
-                    <span class="material-icons-round" x-show="!canPractice(set)">lock</span>
-                  </a>
-                </template>
-                <p class="vocab-kebab-empty" x-show="studySets.length === 0">No sets yet</p>
-              </div>
-            </div>
-            <div class="vocab-newset-wrap" x-show="learntWords.length > 0" x-cloak
-                 @click.outside="newSetOpen = false">
-              <button class="vocab-start-btn is-green is-sm t-btn" @click="newSetOpen = !newSetOpen" :class="{ 'is-open': newSetOpen }">
-                <span class="material-icons-round">playlist_add</span><span>Add selected words to a set</span>
-              </button>
-              <!-- same menu the per-word kebabs use, applied to the whole selection -->
-              <div class="vocab-kebab-menu" x-show="newSetOpen" x-cloak @click.stop>
-                <div class="vocab-kebab-head"
-                     x-text="`Add ${learntWords.length} selected word${learntWords.length === 1 ? '' : 's'} to`"></div>
-                <template x-for="set in studySets" :key="set.id">
-                  <button class="vocab-kebab-opt t-btn" @click="addSelectedToSet(set.id)">
-                    <span class="vocab-kebab-opt-name" x-text="set.name"></span>
-                    <span class="material-icons-round vocab-kebab-check" x-show="setHasAllSelected(set)">check</span>
-                  </button>
-                </template>
-                <p class="vocab-kebab-empty" x-show="studySets.length === 0">No sets yet</p>
-                <button class="vocab-kebab-opt is-new t-btn" @click="addSelectedToNewSet()">
-                  <span class="material-icons-round">add</span><span>New set</span>
-                </button>
-              </div>
-            </div>
-            <div class="vocab-lock-wrap" :class="{ 'is-nudged': practiceNudged }">
-              <a :href="canPracticeSelection ? practiceHref : null" class="vocab-practice-cta is-pink t-btn"
-                 :class="{ 'is-locked': !canPracticeSelection, 'is-shaking': practiceShaking }"
-                 @click="if (!canPracticeSelection) { $event.preventDefault(); nudgePractice(); }">
-                <span class="material-icons-round">play_arrow</span>
-                <span x-text="learntWords.length > 0 ? 'Practice Selected Words' : 'Start Practice'">Start Practice</span>
-              </a>
-              <span class="vocab-lock-hint" x-show="!canPracticeSelection" x-cloak>
-                <span class="material-icons-round">lock</span>
-                <span>Select at least 5 words to practice!</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
 
         <!-- Search bar -->
         <div class="vocab-search-wrap">

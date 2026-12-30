@@ -48,8 +48,8 @@
 
 <body class="sat-grey">
 <style>
-  html:not(.korah-page-ready) { background: #06040f !important; }
-  html[data-theme="light"]:not(.korah-page-ready) { background: #d2d2d2 !important; }
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
   html:not(.korah-page-ready) body { opacity: 0 !important; }
 </style>
 
@@ -97,7 +97,7 @@
     background: transparent;
   }
   #sectionModal .sat-modal-close:hover { transform: scale(1.05); background: var(--cu); }
-  #sectionModal .sat-modal-title { font-weight: 700; letter-spacing: -0.02em; }
+  #sectionModal .sat-modal-title { font-weight: 600; letter-spacing: -0.02em; }
 
   /* Controls: flat --sf2 buttons, tone fill + white text once set */
   .sat-grey .sat-filters-toggle,
@@ -145,12 +145,12 @@
     border: 0.0625rem solid var(--bd);
     border-radius: 1rem;
   }
-  #sectionModal .sat-practice-all-title { font-weight: 700; }
+  #sectionModal .sat-practice-all-title { font-weight: 600; }
   #sectionModal .sat-practice-all-btn {
     --acc: #22c55e;
     border-radius: 0.5rem;
     box-shadow: none;
-    font-weight: 700;
+    font-weight: 600;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease;
   }
   #sectionModal .sat-practice-all-btn:hover { transform: scale(1.03); filter: brightness(1.12); }
@@ -168,7 +168,7 @@
     text-transform: none;
   }
   #sectionModal .sat-domain-group { border-top-color: var(--bd); }
-  #sectionModal .sat-domain-name { color: var(--ck-tx, var(--tx-blue)); font-weight: 700; }
+  #sectionModal .sat-domain-name { color: var(--ck-tx, var(--tx-blue)); font-weight: 600; }
   #sectionModal .sat-domain-row:hover .sat-domain-heading,
   #sectionModal .sat-topic-row:hover .sat-topic-heading { transform: none; }
   #sectionModal .sat-progress-track { background: color-mix(in srgb, var(--tx) 14%, var(--sf)); }
@@ -354,9 +354,8 @@
       <section class="sat-bank-topline">
         <img src="../logo-images/newlogo12.png" class="sat-bank-topline-logo" alt="Korah logo"/>
         <h1 class="sat-bank-title">Question Bank</h1>
-        <a href="./latest-questions.html" class="sat-new-questions-btn">
-          <span class="sat-new-badge">NEW</span>
-          Latest Questions
+        <a href="./latest-questions.html" class="k-chip is-tone k-pink">
+          New: latest questions
           <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
       </section>
@@ -374,50 +373,52 @@
           <div class="sat-stat-label">Questions answered</div>
           <div class="sat-stat-value" id="bankStatAnswered">0</div>
           <div class="sat-stat-sub" id="bankStatAnsweredSub">Start practicing</div>
-          <!-- <span class="material-icons-round sat-stat-ico">check_circle</span> -->
+          <span class="material-icons-round sat-stat-ico">check_circle</span>
         </div>
         <div class="sat-stat-card tone-green">
           <div class="sat-stat-label">Overall accuracy</div>
           <div class="sat-stat-value" id="bankStatAccuracy">—</div>
           <div class="sat-stat-sub" id="bankStatAccuracySub">No data yet</div>
-          <!-- <span class="material-icons-round sat-stat-ico">bar_chart</span> -->
+          <span class="material-icons-round sat-stat-ico">bar_chart</span>
         </div>
-        <div class="sat-stat-card tone-purple">
+        <div class="sat-stat-card tone-pink">
           <div class="sat-stat-label">Saved questions</div>
           <div class="sat-stat-value" id="bankStatSaved">0</div>
           <div class="sat-stat-sub" id="bankStatSavedSub">Bookmarked questions</div>
-          <!-- <span class="material-icons-round sat-stat-ico">bookmark</span> -->
+          <span class="material-icons-round sat-stat-ico">bookmark</span>
         </div>
         <div class="sat-stat-card tone-amber">
           <div class="sat-stat-label">Total XP</div>
           <div class="sat-stat-value" id="bankStatXp">0</div>
           <div class="sat-stat-sub" id="bankStatXpSub">Level 0</div>
-          <!-- <span class="material-icons-round sat-stat-ico">bolt</span> -->
+          <span class="material-icons-round sat-stat-ico">bolt</span>
         </div>
+        <!-- Cut to four stats:
         <div class="sat-stat-card tone-teal">
           <div class="sat-stat-label">Practice time</div>
           <div class="sat-stat-value" id="bankStatTime">0 min</div>
           <div class="sat-stat-sub" id="bankStatTimeSub">All-time</div>
-          <!-- <span class="material-icons-round sat-stat-ico">timer</span> -->
+          <span class="material-icons-round sat-stat-ico">timer</span>
         </div>
         <div class="sat-stat-card tone-pink">
           <div class="sat-stat-label">This week</div>
           <div class="sat-stat-value" id="bankStatWeek">0</div>
           <div class="sat-stat-sub" id="bankStatWeekSub">Last 7 days</div>
-          <!-- <span class="material-icons-round sat-stat-ico">calendar_today</span> -->
+          <span class="material-icons-round sat-stat-ico">calendar_today</span>
         </div>
         <div class="sat-stat-card tone-orange">
           <div class="sat-stat-label">Time per question</div>
           <div class="sat-stat-value" id="bankStatPace">—</div>
           <div class="sat-stat-sub" id="bankStatPaceSub">No timed attempts yet</div>
-          <!-- <span class="material-icons-round sat-stat-ico">speed</span> -->
+          <span class="material-icons-round sat-stat-ico">speed</span>
         </div>
         <div class="sat-stat-card tone-indigo">
           <div class="sat-stat-label">Topics covered</div>
           <div class="sat-stat-value" id="bankStatTopics">0</div>
           <div class="sat-stat-sub" id="bankStatTopicsSub">Topics with practice</div>
-          <!-- <span class="material-icons-round sat-stat-ico">donut_large</span> -->
+          <span class="material-icons-round sat-stat-ico">donut_large</span>
         </div>
+        -->
       </div>
       <p class="sat-bank-desc" id="bankStatsNote" hidden>Sign in to track your progress across sessions.</p>
 

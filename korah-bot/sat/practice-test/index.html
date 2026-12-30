@@ -39,8 +39,8 @@
 <link rel="stylesheet" href="../../app/korah-chat.css"/>
 <link rel="stylesheet" href="./practice-test.css"/>
 <style>
-  html:not(.korah-page-ready) { background: #17171d !important; }
-  html[data-theme="light"]:not(.korah-page-ready) { background: #f4f5f8 !important; }
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
   html:not(.korah-page-ready) body { opacity: 0 !important; }
 
   .pt-page {
@@ -55,6 +55,10 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
+  }
+  /* App surfaces for this page and its popups; the player keeps the greys in practice-test.css. */
+  html .pt-scope, html[data-theme="light"] .pt-scope {
+    --pt-bg: var(--bg); --pt-sf: var(--sf); --pt-sf2: var(--sf2); --pt-bd: var(--bd); --pt-tx: var(--tx);
   }
   .pt-step { display: none; }
   .pt-step.is-active { display: block; }
@@ -78,7 +82,7 @@
 
   /* ── Attempt rows ── */
   .pt-attempts { display: flex; flex-direction: column; gap: 0.6rem; }
-  .pt-attempt { border: 0.125rem solid var(--pt-bd); border-radius: 1rem; background: var(--pt-sf2); overflow: hidden; }
+  .pt-attempt { border: 0.0625rem solid var(--pt-bd); border-radius: 1rem; background: var(--pt-sf2); overflow: hidden; }
   .pt-attempt-head {
     display: grid; grid-template-columns: 1fr auto auto;
     align-items: center; gap: 1rem; width: 100%; text-align: left;
@@ -120,21 +124,21 @@
   .pt-rev-group:first-child .pt-rev-section { margin-top: 0.5rem; }
   .pt-rev-domain {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-    font-size: 0.78rem; font-weight: 700; opacity: 0.75; margin: 0.75rem 0 0.35rem;
+    font-size: 0.78rem; font-weight: 600; opacity: 0.75; margin: 0.75rem 0 0.35rem;
   }
   .pt-rev-rows { display: flex; flex-direction: column; gap: 0.3rem; }
   .pt-rev-row {
     display: grid; grid-template-columns: 2.6rem 1fr auto auto auto auto;
     align-items: center; gap: 0.6rem; width: 100%; text-align: left;
     padding: 0.55rem 0.75rem; border-radius: 0.7rem;
-    border: 0.125rem solid var(--pt-bd); background: var(--pt-sf);
+    border: 0.0625rem solid var(--pt-bd); background: var(--pt-sf);
     color: var(--pt-tx); font-family: inherit; font-size: 0.83rem; cursor: pointer;
     opacity: 0; transform: translateY(0.35rem);
     animation: ptRowIn 0.28s ease forwards;
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   @keyframes ptRowIn { to { opacity: 1; transform: none; } }
-  .pt-rev-row:hover { transform: translateX(0.15rem); border-color: var(--pt-tx); }
+  .pt-rev-row:hover { transform: scale(1.01); border-color: var(--pt-tx); }
   .pt-attempt.is-open { border-color: var(--pt-tx); }
   .pt-rev-n { font-weight: 600; font-variant-numeric: tabular-nums; }
   .pt-rev-stem { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.85; }
@@ -162,7 +166,7 @@
   .pt-qopt {
     display: flex; gap: 0.6rem; align-items: flex-start;
     padding: 0.6rem 0.8rem; border-radius: 0.7rem; margin-bottom: 0.4rem;
-    border: 0.125rem solid var(--pt-bd); background: var(--pt-sf2);
+    border: 0.0625rem solid var(--pt-bd); background: var(--pt-sf2);
   }
   .pt-qopt-key { font-weight: 600; min-width: 1.1rem; }
   /* Opaque fills: these read as verdicts, not tints. */
