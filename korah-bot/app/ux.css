@@ -118,6 +118,26 @@ html[data-theme="light"] .field-alert { color: var(--tx, #09090b); }
 .vocab-set-menu.vocab-set-menu[style*="display: none"], .vocab-kebab-menu.vocab-kebab-menu[style*="display: none"] { clip-path: inset(0 0 100% round 12px); }
 @starting-style { .vocab-set-menu.vocab-set-menu, .vocab-kebab-menu.vocab-kebab-menu { clip-path: inset(0 0 100% round 12px); } }
 
+/* Settings and log out, opened from the bottom of the sidebar: unroll upward and roll back down.
+   By id, so page-level modal animations do not replace it. */
+#settings-modal, #logout-modal {
+  animation: none; opacity: 0;
+  transition: opacity 460ms var(--ux-ease-in-out), display 460ms allow-discrete;
+}
+#settings-modal.show, #logout-modal.show { animation: none; opacity: 1; transition: opacity 300ms var(--ux-ease), display 900ms allow-discrete; }
+#settings-modal > .settings-modal-content, #logout-modal > .delete-modal-content {
+  animation: none; clip-path: inset(100% 0 0 0 round 16px); transform: translateY(48px);
+  transition: clip-path 460ms var(--ux-ease-in-out), transform 460ms var(--ux-ease-in-out);
+}
+#settings-modal.show > .settings-modal-content, #logout-modal.show > .delete-modal-content {
+  animation: none; clip-path: inset(-80px round 16px); transform: none;
+  transition: clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@starting-style {
+  #settings-modal.show, #logout-modal.show { opacity: 0; }
+  #settings-modal.show > .settings-modal-content, #logout-modal.show > .delete-modal-content { clip-path: inset(100% 0 0 0 round 16px); transform: translateY(48px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
   ::backdrop, ::details-content { transition-duration: 1ms !important; }

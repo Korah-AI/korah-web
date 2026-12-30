@@ -89,7 +89,8 @@ Toggle a class. Never set `style.display` from JS, which skips the exit.
 ### Modals
 
 `.delete-modal`, `.goal-modal` and `.settings-modal` fade over `--ux-open` with their card rising
-8px from `scale(.98)`, and leave the same way. Open and close them with `.show`. Never `alert()` or
+8px from `scale(.98)`, and leave the same way. The sidebar's `#settings-modal` and `#logout-modal`
+instead unroll upward over 900ms and roll back down in 460ms. Open and close them with `.show`. Never `alert()` or
 `confirm()`.
 
 ### Spring toast
