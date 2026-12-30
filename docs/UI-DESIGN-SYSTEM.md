@@ -75,13 +75,13 @@ body > #bg-canvas (stars)  + #sidebar-root
          > header.chat-topbar
          > scroller (flex:1; min-height:0; overflow-y:auto; overflow-x:hidden)
              padding: 1.75rem clamp(1.25rem, 7vw, 7rem) 3.75rem
-             > inner wrapper (max-width: 74rem; margin: 0 auto)
+             > inner wrapper (max-width: var(--page-max); margin: 0 auto)
 ```
 
 - **Gutter on the scroller, cap on the inner wrapper.** The scroller (`.home-scroll`,
   `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.rush-page`) carries the
   padding, so the scrollbar stays at the window edge. The inner wrapper caps content at
-  74rem. Wizard and reading pages (Rush, study plan, practice tests) keep a centered 46rem
+  `--page-max` (56rem, set in `app/ux.css`) so it stays near the center of the screen. Wizard and reading pages (Rush, study plan, practice tests) keep a centered 46rem
   column with the same gutter. Chat uses a 48rem message column.
 - **Small desktops.** `app/ux.css` and `ux.js` scale the root font size from 100% down to 80% on
   desktop windows smaller than 1470 x 920, so a Chromebook gets the same layout, smaller. Size
@@ -134,7 +134,7 @@ pair for dark and light). Rules:
   Title and icon in the tone text colour. Hover: `scale(1.01)` with a lift shadow
   (`0 .75rem 2rem rgba(0,0,0,.45)` dark, `.12` light).
 - **Header row** (`.k-topline`, `app/ux.css`): the first thing on every tool page. A 2.25rem
-  Korah logo, the page name as `h1`, then actions on the right, across the full 74rem even when
+  Korah logo, the page name as `h1`, then actions on the right, across the full `--page-max` even when
   the content below is a 46rem wizard column. Home and the dashboard use the greeting instead.
   `.sat-bank-topline` and `.pt-topline` are older names for the same row.
 - **Titles:** page titles are weight 600 at `clamp(1.625rem, 3vw, 2rem)`; the greeting is
