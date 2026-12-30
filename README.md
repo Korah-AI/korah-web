@@ -37,6 +37,7 @@ git clone https://github.com/Korah-AI/korah-web.git
 | [korah-bot/api/](korah-bot/api/) | Vercel functions for Gemini, SAT data, and College Match |
 | [korah-bot/tests/](korah-bot/tests/) | App tests and recorded question fixtures |
 | [scripts/](scripts/) | AP content builders, validators, and tests |
+| [ap-media/](ap-media/) | AP lesson previews, illustration plates, and voice auditions (not deployed) |
 | [docs/](docs/) | Architecture notes, UI patterns, and feature specs |
 
 <details>

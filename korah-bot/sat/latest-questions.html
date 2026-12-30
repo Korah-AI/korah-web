@@ -39,12 +39,14 @@
 <link rel="stylesheet" href="../app/korah-chat.css"/>
 <link rel="stylesheet" href="./css/sat.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body class="sat-grey">
 <style>
-  html:not(.korah-page-ready) { background: #06040f !important; }
-  html[data-theme="light"]:not(.korah-page-ready) { background: #d2d2d2 !important; }
+  html:not(.korah-page-ready) { background: #000 !important; }
+  html[data-theme="light"]:not(.korah-page-ready) { background: #fff !important; }
   html:not(.korah-page-ready) body { opacity: 0 !important; }
 </style>
 <style>
@@ -77,45 +79,82 @@
   @keyframes satPanelIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
   @keyframes satMenuScaleIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
   @keyframes satFadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes satPillScaleIn {
-    from { opacity: 0; transform: translateX(-50%) scale(.97); }
-    to { opacity: 1; transform: translateX(-50%); }
-  }
 
   /* Header */
-  #sectionModal .sat-modal-back { border-radius: 0.5rem; }
-  #sectionModal .sat-modal-back:hover { transform: scale(1.03); background: var(--cu); }
   #sectionModal .sat-modal-close {
     border-radius: 0.5rem;
     border: 0.0625rem solid var(--bd);
     background: transparent;
   }
   #sectionModal .sat-modal-close:hover { transform: scale(1.05); background: var(--cu); }
-  #sectionModal .sat-modal-title { font-weight: 700; letter-spacing: -0.02em; }
+  #sectionModal .sat-modal-title { font-weight: 600; letter-spacing: -0.02em; }
 
-  /* Controls: flat --sf2 buttons, tone fill + white text once set */
-  .sat-grey .sat-filters-toggle,
-  .sat-grey .sat-filter-btn,
+  /* Compact panel: title row, one toolbar row, topic list, footer */
+  #sectionModal .sat-modal-panel { width: min(40rem, 100%); max-height: min(85vh, 44rem); gap: 0.75rem; padding: 1rem; }
+  #sectionModal .sat-modal-head { align-items: flex-start; }
+  #sectionModal .sat-modal-title { font-size: 1.25rem; }
+  #sectionModal .sat-bank-controls { align-items: stretch; gap: 0.5rem; }
+  #sectionModal .sat-session-bar { gap: 0.5rem; }
+
+  /* Controls: always a solid tone fill with white text. A set filter shows its
+     value in a white chip, so the fill does not have to carry that state. */
+  #sectionModal .sat-limit-dd { --acc: #f97316; }
+  #sectionModal #filtersToggle { --acc: #3b82f6; }
+  #sectionModal .sat-filter-dd[data-filter="questionset"] { --acc: #f97316; }
+  #sectionModal .sat-filter-dd[data-filter="difficulty"] { --acc: #ef4444; }
+  #sectionModal .sat-filter-dd[data-filter="timespent"] { --acc: #14b8a6; }
+  #sectionModal .sat-filter-dd[data-filter="saved"] { --acc: #3b82f6; }
+  #sectionModal .sat-filter-dd[data-filter="completed"] { --acc: #22c55e; }
+  #sectionModal .sat-filter-dd[data-filter="result"] { --acc: #ec4899; }
+  #sectionModal .sat-filters-toggle,
+  #sectionModal .sat-filter-btn,
+  #sectionModal .sat-practice-all-btn,
+  #sectionModal .sat-pill-btn {
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--acc);
+    box-shadow: none;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease;
+  }
+  #sectionModal :is(.sat-filters-toggle, .sat-filter-btn, .sat-practice-all-btn, .sat-pill-btn):hover { transform: scale(1.03); filter: brightness(1.12); }
+  #sectionModal :is(.sat-filters-toggle, .sat-filter-btn, .sat-practice-all-btn, .sat-pill-btn):active { transform: scale(.98); }
+  #sectionModal .sat-practice-all-btn { --acc: #22c55e; margin-left: auto; }
+  #sectionModal .sat-filters-badge,
+  #sectionModal .sat-filter-btn-count,
+  #sectionModal .sat-pill-randomize::after {
+    padding: 0.0625rem 0.375rem;
+    border-radius: 0.375rem;
+    background: #fff;
+    color: #121212;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Filter buttons: an even grid instead of a ragged wrap */
+  #sectionModal .sat-filter-row:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; }
+  #sectionModal .sat-filter-btn { width: 100%; }
+  #sectionModal .sat-filter-btn .sat-caret { margin-left: auto; opacity: 1; }
+  #sectionModal .sat-filter-btn-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The value names the filter on its own; difficulty only shows a count, so it keeps its label */
+  #sectionModal .sat-filter-dd:not([data-filter="difficulty"]) .sat-filter-btn.is-active .sat-filter-btn-label { display: none; }
+  #sectionModal .sat-reset-filters { grid-column: 1 / -1; justify-self: end; height: 1.75rem; }
+  #sectionModal .sat-filter-hint { margin: 0; font-size: 0.75rem; }
+  #sectionModal .sat-filter-row[hidden] + .sat-filter-hint { display: none; }
+  @media (max-width: 40rem) {
+    #sectionModal .sat-filter-row:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #sectionModal .sat-filter-dd:nth-child(even) .sat-filter-menu { left: auto; right: 0; }
+    #sectionModal .sat-practice-all-btn { flex: 1; }
+  }
   .sat-grey .sat-limit-input {
     background: var(--sf2);
     border-color: var(--bd);
     border-radius: 0.5rem;
-    box-shadow: none;
   }
-  .sat-grey .sat-filters-toggle:hover,
-  .sat-grey .sat-filter-btn:hover,
-  .sat-grey .sat-filters-toggle:active,
-  .sat-grey .sat-filter-btn:active {
-    box-shadow: none;
-  }
-  .sat-grey .sat-filter-btn.is-active,
-  .sat-grey .sat-filters-toggle.is-set,
-  .sat-grey .sat-filter-dd.is-open .sat-filter-btn.is-active {
-    box-shadow: none;
-  }
-  #sectionModal .sat-filters-toggle:not(.is-set) > .sat-ico:first-child,
-  #sectionModal .sat-filter-btn:not(.is-active) > .sat-ico:first-child { color: var(--acc); }
-  .sat-grey .sat-filter-dd[data-filter="questionset"] { --acc: #f97316; }
   .sat-grey .sat-limit-input:focus {
     border-color: var(--acc);
     box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--acc) 22%, transparent);
@@ -133,36 +172,26 @@
   #sectionModal .sat-filter-note { font-size: 0.75rem; letter-spacing: normal; text-transform: none; }
   .sat-filter-row.is-entering { animation: satFadeIn .18s ease both; }
 
-  /* Practice all */
-  #sectionModal .sat-practice-all {
-    background: var(--sf);
-    border: 0.0625rem solid var(--bd);
-    border-radius: 1rem;
-  }
-  #sectionModal .sat-practice-all-title { font-weight: 700; }
-  #sectionModal .sat-practice-all-btn {
-    --acc: #22c55e;
-    border-radius: 0.5rem;
-    box-shadow: none;
-    font-weight: 700;
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease;
-  }
-  #sectionModal .sat-practice-all-btn:hover { transform: scale(1.03); filter: brightness(1.12); }
-  #sectionModal .sat-practice-all-btn:active { transform: scale(.98); box-shadow: none; }
-
   /* Topic list */
+  #sectionModal .sat-modal-body { border: 0.0625rem solid var(--bd); border-radius: 0.75rem; padding: 0; }
+  #sectionModal .sat-section-card { border: 0; border-radius: 0; overflow: visible; }
+  #sectionModal .sat-topic-columns { padding: 0.5rem 0.875rem; border-top: 0; }
+  #sectionModal .sat-domain-group { padding: 0.75rem 0.875rem 0.5rem; }
+  #sectionModal .sat-domain-name { font-size: 0.9375rem; }
+  #sectionModal .sat-topic-list { gap: 0; padding: 0.25rem 0 0 1.875rem; }
+  #sectionModal .sat-topic-row { min-height: 2rem; margin: 0 -0.375rem; padding: 0 0.375rem; border-radius: 0.375rem; font-size: 0.875rem; cursor: pointer; }
+  #sectionModal .sat-topic-row:hover { background: var(--cu); }
   #sectionModal .sat-section-card.is-english { --ck: #ec4899; --ck-tx: var(--tx-pink); --ck-fill: #ec4899; }
   #sectionModal .sat-section-card.is-math { --ck: #3b82f6; --ck-tx: var(--tx-blue); --ck-fill: #3b82f6; }
   #sectionModal .sat-topic-columns {
     background: var(--sf2);
-    border-top-color: var(--bd);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: normal;
     text-transform: none;
   }
   #sectionModal .sat-domain-group { border-top-color: var(--bd); }
-  #sectionModal .sat-domain-name { color: var(--ck-tx, var(--tx-blue)); font-weight: 700; }
+  #sectionModal .sat-domain-name { color: var(--ck-tx, var(--tx-blue)); font-weight: 600; }
   #sectionModal .sat-domain-row:hover .sat-domain-heading,
   #sectionModal .sat-topic-row:hover .sat-topic-heading { transform: none; }
   #sectionModal .sat-progress-track { background: color-mix(in srgb, var(--tx) 14%, var(--sf)); }
@@ -185,25 +214,31 @@
   }
   .sat-grey .sat-check.is-active::after { border-right-color: #fff; border-bottom-color: #fff; }
 
-  /* Bottom selection bar */
-  .sat-grey .sat-selection-pill {
-    background: var(--sf);
-    border-color: var(--bd);
-    border-radius: 1rem;
-    animation: satPillScaleIn .18s cubic-bezier(.23, 1, .32, 1) both;
+  /* Selection footer: sits in the panel, so it no longer covers the list */
+  #sectionModal .sat-selection-pill {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 0 0;
+    border: 0;
+    border-top: 0.0625rem solid var(--bd);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    animation: satFadeIn .18s ease both;
   }
-  html[data-theme="light"] .sat-grey .sat-selection-pill { box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, .12); }
-  .sat-grey .sat-pill-btn { border-radius: 0.5rem; }
-  .sat-grey .sat-pill-randomize:hover { background: var(--cu); }
-  .sat-grey .sat-pill-start { background: #3b82f6; color: #fff; }
-  .sat-grey .sat-pill-start:hover { filter: brightness(1.12); }
+  #sectionModal .sat-pill-count { margin-right: auto; }
+  #sectionModal .sat-pill-randomize { --acc: #14b8a6; }
+  #sectionModal .sat-pill-randomize::after { content: "Off"; background: rgba(0, 0, 0, .28); color: #fff; }
+  #sectionModal .sat-pill-randomize.is-active::after { content: "On"; background: #fff; color: #121212; }
+  #sectionModal .sat-pill-start { --acc: #3b82f6; }
 
   /* ── Neutral cards: the same black surfaces as home.html ──────────────────
      sat.css paints cards from the grey --sat-card-* / --sat-panel-* tokens
      (also used by the AP pages and the players), so they are repointed here
      at the app surfaces instead of editing it. html[data-theme] raises the
-     specificity above sat.css's light-theme token block. Tone-filled cards
-     (.is-tinted stats, the section tiles) are not touched. */
+     specificity above sat.css's light-theme token block. */
   html[data-theme] body.sat-grey {
     --sat-card-sf: var(--sf);
     --sat-card-sf2: var(--sf2);
@@ -214,15 +249,6 @@
   }
   .sat-grey .sat-trend-panel,
   .sat-grey .sat-panel { border-radius: 1rem; }
-  .sat-grey .sat-stat-card:not(.is-tinted) {
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s cubic-bezier(.23, 1, .32, 1), border-color .15s ease;
-  }
-  .sat-grey .sat-stat-card:not(.is-tinted):hover {
-    transform: scale(1.01);
-    border-color: var(--bd);
-    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, .45);
-  }
-  html[data-theme="light"] .sat-grey .sat-stat-card:not(.is-tinted):hover { box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, .12); }
   /* Tracks sit on --sf2, not the border colour */
   .sat-grey .sat-meter-track,
   .sat-grey .sat-progress-track { background: var(--sf2); }
@@ -348,63 +374,61 @@
 
       <h2 class="sat-stats-head">
         <span class="material-icons-round">insert_chart_outlined</span>
-        Your Stats
+        Your stats
         <a href="./dashboard.html" class="sat-head-cta">View full dashboard <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
       </h2>
 
-      <!-- Row one is tinted, row two is grey. A row is never mixed. -->
       <div class="sat-stats-grid" id="bankStatsGrid">
-        <div class="sat-stat-card is-tinted tone-blue">
-          <div class="sat-stat-label">Questions Answered</div>
+        <div class="sat-stat-card tone-blue">
+          <div class="sat-stat-label">Questions answered</div>
           <div class="sat-stat-value" id="bankStatAnswered">0</div>
           <div class="sat-stat-sub" id="bankStatAnsweredSub">Start practicing</div>
           <span class="material-icons-round sat-stat-ico">check_circle</span>
         </div>
-        <div class="sat-stat-card is-tinted tone-green">
-          <div class="sat-stat-label">Overall Accuracy</div>
+        <div class="sat-stat-card tone-green">
+          <div class="sat-stat-label">Overall accuracy</div>
           <div class="sat-stat-value" id="bankStatAccuracy">—</div>
           <div class="sat-stat-sub" id="bankStatAccuracySub">No data yet</div>
           <span class="material-icons-round sat-stat-ico">bar_chart</span>
         </div>
-        <div class="sat-stat-card is-tinted tone-purple">
-          <div class="sat-stat-label">Saved Questions</div>
+        <div class="sat-stat-card tone-pink">
+          <div class="sat-stat-label">Saved questions</div>
           <div class="sat-stat-value" id="bankStatSaved">0</div>
           <div class="sat-stat-sub" id="bankStatSavedSub">Bookmarked questions</div>
           <span class="material-icons-round sat-stat-ico">bookmark</span>
         </div>
-        <div class="sat-stat-card is-tinted tone-amber">
+        <div class="sat-stat-card tone-amber">
           <div class="sat-stat-label">Total XP</div>
           <div class="sat-stat-value" id="bankStatXp">0</div>
           <div class="sat-stat-sub" id="bankStatXpSub">Level 0</div>
           <span class="material-icons-round sat-stat-ico">bolt</span>
         </div>
-      </div>
-
-      <div class="sat-stats-grid">
+        <!-- Cut to four stats:
         <div class="sat-stat-card tone-teal">
-          <div class="sat-stat-label">Practice Time</div>
+          <div class="sat-stat-label">Practice time</div>
           <div class="sat-stat-value" id="bankStatTime">0 min</div>
           <div class="sat-stat-sub" id="bankStatTimeSub">All-time</div>
           <span class="material-icons-round sat-stat-ico">timer</span>
         </div>
         <div class="sat-stat-card tone-pink">
-          <div class="sat-stat-label">This Week</div>
+          <div class="sat-stat-label">This week</div>
           <div class="sat-stat-value" id="bankStatWeek">0</div>
           <div class="sat-stat-sub" id="bankStatWeekSub">Last 7 days</div>
           <span class="material-icons-round sat-stat-ico">calendar_today</span>
         </div>
         <div class="sat-stat-card tone-orange">
-          <div class="sat-stat-label">Time per Question</div>
+          <div class="sat-stat-label">Time per question</div>
           <div class="sat-stat-value" id="bankStatPace">—</div>
           <div class="sat-stat-sub" id="bankStatPaceSub">No timed attempts yet</div>
           <span class="material-icons-round sat-stat-ico">speed</span>
         </div>
         <div class="sat-stat-card tone-indigo">
-          <div class="sat-stat-label">Topics Covered</div>
+          <div class="sat-stat-label">Topics covered</div>
           <div class="sat-stat-value" id="bankStatTopics">0</div>
           <div class="sat-stat-sub" id="bankStatTopicsSub">Topics with practice</div>
           <span class="material-icons-round sat-stat-ico">donut_large</span>
         </div>
+        -->
       </div>
       <p class="sat-bank-desc" id="bankStatsNote" hidden>Sign in to track your progress across sessions.</p>
 
@@ -444,15 +468,19 @@
 <div id="sectionModal" class="sat-modal" hidden>
   <div class="sat-modal-panel" role="dialog" aria-modal="true" aria-labelledby="sectionModalTitle">
     <header class="sat-modal-head">
+      <div>
+        <h2 class="sat-modal-title" id="sectionModalTitle">Section</h2>
+        <p class="sat-practice-all-desc" id="practiceAllDesc">Start practicing every skill in this section.</p>
+      </div>
+      <!-- Replaced: the close button does the same thing
       <button id="sectionModalBack" class="sat-modal-back t-btn" type="button">
         <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         Back to Latest Questions
       </button>
+      -->
       <button id="sectionModalClose" class="sat-modal-close t-btn" type="button" aria-label="Close">&times;</button>
     </header>
 
-    <h2 class="sat-modal-title" id="sectionModalTitle">Section</h2>
-    <p class="sat-bank-desc" style="margin: 0;">Saved, completed, result, and time filters apply when your session starts.</p>
     <section class="sat-bank-controls">
       <div class="sat-session-bar">
         <div class="sat-limit-dd" id="limitDropdown">
@@ -472,38 +500,42 @@
           <span id="filtersBadge" class="sat-filters-badge" hidden>0</span>
           <svg class="sat-ico sat-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
+        <button id="practiceAllBtn" class="sat-practice-all-btn t-btn" type="button">Practice all topics</button>
       </div>
       <!-- Filter buttons are rendered by sat-bank.js from the FILTERS config -->
       <div class="sat-filter-row" id="filterRow" hidden></div>
+      <p class="sat-filter-hint">Saved, completed, result, and time filters apply when your session starts.</p>
     </section>
 
+    <!-- Replaced: its text is now under the title and its button is in the toolbar
     <div class="sat-practice-all">
       <div class="sat-practice-all-text">
         <h3 class="sat-practice-all-title">Practice all topics</h3>
-        <p class="sat-practice-all-desc" id="practiceAllDesc">Start practicing every skill in this section.</p>
+        <p class="sat-practice-all-desc">Start practicing every skill in this section.</p>
       </div>
-      <button id="practiceAllBtn" class="sat-practice-all-btn t-btn" type="button">Start practice</button>
+      <button class="sat-practice-all-btn t-btn" type="button">Start practice</button>
     </div>
+    -->
 
     <div class="sat-modal-body">
       <section class="sat-bank-layout">
         <div class="sat-section-column" id="sectionColumns"></div>
       </section>
     </div>
-  </div>
-</div>
 
-<!-- Bottom selection pill -->
-<div id="selectionPill" class="sat-selection-pill" hidden>
-  <span class="sat-pill-count" id="pillCountLabel">0 topics selected</span>
-  <button id="pillRandomize" class="sat-pill-btn sat-pill-randomize t-btn" type="button" aria-pressed="false">
-    <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-    <span>Randomize</span>
-  </button>
-  <button id="pillStart" class="sat-pill-btn sat-pill-start t-btn" type="button">
-    <span>Start</span>
-    <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-  </button>
+    <!-- Footer: appears when the user selects topics -->
+    <div id="selectionPill" class="sat-selection-pill" hidden>
+      <span class="sat-pill-count" id="pillCountLabel">0 topics selected</span>
+      <button id="pillRandomize" class="sat-pill-btn sat-pill-randomize t-btn" type="button" aria-pressed="false">
+        <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <span>Randomize</span>
+      </button>
+      <button id="pillStart" class="sat-pill-btn sat-pill-start t-btn" type="button">
+        <span>Start</span>
+        <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>

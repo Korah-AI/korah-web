@@ -1,0 +1,1997 @@
+{
+ "formatVersion": 1,
+ "course": "ap-physics-c-mechanics",
+ "slug": "7-5-simple-and-physical-pendulums",
+ "unit": 7,
+ "topic": "7.5",
+ "title": "Simple and Physical Pendulums",
+ "objectives": [
+  {
+   "code": "7.5",
+   "statement": "What changes when the swinging object has a distributed mass? Use radians and replace sine of a small angle by the angle. The relevant inertia is about the pivot."
+  }
+ ],
+ "board": {
+  "width": 1200,
+  "height": 800
+ },
+ "beats": [
+  {
+   "id": "start",
+   "role": "hook",
+   "title": "Simple and Physical Pendulums",
+   "kind": "teach",
+   "say": "Our spring stored energy when stretched. A pendulum gains gravitational energy when raised instead. What changes when the swinging object has a distributed mass?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Simple and Physical Pendulums",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 24,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Use the pivot as the torque origin",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 22,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/start.mp3",
+    "durationMs": 10389,
+    "wordStartsMs": [
+     60,
+     267,
+     602,
+     937,
+     1273,
+     1522,
+     2860,
+     2990,
+     3441,
+     3755,
+     4437,
+     4796,
+     5064,
+     5423,
+     6750,
+     7015,
+     7417,
+     7682,
+     7901,
+     8349,
+     8705,
+     8924,
+     9053,
+     9636
+    ],
+    "textHash": "6a58022165af",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "apparatus",
+   "role": "idea",
+   "title": "Use the pivot as the torque origin",
+   "kind": "teach",
+   "say": "A simple pendulum concentrates mass in a bob. Measure length to the bob center and ignore string mass. A physical pendulum also carries mass along its length. Mark its center of mass and the pivot. Weight acts downward through the center of mass. For small angles the restoring torque is approximately linear in angle. For a point bob the inertia is mass times length squared and the center distance is the length. One length factor cancels. Keep that relationship beside the sketch.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 5,
+     "el": {
+      "type": "path",
+      "d": "M244 64h186 M337 64v240",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 4,
+     "untilWord": 9,
+     "el": {
+      "type": "path",
+      "d": "M313 304 C313 272.08 361 272.08 361 304 C361 335.92 313 335.92 313 304Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 8,
+     "untilWord": 13,
+     "el": {
+      "type": "path",
+      "d": "M326.20000000000005 295.84 C326.20000000000005 290.7328 333.88 290.7328 333.88 295.84 C333.88 300.94719999999995 326.20000000000005 300.94719999999995 326.20000000000005 295.84Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 12,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 329,
+      "y": 363,
+      "text": "Simple",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 21,
+     "el": {
+      "type": "path",
+      "d": "M690 64H903 M780 64V318",
+      "color": "muted",
+      "width": 3
+     }
+    },
+    {
+     "id": "s1-1",
+     "atWord": 20,
+     "untilWord": 23,
+     "el": {
+      "type": "path",
+      "d": "M764 75 L850 327 L882 311 L796 63 Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "violet"
+     }
+    },
+    {
+     "id": "s1-2",
+     "atWord": 23,
+     "untilWord": 26,
+     "el": {
+      "type": "path",
+      "d": "M770 65 C770 51.7 790 51.7 790 65 C790 78.3 770 78.3 770 65Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "lilac"
+     }
+    },
+    {
+     "id": "s1-3",
+     "atWord": 25,
+     "untilWord": 28,
+     "el": {
+      "type": "path",
+      "d": "M775.5 61.6 C775.5 59.472 778.7 59.472 778.7 61.6 C778.7 63.728 775.5 63.728 775.5 61.6Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-4",
+     "atWord": 28,
+     "untilWord": 31,
+     "el": {
+      "type": "path",
+      "d": "M815 194 C815 182.03 833 182.03 833 194 C833 205.97 815 205.97 815 194Z",
+      "color": "ink",
+      "width": 3,
+      "fill": "ink",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s1-5",
+     "atWord": 30,
+     "untilWord": 33,
+     "el": {
+      "type": "path",
+      "d": "M819.9499999999999 190.94 C819.9499999999999 189.0248 822.83 189.0248 822.83 190.94 C822.83 192.8552 819.9499999999999 192.8552 819.9499999999999 190.94Z",
+      "color": "teal",
+      "width": 3,
+      "fill": "teal",
+      "paint": "paper"
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 35,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M824 194L824 288M815.4059331995176 273.33227980124906L824 288L832.5940668004824 273.33227980124906",
+      "color": "pink",
+      "width": 5
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 40,
+     "untilWord": 47,
+     "el": {
+      "type": "label",
+      "x": 922,
+      "y": 361,
+      "text": "Physical",
+      "color": "pink",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 46,
+     "untilWord": 53,
+     "el": {
+      "type": "path",
+      "d": "M780 168Q800 169 816 162",
+      "color": "teal",
+      "width": 3
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 54,
+     "untilWord": 65,
+     "el": {
+      "type": "arrow",
+      "x1": 737,
+      "y1": 280,
+      "x2": 824,
+      "y2": 193,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 64,
+     "untilWord": 75,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 455,
+      "latex": "I\\ddot\\theta\\approx-mgd\\theta,\\quad T=2\\pi\\sqrt{I/(mgd)}",
+      "size": 31,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 76,
+     "untilWord": 82,
+     "el": {
+      "type": "path",
+      "d": "M442 551 Q615 545 758 551",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 80,
+     "point": "s4-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/apparatus.mp3",
+    "durationMs": 29655,
+    "wordStartsMs": [
+     0,
+     134,
+     504,
+     969,
+     1624,
+     1899,
+     2080,
+     2214,
+     2701,
+     3118,
+     3489,
+     3670,
+     3898,
+     4126,
+     4497,
+     4725,
+     5095,
+     5466,
+     6640,
+     6758,
+     7167,
+     7577,
+     7820,
+     8188,
+     8431,
+     8715,
+     8916,
+     10190,
+     10396,
+     10567,
+     10843,
+     10978,
+     11184,
+     11355,
+     11526,
+     12600,
+     12878,
+     13084,
+     13433,
+     13746,
+     13917,
+     14194,
+     14330,
+     15370,
+     15584,
+     15886,
+     16233,
+     16447,
+     16926,
+     17273,
+     17442,
+     18100,
+     18446,
+     18616,
+     19800,
+     20016,
+     20142,
+     20447,
+     20663,
+     20878,
+     21273,
+     21444,
+     21704,
+     22010,
+     22359,
+     22754,
+     22970,
+     23186,
+     23535,
+     23975,
+     24146,
+     24361,
+     24956,
+     25171,
+     25521,
+     25871,
+     27200,
+     27478,
+     27755,
+     28414,
+     28787,
+     29017
+    ],
+    "textHash": "987c6ea58fa9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "law",
+   "role": "idea",
+   "title": "From the sketch to a model",
+   "kind": "teach",
+   "say": "Use radians and replace sine of a small angle by the angle. The relevant inertia is about the pivot. For a point bob the inertia is mass times length squared and the center distance is the length. One length factor cancels.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 19,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I\\ddot\\theta\\approx-mgd\\theta,\\quad T=2\\pi\\sqrt{I/(mgd)}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 19,
+     "untilWord": 41,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Use the pivot as the torque origin",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 39,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/law.mp3",
+    "durationMs": 13890,
+    "wordStartsMs": [
+     30,
+     257,
+     673,
+     900,
+     1315,
+     1589,
+     1769,
+     1902,
+     2223,
+     2545,
+     2725,
+     2952,
+     4160,
+     4315,
+     4632,
+     4916,
+     5039,
+     5259,
+     5414,
+     6450,
+     6670,
+     6799,
+     7111,
+     7332,
+     7552,
+     7956,
+     8130,
+     8397,
+     8709,
+     9066,
+     9470,
+     9690,
+     9911,
+     10268,
+     10718,
+     10892,
+     11113,
+     12360,
+     12560,
+     12884,
+     13208
+    ],
+    "textHash": "99eaadba14d8",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "trial",
+   "role": "example",
+   "title": "Work through the first trial",
+   "kind": "teach",
+   "say": "For the simple pendulum use gravity ten meters per second squared and length one meter. Just under two seconds is consistent with a meter long pendulum making a small swing.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 15,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "T=2\\pi\\sqrt{1/10}\\approx1.9869\\,\\mathrm s",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 15,
+     "untilWord": 30,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 m     →     1.9869 s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 28,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/trial.mp3",
+    "durationMs": 10629,
+    "wordStartsMs": [
+     50,
+     267,
+     483,
+     835,
+     1277,
+     1493,
+     1890,
+     2107,
+     2458,
+     2675,
+     3026,
+     3423,
+     3640,
+     3991,
+     4208,
+     5410,
+     5705,
+     6051,
+     6295,
+     6742,
+     6936,
+     7535,
+     7831,
+     7974,
+     8319,
+     8614,
+     9112,
+     9509,
+     9652,
+     9998
+    ],
+    "textHash": "257632e942a9",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "predict",
+   "title": "Test the mechanism",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "Pivot to center of mass"
+     },
+     {
+      "text": "Full length always",
+      "misconception": "Locate the center of mass first.",
+      "audio": {
+       "url": "audio/7-5-simple-and-physical-pendulums/predict-hint-1.mp3",
+       "durationMs": 4567,
+       "wordStartsMs": [
+        30,
+        395,
+        621,
+        986,
+        1164,
+        1436,
+        2270,
+        2678,
+        3425
+       ],
+       "textHash": "d95dc311b12b",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Distance to the floor",
+      "misconception": "Changing floor height has no effect.",
+      "audio": {
+       "url": "audio/7-5-simple-and-physical-pendulums/predict-hint-2.mp3",
+       "durationMs": 4567,
+       "wordStartsMs": [
+        0,
+        540,
+        915,
+        1345,
+        1610,
+        1820,
+        3220,
+        3460,
+        3899
+       ],
+       "textHash": "017c6ba595fb",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "Arc length",
+      "misconception": "Use the force line and moment arm.",
+      "audio": {
+       "url": "audio/7-5-simple-and-physical-pendulums/predict-hint-3.mp3",
+       "durationMs": 4545,
+       "wordStartsMs": [
+        30,
+        281,
+        531,
+        886,
+        1188,
+        1439,
+        1846,
+        3010,
+        3284,
+        3785
+       ],
+       "textHash": "2b7dff9b4dad",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Which length enters the gravitational torque on a rod?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 9,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Which length enters the gravitational torque on a rod?",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 7,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/predict.mp3",
+    "durationMs": 4100,
+    "wordStartsMs": [
+     10,
+     423,
+     897,
+     1371,
+     1663,
+     2561,
+     3035,
+     3267,
+     3437
+    ],
+    "textHash": "0ddcdd4d9bfa",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Yes. Use radians and replace sine of a small angle by the angle. The relevant inertia is about the pivot. For a point bob the inertia is mass times length squared and the center distance is the length. One length factor cancels.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 42,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Pivot to center of mass",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-5-simple-and-physical-pendulums/predict-reveal.mp3",
+     "durationMs": 13058,
+     "wordStartsMs": [
+      40,
+      458,
+      654,
+      1013,
+      1209,
+      1568,
+      1804,
+      1960,
+      2074,
+      2352,
+      2629,
+      2785,
+      2981,
+      4120,
+      4279,
+      4603,
+      4894,
+      5021,
+      5246,
+      5405,
+      6440,
+      6625,
+      6734,
+      6996,
+      7181,
+      7367,
+      7706,
+      7853,
+      8076,
+      8339,
+      8639,
+      8978,
+      9164,
+      9349,
+      9650,
+      10027,
+      10174,
+      10360,
+      11520,
+      11716,
+      12033,
+      12350
+     ],
+     "textHash": "c4620a76dd5a",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "mistake",
+   "title": "Why the shortcut fails",
+   "kind": "teach",
+   "say": "If you were tempted by this answer, let’s unpack it. Locate the center of mass first. Weight acts downward through the center of mass. For small angles the restoring torque is approximately linear in angle.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 10,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Full length always",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 10,
+     "untilWord": 16,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "I\\ddot\\theta\\approx-mgd\\theta,\\quad T=2\\pi\\sqrt{I/(mgd)}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 16,
+     "untilWord": 35,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "Use the pivot as the torque origin",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 33,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/mistake.mp3",
+    "durationMs": 12755,
+    "wordStartsMs": [
+     20,
+     151,
+     317,
+     517,
+     821,
+     952,
+     1152,
+     1522,
+     1722,
+     1991,
+     2880,
+     3256,
+     3488,
+     3865,
+     4049,
+     4329,
+     5560,
+     5895,
+     6144,
+     6565,
+     6942,
+     7149,
+     7484,
+     7647,
+     8770,
+     8994,
+     9311,
+     9674,
+     9898,
+     10400,
+     10763,
+     10941,
+     11629,
+     11992,
+     12170
+    ],
+    "textHash": "8d5a730c8b22",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "graph",
+   "role": "idea",
+   "title": "T (s) against L (m)",
+   "kind": "teach",
+   "say": "Our equation makes a whole family of predictions. Here’s the horizontal input scale and the vertical output scale. Use radians and replace sine of a small angle by the angle. The relevant inertia is about the pivot. Just under two seconds is consistent with a meter long pendulum making a small swing. Double the simple pendulum length to two meters. The gravitational field stays the same. Check the second point against the first before reaching for a calculator. Keep those two readings in mind.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 3,
+     "el": {
+      "type": "path",
+      "d": "M290 90 L290 420 M367.5 90 L367.5 420 M445 90 L445 420 M522.5 90 L522.5 420 M600 90 L600 420 M677.5 90 L677.5 420 M755 90 L755 420 M832.5 90 L832.5 420 M910 90 L910 420M290 90 L910 90 M290 145 L910 145 M290 200 L910 200 M290 255 L910 255 M290 310 L910 310 M290 365 L910 365 M290 420 L910 420",
+      "color": "muted",
+      "width": 0.55
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 1,
+     "untilWord": 4,
+     "el": {
+      "type": "path",
+      "d": "M290 414 L290 426 M328.75 417 L328.75 423 M367.5 414 L367.5 426 M406.25 417 L406.25 423 M445 414 L445 426 M483.75 417 L483.75 423 M522.5 414 L522.5 426 M561.25 417 L561.25 423 M600 414 L600 426 M638.75 417 L638.75 423 M677.5 414 L677.5 426 M716.25 417 L716.25 423 M755 414 L755 426 M793.75 417 L793.75 423 M832.5 414 L832.5 426 M871.25 417 L871.25 423 M910 414 L910 426M284 90 L296 90 M287 117.5 L293 117.5 M284 145 L296 145 M287 172.5 L293 172.5 M284 200 L296 200 M287 227.5 L293 227.5 M284 255 L296 255 M287 282.5 L293 282.5 M284 310 L296 310 M287 337.5 L293 337.5 M284 365 L296 365 M287 392.5 L293 392.5 M284 420 L296 420",
+      "color": "ink",
+      "width": 1.7
+     }
+    },
+    {
+     "id": "s0-2",
+     "atWord": 2,
+     "untilWord": 5,
+     "el": {
+      "type": "line",
+      "x1": 284,
+      "y1": 420,
+      "x2": 923,
+      "y2": 420,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-3",
+     "atWord": 3,
+     "untilWord": 6,
+     "el": {
+      "type": "line",
+      "x1": 290,
+      "y1": 426,
+      "x2": 290,
+      "y2": 75,
+      "color": "ink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s0-4",
+     "atWord": 4,
+     "untilWord": 7,
+     "el": {
+      "type": "path",
+      "d": "M911 414 L924 420 L911 426 M284 88 L290 74 L296 88",
+      "color": "ink",
+      "width": 3
+     }
+    },
+    {
+     "id": "s0-5",
+     "atWord": 6,
+     "untilWord": 9,
+     "el": {
+      "type": "label",
+      "x": 978,
+      "y": 404,
+      "text": "L (m)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-6",
+     "atWord": 7,
+     "untilWord": 10,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 25,
+      "text": "T (s)",
+      "color": "teal",
+      "size": 22,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-7",
+     "atWord": 8,
+     "untilWord": 11,
+     "el": {
+      "type": "label",
+      "x": 290,
+      "y": 438,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-8",
+     "atWord": 9,
+     "untilWord": 12,
+     "el": {
+      "type": "label",
+      "x": 600,
+      "y": 438,
+      "text": "1.5",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-9",
+     "atWord": 11,
+     "untilWord": 14,
+     "el": {
+      "type": "label",
+      "x": 910,
+      "y": 438,
+      "text": "3",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-10",
+     "atWord": 12,
+     "untilWord": 15,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 407,
+      "text": "0",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-11",
+     "atWord": 13,
+     "untilWord": 16,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 242,
+      "text": "1.72",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s0-12",
+     "atWord": 14,
+     "untilWord": 17,
+     "el": {
+      "type": "label",
+      "x": 237,
+      "y": 77,
+      "text": "3.44",
+      "color": "muted",
+      "size": 19,
+      "anchor": "middle"
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 18,
+     "untilWord": 37,
+     "el": {
+      "type": "path",
+      "d": "M290 420 L294.31 392.5 L298.61 381.11 L302.92 372.37 L307.22 365 L311.53 358.51 L315.83 352.64 L320.14 347.24 L324.44 342.22 L328.75 337.5 L333.06 333.04 L337.36 328.79 L341.67 324.74 L345.97 320.85 L350.28 317.1 L354.58 313.49 L358.89 310 L363.19 306.61 L367.5 303.33 L371.81 300.13 L376.11 297.02 L380.42 293.98 L384.72 291.01 L389.03 288.11 L393.33 285.28 L397.64 282.5 L401.94 279.78 L406.25 277.11 L410.56 274.48 L414.86 271.91 L419.17 269.38 L423.47 266.89 L427.78 264.44 L432.08 262.02 L436.39 259.65 L440.69 257.31 L445 255 L449.31 252.72 L453.61 250.48 L457.92 248.26 L462.22 246.07 L466.53 243.91 L470.83 241.78 L475.14 239.67 L479.44 237.59 L483.75 235.52 L488.06 233.49 L492.36 231.47 L496.67 229.47 L500.97 227.5 L505.28 225.55 L509.58 223.61 L513.89 221.69 L518.19 219.8 L522.5 217.92 L526.81 216.05 L531.11 214.21 L535.42 212.38 L539.72 210.57 L544.03 208.77 L548.33 206.99 L552.64 205.22 L556.94 203.46 L561.25 201.73 L565.56 200 L569.86 198.29 L574.17 196.59 L578.47 194.9 L582.78 193.23 L587.08 191.57 L591.39 189.92 L595.69 188.28 L600 186.65 L604.31 185.04 L608.61 183.44 L612.92 181.84 L617.22 180.26 L621.53 178.69 L625.83 177.13 L630.14 175.57 L634.44 174.03 L638.75 172.5 L643.06 170.98 L647.36 169.46 L651.67 167.96 L655.97 166.46 L660.28 164.98 L664.58 163.5 L668.89 162.03 L673.19 160.57 L677.5 159.11 L681.81 157.67 L686.11 156.23 L690.42 154.8 L694.72 153.38 L699.03 151.96 L703.33 150.56 L707.64 149.16 L711.94 147.76 L716.25 146.38 L720.56 145 L724.86 143.63 L729.17 142.26 L733.47 140.91 L737.78 139.55 L742.08 138.21 L746.39 136.87 L750.69 135.54 L755 134.21 L759.31 132.89 L763.61 131.58 L767.92 130.27 L772.22 128.97 L776.53 127.67 L780.83 126.38 L785.14 125.1 L789.44 123.82 L793.75 122.54 L798.06 121.27 L802.36 120.01 L806.67 118.75 L810.97 117.5 L815.28 116.25 L819.58 115.01 L823.89 113.77 L828.19 112.54 L832.5 111.31 L836.81 110.09 L841.11 108.87 L845.42 107.66 L849.72 106.45 L854.03 105.25 L858.33 104.05 L862.64 102.85 L866.94 101.66 L871.25 100.48 L875.56 99.3 L879.86 98.12 L884.17 96.95 L888.47 95.78 L892.78 94.62 L897.08 93.46 L901.39 92.3 L905.69 91.15 L910 90",
+      "color": "blue",
+      "width": 4
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 37,
+     "untilWord": 42,
+     "el": {
+      "type": "path",
+      "d": "M496.67 420 L496.67 412.67 M496.67 405.34 L496.67 398.02 M496.67 390.69 L496.67 383.36 M496.67 376.03 L496.67 368.7 M496.67 361.38 L496.67 354.05 M496.67 346.72 L496.67 339.39 M496.67 332.07 L496.67 324.74 M496.67 317.41 L496.67 310.08 M496.67 302.75 L496.67 295.43 M496.67 288.1 L496.67 280.77 M496.67 273.44 L496.67 266.11 M496.67 258.79 L496.67 251.46 M496.67 244.13 L496.67 236.8",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-1",
+     "atWord": 41,
+     "untilWord": 46,
+     "el": {
+      "type": "path",
+      "d": "M290 229.47 L297.95 229.47 M305.9 229.47 L313.85 229.47 M321.79 229.47 L329.74 229.47 M337.69 229.47 L345.64 229.47 M353.59 229.47 L361.54 229.47 M369.49 229.47 L377.44 229.47 M385.38 229.47 L393.33 229.47 M401.28 229.47 L409.23 229.47 M417.18 229.47 L425.13 229.47 M433.08 229.47 L441.03 229.47 M448.97 229.47 L456.92 229.47 M464.87 229.47 L472.82 229.47 M480.77 229.47 L488.72 229.47",
+      "color": "blue",
+      "width": 2
+     }
+    },
+    {
+     "id": "s2-2",
+     "atWord": 45,
+     "untilWord": 50,
+     "el": {
+      "type": "dot",
+      "x": 496.67,
+      "y": 229.47,
+      "color": "blue",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-0",
+     "atWord": 52,
+     "untilWord": 56,
+     "el": {
+      "type": "path",
+      "d": "M703.33 420 L703.33 409.64 M703.33 399.27 L703.33 388.91 M703.33 378.55 L703.33 368.18 M703.33 357.82 L703.33 347.46 M703.33 337.09 L703.33 326.73 M703.33 316.37 L703.33 306 M703.33 295.64 L703.33 285.28 M703.33 274.91 L703.33 264.55 M703.33 254.19 L703.33 243.83 M703.33 233.46 L703.33 223.1 M703.33 212.74 L703.33 202.37 M703.33 192.01 L703.33 181.65 M703.33 171.28 L703.33 160.92",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-1",
+     "atWord": 55,
+     "untilWord": 59,
+     "el": {
+      "type": "path",
+      "d": "M290 150.56 L305.9 150.56 M321.79 150.56 L337.69 150.56 M353.59 150.56 L369.49 150.56 M385.38 150.56 L401.28 150.56 M417.18 150.56 L433.08 150.56 M448.97 150.56 L464.87 150.56 M480.77 150.56 L496.67 150.56 M512.56 150.56 L528.46 150.56 M544.36 150.56 L560.26 150.56 M576.15 150.56 L592.05 150.56 M607.95 150.56 L623.85 150.56 M639.74 150.56 L655.64 150.56 M671.54 150.56 L687.44 150.56",
+      "color": "pink",
+      "width": 2
+     }
+    },
+    {
+     "id": "s3-2",
+     "atWord": 58,
+     "untilWord": 62,
+     "el": {
+      "type": "dot",
+      "x": 703.33,
+      "y": 150.56,
+      "color": "pink",
+      "open": false
+     }
+    },
+    {
+     "id": "s3-3",
+     "atWord": 61,
+     "untilWord": 65,
+     "el": {
+      "type": "arrow",
+      "x1": 635.13,
+      "y1": 266.06,
+      "x2": 703.33,
+      "y2": 150.56,
+      "color": "teal"
+     }
+    },
+    {
+     "id": "s4-0",
+     "atWord": 66,
+     "untilWord": 78,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 501,
+      "text": "1 m   →   1.9869 s       2 m   →   2.8099 s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s5-0",
+     "atWord": 78,
+     "untilWord": 84,
+     "el": {
+      "type": "path",
+      "d": "M442 570 Q615 564 758 570",
+      "color": "teal",
+      "width": 3
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 82,
+     "point": "s5-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/graph.mp3",
+    "durationMs": 30728,
+    "wordStartsMs": [
+     20,
+     238,
+     682,
+     991,
+     1118,
+     1427,
+     1780,
+     1953,
+     3440,
+     3720,
+     3918,
+     4404,
+     4684,
+     4965,
+     5163,
+     5361,
+     5764,
+     6086,
+     7220,
+     7431,
+     7817,
+     8028,
+     8413,
+     8668,
+     8835,
+     8958,
+     9257,
+     9555,
+     9722,
+     9933,
+     11100,
+     11273,
+     11626,
+     11943,
+     12080,
+     12326,
+     12499,
+     13580,
+     13828,
+     14118,
+     14323,
+     14698,
+     14860,
+     15363,
+     15610,
+     15730,
+     16020,
+     16268,
+     16685,
+     17018,
+     17138,
+     17428,
+     18590,
+     18913,
+     19112,
+     19435,
+     19841,
+     20164,
+     20322,
+     20521,
+     21810,
+     22020,
+     22665,
+     22962,
+     23259,
+     23469,
+     24590,
+     24882,
+     25088,
+     25422,
+     25714,
+     26092,
+     26298,
+     26589,
+     26924,
+     27344,
+     27550,
+     27671,
+     29210,
+     29411,
+     29645,
+     29812,
+     30150,
+     30282
+    ],
+    "textHash": "80f05663845d",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "compare",
+   "role": "example",
+   "title": "Change the conditions",
+   "kind": "teach",
+   "say": "Double the simple pendulum length to two meters. The gravitational field stays the same. The period grows by the square root of two, as it did when we doubled the spring oscillator mass.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "T=2\\pi\\sqrt{2/10}\\approx2.8099\\,\\mathrm s",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 33,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "1 m   →   1.9869 s       2 m   →   2.8099 s",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 31,
+     "point": "s1-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/compare.mp3",
+    "durationMs": 10865,
+    "wordStartsMs": [
+     0,
+     361,
+     583,
+     944,
+     1398,
+     1759,
+     1935,
+     2157,
+     3400,
+     3610,
+     4257,
+     4555,
+     4853,
+     5063,
+     5555,
+     5765,
+     6107,
+     6404,
+     6571,
+     6781,
+     7123,
+     7377,
+     7543,
+     7881,
+     8048,
+     8214,
+     8425,
+     8679,
+     8845,
+     9230,
+     9441,
+     9782,
+     10298
+    ],
+    "textHash": "9359a6cd8de2",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "measure",
+   "title": "Predict a third reading",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "choice",
+    "options": [
+     {
+      "text": "3.4414 s"
+     },
+     {
+      "text": "1.9869 s",
+      "misconception": "That matches a different setting. Replace the input before evaluating the expression.",
+      "audio": {
+       "url": "audio/7-5-simple-and-physical-pendulums/measure-hint-1.mp3",
+       "durationMs": 7224,
+       "wordStartsMs": [
+        50,
+        278,
+        625,
+        735,
+        1160,
+        2290,
+        2671,
+        2880,
+        3175,
+        3513,
+        4024,
+        4233,
+        5880,
+        6120,
+        6559
+       ],
+       "textHash": "83ed84eb3c0f",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "2.8099 s",
+      "misconception": "Revisit which quantity changed in the last trial. Track any powers and signs.",
+      "audio": {
+       "url": "audio/7-5-simple-and-physical-pendulums/measure-hint-2.mp3",
+       "durationMs": 6835,
+       "wordStartsMs": [
+        30,
+        467,
+        804,
+        1290,
+        1727,
+        1916,
+        2154,
+        2442,
+        3680,
+        3960,
+        4158,
+        4479,
+        4676,
+        5830,
+        6007,
+        6332
+       ],
+       "textHash": "92541eff9538",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     },
+     {
+      "text": "0 s",
+      "misconception": "Check the starting value and carry the units through the last operation.",
+      "audio": {
+       "url": "audio/7-5-simple-and-physical-pendulums/measure-hint-3.mp3",
+       "durationMs": 5923,
+       "wordStartsMs": [
+        40,
+        345,
+        560,
+        999,
+        1303,
+        1519,
+        1823,
+        2039,
+        2343,
+        2738,
+        2953,
+        3213,
+        4570,
+        4796,
+        5209
+       ],
+       "textHash": "2e62fd2e31cc",
+       "voice": "Korah",
+       "version": "korah-guided-soft-v1"
+      }
+     }
+    ],
+    "answerIndex": 0
+   },
+   "say": "Use the new input shown here. Keep all the other conditions unchanged. Which reading fits?",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 8,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "At L = 3 m, find T.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 6,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Use the model. Round to four decimals if needed.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 13,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/measure.mp3",
+    "durationMs": 5943,
+    "wordStartsMs": [
+     20,
+     204,
+     387,
+     571,
+     831,
+     1090,
+     2150,
+     2401,
+     2608,
+     2816,
+     3110,
+     3619,
+     4950,
+     5186,
+     5490
+    ],
+    "textHash": "108cd33337bd",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "Good. The new setting is three times the first input. Applying the same rule gives 3.4414 s. The period grows by the square root of two, as it did when we doubled the spring oscillator mass.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 36,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "3 m     →     3.4414 s",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-5-simple-and-physical-pendulums/measure-reveal.mp3",
+     "durationMs": 12243,
+     "wordStartsMs": [
+      30,
+      553,
+      777,
+      1001,
+      1410,
+      1587,
+      1904,
+      2220,
+      2444,
+      2760,
+      3900,
+      4380,
+      4616,
+      4900,
+      5185,
+      5518,
+      5852,
+      6256,
+      6492,
+      6874,
+      7208,
+      7394,
+      7630,
+      8012,
+      8297,
+      8483,
+      8861,
+      9048,
+      9235,
+      9470,
+      9755,
+      9942,
+      10373,
+      10608,
+      10991,
+      11569
+     ],
+     "textHash": "328dd7acfefc",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "justify",
+   "role": "exam-tip",
+   "title": "Make the reasoning visible",
+   "kind": "teach",
+   "say": "For written credit, start with the physical law before substituting measured values. For a point bob the inertia is mass times length squared and the center distance is the length. One length factor cancels. The period grows by the square root of two, as it did when we doubled the spring oscillator mass.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 55,
+      "latex": "I\\ddot\\theta\\approx-mgd\\theta,\\quad T=2\\pi\\sqrt{I/(mgd)}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 12,
+     "untilWord": 34,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 213,
+      "text": "Use the pivot as the torque origin",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 34,
+     "untilWord": 53,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 371,
+      "latex": "T=2\\pi\\sqrt{2/10}\\approx2.8099\\,\\mathrm s",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 51,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/justify.mp3",
+    "durationMs": 16980,
+    "wordStartsMs": [
+     20,
+     210,
+     559,
+     983,
+     1253,
+     1483,
+     1673,
+     2061,
+     2252,
+     2561,
+     3107,
+     3495,
+     4660,
+     4860,
+     4978,
+     5261,
+     5461,
+     5662,
+     6029,
+     6187,
+     6429,
+     6713,
+     7038,
+     7405,
+     7605,
+     7805,
+     8131,
+     8539,
+     8698,
+     8898,
+     10090,
+     10302,
+     10645,
+     10988,
+     11615,
+     11826,
+     12170,
+     12469,
+     12637,
+     12848,
+     13192,
+     13447,
+     13615,
+     13954,
+     14122,
+     14289,
+     14501,
+     14756,
+     14924,
+     15311,
+     15523,
+     15866,
+     16385
+    ],
+    "textHash": "d2e4aa8bf755",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Explain your reasoning",
+   "role": "idea",
+   "kind": "check",
+   "answer": {
+    "mode": "open",
+    "via": "either",
+    "criteria": [
+     "Reaches this conclusion or an equivalent one. The rod has the shorter period by a factor of square root two thirds.",
+     "Justifies the conclusion using the relevant model. Insert one third mass times length squared for rod inertia and half the length for center distance. The equivalent simple length is two thirds of the rod length."
+    ],
+    "expected": "The rod has the shorter period by a factor of square root two thirds. Insert one third mass times length squared for rod inertia and half the length for center distance. The equivalent simple length is two thirds of the rod length."
+   },
+   "say": "Compare a uniform end pivoted rod and a point bob of equal length at small angles. Explain the physical reasoning behind your answer.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 12,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 40,
+      "text": "Compare a uniform end pivoted rod and a point bob of equal length at small angles.",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s0-1",
+     "atWord": 10,
+     "untilWord": 22,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 135,
+      "text": "Give evidence for your conclusion.",
+      "color": "ink",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 21,
+     "point": "s0-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/transfer.mp3",
+    "durationMs": 8366,
+    "wordStartsMs": [
+     70,
+     520,
+     664,
+     1114,
+     1359,
+     1809,
+     2055,
+     2301,
+     2445,
+     2793,
+     3039,
+     3233,
+     3581,
+     3980,
+     4175,
+     4523,
+     6060,
+     6383,
+     6559,
+     6919,
+     7315,
+     7601,
+     7814
+    ],
+    "textHash": "0b8a8c0733f4",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   },
+   "reveal": {
+    "say": "The rod has the shorter period by a factor of square root two thirds. Insert one third mass times length squared for rod inertia and half the length for center distance. The equivalent simple length is two thirds of the rod length.",
+    "draw": [
+     {
+      "id": "solution",
+      "atWord": 0,
+      "untilWord": 42,
+      "el": {
+       "type": "text",
+       "x": 600,
+       "y": 45,
+       "text": "Use the pivot as the torque origin",
+       "color": "green",
+       "anchor": "middle",
+       "size": 29,
+       "w": 990
+      }
+     }
+    ],
+    "cues": [],
+    "audio": {
+     "url": "audio/7-5-simple-and-physical-pendulums/transfer-reveal.mp3",
+     "durationMs": 13719,
+     "wordStartsMs": [
+      40,
+      262,
+      484,
+      706,
+      928,
+      1335,
+      1695,
+      1871,
+      2001,
+      2362,
+      2538,
+      2898,
+      3166,
+      3388,
+      4630,
+      4992,
+      5215,
+      5531,
+      5800,
+      6116,
+      6478,
+      6886,
+      7109,
+      7332,
+      7740,
+      7963,
+      8233,
+      8456,
+      8818,
+      9041,
+      9403,
+      10740,
+      10926,
+      11384,
+      11686,
+      11989,
+      12137,
+      12323,
+      12626,
+      12773,
+      12960,
+      13146
+     ],
+     "textHash": "16b18f7b2ba2",
+     "voice": "Korah",
+     "version": "korah-guided-soft-v1"
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "role": "recap",
+   "title": "Take the idea with you",
+   "kind": "teach",
+   "say": "The rod has the shorter period by a factor of square root two thirds. Insert one third mass times length squared for rod inertia and half the length for center distance. The equivalent simple length is two thirds of the rod length. If you can explain these two readings in words, you have the central idea.",
+   "draw": [
+    {
+     "id": "s0-0",
+     "atWord": 0,
+     "untilWord": 14,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 55,
+      "text": "Use the pivot as the torque origin",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    },
+    {
+     "id": "s1-0",
+     "atWord": 14,
+     "untilWord": 42,
+     "el": {
+      "type": "formula",
+      "x": 600,
+      "y": 213,
+      "latex": "I\\ddot\\theta\\approx-mgd\\theta,\\quad T=2\\pi\\sqrt{I/(mgd)}",
+      "size": 32,
+      "anchor": "middle",
+      "w": 1080
+     }
+    },
+    {
+     "id": "s2-0",
+     "atWord": 42,
+     "untilWord": 56,
+     "el": {
+      "type": "text",
+      "x": 600,
+      "y": 371,
+      "text": "1 m   →   1.9869 s       2 m   →   2.8099 s",
+      "color": "teal",
+      "anchor": "middle",
+      "size": 29,
+      "w": 990
+     }
+    }
+   ],
+   "cues": [
+    {
+     "atWord": 54,
+     "point": "s2-0"
+    }
+   ],
+   "audio": {
+    "url": "audio/7-5-simple-and-physical-pendulums/recap.mp3",
+    "durationMs": 18490,
+    "wordStartsMs": [
+     30,
+     241,
+     452,
+     663,
+     874,
+     1259,
+     1602,
+     1769,
+     1892,
+     2234,
+     2401,
+     2744,
+     2998,
+     3209,
+     4430,
+     4820,
+     5061,
+     5401,
+     5692,
+     6032,
+     6423,
+     6863,
+     7104,
+     7344,
+     7784,
+     8025,
+     8316,
+     8556,
+     8946,
+     9187,
+     9577,
+     10980,
+     11161,
+     11604,
+     11897,
+     12190,
+     12334,
+     12514,
+     12808,
+     12951,
+     13131,
+     13312,
+     14540,
+     14701,
+     14905,
+     15108,
+     15481,
+     15769,
+     15972,
+     16387,
+     16548,
+     16959,
+     17162,
+     17408,
+     17611,
+     17984
+    ],
+    "textHash": "78a771d01fd1",
+    "voice": "Korah",
+    "version": "korah-guided-soft-v1"
+   }
+  }
+ ]
+}

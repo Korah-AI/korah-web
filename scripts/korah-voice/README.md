@@ -1,8 +1,8 @@
 # Korah voice
 
-Korah is the approved Theo audition. Use its existing saved voice ID for new narration and live responses. The private record is in .korah-voice/tutors/Korah.json. The public sample is voice-auditions/Korah-web.wav. The original audition label remains in the comparison archive.
+Korah is the approved Theo audition. Use its existing saved voice ID for new narration and live responses. The private record is in .korah-voice/tutors/Korah.json. The public sample is ap-media/voice-auditions/Korah-web.wav. The original audition label remains in the comparison archive.
 
-Legacy narration runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX) with a private 24 kHz voice reference. The reference and weights are local. The audition in `voice-auditions/Korah.wav` includes manual editing. New speech has automatic cleanup, loudness control, pause trimming and phrasing, so individual takes vary.
+Legacy narration runs Resemble AI's [Chatterbox Turbo ONNX model](https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX) with a private 24 kHz voice reference. The reference and weights are local. The audition in `ap-media/voice-auditions/Korah.wav` includes manual editing. New speech has automatic cleanup, loudness control, pause trimming and phrasing, so individual takes vary.
 
 ## Gemini voice for student replies
 
@@ -69,7 +69,7 @@ The Python model runs separately from the Vercel web functions. Serve the worker
 
 ## Reusable Gemini tutor auditions
 
-Rowan, Eli, Miles, Theo and Reed each have a private record in .korah-voice/tutors. Keep those records outside the website. The comparison is voice-auditions/Tutors/Compare.html. Replay the saved examples without calling Gemini. To preview a named profile, set KORAH_PREVIEW_TUTOR in the local server environment before launching preview-live.mjs. For production, use the chosen record's id as KORAH_GEMINI_VOICE_ID in the same Gemini project. Never provision voices as part of serving a student request.
+Rowan, Eli, Miles, Theo and Reed each have a private record in .korah-voice/tutors. Keep those records outside the website. The comparison is ap-media/voice-auditions/Tutors/Compare.html. Replay the saved examples without calling Gemini. To preview a named profile, set KORAH_PREVIEW_TUTOR in the local server environment before launching preview-live.mjs. For production, use the chosen record's id as KORAH_GEMINI_VOICE_ID in the same Gemini project. Never provision voices as part of serving a student request.
 
 Use a conversational indoor voice with clear, soft consonants. Connect words within each thought, allow a quiet natural breath between ideas and give the learner about half a second to absorb an observation. Leave more room after a question. Acknowledge the exact reasoning that worked. When a student is stuck, slow down, name one familiar starting point and give them one small next step. Avoid forced breathing, stage directions, generic praise and credit for incorrect answers.
 

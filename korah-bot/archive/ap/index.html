@@ -40,6 +40,8 @@
 <link rel="stylesheet" href="../sat/css/sat.css"/>
 <link rel="stylesheet" href="./css/ap.css"/>
 <link rel="stylesheet" href="../app/intro-demos.css"/>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body class="sat-grey ap-flat">
@@ -122,7 +124,7 @@
 
     <div class="chat-title-area">
       <div class="korah-status-dot"></div>
-      <span class="font-semibold tx text-sm" id="chat-title">AP FRQ Practice</span>
+      <span class="font-semibold tx text-sm" id="chat-title">FRQ Practice</span>
     </div>
   </header>
 
@@ -150,15 +152,11 @@
       -->
       <header class="sat-bank-topline">
         <img src="../logo-images/newlogo2.png" class="sat-bank-topline-logo" alt="Korah logo"/>
-        <h1 class="sat-bank-title">Free Response Practice</h1>
-        <a href="./home.html" class="sat-bank-backlink">AP Hub <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
-        <!-- MCQ Practice moved into the AP hub (home.html).
-        <a href="./mcqs.html" class="sat-bank-backlink">MCQ Practice <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
-        -->
-        <a href="./exams.html" class="sat-bank-backlink">Mock Exams <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <h1 class="sat-bank-title">FRQ Practice</h1>
+        <a href="./exams.html" class="sat-bank-backlink">Mock exams <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
       </header>
 
-      <div id="course-grid" class="ap-course-grid">
+      <div id="course-grid" class="ap-pick-grid">
         <div class="ap-loading"><div class="ap-spinner"></div><div class="ap-loading-text">Loading courses...</div></div>
       </div>
 
@@ -234,25 +232,14 @@
           frqList = await window.KorahAP.loadFrqs(c.slug);
         } catch (e) {}
         const n = frqList.filter((f) => !f.sample).length || frqList.length;
-        const rubricPoints = frqList.reduce((s, f) => s + (f.parts || []).reduce((p, part) => p + (part.rubricPoints || []).length, 0), 0);
-        return { c, n, rubricPoints };
+        return { c, n };
       }));
 
-      grid.innerHTML = rows.map(({ c, n, rubricPoints }) => `
-        <a class="ap-course-card ${courseTones[c.slug] || 'tone-blue'}" href="./frqs.html?course=${encodeURIComponent(c.slug)}">
-          <div class="ap-course-card-top">
-            <div class="ap-course-icon"><span class="material-icons-round">${c.icon}</span></div>
-            <span class="ap-badge ap-badge-timer">${n} ${c.frqLabel.toLowerCase()}</span>
-          </div>
-          <div>
-            <div class="ap-course-name">${c.name}</div>
-            <p class="ap-course-tagline">${c.tagline}</p>
-          </div>
-          <div class="ap-course-stats">
-            <span><b id="attempted-${c.slug}">0</b> attempted</span>
-            <span><b>${rubricPoints}</b> rubric points</span>
-          </div>
-          <span class="ap-course-cta">Open ${c.frqLabel} <span class="material-icons-round" style="font-size:1.125rem;">arrow_forward</span></span>
+      grid.innerHTML = rows.map(({ c, n }) => `
+        <a class="ap-pick-card k-cell ${courseTones[c.slug] || 'tone-blue'}" href="./frqs.html?course=${encodeURIComponent(c.slug)}">
+          <h2>${c.name}</h2>
+          <p>${n} ${n === 1 ? c.frqUnit : c.frqLabel}, <span id="attempted-${c.slug}">0</span> attempted</p>
+          <span class="card-watermark material-icons-round" aria-hidden="true">${c.icon}</span>
         </a>`).join('');
     }
 

@@ -40,7 +40,7 @@ def main():
     from indextts.infer_v2_5 import IndexTTS2
 
     torch.set_num_threads(4)
-    ref = (ROOT/'korah-pilot-3/original-1.wav').resolve(strict=True)
+    ref = (ROOT/'ap-media/voice-auditions/korah-pilot-3/original-1.wav').resolve(strict=True)
     air, ar = sf.read(ROOT/'.korah-voice/calm-lesson.wav')
     bank = [air[round(a*ar):round(b*ar)] for a,b in [(7.21,7.6),(7.44,7.84)]]
     model = IndexTTS2(use_bf16=True, device='cuda:0', use_cuda_kernel=False)
@@ -75,7 +75,7 @@ def main():
             with tempfile.TemporaryDirectory(dir=dest.parent) as folder:
                 raw = Path(folder)/'raw.wav'
                 model.infer(spk_audio_prompt=str(ref), text=text, lang='EN', output_path=str(raw),
-                            emo_audio_prompt=str(ROOT/f'korah-pilot-0/preview-{guide}.wav'),
+                            emo_audio_prompt=str(ROOT/f'ap-media/voice-auditions/korah-pilot-0/preview-{guide}.wav'),
                             max_text_tokens_per_segment=80,
                             emo_alpha=weight, interval_silence=280, num_beams=1, temperature=temp,
                             duration_factor=duration, text_normalization=bool(re.search(r'\d', text)))

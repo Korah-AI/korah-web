@@ -1,28 +1,28 @@
-# Graph Report - korah-web  (2026-12-29)
+# Graph Report - korah-web  (2026-12-30)
 
 ## Corpus Check
-- 1635 files · ~5,079,740 words
+- 2099 files · ~6,237,514 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 92 file(s) not represented in the graph (top: (none) 42, .woff2 24, .zip 13)
 
 ## Summary
-- 7922 nodes · 14845 edges · 445 communities (348 shown, 97 thin omitted)
+- 8348 nodes · 15441 edges · 456 communities (351 shown, 105 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 894 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2da98b42`
+- Built from commit: `a135be6d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - sidebar-react.js
-- .getComputedStyle
+- QM
 - math-chat.js
 - player.js
 - ap-frq-build/biology.cjs
 - ap-attempt.js
-- QM
+- I
 - vocab-store.js
 - sidebar.js
 - o
@@ -42,7 +42,7 @@
 - mount
 - mcq-player.js
 - generate-study-item.js
-- constructor
+- history.cjs
 - korah-chat.js
 - src/build.mjs
 - content.cjs
@@ -52,7 +52,7 @@
 - sat-datasets.js
 - start
 - St
-- mc
+- fc
 - validate-ap-question-bank.js
 - sat-bank.js
 - chemistry.cjs
@@ -68,7 +68,7 @@
 - Tailored Practice specification
 - 1-6-nucleic-acids.cjs
 - editor.js
-- cm-art.cjs
+- history-art.cjs
 - ref_react
 - UI design system (flat neutral style)
 - next/components.json
@@ -96,7 +96,7 @@
 - psychology-a.cjs
 - ref_https
 - civics.cjs
-- src/app/layout.tsx
+- ref_next
 - electric/app/layout.tsx
 - study-plan.js
 - dependencies
@@ -120,9 +120,10 @@
 - devDependencies
 - dependencies
 - devDependencies
+- src/biology.cjs
 - sat-bank-stats.js
 - study-api.js
-- jM
+- psy-lessons.cjs
 - Ask Korah — AI Chat Panel (`questions.html`)
 - ap-learn.js
 - college-match.js
@@ -134,13 +135,13 @@
 - letter-glitch/app/layout.tsx
 - scrape_erross.py
 - ref_eslint
-- alpine.ts
+- p2-14.cjs
 - spotlight-card/app/layout.tsx
 - physics2-a.cjs
 - precalc-b.cjs
 - SAT User Analytics Architecture
 - _
-- LogoLoop.jsx
+- path
 - startLessonPlayer
 - AP Calculus AB mock-exam data milestone
 - cm-course.cjs
@@ -178,7 +179,7 @@
 - 1-4-carbohydrates.cjs
 - yf
 - ap-guide.js
-- pilot-plates.cjs
+- env-samples.cjs
 - check-voice.mjs
 - wire
 - numpy
@@ -213,17 +214,17 @@
 - ap-bank.js
 - setup
 - updateModeUI
-- psy-art.cjs
 - AP Lesson Creation
+- pre-course.cjs
 - check-layout.cjs
 - demo-video.md
-- check-chemistry.cjs
+- check-voice.mjs
 - qt
 - round-marker.py
 - compilerOptions
 - scenes.cjs
 - Wt
-- ky
+- jM
 - Vocab Practice Feature — Build Spec (v1)
 - Class picker
 - demo-data.js
@@ -234,7 +235,6 @@
 - Next.js template
 - Next.js template
 - SAT question remix
-- handwriting-plates.cjs
 - ap-mcq.test.cjs
 - manifest.json
 - tr
@@ -277,11 +277,13 @@
 - stage-biology.mjs
 - dependencies
 - devDependencies
-- 8.4 · Buffer components and reactions
+- p2-11.cjs
 - sat-lesson-video.md
 - Word of the Day Flashcard — Build Spec (Issue #25)
 - ap-exam-player.test.js
 - organelles.cjs
+- 8.4 · Buffer components and reactions
+- Unit backlog
 - 1.1 · Counting atoms by weighing
 - 1.2 · Reading isotope spectra
 - 1.3 · Mass fractions in pure compounds
@@ -370,16 +372,14 @@
 - 9.5 · Free energy and equilibrium constants
 - 9.6 · Free energy of dissolution
 - 9.7 · Coupled reactions
+- json
 - 9.8 · Galvanic and electrolytic cells
-- 9.9 · Cell potential and free energy
-- passage_readability.py
-- check-groups.mjs
-- loadApDone
+- AP Learn frontend structure
 - ap-mcq-build/biology.cjs
 - ap-frq-build/build.cjs
-- 12. Implementation order
+- getAllSkillStats
 - createInk
-- rn
+- _n
 - guided.cjs
 - ap-progress.js
 - createNarrator
@@ -397,9 +397,9 @@
 - Issue: Use existing analytics for study feedback in chat
 - 9 · Shared quiz engine (`vocab-quiz.js`)
 - W
-- Korah
+- 9.9 · Cell potential and free energy
 - read
-- Korah-Emotions/korah-motion.js
+- sat-dataset-validation.js
 - Y
 - 4. Data shapes
 - refresh
@@ -409,15 +409,15 @@
 - 9. Design direction
 - Next.js template
 - Unit 1 pilot review
-- AP Chemistry · Unit 1 · Atomic structure and properties
-- AP Chemistry · Unit 2 · Compound structure and properties
-- AP Chemistry · Unit 3 · Properties of substances and mixtures
-- AP Chemistry · Unit 4 · Chemical reactions
-- AP Chemistry · Unit 5 · Kinetics
-- AP Chemistry · Unit 6 · Thermochemistry
-- AP Chemistry · Unit 7 · Equilibrium
-- AP Chemistry · Unit 8 · Acids and bases
-- AP Chemistry · Unit 9 · Thermodynamics and electrochemistry
+- env-review.cjs
+- AP Question Bank
+- spot
+- stroke
+- spotlight-card.tsx
+- CountdownGrid.tsx
+- Korah-Emotions/korah-motion.js
+- 3. User experience
+- Reviewing the Korah AP expansion
 - calendar-redesign.spec.md
 - colleges-data-move.spec.md
 - liquid-glass-logo-reveal/AGENTS.md
@@ -427,20 +427,27 @@
 - @types/react@^19
 - @types/react-dom@^19
 - liquid-glass-logo-reveal/postcss.config.mjs
-- 1. Diagnosis
-- 8. Question selection and player handoff
-- sat-analytics.js
+- AP U.S. History • Periods 1–5
+- AP Chemistry · Unit 1 · Atomic structure and properties
+- AP Chemistry · Unit 2 · Compound structure and properties
 - saveResultsFirestore
 - 13. Verification plan
-- note
-- formula
-- note
+- AP Chemistry · Unit 3 · Properties of substances and mixtures
+- AP Chemistry · Unit 4 · Chemical reactions
+- AP Chemistry · Unit 5 · Kinetics
+- AP Chemistry · Unit 6 · Thermochemistry
+- AP Chemistry · Unit 7 · Equilibrium
+- AP Chemistry · Unit 8 · Acids and bases
+- AP Chemistry · Unit 9 · Thermodynamics and electrochemistry
+- ENVIRONMENTAL-SCIENCE-REVIEW.md
+- HISTORY-6-7-REVIEW.md
+- PHYSICS-2-REVIEW.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `seq()` - 78 edges
 2. `p()` - 74 edges
 3. `I()` - 61 edges
-4. `at()` - 59 edges
+4. `at()` - 56 edges
 5. `_` - 55 edges
 6. `ink()` - 53 edges
 7. `disk()` - 52 edges
@@ -449,29 +456,29 @@
 10. `startLessonPlayer()` - 42 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Draw a three-part atlas story` --references--> `Z`  [INFERRED]
+  docs/ap-lesson-creation.md → korah-bot/ap/vendor/katex/katex.min.js
 - `14 · Verification plan (manual — repo has no test runner)` --references--> `classify()`  [INFERRED]
   docs/Collegematch.spec.md → korah-bot/sat/college-match/js/college-match.js
 - `State Variables` --references--> `currentQ()`  [INFERRED]
   docs/ask-korah-chat.md → korah-bot/sat/js/sat-rush.js
 - `Adding a new metric — checklist` --references--> `initSatAnalytics()`  [INFERRED]
   docs/sat-analytics-architecture.md → korah-bot/sat/js/sat-analytics.js
-- `9.1 No saved profile` --references--> `getProfile()`  [INFERRED]
+- `15 · "Done when" (close criteria, from the issue)` --references--> `getProfile()`  [INFERRED]
   docs/Collegematch.spec.md → korah-bot/sat/js/sat-analytics.js
-- `Profile / goals` --references--> `getProfile()`  [INFERRED]
-  docs/sat-analytics-architecture.md → korah-bot/sat/js/sat-analytics.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (445 total, 97 thin omitted)
+## Communities (456 total, 105 thin omitted)
 
 ### Community 0 - "sidebar-react.js"
 Cohesion: 0.01
-Nodes (136): addVariantChild(), animation(), attachTimeline(), _b(), build(), C0(), cd(), cg() (+128 more)
+Nodes (156): addValue(), addVariantChild(), animation(), attachTimeline(), bg(), build(), C0(), cancel() (+148 more)
 
-### Community 1 - ".getComputedStyle"
-Cohesion: 0.11
-Nodes (17): ap(), ax(), d1(), Da(), eC(), er(), kr(), lA() (+9 more)
+### Community 1 - "QM"
+Cohesion: 0.09
+Nodes (33): ah(), ax(), Ca(), cp(), Da(), er(), gf(), Gp() (+25 more)
 
 ### Community 2 - "math-chat.js"
 Cohesion: 0.05
@@ -487,11 +494,11 @@ Nodes (51): canned, frqs, alarmRows, aqpRows, boxPlot(), canned, errorBars(), fr
 
 ### Community 5 - "ap-attempt.js"
 Cohesion: 0.05
-Nodes (76): 10. Phases & acceptance criteria, 11. Recorded decisions, 1. Context (current behavior), 2. Goals, 3. Non-goals (this phase), 4.1 The editor becomes a "math-chip" contenteditable, 4.2 Editing interactions (behavioral contract), 4.3 Mini math keyboard (palette) (+68 more)
+Nodes (78): 10. Phases & acceptance criteria, 11. Recorded decisions, 1. Context (current behavior), 2. Goals, 3. Non-goals (this phase), 4.1 The editor becomes a "math-chip" contenteditable, 4.2 Editing interactions (behavioral contract), 4.3 Mini math keyboard (palette) (+70 more)
 
-### Community 6 - "QM"
-Cohesion: 0.05
-Nodes (70): ln(), af(), ah(), aM(), as(), av(), bo(), by() (+62 more)
+### Community 6 - "I"
+Cohesion: 0.06
+Nodes (70): Al(), aM(), av(), ay(), bo(), by(), Ci(), Cr() (+62 more)
 
 ### Community 7 - "vocab-store.js"
 Cohesion: 0.25
@@ -502,12 +509,12 @@ Cohesion: 0.06
 Nodes (44): 1. Resting and selected states, 2. Buttons, Memory-lights flash, Other gotchas, Popups and dropdowns, Wizard UI/UX patterns, _getChatLogoPath(), getModeIconHtml() (+36 more)
 
 ### Community 9 - "o"
-Cohesion: 0.06
-Nodes (82): Al(), b0(), b1(), Bn(), $c(), cC(), cl(), Cr() (+74 more)
+Cohesion: 0.05
+Nodes (88): af(), ap(), as(), b0(), b1(), Bn(), $c(), cC() (+80 more)
 
 ### Community 10 - "sat-tailored.js"
-Cohesion: 0.10
-Nodes (48): accuracyTone(), allocateByRatio(), announce(), applyActualCounts(), bindEvents(), buildAllocations(), buildPracticeSet(), candidateId() (+40 more)
+Cohesion: 0.11
+Nodes (43): allocateByRatio(), announce(), applyActualCounts(), bindEvents(), buildAllocations(), buildPracticeSet(), candidateId(), candidateUrl() (+35 more)
 
 ### Community 11 - "scoring.js"
 Cohesion: 0.07
@@ -518,8 +525,8 @@ Cohesion: 0.06
 Nodes (46): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, lucide-react@^0.577.0, next@16.1.6, radix-ui@^1.4.3, react@19.2.3, react-dom@19.2.3 (+38 more)
 
 ### Community 13 - "KorahSidebar.tsx"
-Cohesion: 0.08
-Nodes (40): AnimatedSidebar, AnimatedSidebarClose, AnimatedSidebarContent, AnimatedSidebarFooter, AnimatedSidebarGroup, AnimatedSidebarGroupContent, AnimatedSidebarGroupLabel, AnimatedSidebarHeader (+32 more)
+Cohesion: 0.10
+Nodes (27): AlpineData, HostState, initialState(), readData(), setDesktopOpen(), setMobileOpen(), toggleTheme(), useHostState() (+19 more)
 
 ### Community 14 - "ap-grader.js"
 Cohesion: 0.32
@@ -527,7 +534,7 @@ Nodes (13): callR(), canned(), createHttpError(), escapeStrayBackslashes(), flat
 
 ### Community 15 - "Ie"
 Cohesion: 0.07
-Nodes (39): ay(), bS(), cf(), cy(), dy(), Ep(), Fa(), GM() (+31 more)
+Nodes (36): bS(), cf(), cy(), dy(), Ep(), Fa(), GM(), gs() (+28 more)
 
 ### Community 16 - "table"
 Cohesion: 0.11
@@ -535,15 +542,15 @@ Nodes (12): AP MCQ practice, Ask Korah, Editing questions, Schema, Validation, f
 
 ### Community 17 - "animated-sidebar.tsx"
 Cohesion: 0.06
-Nodes (40): AnimatedSidebarCloseProps, AnimatedSidebarContext, AnimatedSidebarContextValue, AnimatedSidebarInsetProps, AnimatedSidebarMenu, AnimatedSidebarMenuButtonProps, AnimatedSidebarMenuSubButtonProps, AnimatedSidebarMenuSubProps (+32 more)
+Nodes (62): AnimatedSidebar, AnimatedSidebarClose, AnimatedSidebarCloseProps, AnimatedSidebarContent, AnimatedSidebarContext, AnimatedSidebarContextValue, AnimatedSidebarFooter, AnimatedSidebarGroup (+54 more)
 
 ### Community 18 - "vocab-data.js"
 Cohesion: 0.18
 Nodes (17): 6 · `vocab-data.js` — word DB, byPos(), byWord(), dailyPicks(), dailyWord(), daySeed(), load(), normalize() (+9 more)
 
 ### Community 19 - "mcq.js"
-Cohesion: 0.06
-Nodes (55): ensureBank(), renderStats(), accClass(), activeFilters(), ART, bankTopics(), buildSession(), COURSES (+47 more)
+Cohesion: 0.05
+Nodes (60): ensureBank(), openCourse(), renderAll(), renderStats(), renderTopics(), accClass(), activeFilters(), ART (+52 more)
 
 ### Community 20 - "sat-rush.js"
 Cohesion: 0.11
@@ -551,27 +558,27 @@ Nodes (37): Step shell, buildQueryUrl(), checkAnswer(), currentDomains(), curren
 
 ### Community 21 - "ap-home.js"
 Cohesion: 0.04
-Nodes (82): EMPTY, loadApClasses(), saveApClasses(), upgrade(), accClass(), activeFilters(), allPicked(), answeredOnly() (+74 more)
+Nodes (76): EMPTY, loadApClasses(), saveApClasses(), upgrade(), accClass(), activeFilters(), allPicked(), answeredOnly() (+68 more)
 
 ### Community 22 - "ref_node_assert"
 Cohesion: 0.08
-Nodes (15): createSatRemixCache(), fixture(), harness(), model(), script, publicPages, assert, fs (+7 more)
+Nodes (16): createSatRemixCache(), publicRoot, fixture(), harness(), model(), script, publicPages, assert (+8 more)
 
 ### Community 23 - "mount"
-Cohesion: 0.05
-Nodes (47): 8. Testing & canned mode, $a(), Ab(), addValue(), ag(), ao(), bb(), bD() (+39 more)
+Cohesion: 0.06
+Nodes (42): $a(), Ab(), ag(), ao(), bb(), bD(), bindToMotionValue(), createPanHandlers() (+34 more)
 
 ### Community 24 - "mcq-player.js"
 Cohesion: 0.06
-Nodes (40): answerChoices, banks, calculatorChip, calculatorChipLabel, checkAnswerBtn, counterText, escape(), feedbackPanel (+32 more)
+Nodes (37): answerChoices, banks, calculatorChip, calculatorChipLabel, checkAnswerBtn, counterText, feedbackPanel, figureHtml() (+29 more)
 
 ### Community 25 - "generate-study-item.js"
 Cohesion: 0.08
 Nodes (31): 1. The limiter stores counters in local memory, 2. The endpoint is open to the whole internet, 3. IP is a weak identity anyway, Effort, Rate Limiting the Gemini Proxy — Why We Need Upstash Redis, Related, Step 1 — Shared counter (Upstash Redis), Step 2 — Verify who's calling (+23 more)
 
-### Community 26 - "constructor"
-Cohesion: 0.07
-Nodes (37): bg(), cancel(), cb(), complete(), constructor(), _E(), end(), endPanSession() (+29 more)
+### Community 26 - "history.cjs"
+Cohesion: 0.02
+Nodes (8): add(), art(), card(), emit(), lessons, periods, scene(), slugOf()
 
 ### Community 27 - "korah-chat.js"
 Cohesion: 0.07
@@ -598,24 +605,24 @@ Cohesion: 0.12
 Nodes (15): add(), clean(), d, __dirname, EXTRA_DIR, FIX, lines, OUT (+7 more)
 
 ### Community 33 - "sat-datasets.js"
-Cohesion: 0.11
-Nodes (33): ALL_DOMAIN_CODES, ASSESSMENTS, DOMAIN_CODE_TO_NAME, DOMAIN_NAME_TO_CODE, shuffleArray(), SKILLS_BY_DOMAIN, COLLECTIONS, DatasetError (+25 more)
+Cohesion: 0.09
+Nodes (44): ASSESSMENTS, DOMAIN_NAME_TO_CODE, fetchQuestionList(), findCachedQuestionMeta(), resolveDomainCodes(), shuffleArray(), COLLECTIONS, DatasetError (+36 more)
 
 ### Community 34 - "start"
-Cohesion: 0.16
-Nodes (26): A0(), addListeners(), clearAnimation(), clearListeners(), cn(), commitStyles(), destroy(), Fh() (+18 more)
+Cohesion: 0.12
+Nodes (32): A0(), addListeners(), clearAnimation(), clearListeners(), cn(), commitStyles(), cu(), destroy() (+24 more)
 
 ### Community 35 - "St"
 Cohesion: 0.13
 Nodes (17): BT(), bx(), dS(), Il(), k1(), kt(), mA(), O1() (+9 more)
 
-### Community 36 - "mc"
-Cohesion: 0.15
-Nodes (22): Ai(), bA(), bc(), ea(), g1(), h1(), Lc(), mc() (+14 more)
+### Community 36 - "fc"
+Cohesion: 0.10
+Nodes (32): Ai(), ea(), fc(), gC(), Ge(), hc(), Jn(), jp() (+24 more)
 
 ### Community 37 - "validate-ap-question-bank.js"
-Cohesion: 0.07
-Nodes (35): 1. Hub (`home.html`), 2. Selector (`home.html#{course-slug}`), 3. Player (`practice.html`), Adding a class, Adding questions to an existing class, AP Question Bank, Content rules, Data format (+27 more)
+Cohesion: 0.10
+Nodes (26): Adding a class, CALCULATOR_VALUES, CHOICE_KEYS, DEFAULT_FILES, DIFFICULTY_VALUES, fs, hasBalancedMath(), isHttpUrl() (+18 more)
 
 ### Community 38 - "sat-bank.js"
 Cohesion: 0.16
@@ -630,12 +637,12 @@ Cohesion: 0.13
 Nodes (24): buildBiology(), buildBlockCourse(), buildCalculus(), buildChemistry(), buildEnvironmental(), buildGovernment(), buildHistory(), buildPhysics() (+16 more)
 
 ### Community 41 - "check-links.mjs"
-Cohesion: 0.09
-Nodes (24): args, bl, candidates(), cssUrls(), exists(), EXT_RE, files, IMPORT_EXTS (+16 more)
+Cohesion: 0.05
+Nodes (41): badge(), dir, faces, fmt(), fs, ink(), label(), make() (+33 more)
 
 ### Community 42 - "College Match — Build Spec (Issue #44)"
 Cohesion: 0.07
-Nodes (26): 11 · Local development behavior (the bar), 12 · Tone and honesty requirements (non-negotiable), 13 · Navigation & route map, 14 · Verification plan (manual — repo has no test runner), 16 · Open questions (answer before/during build), 1 · Scope, 2 · Prerequisites & design decisions (read before coding), 3 · The classification model (verbatim from the issue — this is the contract) (+18 more)
+Nodes (27): 11 · Local development behavior (the bar), 12 · Tone and honesty requirements (non-negotiable), 13 · Navigation & route map, 14 · Verification plan (manual — repo has no test runner), 15 · "Done when" (close criteria, from the issue), 16 · Open questions (answer before/during build), 1 · Scope, 2 · Prerequisites & design decisions (read before coding) (+19 more)
 
 ### Community 43 - "validate-ap-exam.js"
 Cohesion: 0.16
@@ -646,36 +653,40 @@ Cohesion: 0.13
 Nodes (7): setupKorahDB(), clearAllData(), deleteConversations(), deleteStudyItems(), fetchConversations(), fetchStudyItems(), onStudyItemsChange()
 
 ### Community 45 - "Ke"
-Cohesion: 0.11
-Nodes (39): _1(), aw(), Di(), ew(), fc(), Ft(), gC(), Ge() (+31 more)
+Cohesion: 0.13
+Nodes (32): _1(), Ac(), aw(), Di(), ES(), ew(), F(), fm() (+24 more)
 
 ### Community 46 - "initSatAnalytics"
-Cohesion: 0.18
-Nodes (23): Rules vs LLM, 10.1 Non-destructive slider, 15 · "Done when" (close criteria, from the issue), How "missed" and "weakness" are derived, How "Review" links work, Read path: what the dashboard does on load, Which pages use the module, Phase 4 — Celebration screen (+15 more)
+Cohesion: 0.17
+Nodes (23): 10.1 Non-destructive slider, How "missed" and "weakness" are derived, How "Review" links work, Read path: what the dashboard does on load, Which pages use the module, 2. What we already have in `sat/`, calculateLevel(), initSatAnalytics() (+15 more)
+
+### Community 47 - "src/calculus.cjs"
+Cohesion: 0.02
+Nodes (8): card(), derivation(), formula(), ink(), note(), nwords(), scenes, sketch()
 
 ### Community 49 - "Tailored Practice specification"
-Cohesion: 0.07
-Nodes (27): 10. Accessibility and responsive design, 11. File plan, 14. Efficiency and performance review, 15. Decisions requiring review, 2. Product goals, 3. User experience, 4. Product design artifacts, 5. Input data (+19 more)
+Cohesion: 0.08
+Nodes (24): 10. Accessibility and responsive design, 11. File plan, 15. Decisions requiring review, 2. Product goals, 4. Product design artifacts, 5. Input data, 7. Difficulty selection, 8. Question selection and player handoff (+16 more)
 
 ### Community 50 - "1-6-nucleic-acids.cjs"
-Cohesion: 0.11
-Nodes (25): formula(), box(), circle(), hbonds, leftB, leftL, leftP, leftS (+17 more)
+Cohesion: 0.12
+Nodes (22): box(), circle(), hbonds, leftB, leftL, leftP, leftS, LETTERS (+14 more)
 
 ### Community 51 - "editor.js"
 Cohesion: 0.13
 Nodes (15): clearHighlights(), destroyEditor(), DIM_COLORS, escapeHtml(), highlightAllDimensions(), highlightDimension(), initEditor(), mountStaticView() (+7 more)
 
-### Community 52 - "cm-art.cjs"
-Cohesion: 0.22
-Nodes (15): arr(), ball(), beam, coil(), crate(), d(), f(), floor (+7 more)
+### Community 52 - "history-art.cjs"
+Cohesion: 0.06
+Nodes (51): arr(), ball(), beam, coil(), crate(), d(), f(), floor (+43 more)
 
 ### Community 53 - "ref_react"
-Cohesion: 0.09
-Nodes (11): calculateCountdown(), Countdown, CountdownCard(), CountdownGrid(), SAT_DATES, GlowCard(), GlowCardProps, glowColorMap (+3 more)
+Cohesion: 0.11
+Nodes (10): ANIMATION_CONFIG, LogoLoop, toCssLength(), useAnimationLoop(), useImageLoader(), useResizeObserver(), App(), mount (+2 more)
 
 ### Community 54 - "UI design system (flat neutral style)"
-Cohesion: 0.09
-Nodes (22): 10. Known leftovers, 1. Principles, 2. Tokens, 3. Page shell, 4. Components, 5. Motion, 6. Scrollbars, 7. Chat surface (+14 more)
+Cohesion: 0.05
+Nodes (41): 10. Known leftovers, 1. Principles, 2. Tokens, 3. Page shell, 4. Components, 5. Motion, 6. Scrollbars, 7. Chat surface (+33 more)
 
 ### Community 55 - "next/components.json"
 Cohesion: 0.09
@@ -711,11 +722,11 @@ Nodes (20): 1. System overview, 2. Frontend pages, 3. Study tools, 4. SAT tools,
 
 ### Community 63 - "p"
 Cohesion: 0.06
-Nodes (85): bacteria, cube, glucose(), ions, micro, plant(), pore, pump (+77 more)
+Nodes (93): lattice(), tile(), sc(), scale(), spectrum(), bacteria, cube, glucose() (+85 more)
 
 ### Community 64 - "ap-exam.js"
-Cohesion: 0.24
-Nodes (19): announceFiveMinutes(), currentPart(), currentQuestion(), finishPart(), loadExam(), persistAttempt(), renderAttempts(), renderNavigator() (+11 more)
+Cohesion: 0.14
+Nodes (33): calculatorRule(), figures(), finishPart(), goTo(), loadExam(), loadJson(), nav, part() (+25 more)
 
 ### Community 65 - "sendMessage"
 Cohesion: 0.15
@@ -724,10 +735,6 @@ Nodes (20): appendMessage(), buildMessageActions(), buildMessageRow(), buildUser
 ### Community 66 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, baseUrl, esModuleInterop, incremental, isolatedModules, jsx, lib (+11 more)
-
-### Community 67 - "json"
-Cohesion: 0.10
-Nodes (11): check_balanced(), unroll(), build_prompt(), call_gemini(), check_balanced(), display_fields(), main(), parse_json() (+3 more)
 
 ### Community 68 - "compilerOptions"
 Cohesion: 0.11
@@ -746,24 +753,24 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 72 - "calculus-pen.cjs"
-Cohesion: 0.04
-Nodes (74): blobs(), chlorideShell, COLS, dotted(), inner, lattice, m1, m2 (+66 more)
+Cohesion: 0.06
+Nodes (52): formula(), water(), cho, COLS, flask(), head, NAMES, nTicks (+44 more)
 
 ### Community 73 - "AP Lesson Creation.md"
-Cohesion: 0.09
-Nodes (28): frames, korahFrame(), moods, tiles, arrowHead(), build(), colorVar(), createBoard() (+20 more)
+Cohesion: 0.08
+Nodes (29): frames, korahFrame(), moods, tiles, arrowHead(), build(), colorVar(), createBoard() (+21 more)
 
 ### Community 74 - "chemistry-special.cjs"
-Cohesion: 0.22
-Nodes (19): lattice(), tile(), sc(), scale(), spectrum(), t(), atom(), cells() (+11 more)
+Cohesion: 0.31
+Nodes (13): atom(), cells(), hydration(), o(), paint, pair(), profile(), barrier() (+5 more)
 
 ### Community 75 - "seq"
 Cohesion: 0.15
 Nodes (70): buffer(), capacity(), dissolve(), dose(), meter(), proton(), vial(), both() (+62 more)
 
 ### Community 76 - "ai-image-hero/app/layout.tsx"
-Cohesion: 0.09
-Nodes (16): nextConfig, fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider() (+8 more)
+Cohesion: 0.12
+Nodes (11): fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider(), ImageCard (+3 more)
 
 ### Community 77 - "psychology-a.cjs"
 Cohesion: 0.17
@@ -775,14 +782,14 @@ Nodes (10): initApAnalytics(), db(), Eh(), deleteEssay(), EssayStore, getEssay()
 
 ### Community 79 - "civics.cjs"
 Cohesion: 0.03
-Nodes (6): entries, fs, label(), lines, make(), path
+Nodes (5): entries, fs, label(), lines, path
 
-### Community 80 - "src/app/layout.tsx"
-Cohesion: 0.33
-Nodes (3): geistMono, geistSans, metadata
+### Community 80 - "ref_next"
+Cohesion: 0.11
+Nodes (8): nextConfig, geistMono, geistSans, metadata, nextConfig, nextConfig, nextConfig, nextConfig
 
 ### Community 81 - "electric/app/layout.tsx"
-Cohesion: 0.16
+Cohesion: 0.23
 Nodes (8): fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider(), cn()
 
 ### Community 82 - "study-plan.js"
@@ -798,12 +805,12 @@ Cohesion: 0.12
 Nodes (18): chart(), esc(), graph(), open(), r(), carts(), figures, figures (+10 more)
 
 ### Community 85 - "env-art.cjs"
-Cohesion: 0.03
-Nodes (64): A, arrowUp, battery, bee, bird, bloom, box(), car (+56 more)
+Cohesion: 0.02
+Nodes (91): A, arrowUp, battery, bee, bin, bird, bloom, bottle (+83 more)
 
 ### Community 86 - "lesson-catalog.js"
-Cohesion: 0.33
-Nodes (8): showLearn(), esc(), LESSON_COURSES, lessonList(), loadLessons(), renderCatalog(), TONES, LESSON_COURSES
+Cohesion: 0.43
+Nodes (6): esc(), LESSON_COURSES, lessonList(), renderCatalog(), TONES, LESSON_COURSES
 
 ### Community 87 - "renderChatHistory"
 Cohesion: 0.20
@@ -819,11 +826,11 @@ Nodes (16): 3. User experience, Aggregate view (primary), Attempt list (secondar
 
 ### Community 90 - "ref_node_fs"
 Cohesion: 0.05
-Nodes (31): loadList(), main(), content(), DOMAIN_CODES, present(), validateDataset(), validSprAnswer(), error() (+23 more)
+Nodes (37): loadList(), main(), here, logos, out, poses, flyer, out (+29 more)
 
 ### Community 91 - "env-course.cjs"
-Cohesion: 0.03
-Nodes (6): course, definitions, fs, nice(), path, sentence()
+Cohesion: 0.02
+Nodes (5): course, fs, nice(), path, sentence()
 
 ### Community 92 - "demo-camera.py"
 Cohesion: 0.17
@@ -831,11 +838,7 @@ Nodes (7): decode(), keyed_path(), main(), motion_path(), probe_src(), remap(), 
 
 ### Community 93 - "physics-one.cjs"
 Cohesion: 0.11
-Nodes (31): fn(), range, windowArea(), box(), fence(), tank(), turn(), field() (+23 more)
-
-### Community 94 - "p2-11.cjs"
-Cohesion: 0.07
-Nodes (19): charge(), plates(), cell(), lamp(), loop, res(), wire(), field() (+11 more)
+Nodes (32): fn(), range, windowArea(), box(), fence(), tank(), turn(), field() (+24 more)
 
 ### Community 95 - "liquid-glass-logo-reveal.tsx"
 Cohesion: 0.06
@@ -873,25 +876,29 @@ Nodes (15): dependencies, @base-ui/react@^1.6.0, clsx@^2.1.1, lucide-react@^1.23
 Cohesion: 0.13
 Nodes (15): devDependencies, eslint@^9, eslint-config-next@16.2.6, prettier@^3.8.3, prettier-plugin-tailwindcss@^0.8.0, tailwindcss@^4, @types/react@^19, typescript@^5 (+7 more)
 
+### Community 104 - "src/biology.cjs"
+Cohesion: 0.04
+Nodes (4): card(), note(), notes(), sentences()
+
 ### Community 105 - "sat-bank-stats.js"
-Cohesion: 0.29
-Nodes (12): countUp(), fmtDuration(), load(), meter(), niceMax(), onReady(), paintMeters(), renderDifficultySplit() (+4 more)
+Cohesion: 0.31
+Nodes (11): countUp(), load(), meter(), niceMax(), onReady(), paintMeters(), renderDifficultySplit(), renderFocusAreas() (+3 more)
 
 ### Community 106 - "study-api.js"
 Cohesion: 0.27
 Nodes (13): clampInt(), createHttpError(), extractStudyGuideContent(), generateStudyContent(), resizeImage(), toBase64(), tryBackendApi(), tryChatProxy() (+5 more)
 
-### Community 107 - "jM"
-Cohesion: 0.13
-Nodes (28): Ac(), bp(), Br(), dL(), Dp(), ES(), F(), fm() (+20 more)
+### Community 107 - "psy-lessons.cjs"
+Cohesion: 0.04
+Nodes (7): fonts, fs, samples, all, at(), fs, path
 
 ### Community 108 - "Ask Korah — AI Chat Panel (`questions.html`)"
 Cohesion: 0.11
 Nodes (18): Architecture Overview, Ask Korah — AI Chat Panel (`questions.html`), `buildQuestionContextBlock(q)`, Chat Tab, `collectQuestionSvgs()`, Math Hand-off, Message flow, Mobile Behavior (+10 more)
 
 ### Community 109 - "ap-learn.js"
-Cohesion: 0.08
-Nodes (57): draw(), footView(), openChapters(), renderFrqs(), ACTIONS, blankForm(), cardsOf(), cardText() (+49 more)
+Cohesion: 0.07
+Nodes (58): Saving (Ian), ACTIONS, blankForm(), cardsOf(), cardText(), changeCard(), chips(), clock() (+50 more)
 
 ### Community 110 - "college-match.js"
 Cohesion: 0.27
@@ -899,11 +906,11 @@ Nodes (12): 10.2 Columns refill live while dragging, 10 · The two interactions 
 
 ### Community 111 - "compile.cjs"
 Cohesion: 0.07
-Nodes (39): parseSay(), segmentsOf(), verifyUnitClip(), compileCourse(), compileElement(), compileLesson(), compilePart(), crypto (+31 more)
+Nodes (38): parseSay(), segmentsOf(), compileCourse(), compileElement(), compileLesson(), compilePart(), crypto, DATA (+30 more)
 
 ### Community 112 - "lesson-format.js"
 Cohesion: 0.08
-Nodes (22): checkElement(), checkSpoken(), COLORS, ELEMENT_TYPES, estimateTiming(), FORMAT_VERSION, inheritedIds(), LESSON_EXPANSION (+14 more)
+Nodes (30): checkElement(), checkSpoken(), COLORS, ELEMENT_TYPES, estimateTiming(), FORMAT_VERSION, inheritedIds(), LESSON_EXPANSION (+22 more)
 
 ### Community 113 - "korah-bot/package.json"
 Cohesion: 0.20
@@ -929,9 +936,9 @@ Nodes (21): check_section_keys(), log(), question_id(), raw_folder(), source_obj
 Cohesion: 0.20
 Nodes (6): eslintConfig, eslintConfig, eslintConfig, eslintConfig, eslintConfig, eslintConfig
 
-### Community 119 - "alpine.ts"
-Cohesion: 0.29
-Nodes (11): AlpineData, HostState, initialState(), readData(), setDesktopOpen(), setMobileOpen(), toggleTheme(), useHostState() (+3 more)
+### Community 119 - "p2-14.cjs"
+Cohesion: 0.07
+Nodes (5): axis, mirror, slit, levels, shell
 
 ### Community 120 - "spotlight-card/app/layout.tsx"
 Cohesion: 0.27
@@ -950,27 +957,27 @@ Cohesion: 0.18
 Nodes (10): Adding a new metric — checklist, Bookmarks, Firestore layout, High-level model, ID conventions, Practice time (separate path), Profile / goals, SAT User Analytics Architecture (+2 more)
 
 ### Community 124 - "_"
-Cohesion: 0.09
-Nodes (22): _, an(), ar(), Bn(), cn(), Ct(), d(), ee() (+14 more)
+Cohesion: 0.07
+Nodes (28): _, an(), w(), ar(), Bn(), cn(), Ct(), d() (+20 more)
 
-### Community 125 - "LogoLoop.jsx"
-Cohesion: 0.39
-Nodes (6): ANIMATION_CONFIG, LogoLoop, toCssLength(), useAnimationLoop(), useImageLoader(), useResizeObserver()
+### Community 125 - "path"
+Cohesion: 0.11
+Nodes (24): blobs(), chlorideShell, COLS, dotted(), inner, lattice, m1, m2 (+16 more)
 
 ### Community 126 - "startLessonPlayer"
-Cohesion: 0.13
-Nodes (41): prepareBoard(), captionPages(), captions(), div(), esc(), icon(), outcomeLabel(), RANK (+33 more)
+Cohesion: 0.15
+Nodes (38): div(), esc(), icon(), outcomeLabel(), RANK, RATES, smooth(), startLessonPlayer() (+30 more)
 
 ### Community 127 - "AP Calculus AB mock-exam data milestone"
 Cohesion: 0.18
 Nodes (10): 1. Goal, 2. Constraints, 3. Deliverables, 4. Exam JSON contract, 5. Unit distribution, 6. Validator behavior, 7. Required issue-author confirmation, 8. Acceptance criteria (+2 more)
 
 ### Community 128 - "cm-course.cjs"
-Cohesion: 0.13
-Nodes (26): watch, add(), fmt(), row(), slugOf(), build(), fs, make() (+18 more)
+Cohesion: 0.16
+Nodes (25): watch, make(), add(), fmt(), row(), slugOf(), build(), experiment() (+17 more)
 
 ### Community 129 - "cm-u2.cjs"
-Cohesion: 0.06
+Cohesion: 0.04
 Nodes (3): emit(), lessons, emit()
 
 ### Community 130 - "openReview"
@@ -1010,8 +1017,8 @@ Cohesion: 0.33
 Nodes (7): initApQuestionAnalytics(), getBookmarks(), getErrorIds(), getLatestOutcomes(), getSummary(), latestOutcomes(), readAttempts()
 
 ### Community 139 - "collegeboard.js"
-Cohesion: 0.09
-Nodes (39): acceptedAnswers(), cacheSet(), cacheTouch(), DENOMINATOR_WORDS, detailCache, escapeFence(), expandDetailMfenced(), expandMenclose() (+31 more)
+Cohesion: 0.10
+Nodes (29): acceptedAnswers(), ALL_DOMAIN_CODES, cacheSet(), cacheTouch(), DENOMINATOR_WORDS, detailCache, escapeFence(), expandDetailMfenced() (+21 more)
 
 ### Community 140 - "CLAUDE.md"
 Cohesion: 0.20
@@ -1034,8 +1041,8 @@ Cohesion: 0.08
 Nodes (19): check_answers_valid(), check_counts(), check_fields_kept(), check_not_copied(), check_tables(), collect_text_pairs(), expected_question_ids(), index_questions_by_id() (+11 more)
 
 ### Community 145 - "Practice Rush — implementation plan for `korah-bot/sat/`"
-Cohesion: 0.10
-Nodes (23): 1. What Practice Rush is (from MySATPrep), 2. What we already have in `sat/`, 3. Gap analysis — Practice Rush vs. what we have, 4. Recommended approach, 5. Phased plan, 6. Reuse map (don't reinvent), 7. Decisions to confirm before building, 8. File-by-file change summary (+15 more)
+Cohesion: 0.11
+Nodes (21): 1. What Practice Rush is (from MySATPrep), 3. Gap analysis — Practice Rush vs. what we have, 4. Recommended approach, 5. Phased plan, 6. Reuse map (don't reinvent), 7. Decisions to confirm before building, 8. File-by-file change summary, Phase 0 — Plumbing (+13 more)
 
 ### Community 146 - "physics-lab.cjs"
 Cohesion: 0.07
@@ -1087,7 +1094,7 @@ Nodes (18): add_error(), check_allowed_values(), check_batch_tables(), check_cor
 
 ### Community 159 - "check-gemini-routing.mjs"
 Cohesion: 0.08
-Nodes (34): delivery, designVoice(), lessonVoice(), post(), profile, synthesizeKorah(), validateAudio(), matchKorah() (+26 more)
+Nodes (33): delivery, designVoice(), lessonVoice(), post(), profile, synthesizeKorah(), validateAudio(), matchKorah() (+25 more)
 
 ### Community 160 - "loadSessionMessages"
 Cohesion: 0.25
@@ -1098,20 +1105,20 @@ Cohesion: 0.20
 Nodes (8): branched, branchedLinks, cellRows, fib, hbonds, linear, row(), starchHook
 
 ### Community 162 - "yf"
-Cohesion: 0.18
-Nodes (11): bL(), fS(), HS(), jx(), mm(), ri(), Sp(), Xx() (+3 more)
+Cohesion: 0.07
+Nodes (30): _b(), bA(), bc(), bL(), eo(), fS(), g1(), _h() (+22 more)
 
 ### Community 163 - "ap-guide.js"
 Cohesion: 0.09
-Nodes (23): ACTIONS, chapters, doneId(), helper, history, leaveGuide(), log, near() (+15 more)
+Nodes (40): ACTIONS, chapters, doneId(), draw(), footView(), helper, history, leaveGuide() (+32 more)
 
-### Community 164 - "pilot-plates.cjs"
-Cohesion: 0.11
-Nodes (15): html(), mathFromDescription(), sequence(), normalizeMath(), normalizeSvg(), render(), assert, {chromium} (+7 more)
+### Community 164 - "env-samples.cjs"
+Cohesion: 0.13
+Nodes (15): html(), mathFromDescription(), sequence(), normalizeMath(), normalizeSvg(), render(), render(), {chromium} (+7 more)
 
 ### Community 165 - "check-voice.mjs"
 Cohesion: 0.08
-Nodes (31): outcomeFrom(), choiceSpeech(), spokenText(), ask(), boardText(), config, COURSE_NAMES, gemini() (+23 more)
+Nodes (30): outcomeFrom(), choiceSpeech(), spokenText(), ask(), boardText(), config, COURSE_NAMES, gemini() (+22 more)
 
 ### Community 166 - "wire"
 Cohesion: 0.32
@@ -1130,8 +1137,8 @@ Cohesion: 0.07
 Nodes (27): 1. Question files: `data/<section>/<source>.json`, 2. Staging files: `raw/<source>/` and `raw/reworded/<source>/batch_NN/`, 3. Question fields, 4. `set_info` keys by section, 5. Allowed values, 6. Labels file: `labels/<source>.json`, 7. Image paths, `category` and `topic` (+19 more)
 
 ### Community 170 - "pre-course.cjs"
-Cohesion: 0.17
-Nodes (13): fill, hike, bike, tank, diagram(), fmt(), plot(), topic() (+5 more)
+Cohesion: 0.20
+Nodes (7): fill, hike, bike, tank, card(), check(), open()
 
 ### Community 171 - "annotations.js"
 Cohesion: 0.43
@@ -1174,8 +1181,8 @@ Cohesion: 0.60
 Nodes (5): deriveMastery(), hydrate(), recomputeRollups(), recordAttempt(), writePerf()
 
 ### Community 182 - "re"
-Cohesion: 0.13
-Nodes (16): check_field(), anchors(), shape(), syllables(), blend(), breaths(), cadence(), finish() (+8 more)
+Cohesion: 0.11
+Nodes (14): blend(), breaths(), cadence(), finish(), inflect(), load_ac(), polish(), raw() (+6 more)
 
 ### Community 183 - "sync-scorecard.js"
 Cohesion: 0.14
@@ -1201,13 +1208,9 @@ Nodes (7): 5. Technical architecture, AI pipeline: grading, AI pipeline: transcr
 Cohesion: 0.33
 Nodes (6): 8. Build order, Phase 1: Content and data (no UI), Phase 2: Grader (no UI), Phase 3: Attempt screen (typed input only, placeholder data), Phase 4: Photo upload and transcription, Phase 5: Progress
 
-### Community 189 - "oo"
-Cohesion: 0.13
-Nodes (3): _n, oo, no()
-
 ### Community 190 - "civic-ink.cjs"
 Cohesion: 0.09
-Nodes (23): badge, circle(), city, crowd, dome, exec, fill(), l() (+15 more)
+Nodes (24): art, badge, circle(), city, crowd, dome, exec, fill() (+16 more)
 
 ### Community 191 - "README.md"
 Cohesion: 0.08
@@ -1237,13 +1240,13 @@ Nodes (8): categoriesFor(), categoryLabel(), frqLabel(), getCourse(), getFrq(), 
 Cohesion: 0.60
 Nodes (5): getModeConfig(), getModeDisplayName(), getModeIcon(), renderModePills(), updateModeUI()
 
-### Community 199 - "psy-art.cjs"
-Cohesion: 0.10
-Nodes (21): art, bed, bell, blocks, book, brain, clock, dot() (+13 more)
+### Community 199 - "AP Lesson Creation"
+Cohesion: 0.08
+Nodes (24): 10. Compile and verify, 11. Handoff checklist, 1. Start with the course map, 2. Storyboard before coding, 3. Write Korah’s script, 4. Choose the source structure, 5. Draw the lesson like a tutor’s sketchbook, 6. Time the pen, arrows and animated Korah (+16 more)
 
-### Community 200 - "AP Lesson Creation"
-Cohesion: 0.07
-Nodes (25): 10. Compile and verify, 11. Handoff checklist, 1. Start with the course map, 2. Storyboard before coding, 3. Write Korah’s script, 4. Choose the source structure, 5. Draw the lesson like a tutor’s sketchbook, 6. Time the pen, arrows and animated Korah (+17 more)
+### Community 200 - "pre-course.cjs"
+Cohesion: 0.14
+Nodes (6): diagram(), fmt(), plot(), topic(), a(), teach()
 
 ### Community 201 - "check-layout.cjs"
 Cohesion: 0.08
@@ -1253,13 +1256,13 @@ Nodes (14): initScrollNav(), playIntro(), timer(), BROWSERS, finish(), fs, http,
 Cohesion: 0.50
 Nodes (3): Reference: the Desmos chat clip, Standing decisions (do not re-ask), Steps
 
-### Community 203 - "check-chemistry.cjs"
-Cohesion: 0.12
-Nodes (14): counts, ctx, expected, fs, {lessons}, path, problems, review (+6 more)
+### Community 203 - "check-voice.mjs"
+Cohesion: 0.14
+Nodes (10): captionPages(), captions(), audio, check, lesson, narrator, testPcm, verifyUnitClip() (+2 more)
 
 ### Community 204 - "qt"
-Cohesion: 0.14
-Nodes (6): Ft(), It, jt(), mathmlBuilder(), qt, Rt
+Cohesion: 0.11
+Nodes (7): Ft(), It, jt(), mathmlBuilder(), qt, Rt, Z
 
 ### Community 206 - "compilerOptions"
 Cohesion: 0.11
@@ -1269,9 +1272,9 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 Cohesion: 0.23
 Nodes (17): arrow(), axes(), bars(), colors, dots(), label(), levels(), line() (+9 more)
 
-### Community 209 - "ky"
-Cohesion: 0.07
-Nodes (45): oe(), bM(), Em(), ff(), go(), hL(), HM(), im() (+37 more)
+### Community 209 - "jM"
+Cohesion: 0.08
+Nodes (43): bM(), bp(), Br(), dL(), Dp(), gl(), hL(), im() (+35 more)
 
 ### Community 210 - "Vocab Practice Feature — Build Spec (v1)"
 Cohesion: 0.13
@@ -1309,10 +1312,6 @@ Nodes (3): Adding components, Next.js template, Using components
 Cohesion: 0.50
 Nodes (3): Adding components, Next.js template, Using components
 
-### Community 222 - "handwriting-plates.cjs"
-Cohesion: 0.14
-Nodes (16): badge(), dir, faces, fmt(), fs, ink(), label(), make() (+8 more)
-
 ### Community 223 - "ap-mcq.test.cjs"
 Cohesion: 0.14
 Nodes (11): api, assert, banks, [biology, physicsC, physics2, psychology, precalc, chemistry, enviro, government], derivative(), fs, path, physics (+3 more)
@@ -1322,7 +1321,7 @@ Cohesion: 0.29
 Nodes (16): board(), check(), count(), eq(), fs, makeLesson(), marker(), named() (+8 more)
 
 ### Community 273 - "liquid-glass-logo-reveal/app/layout.tsx"
-Cohesion: 0.24
+Cohesion: 0.27
 Nodes (8): fontMono, geist, RootLayout(), isTypingTarget(), ThemeHotkey(), onKeyDown(), ThemeProvider(), cn()
 
 ### Community 274 - "stage-biology.mjs"
@@ -1337,9 +1336,9 @@ Nodes (15): dependencies, class-variance-authority@^0.7.1, lucide-react@^1.21.0,
 Cohesion: 0.13
 Nodes (15): devDependencies, eslint@^9, eslint-config-next@16.2.6, prettier@^3.8.3, prettier-plugin-tailwindcss@^0.8.0, tailwindcss@^4, @tailwindcss/postcss@^4, typescript@^5 (+7 more)
 
-### Community 280 - "8.4 · Buffer components and reactions"
-Cohesion: 0.14
-Nodes (14): 8.4 · Buffer components and reactions, Add a little strong acid, Add a little strong base, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+6 more)
+### Community 280 - "p2-11.cjs"
+Cohesion: 0.15
+Nodes (5): cell(), loop, res(), wire(), scale()
 
 ### Community 281 - "sat-lesson-video.md"
 Cohesion: 0.14
@@ -1354,380 +1353,380 @@ Cohesion: 0.25
 Nodes (9): gradeExam(), predictedScore(), remainingSeconds(), unitBreakdown(), assert, curve, exam, test (+1 more)
 
 ### Community 284 - "organelles.cjs"
-Cohesion: 0.18
-Nodes (16): key(), chloroplast, envelope, grana, inner, lamella, line(), matrix (+8 more)
+Cohesion: 0.24
+Nodes (13): envelope, grana, inner, lamella, line(), matrix, outer, oval() (+5 more)
 
-### Community 285 - "1.1 · Counting atoms by weighing"
+### Community 285 - "8.4 · Buffer components and reactions"
+Cohesion: 0.14
+Nodes (14): 8.4 · Buffer components and reactions, Add a little strong acid, Add a little strong base, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+6 more)
+
+### Community 286 - "Unit backlog"
+Cohesion: 0.14
+Nodes (13): AP Environmental Science, AP Physics 1, AP Physics 2, AP Physics C: Mechanics, AP Precalculus, AP Psychology, AP U.S. Government and Politics, AP U.S. History (+5 more)
+
+### Community 287 - "1.1 · Counting atoms by weighing"
 Cohesion: 0.15
 Nodes (13): 1.1 · Counting atoms by weighing, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Copper on a balance, Explain your reasoning (+5 more)
 
-### Community 286 - "1.2 · Reading isotope spectra"
+### Community 288 - "1.2 · Reading isotope spectra"
 Cohesion: 0.15
 Nodes (13): 1.2 · Reading isotope spectra, A balanced pair of bromine peaks, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 287 - "1.3 · Mass fractions in pure compounds"
+### Community 289 - "1.3 · Mass fractions in pure compounds"
 Cohesion: 0.15
 Nodes (13): 1.3 · Mass fractions in pure compounds, Check the assumption, Check the evidence, Check the evidence, Check the second case, Compare hydrogen peroxide, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 288 - "1.4 · Changing a mixture composition"
+### Community 290 - "1.4 · Changing a mixture composition"
 Cohesion: 0.15
 Nodes (13): 1.4 · Changing a mixture composition, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Four grams of salt in sand (+5 more)
 
-### Community 289 - "1.5 · Electron configurations and ions"
+### Community 291 - "1.5 · Electron configurations and ions"
 Cohesion: 0.15
 Nodes (13): 1.5 · Electron configurations and ions, A fluoride ion reaches the same count, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 290 - "1.6 · Interpreting photoelectron spectra"
+### Community 292 - "1.6 · Interpreting photoelectron spectra"
 Cohesion: 0.15
 Nodes (13): 1.6 · Interpreting photoelectron spectra, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Magnesium's outer peak grows (+5 more)
 
-### Community 291 - "1.7 · Explaining periodic trends"
+### Community 293 - "1.7 · Explaining periodic trends"
 Cohesion: 0.15
 Nodes (13): 1.7 · Explaining periodic trends, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Ionization down group one (+5 more)
 
-### Community 292 - "1.8 · Valence electrons and ionic formulas"
+### Community 294 - "1.8 · Valence electrons and ionic formulas"
 Cohesion: 0.15
 Nodes (13): 1.8 · Valence electrons and ionic formulas, Aluminum oxide neutrality, Calcium chloride neutrality, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 293 - "2.1 · Types of chemical bonds"
+### Community 295 - "2.1 · Types of chemical bonds"
 Cohesion: 0.15
 Nodes (13): 2.1 · Types of chemical bonds, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Equal sharing in chlorine, Explain your reasoning (+5 more)
 
-### Community 294 - "2.2 · The energy of a bond"
+### Community 296 - "2.2 · The energy of a bond"
 Cohesion: 0.15
 Nodes (13): 2.2 · The energy of a bond, A shallower covalent bond, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 295 - "2.3 · Structure of ionic solids"
+### Community 297 - "2.3 · Structure of ionic solids"
 Cohesion: 0.15
 Nodes (13): 2.3 · Structure of ionic solids, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Higher charge magnitudes (+5 more)
 
-### Community 296 - "2.4 · Metallic bonding and alloys"
+### Community 298 - "2.4 · Metallic bonding and alloys"
 Cohesion: 0.15
 Nodes (13): 2.4 · Metallic bonding and alloys, A substitutional alloy, An interstitial alloy, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 297 - "2.5 · Lewis electron diagrams"
+### Community 299 - "2.5 · Lewis electron diagrams"
 Cohesion: 0.15
 Nodes (13): 2.5 · Lewis electron diagrams, Carbon dioxide's multiple bonds, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 298 - "2.6 · Formal charge and resonance"
+### Community 300 - "2.6 · Formal charge and resonance"
 Cohesion: 0.15
 Nodes (13): 2.6 · Formal charge and resonance, Carbonate contributors, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 299 - "2.7 · Molecular geometry and hybridization"
+### Community 301 - "2.7 · Molecular geometry and hybridization"
 Cohesion: 0.15
 Nodes (13): 2.7 · Molecular geometry and hybridization, Bent water, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 300 - "3.10 · Solubility and interactions"
+### Community 302 - "3.10 · Solubility and interactions"
 Cohesion: 0.15
 Nodes (13): 3.10 · Solubility and interactions, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Iodine in two solvents (+5 more)
 
-### Community 301 - "3.11 · Spectroscopy and material structure"
+### Community 303 - "3.11 · Spectroscopy and material structure"
 Cohesion: 0.15
 Nodes (13): 3.11 · Spectroscopy and material structure, A visible absorption band, An infrared carbonyl signal, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 302 - "3.12 · Properties of photons"
+### Community 304 - "3.12 · Properties of photons"
 Cohesion: 0.15
 Nodes (13): 3.12 · Properties of photons, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Energy of violet light, Explain your reasoning (+5 more)
 
-### Community 303 - "3.13 · Beer–Lambert measurements"
+### Community 305 - "3.13 · Beer–Lambert measurements"
 Cohesion: 0.15
 Nodes (13): 3.13 · Beer–Lambert measurements, Check the assumption, Check the evidence, Check the evidence, Check the second case, Concentration from calibration, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 304 - "3.1 · Forces between particles"
+### Community 306 - "3.1 · Forces between particles"
 Cohesion: 0.15
 Nodes (13): 3.1 · Forces between particles, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Dispersion in halogens, Explain your reasoning (+5 more)
 
-### Community 305 - "3.2 · Classes of solids"
+### Community 307 - "3.2 · Classes of solids"
 Cohesion: 0.15
 Nodes (13): 3.2 · Classes of solids, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 306 - "3.3 · Particles in solids, liquids and gases"
+### Community 308 - "3.3 · Particles in solids, liquids and gases"
 Cohesion: 0.15
 Nodes (13): 3.3 · Particles in solids, liquids and gases, Check the assumption, Check the evidence, Check the evidence, Check the second case, Condensed phase versus gas, Condensed phases, Connect what you know (+5 more)
 
-### Community 307 - "3.4 · Ideal gas calculations"
+### Community 309 - "3.4 · Ideal gas calculations"
 Cohesion: 0.15
 Nodes (13): 3.4 · Ideal gas calculations, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Find the volume of nitrogen (+5 more)
 
-### Community 308 - "3.5 · Kinetic molecular theory"
+### Community 310 - "3.5 · Kinetic molecular theory"
 Cohesion: 0.15
 Nodes (13): 3.5 · Kinetic molecular theory, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 309 - "3.6 · Departures from ideal gases"
+### Community 311 - "3.6 · Departures from ideal gases"
 Cohesion: 0.15
 Nodes (13): 3.6 · Departures from ideal gases, Attraction-dominated sample, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Crowded particles (+5 more)
 
-### Community 310 - "3.7 · Solutions and molarity"
+### Community 312 - "3.7 · Solutions and molarity"
 Cohesion: 0.15
 Nodes (13): 3.7 · Solutions and molarity, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Diluting a measured portion, Explain your reasoning (+5 more)
 
-### Community 311 - "3.8 · Particle diagrams of solutions"
+### Community 313 - "3.8 · Particle diagrams of solutions"
 Cohesion: 0.15
 Nodes (13): 3.8 · Particle diagrams of solutions, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Magnesium chloride hydration (+5 more)
 
-### Community 312 - "3.9 · Separating mixtures"
+### Community 314 - "3.9 · Separating mixtures"
 Cohesion: 0.15
 Nodes (13): 3.9 · Separating mixtures, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Distillation of two liquids, Explain your reasoning (+5 more)
 
-### Community 313 - "4.1 · Conserving atoms in equations"
+### Community 315 - "4.1 · Conserving atoms in equations"
 Cohesion: 0.15
 Nodes (13): 4.1 · Conserving atoms in equations, Balancing ammonia formation, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 314 - "4.2 · Net ionic representations"
+### Community 316 - "4.2 · Net ionic representations"
 Cohesion: 0.15
 Nodes (13): 4.2 · Net ionic representations, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 315 - "4.3 · Particle views of reactions"
+### Community 317 - "4.3 · Particle views of reactions"
 Cohesion: 0.15
 Nodes (13): 4.3 · Particle views of reactions, Change the starting ratio, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 316 - "4.4 · Physical and chemical changes"
+### Community 318 - "4.4 · Physical and chemical changes"
 Cohesion: 0.15
 Nodes (13): 4.4 · Physical and chemical changes, Carbon dioxide from carbonate, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 317 - "4.5 · Stoichiometry and reaction yield"
+### Community 319 - "4.5 · Stoichiometry and reaction yield"
 Cohesion: 0.15
 Nodes (13): 4.5 · Stoichiometry and reaction yield, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 318 - "4.6 · Titration and equivalence"
+### Community 320 - "4.6 · Titration and equivalence"
 Cohesion: 0.15
 Nodes (13): 4.6 · Titration and equivalence, Acid with 1 to 1 ratio, Acid with 1 to 2 ratio, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 319 - "4.7 · Recognizing reaction types"
+### Community 321 - "4.7 · Recognizing reaction types"
 Cohesion: 0.15
 Nodes (13): 4.7 · Recognizing reaction types, A barium sulfate precipitate, A metal displaces copper, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 320 - "4.8 · Proton transfer and conjugate pairs"
+### Community 322 - "4.8 · Proton transfer and conjugate pairs"
 Cohesion: 0.15
 Nodes (13): 4.8 · Proton transfer and conjugate pairs, Ammonia accepts a proton, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 321 - "4.9 · Electron transfer and redox"
+### Community 323 - "4.9 · Electron transfer and redox"
 Cohesion: 0.15
 Nodes (13): 4.9 · Electron transfer and redox, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Iron and silver ion exchange (+5 more)
 
-### Community 322 - "5.10 · Multistep energy diagrams"
+### Community 324 - "5.10 · Multistep energy diagrams"
 Cohesion: 0.15
 Nodes (13): 5.10 · Multistep energy diagrams, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, First step has the larger barrier (+5 more)
 
-### Community 323 - "5.11 · Catalysis and reaction pathways"
+### Community 325 - "5.11 · Catalysis and reaction pathways"
 Cohesion: 0.15
 Nodes (13): 5.11 · Catalysis and reaction pathways, A lower pathway between the same endpoints, Catalyzed approach to equilibrium, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 324 - "5.1 · Measuring reaction rates"
+### Community 326 - "5.1 · Measuring reaction rates"
 Cohesion: 0.15
 Nodes (13): 5.1 · Measuring reaction rates, Check the assumption, Check the evidence, Check the evidence, Check the second case, Compare product and reactant rates, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 325 - "5.2 · Initial rates and rate laws"
+### Community 327 - "5.2 · Initial rates and rate laws"
 Cohesion: 0.15
 Nodes (13): 5.2 · Initial rates and rate laws, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 326 - "5.3 · Concentration over time"
+### Community 328 - "5.3 · Concentration over time"
 Cohesion: 0.15
 Nodes (13): 5.3 · Concentration over time, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, First-order halving (+5 more)
 
-### Community 327 - "5.4 · Elementary collision steps"
+### Community 329 - "5.4 · Elementary collision steps"
 Cohesion: 0.15
 Nodes (13): 5.4 · Elementary collision steps, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 328 - "5.5 · Collision energy and orientation"
+### Community 330 - "5.5 · Collision energy and orientation"
 Cohesion: 0.15
 Nodes (13): 5.5 · Collision energy and orientation, Alignment of a reacting pair, Changing the energy distribution, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 329 - "5.6 · Single-step energy profiles"
+### Community 331 - "5.6 · Single-step energy profiles"
 Cohesion: 0.15
 Nodes (13): 5.6 · Single-step energy profiles, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Exothermic forward profile, Explain your reasoning (+5 more)
 
-### Community 330 - "5.7 · Building reaction mechanisms"
+### Community 332 - "5.7 · Building reaction mechanisms"
 Cohesion: 0.15
 Nodes (13): 5.7 · Building reaction mechanisms, A species regenerated later, An intermediate generated first, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 331 - "5.8 · Mechanisms and measured rates"
+### Community 333 - "5.8 · Mechanisms and measured rates"
 Cohesion: 0.15
 Nodes (13): 5.8 · Mechanisms and measured rates, A proposed slow association, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 332 - "5.9 · Fast pre-equilibrium approximation"
+### Community 334 - "5.9 · Fast pre-equilibrium approximation"
 Cohesion: 0.15
 Nodes (13): 5.9 · Fast pre-equilibrium approximation, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Dimer intermediate, Explain your reasoning (+5 more)
 
-### Community 333 - "6.1 · Directions of heat transfer"
+### Community 335 - "6.1 · Directions of heat transfer"
 Cohesion: 0.15
 Nodes (13): 6.1 · Directions of heat transfer, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Cooling during dissolution, Explain your reasoning (+5 more)
 
-### Community 334 - "6.2 · Energy diagrams and enthalpy"
+### Community 336 - "6.2 · Energy diagrams and enthalpy"
 Cohesion: 0.15
 Nodes (13): 6.2 · Energy diagrams and enthalpy, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Endothermic path, Exothermic path (+5 more)
 
-### Community 335 - "6.3 · Thermal equilibrium and heat transfer"
+### Community 337 - "6.3 · Thermal equilibrium and heat transfer"
 Cohesion: 0.15
 Nodes (13): 6.3 · Thermal equilibrium and heat transfer, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Equal water masses, Explain your reasoning (+5 more)
 
-### Community 336 - "6.4 · Calorimetry and specific heat"
+### Community 338 - "6.4 · Calorimetry and specific heat"
 Cohesion: 0.15
 Nodes (13): 6.4 · Calorimetry and specific heat, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Heating water (+5 more)
 
-### Community 337 - "6.5 · Heat during phase changes"
+### Community 339 - "6.5 · Heat during phase changes"
 Cohesion: 0.15
 Nodes (13): 6.5 · Heat during phase changes, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 338 - "6.6 · Scaling reaction enthalpy"
+### Community 340 - "6.6 · Scaling reaction enthalpy"
 Cohesion: 0.15
 Nodes (13): 6.6 · Scaling reaction enthalpy, Burn one mole of hydrogen, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 339 - "6.7 · Average bond enthalpy estimates"
+### Community 341 - "6.7 · Average bond enthalpy estimates"
 Cohesion: 0.15
 Nodes (13): 6.7 · Average bond enthalpy estimates, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Form hydrogen chloride (+5 more)
 
-### Community 340 - "6.8 · Standard enthalpies of formation"
+### Community 342 - "6.8 · Standard enthalpies of formation"
 Cohesion: 0.15
 Nodes (13): 6.8 · Standard enthalpies of formation, Check the assumption, Check the evidence, Check the evidence, Check the second case, Combustion of carbon monoxide, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 341 - "6.9 · Hess’s law pathways"
+### Community 343 - "6.9 · Hess’s law pathways"
 Cohesion: 0.15
 Nodes (13): 6.9 · Hess’s law pathways, Check the assumption, Check the evidence, Check the evidence, Check the second case, Compute carbon monoxide formation, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 342 - "7.10 · Reaction quotients after disturbances"
+### Community 344 - "7.10 · Reaction quotients after disturbances"
 Cohesion: 0.15
 Nodes (13): 7.10 · Reaction quotients after disturbances, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Double all reacting partial pressures, Explain your reasoning (+5 more)
 
-### Community 343 - "7.11 · Solubility equilibria and precipitation"
+### Community 345 - "7.11 · Solubility equilibria and precipitation"
 Cohesion: 0.15
 Nodes (13): 7.11 · Solubility equilibria and precipitation, A one-to-one soluble fraction, Calcium fluoride stoichiometry, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 344 - "7.12 · The common-ion effect"
+### Community 346 - "7.12 · The common-ion effect"
 Cohesion: 0.15
 Nodes (13): 7.12 · The common-ion effect, Add fluoride to a saturated calcium fluoride system, AgCl in chloride solution, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 345 - "7.1 · Dynamic equilibrium"
+### Community 347 - "7.1 · Dynamic equilibrium"
 Cohesion: 0.15
 Nodes (13): 7.1 · Dynamic equilibrium, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 346 - "7.2 · Direction of a reversible reaction"
+### Community 348 - "7.2 · Direction of a reversible reaction"
 Cohesion: 0.15
 Nodes (13): 7.2 · Direction of a reversible reaction, Begin with A only, Begin with B only, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 347 - "7.3 · Reaction quotients and equilibrium expressions"
+### Community 349 - "7.3 · Reaction quotients and equilibrium expressions"
 Cohesion: 0.15
 Nodes (13): 7.3 · Reaction quotients and equilibrium expressions, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Make the evidence clear (+5 more)
 
-### Community 348 - "7.4 · Calculating equilibrium constants"
+### Community 350 - "7.4 · Calculating equilibrium constants"
 Cohesion: 0.15
 Nodes (13): 7.4 · Calculating equilibrium constants, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Dimer equilibrium from concentrations, Explain your reasoning (+5 more)
 
-### Community 349 - "7.5 · What the size of K tells you"
+### Community 351 - "7.5 · What the size of K tells you"
 Cohesion: 0.15
 Nodes (13): 7.5 · What the size of K tells you, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Large K in a one-to-one conversion (+5 more)
 
-### Community 350 - "7.6 · Transforming equilibrium constants"
+### Community 352 - "7.6 · Transforming equilibrium constants"
 Cohesion: 0.15
 Nodes (13): 7.6 · Transforming equilibrium constants, Check the assumption, Check the evidence, Check the evidence, Check the second case, Combine linked equilibria, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 351 - "7.7 · Solving for equilibrium concentrations"
+### Community 353 - "7.7 · Solving for equilibrium concentrations"
 Cohesion: 0.15
 Nodes (13): 7.7 · Solving for equilibrium concentrations, A two-to-one association, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 352 - "7.8 · Pictures and graphs of equilibrium"
+### Community 354 - "7.8 · Pictures and graphs of equilibrium"
 Cohesion: 0.15
 Nodes (13): 7.8 · Pictures and graphs of equilibrium, A dimer picture over time, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 353 - "7.9 · Le Châtelier's principle"
+### Community 355 - "7.9 · Le Châtelier's principle"
 Cohesion: 0.15
 Nodes (13): 7.9 · Le Châtelier's principle, Add reactant at fixed temperature, Check the assumption, Check the evidence, Check the evidence, Check the second case, Compress a gas equilibrium, Connect what you know (+5 more)
 
-### Community 354 - "8.10 · Buffer capacity"
+### Community 356 - "8.10 · Buffer capacity"
 Cohesion: 0.15
 Nodes (13): 8.10 · Buffer capacity, A concentrated acetate buffer, A smaller supply at the same ratio, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 355 - "8.11 · pH and ionic solubility"
+### Community 357 - "8.11 · pH and ionic solubility"
 Cohesion: 0.15
 Nodes (13): 8.11 · pH and ionic solubility, A hydroxide precipitate in acid, Carbonate and acid, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 356 - "8.1 · Acid and base models"
+### Community 358 - "8.1 · Acid and base models"
 Cohesion: 0.15
 Nodes (13): 8.1 · Acid and base models, Ammonia accepts a proton, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 357 - "8.2 · pH of strong acids and bases"
+### Community 359 - "8.2 · pH of strong acids and bases"
 Cohesion: 0.15
 Nodes (13): 8.2 · pH of strong acids and bases, A soluble strong base with two hydroxides, A strong monoprotic acid, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 358 - "8.3 · Weak acid and base equilibrium"
+### Community 360 - "8.3 · Weak acid and base equilibrium"
 Cohesion: 0.15
 Nodes (13): 8.3 · Weak acid and base equilibrium, Acetic acid with a small ionization fraction, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 359 - "8.5 · Reading acid–base titration curves"
+### Community 361 - "8.5 · Reading acid–base titration curves"
 Cohesion: 0.15
 Nodes (13): 8.5 · Reading acid–base titration curves, Acetic acid titrated with NaOH, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 360 - "8.6 · Structure and acid strength"
+### Community 362 - "8.6 · Structure and acid strength"
 Cohesion: 0.15
 Nodes (13): 8.6 · Structure and acid strength, Across hydrogen halides, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 361 - "8.7 · pH, pKa and predominant forms"
+### Community 363 - "8.7 · pH, pKa and predominant forms"
 Cohesion: 0.15
 Nodes (13): 8.7 · pH, pKa and predominant forms, Above the pKa, Below the pKa, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 362 - "8.8 · How buffers respond to disturbances"
+### Community 364 - "8.8 · How buffers respond to disturbances"
 Cohesion: 0.15
 Nodes (13): 8.8 · How buffers respond to disturbances, Buffered versus unbuffered dose, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Dilute both sides of a buffer (+5 more)
 
-### Community 363 - "8.9 · The Henderson–Hasselbalch equation"
+### Community 365 - "8.9 · The Henderson–Hasselbalch equation"
 Cohesion: 0.15
 Nodes (13): 8.9 · The Henderson–Hasselbalch equation, An acetate-rich buffer, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 364 - "9.10 · Cell potential under nonstandard conditions"
+### Community 366 - "9.10 · Cell potential under nonstandard conditions"
 Cohesion: 0.15
 Nodes (13): 9.10 · Cell potential under nonstandard conditions, A cell close to equilibrium, A zinc–copper cell with Q equal to ten, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 365 - "9.11 · Electrolysis and Faraday’s law"
+### Community 367 - "9.11 · Electrolysis and Faraday’s law"
 Cohesion: 0.15
 Nodes (13): 9.11 · Electrolysis and Faraday’s law, A silver ion needs one electron, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Copper deposition at constant current (+5 more)
 
-### Community 366 - "9.1 · Entropy and particle dispersal"
+### Community 368 - "9.1 · Entropy and particle dispersal"
 Cohesion: 0.15
 Nodes (13): 9.1 · Entropy and particle dispersal, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Fewer gas particles after association (+5 more)
 
-### Community 367 - "9.2 · Standard molar entropy changes"
+### Community 369 - "9.2 · Standard molar entropy changes"
 Cohesion: 0.15
 Nodes (13): 9.2 · Standard molar entropy changes, Check the assumption, Check the evidence, Check the evidence, Check the second case, Compare dimer with both monomers, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 368 - "9.3 · Gibbs energy and temperature"
+### Community 370 - "9.3 · Gibbs energy and temperature"
 Cohesion: 0.15
 Nodes (13): 9.3 · Gibbs energy and temperature, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning, Increase the temperature (+5 more)
 
-### Community 369 - "9.4 · Thermodynamic and kinetic control"
+### Community 371 - "9.4 · Thermodynamic and kinetic control"
 Cohesion: 0.15
 Nodes (13): 9.4 · Thermodynamic and kinetic control, Check the assumption, Check the evidence, Check the evidence, Check the second case, Competing routes to P and Q, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 370 - "9.5 · Free energy and equilibrium constants"
+### Community 372 - "9.5 · Free energy and equilibrium constants"
 Cohesion: 0.15
 Nodes (13): 9.5 · Free energy and equilibrium constants, Change the composition at fixed temperature, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 371 - "9.6 · Free energy of dissolution"
+### Community 373 - "9.6 · Free energy of dissolution"
 Cohesion: 0.15
 Nodes (13): 9.6 · Free energy of dissolution, A sparingly soluble salt in an unsaturated solution, An entropy-favored dissolution, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know (+5 more)
 
-### Community 372 - "9.7 · Coupled reactions"
+### Community 374 - "9.7 · Coupled reactions"
 Cohesion: 0.15
 Nodes (13): 9.7 · Coupled reactions, An intermediate links two transformations, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Explain your reasoning (+5 more)
 
-### Community 373 - "9.8 · Galvanic and electrolytic cells"
+### Community 375 - "json"
+Cohesion: 0.11
+Nodes (18): load_passages(), main(), print_table(), readability(), remove_pair_headers(), check_field(), build_prompt(), call_gemini() (+10 more)
+
+### Community 376 - "9.8 · Galvanic and electrolytic cells"
 Cohesion: 0.15
 Nodes (13): 9.8 · Galvanic and electrolytic cells, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Electrolysis of molten sodium chloride, Explain your reasoning (+5 more)
 
-### Community 374 - "9.9 · Cell potential and free energy"
-Cohesion: 0.15
-Nodes (13): 9.9 · Cell potential and free energy, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Convert voltage to Gibbs energy, Explain your reasoning (+5 more)
-
-### Community 375 - "passage_readability.py"
-Cohesion: 0.21
-Nodes (5): load_passages(), main(), print_table(), readability(), remove_pair_headers()
-
-### Community 376 - "check-groups.mjs"
-Cohesion: 0.36
-Nodes (8): spreadTiming(), alignSpeech(), append(), seen, plan(), sentences, split(), words()
-
-### Community 377 - "loadApDone"
-Cohesion: 0.17
-Nodes (15): AP Learn frontend structure, Content (Kaden), Files, Not built yet, Saving (Ian), Screens, clock(), commit() (+7 more)
+### Community 377 - "AP Learn frontend structure"
+Cohesion: 0.33
+Nodes (5): AP Learn frontend structure, Content (Kaden), Files, Not built yet, Screens
 
 ### Community 378 - "ap-mcq-build/biology.cjs"
 Cohesion: 0.25
@@ -1737,17 +1736,13 @@ Nodes (4): box(), figures, source, text()
 Cohesion: 0.21
 Nodes (9): src(), DATA, describe(), fs, path, record(), SOURCES, stimulusText() (+1 more)
 
-### Community 380 - "12. Implementation order"
-Cohesion: 0.29
-Nodes (7): 12. Implementation order, Phase 0: Product design first, Phase 1: Prove the data flow, Phase 2: Rank priorities, Phase 3: Build the set, Phase 4: Hand off and close the loop, Phase 5: Product polish
+### Community 380 - "getAllSkillStats"
+Cohesion: 0.12
+Nodes (18): Phase 4 — Celebration screen, 12. Implementation order, 14. Efficiency and performance review, 1. Diagnosis, Efficiency review, Expected scope, How we will know it is done, Performance standards (+10 more)
 
 ### Community 381 - "createInk"
 Cohesion: 0.33
 Nodes (10): createInk(), commit(), erase(), hits(), paintTools(), placeText(), render(), setTool() (+2 more)
-
-### Community 382 - "rn"
-Cohesion: 0.18
-Nodes (4): w(), rn, tn, Wn
 
 ### Community 384 - "ap-progress.js"
 Cohesion: 0.27
@@ -1762,8 +1757,8 @@ Cohesion: 0.22
 Nodes (8): clsx@^2.1.1, radix-ui@^1.6.0, clsx, radix-ui, name, private, type, version
 
 ### Community 389 - "sat-shared.js"
-Cohesion: 0.31
-Nodes (8): acceptedAnswersFor(), isAnswerCorrect(), normalizeSprAnswer(), parseSprNumber(), roundsTo(), significantDigits(), sprAnswerMatches(), typedDecimals()
+Cohesion: 0.27
+Nodes (9): acceptedAnswersFor(), isAnswerCorrect(), normalizeSprAnswer(), parseSessionFilter(), parseSprNumber(), roundsTo(), significantDigits(), sprAnswerMatches() (+1 more)
 
 ### Community 390 - "tutorial-artifact.md"
 Cohesion: 0.29
@@ -1786,20 +1781,24 @@ Cohesion: 0.33
 Nodes (5): 1. What's needed, 2. What this needs to do and where it goes, 3. Scope, 4. How I'll know it's done, Diagnosis Note: ACT Study Section
 
 ### Community 397 - "Issue: Use existing analytics for study feedback in chat"
-Cohesion: 0.40
-Nodes (4): First pass, Issue: Use existing analytics for study feedback in chat, Open questions, Problem
+Cohesion: 0.33
+Nodes (5): First pass, Issue: Use existing analytics for study feedback in chat, Open questions, Problem, Rules vs LLM
 
 ### Community 398 - "9 · Shared quiz engine (`vocab-quiz.js`)"
 Cohesion: 0.33
 Nodes (6): 9 · Shared quiz engine (`vocab-quiz.js`), Anti-pattern guards, Navigation & restart, Question rendering, Session build (on Start), Submission flow
 
+### Community 400 - "9.9 · Cell potential and free energy"
+Cohesion: 0.15
+Nodes (13): 9.9 · Cell potential and free energy, Check the assumption, Check the evidence, Check the evidence, Check the second case, Connect what you know, Convert voltage to Gibbs energy, Explain your reasoning (+5 more)
+
 ### Community 401 - "read"
 Cohesion: 0.40
 Nodes (6): examples(), getFields(), getSteps(), install(), load(), read()
 
-### Community 402 - "Korah-Emotions/korah-motion.js"
-Cohesion: 0.40
-Nodes (3): frames, moods, tiles
+### Community 402 - "sat-dataset-validation.js"
+Cohesion: 0.23
+Nodes (11): DOMAIN_CODE_TO_NAME, SECTION_DOMAIN_CODES, content(), DOMAIN_CODES, present(), SKILLS_BY_DOMAIN, validateDataset(), validSprAnswer() (+3 more)
 
 ### Community 404 - "4. Data shapes"
 Cohesion: 0.40
@@ -1829,17 +1828,45 @@ Nodes (3): Adding components, Next.js template, Using components
 Cohesion: 0.50
 Nodes (3): Curriculum and independent checks, Review evidence, Unit 1 pilot review
 
-### Community 437 - "1. Diagnosis"
-Cohesion: 0.40
-Nodes (5): 1. Diagnosis, Expected scope, How we will know it is done, What is actually needed, Where it fits
+### Community 412 - "env-review.cjs"
+Cohesion: 0.18
+Nodes (10): definitions, art, assert, counts, data, fs, map, numerics (+2 more)
 
-### Community 438 - "8. Question selection and player handoff"
-Cohesion: 0.40
-Nodes (5): 8. Question selection and player handoff, Candidate loading, Stable selection, System flow, URL contract
+### Community 413 - "AP Question Bank"
+Cohesion: 0.20
+Nodes (9): 1. Hub (`home.html`), 2. Selector (`home.html#{course-slug}`), 3. Player (`practice.html`), Adding questions to an existing class, AP Question Bank, Content rules, Data format, Files (+1 more)
 
-### Community 439 - "sat-analytics.js"
-Cohesion: 0.70
-Nodes (4): calculateLevel(), recordAttempt(), xpForCorrect(), xpForIncorrect()
+### Community 414 - "spot"
+Cohesion: 0.25
+Nodes (9): charge(), plates(), lamp(), magnet(), bar(), atom(), gas(), fill() (+1 more)
+
+### Community 415 - "stroke"
+Cohesion: 0.22
+Nodes (9): field(), normal(), front(), wave(), light(), cup(), range(), shaft() (+1 more)
+
+### Community 416 - "spotlight-card.tsx"
+Cohesion: 0.29
+Nodes (4): GlowCard(), GlowCardProps, glowColorMap, sizeMap
+
+### Community 417 - "CountdownGrid.tsx"
+Cohesion: 0.47
+Nodes (5): calculateCountdown(), Countdown, CountdownCard(), CountdownGrid(), SAT_DATES
+
+### Community 418 - "Korah-Emotions/korah-motion.js"
+Cohesion: 0.40
+Nodes (3): frames, moods, tiles
+
+### Community 419 - "3. User experience"
+Cohesion: 0.40
+Nodes (5): 3. User experience, Entry points, Main flow, Page content, Priority row content
+
+### Community 420 - "Reviewing the Korah AP expansion"
+Cohesion: 0.50
+Nodes (3): Recording workflow, Reproducible checks, Reviewing the Korah AP expansion
+
+### Community 437 - "AP U.S. History • Periods 1–5"
+Cohesion: 0.50
+Nodes (3): AP U.S. History • Periods 1–5, Reading the pictures, Rebuilding
 
 ### Community 440 - "saveResultsFirestore"
 Cohesion: 0.40
@@ -1849,31 +1876,23 @@ Nodes (6): allQuestionsWithModule(), computeResults(), isCorrect(), normalizeSpr
 Cohesion: 0.40
 Nodes (5): 13. Verification plan, Algorithm cases, Difficulty cases, Integration cases, Product cases
 
-### Community 442 - "note"
-Cohesion: 0.40
-Nodes (5): card(), ink(), note(), nwords(), sketch()
-
-### Community 444 - "note"
-Cohesion: 0.50
-Nodes (4): card(), note(), notes(), sentences()
-
 ## Knowledge Gaps
-- **97 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **105 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `esbuild` connect `sidebar-react/package.json` to `ap-frq.test.cjs`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `at()` (e.g. with `Draw a three-part atlas story` and `pen.cjs`) actually correct?**
-  _`at()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `c()` connect `o` to `I`, `mount`, `ref_node_fs`, `lesson-format.js`, `jM`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `sidebar-react.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.014615997874036673 - nodes in this community are weakly interconnected._
-- **Why does `Wizard UI/UX patterns` connect `sidebar.js` to `sat-rush.js`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **Should `.getComputedStyle` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `motion` connect `sidebar-react/package.json` to `animated-sidebar.tsx`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _Cohesion score 0.014244487198460856 - nodes in this community are weakly interconnected._
+- **Why does `s()` connect `o` to `sidebar-react.js`, `I`, `fc`, `Ke`, `lesson-format.js`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Should `QM` be split into smaller, more focused modules?**
+  _Cohesion score 0.08522727272727272 - nodes in this community are weakly interconnected._
+- **Why does `esbuild` connect `sidebar-react/package.json` to `ap-frq.test.cjs`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `math-chat.js` be split into smaller, more focused modules?**
   _Cohesion score 0.050580997949419004 - nodes in this community are weakly interconnected._
+- **Should `player.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.11282051282051282 - nodes in this community are weakly interconnected._

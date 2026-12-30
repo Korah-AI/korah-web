@@ -30,39 +30,16 @@ http.createServer(async (req,res)=>{
     const url = new URL(req.url,origin);
     if (req.method==='GET' && (url.pathname==='/review' || /^\/review\/ap-(precalculus|physics-1)-pilot\.png$/.test(url.pathname))) {
       const page=url.pathname==='/review';
-      const file=page?'../scripts/ap-lesson-build/pilot-review.html':'../illustrated-plates/'+path.basename(url.pathname);
+      const file=page?'../scripts/ap-lesson-build/pilot-review.html':'../ap-media/illustrated-plates/'+path.basename(url.pathname);
       if(!existsSync(file))return fail(404);
       res.setHeader('Content-Type',page?'text/html; charset=utf-8':'image/png');
       res.setHeader('Cache-Control','no-store');
       return createReadStream(file).on('error',()=>res.destroy()).pipe(res);
     }
-    if (url.pathname === '/' && req.method === 'GET') {
+    if (url.pathname==='/' && req.method==='GET') {
       res.setHeader('Content-Type','text/html; charset=utf-8');
-      return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Korah · Local lessons</title>
-        <style>body{max-width:840px;margin:3em auto;padding:0 20px;font:17px/1.6 system-ui;color:#29203d;background:#fffdf7}a{color:#6034ba;padding:6px 0;display:block}nav{display:flex;gap:24px}details{background:white;border:1px solid #ded7eb;padding:14px;border-radius:14px;margin:12px 0}summary{cursor:pointer;font-weight:600}</style>
-        <nav style="flex-wrap:wrap"><a href="/">AP Calculus AB</a><a href="/?bio">AP Biology</a><a href="/?chem">AP Chemistry</a><a href="/?precalc">AP Precalculus</a><a href="/?physics">AP Physics 1</a></nav>
-        <h1></h1>Local preview · Progress resets on refresh.
-        <script type=module>
-        const courses={'':['ap-calculus-ab','AP Calculus AB'],'?bio':['ap-biology','AP Biology'],'?chem':['ap-chemistry','AP Chemistry']};
-        courses['?precalc']=['ap-precalculus','AP Precalculus'];
-        courses['?physics']=['ap-physics-1','AP Physics 1'];
-        const [course,name]=courses[location.search]||courses[''];
-        document.querySelector('h1').textContent=name;
-        const {lessons}=await (await fetch('/ap/data/'+course+'/lessons/index.json')).json();
-        let group;
-        for(const lesson of lessons){
-          if(group?.dataset.unit!==String(lesson.unit)){
-            group=document.body.appendChild(document.createElement('details'));
-            group.dataset.unit=lesson.unit;
-            group.open=lesson.unit===1;
-            group.appendChild(document.createElement('summary')).textContent='Unit '+lesson.unit;
-          }
-          const link=group.appendChild(document.createElement('a'));
-          link.href='/ap/_lesson-test.html?course='+course+'&lesson='+encodeURIComponent(lesson.slug);
-          link.textContent=lesson.topic+'  '+lesson.title;
-        }
-        </script>`);
+      res.setHeader('Cache-Control','no-store');
+      return createReadStream('../scripts/ap-lesson-build/course-review.html').on('error',()=>res.destroy()).pipe(res);
     }
     if(url.pathname==='/api/ap/lesson'){
       if(req.method!=='POST' || req.headers.origin!==origin ||

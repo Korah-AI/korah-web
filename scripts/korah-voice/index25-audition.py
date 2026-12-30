@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('script', type=Path, help='UTF-8 spoken English, numbers written out')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--reference', type=Path, default=ROOT/'korah-pilot-3/original-1.wav')
+    parser.add_argument('--reference', type=Path, default=ROOT/'ap-media/voice-auditions/korah-pilot-3/original-1.wav')
     parser.add_argument('--expression', type=Path)
     parser.add_argument('--weight', type=float)
     parser.add_argument('--duration-factor', type=float)
@@ -32,7 +32,7 @@ def main():
     if args.duration_factor is None:
         args.duration_factor=duration if args.soft else .94
     if args.soft and not args.expression:
-        args.expression=ROOT/f'korah-pilot-0/preview-{ref_no}.wav'
+        args.expression=ROOT/f'ap-media/voice-auditions/korah-pilot-0/preview-{ref_no}.wav'
     dest = args.output.resolve()
     ref = args.reference.resolve(strict=True)
     expression = str(args.expression.resolve(strict=True)) if args.expression else None

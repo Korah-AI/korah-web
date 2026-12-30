@@ -38,6 +38,8 @@
   <link rel="stylesheet" href="../app/korah-chat.css"/>
   <link rel="stylesheet" href="./css/sat.css"/>
   <link rel="stylesheet" href="./css/sat-rush.css"/>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body>
@@ -125,6 +127,17 @@
   <div class="sat-page" style="padding: 1.75rem clamp(1.25rem, 7vw, 7rem) 3.75rem; max-width: none; width: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden; flex: 1; min-height: 0;">
   <div style="max-width: 74rem; margin: 0 auto;">
 
+    <header class="k-topline">
+      <img src="../logo-images/newlogo10.png" alt=""/>
+      <h1>Study Plan</h1>
+    </header>
+    <!-- Replaced by the shared header row above:
+        <div class="rush-hero">
+          <h1>Your Study Plan</h1>
+          <p>Four quick questions and Korah builds a day-by-day plan up to your test date.</p>
+        </div>
+    -->
+
     <!-- STATE: LOADING -->
     <template x-if="$store.studyPlan.planState === 'loading'">
       <div class="panel-card" style="text-align:center; padding:4rem;">
@@ -145,11 +158,6 @@
     <!-- STATE: EMPTY (WIZARD) -->
     <template x-if="$store.studyPlan.planState === 'empty'">
       <div x-data="wizard()" class="rush-shell sp-wizard" :class="{ 'is-step1': step === 1 }">
-
-        <div class="rush-hero">
-          <h1>Your Study Plan</h1>
-          <p>Four quick questions and Korah builds a day-by-day plan up to your test date.</p>
-        </div>
 
         <!-- Page-wide drop target, shown only while a file is dragged over the score report step -->
         <div class="sp-drag-overlay" :class="{ 'is-active': dragging && imageStep }"
@@ -217,7 +225,7 @@
                       <img :src="img" alt="Score report preview" style="max-width:100%;max-height:22rem;border-radius:1rem;border:0.125rem solid var(--acc);object-fit:contain;margin:0 auto;display:block;"/>
                     </div>
                   </template>
-                  <span style="font-size:0.9rem;font-weight:700;">Click or drag to add another screenshot</span>
+                  <span style="font-size:0.9rem;font-weight: 600;">Click or drag to add another screenshot</span>
                 </div>
                 <input type="file" x-ref="fileInput" accept="image/*" multiple class="hidden" @change="handleFileSelect"/>
               </div>
@@ -401,7 +409,7 @@
         <div class="spc-header" x-show="!testPassed">
           <div class="spc-header-top">
             <div class="spc-header-text">
-              <h2 class="spc-title">Your Study Plan</h2>
+              <!-- The header row carries the title: <h2 class="spc-title">Your Study Plan</h2> -->
               <div class="spc-countdown" x-text="countdownText"></div>
               <p class="spc-summary" x-text="summaryText"></p>
             </div>
@@ -1023,7 +1031,7 @@
   .sp-wizard .tone-blue   { --acc: var(--tone-blue); }
   .sp-wizard .tone-pink   { --acc: var(--tone-pink); }
 
-  .sp-wizard.is-step1 { justify-content: center; min-height: calc(100vh - 9.5rem); }
+  .sp-wizard.is-step1 { justify-content: center; min-height: calc(100vh - 13.5rem); }
 
   /* Flat surfaces: no blur, no 3D bottom edge, no spotlight overlay. */
   .sp-wizard .rush-card,
@@ -1045,12 +1053,9 @@
   .sp-wizard .rush-diff::before,
   .sp-wizard .rush-stat::before { display: none; }
 
-  .sp-wizard .rush-hero { margin-bottom: 1.5rem; }
-  .sp-wizard .rush-hero h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
-  .sp-wizard .rush-hero p { color: var(--tx2); font-size: 0.9375rem; }
-  .sp-wizard .rush-step-title { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+  .sp-wizard .rush-step-title { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
   .sp-wizard .rush-step-sub { color: var(--tx2); text-align: center; font-size: 0.9375rem; margin: -0.75rem 0 1.5rem; }
-  .sp-wizard .rush-section-label { color: var(--tx); font-size: 0.9375rem; font-weight: 700; margin: 1.75rem 0 0.875rem; }
+  .sp-wizard .rush-section-label { color: var(--tx); font-size: 0.9375rem; font-weight: 600; margin: 1.75rem 0 0.875rem; }
   .sp-wizard .rush-eyebrow, .sp-wizard .rush-chip, .sp-wizard .rush-stat-label { text-transform: none; letter-spacing: normal; }
 
   /* Option cards and tiles */
@@ -1069,9 +1074,9 @@
     transition: transform .18s var(--sp-ease), background .16s ease, border-color .16s ease, color .16s ease;
   }
   .sp-wizard .rush-card .material-icons-round { color: var(--acc); }
-  .sp-wizard .rush-card-title { font-size: 1.0625rem; font-weight: 700; color: var(--acc); }
+  .sp-wizard .rush-card-title { font-size: 1.0625rem; font-weight: 600; color: var(--acc); }
   .sp-wizard .rush-card-desc { color: var(--tx2); font-size: 0.875rem; }
-  .sp-wizard .rush-diff { font-size: 1rem; font-weight: 700; color: var(--acc); padding: 0.875rem 0.5rem; }
+  .sp-wizard .rush-diff { font-size: 1rem; font-weight: 600; color: var(--acc); padding: 0.875rem 0.5rem; }
 
   .sp-wizard .rush-card:hover,
   .sp-wizard .rush-diff:hover {
@@ -1123,7 +1128,7 @@
   /* The breakdown is reported, not chosen, so it drops the affordances of a
      pickable .rush-domain; the tone only colours the level label. */
   .sp-wizard .rush-domain.sp-perf { cursor: default; }
-  .sp-perf-level { font-weight: 700; font-size: 0.875rem; color: var(--acc); white-space: nowrap; }
+  .sp-perf-level { font-weight: 600; font-size: 0.875rem; color: var(--acc); white-space: nowrap; }
   .sp-reset-row { display: flex; justify-content: center; margin-top: 0.875rem; }
 
   .sp-wizard .rush-card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -1132,7 +1137,7 @@
 
   /* Buttons: solid tone fills, scale on hover and press. */
   .sp-wizard .rush-btn {
-    padding: 0.8125rem 1.25rem; border-radius: 0.5rem;
+    padding: 0.8125rem 1.25rem;
     font-size: 0.9375rem; font-weight: 600;
     background: var(--tone-blue); box-shadow: none;
     transition: transform .18s var(--sp-ease), filter .16s ease, background .16s ease, opacity .16s ease;
@@ -1185,7 +1190,7 @@
   .sp-wizard .rush-drop:hover { border-color: var(--acc); background: var(--sf2); }
   .sp-wizard .rush-drop.has-file { border-style: solid; border-color: var(--acc); }
   .sp-wizard .rush-drop-empty { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
-  .sp-wizard .rush-drop-empty strong { font-size: 1rem; font-weight: 700; }
+  .sp-wizard .rush-drop-empty strong { font-size: 1rem; font-weight: 600; }
   .sp-wizard .rush-drop-empty span { color: var(--tx2); }
   .sp-wizard .rush-img-remove {
     position: absolute; top: 0.5rem; right: 0.5rem; z-index: 2;
@@ -1208,13 +1213,13 @@
     color: rgba(255,255,255,.25); pointer-events: none;
   }
   .sp-wizard .rush-stat-value, .sp-wizard .rush-stat-label { position: relative; color: #fff; }
-  .sp-wizard .rush-stat-value { font-weight: 700; letter-spacing: -0.02em; }
+  .sp-wizard .rush-stat-value { font-weight: 600; letter-spacing: -0.02em; }
   .sp-wizard .rush-stat-label { font-weight: 600; font-size: 0.875rem; }
 
   /* Manual score entry */
   .sp-wizard .rush-field-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
   .sp-wizard .rush-field { flex: 1; min-width: 9rem; display: flex; flex-direction: column; gap: 0.4rem; }
-  .sp-wizard .rush-field-label { font-size: 0.8125rem; font-weight: 700; color: var(--acc); }
+  .sp-wizard .rush-field-label { font-size: 0.8125rem; font-weight: 600; color: var(--acc); }
 
   .sp-wizard .rush-date-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.75rem; }
 
@@ -1237,7 +1242,7 @@
     animation: spPop 0.2s cubic-bezier(.23,1,.32,1) both;
   }
   .sp-drag-overlay-inner .material-icons-round { font-size: 4rem; color: var(--tone-teal); }
-  .sp-drag-overlay-text { font-size: 1.125rem; font-weight: 700; color: var(--tx); }
+  .sp-drag-overlay-text { font-size: 1.125rem; font-weight: 600; color: var(--tx); }
   .sp-drag-overlay-hint { font-size: 0.875rem; font-weight: 500; color: var(--tx2); }
 
   input[type="date"]::-webkit-datetime-edit-year-field { max-width: 4ch; }
@@ -1276,8 +1281,7 @@
   }
   .spc-header-top { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
   .spc-header-text { min-width: 0; flex: 1 1 14rem; }
-  .spc-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--tx2); letter-spacing: -0.02em; }
-  .spc-countdown { margin-top: 0.15rem; font-size: 1.6rem; font-weight: 700; color: var(--tx); letter-spacing: -0.03em; }
+  .spc-countdown { margin-top: 0.15rem; font-size: 1.6rem; font-weight: 600; color: var(--tx); letter-spacing: -0.03em; }
   .spc-summary { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 500; color: var(--tx2); }
   .spc-progress { margin-top: 1.1rem; height: 0.5rem; border-radius: 1rem; background: var(--sf2); overflow: hidden; }
   .spc-progress-fill { height: 100%; border-radius: inherit; background: var(--tone-blue); transition: width 0.3s cubic-bezier(.23, 1, .32, 1); }
@@ -1316,11 +1320,11 @@
     background: var(--sf); border: 0.0625rem solid var(--bd);
     animation: riseIn 0.25s cubic-bezier(.23,1,.32,1) both;
   }
-  .spc-card-title { margin: 0 0 0.875rem; font-size: 0.875rem; font-weight: 700; color: var(--acc); }
+  .spc-card-title { margin: 0 0 0.875rem; font-size: 0.875rem; font-weight: 600; color: var(--acc); }
 
   /* Previous / next row for a week or a month. */
   .spc-nav { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-  .spc-nav-label { flex: 1; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; font-size: 1.05rem; font-weight: 700; color: var(--tx); letter-spacing: -0.02em; }
+  .spc-nav-label { flex: 1; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; font-size: 1.05rem; font-weight: 600; color: var(--tx); letter-spacing: -0.02em; }
   .spc-nav-btn {
     display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
     border-radius: 0.5rem; cursor: pointer; color: var(--tx);
@@ -1343,7 +1347,7 @@
     font: inherit; color: var(--tx); background: transparent; border: none; border-radius: 1rem;
   }
   .spc-week-head:hover { background: var(--cu); }
-  .spc-week-dates { font-size: 0.95rem; font-weight: 700; }
+  .spc-week-dates { font-size: 0.95rem; font-weight: 600; }
   .spc-week-tag {
     font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 0.5rem;
     color: var(--tx2); background: var(--sf2); border: 0.0625rem solid var(--bd);
@@ -1365,7 +1369,7 @@
     color: var(--tx);
   }
   .spc-daycard-head { display: flex; align-items: center; gap: 0.5rem; }
-  .spc-day-name { font-size: 0.875rem; font-weight: 700; }
+  .spc-day-name { font-size: 0.875rem; font-weight: 600; }
   .spc-badge {
     margin-left: auto; display: inline-flex; align-items: center; gap: 0.2rem;
     font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 0.5rem;
@@ -1383,7 +1387,7 @@
     background: var(--tone-blue); border-color: var(--tone-blue);
   }
   .spc-daycard.is-test .spc-badge { color: var(--tone-blue); background: #fff; }
-  .spc-testday { font-size: 1.15rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+  .spc-testday { font-size: 1.15rem; font-weight: 600; color: #fff; letter-spacing: -0.02em; }
   /* Completed: faded with a green check. */
   .spc-daycard.is-done { opacity: 0.6; }
   .spc-daycard.is-done .spc-badge { color: var(--tone-green); padding: 0; }

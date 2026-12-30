@@ -9,8 +9,11 @@ export const COLORS = ['ink', 'muted', 'blue', 'green', 'red', 'amber', 'pink', 
 export const ROLES = ['hook', 'idea', 'example', 'mistake', 'exam-tip', 'recap'];
 export const MAX_SILENT_WORDS = 12;
 // Courses that have lessons; the hub chooser and lessons.html read this.
-export const LESSON_PILOTS = ['ap-environmental-science','ap-physics-c-mechanics','ap-physics-2','ap-psychology','ap-us-government','ap-us-history'];
-export const LESSON_EXPANSION = ['ap-precalculus','ap-physics-1',...LESSON_PILOTS];
+export const LESSON_PILOTS = [];
+export const LESSON_EXPANSION = [
+  'ap-precalculus','ap-physics-1','ap-environmental-science','ap-physics-c-mechanics',
+  'ap-physics-2','ap-psychology','ap-us-government','ap-us-history',...LESSON_PILOTS
+];
 export const LESSON_COURSES = ['ap-biology', 'ap-calculus-ab', 'ap-chemistry', ...LESSON_EXPANSION];
 
 // Parse narration. Math is written {spoken words|$latex$}: the voice reads the

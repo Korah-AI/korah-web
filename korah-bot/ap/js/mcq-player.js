@@ -6,16 +6,16 @@
 import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, loadSubunits, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
 import { formatTime } from './ap-time.js';
 import { closeDialog } from './ap-motion.js';
+import { KEYS, escape, clock, NEXT_LABEL, answerRows, paintReview, createNavigator } from './player-ui.js';
 
 const $ = id => document.getElementById(id);
 const playerSplit = $('playerSplit'), passagePanel = $('passagePanel'), questionParagraph = $('questionParagraph');
 const questionNumber = $('questionNumber'), questionDomain = $('questionDomain'), sessionFilterChips = $('sessionFilterChips');
 const questionStemTitle = $('questionStemTitle'), questionStem = $('questionStem'), answerChoices = $('answerChoices');
-const checkAnswerBtn = $('checkAnswerBtn'), feedbackPanel = $('feedbackPanel'), inlineReviewBtn = $('inlineReviewBtn'), inlineReviewIcon = $('inlineReviewIcon');
+const checkAnswerBtn = $('checkAnswerBtn'), feedbackPanel = $('feedbackPanel'), inlineReviewBtn = $('inlineReviewBtn');
 const prevQuestionBtn = $('prevQuestionBtn'), nextQuestionBtn = $('nextQuestionBtn'), showExplanationBtn = $('showExplanationBtn');
 const calculatorChip = $('calculatorChip'), calculatorChipLabel = $('calculatorChipLabel'), counterText = $('qNavCounterText');
 
-const KEYS = ['A', 'B', 'C', 'D'];
 const session = parseSession(location.search), course = session && getCourse(session.course);
 const resultsBtn = $('resultsBtn'), resultsDialog = $('resultsDialog');
 // times: question id -> seconds spent on it before Check, across every visit
@@ -23,7 +23,6 @@ const state = { index: 0, times: {}, answers: {}, checked: {}, flagged: {}, elim
 const banks = {}; // slug -> loaded bank; saved/errors sessions span several courses
 let questions = [], loadState = 'loading';
 
-const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function typeset(...elements) {
   if (!window.renderMathInElement) return;
   for (const el of elements) window.renderMathInElement(el, { delimiters: [{ left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }], throwOnError: false });
@@ -91,17 +90,7 @@ function render() {
     calculatorChip.title = q.calculator === 'calculator' ? 'A graphing calculator is allowed on this question. Use radian mode.' : 'Answer this question without a calculator.';
   }
 
-  answerChoices.innerHTML = q.choices.map((choice, i) => {
-    const classes = ['sat-answer-choice'];
-    if (eliminated[i]) classes.push('is-eliminated');
-    if (selected === i) classes.push('is-selected');
-    if (checked && i === q.answer) classes.push('is-correct');
-    else if (checked && selected === i) classes.push('is-incorrect');
-    return `<div class="sat-answer-row">
-      <button class="${classes.join(' ')}" type="button" data-answer="${i}" aria-pressed="${selected === i}"${checked ? ' disabled' : ''}><span class="sat-answer-key">${KEYS[i]}</span><span class="ap-choice-text">${escape(choice)}</span></button>
-      <button class="sat-elim-btn${eliminated[i] ? ' is-active' : ''}" type="button" data-elim="${i}" title="Eliminate this choice" aria-label="Eliminate choice ${KEYS[i]}"${checked ? ' disabled' : ''}><span class="sat-elim-letter">${KEYS[i]}</span></button>
-    </div>`;
-  }).join('');
+  answerChoices.innerHTML = answerRows(q.choices, { selected, eliminated, answer: checked ? q.answer : null });
   // Check sits inside the selected answer's row until the answer is graded.
   const selectedRow = !checked && Number.isInteger(selected) ? answerChoices.querySelector('.sat-answer-choice.is-selected')?.closest('.sat-answer-row') : null;
   (selectedRow || document.querySelector('.sat-check-row')).appendChild(checkAnswerBtn);
@@ -118,16 +107,14 @@ function render() {
   } else feedbackPanel.className = 'sat-feedback-panel is-hidden';
 
   inlineReviewBtn.disabled = false;
-  inlineReviewBtn.classList.toggle('is-active', !!state.flagged[q.id]);
-  inlineReviewBtn.setAttribute('aria-pressed', state.flagged[q.id] ? 'true' : 'false');
-  inlineReviewIcon.setAttribute('fill', state.flagged[q.id] ? 'currentColor' : 'none');
+  paintReview(!!state.flagged[q.id]);
   showExplanationBtn.disabled = false;
   showExplanationBtn.classList.toggle('is-active', state.explain);
   prevQuestionBtn.disabled = false;
   prevQuestionBtn.style.display = state.index === 0 ? 'none' : '';
   nextQuestionBtn.disabled = false;
   resultsBtn.disabled = !hasResults();
-  nextQuestionBtn.innerHTML = state.index === questions.length - 1 ? (hasResults() ? 'See results' : 'Back to Bank') : 'Next<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 6px;"><polyline points="9 18 15 12 9 6"/></svg>';
+  nextQuestionBtn.innerHTML = state.index === questions.length - 1 ? (hasResults() ? 'See results' : 'Back to Bank') : NEXT_LABEL;
   counterText.textContent = `Question ${state.index + 1} of ${questions.length}`;
   typeset(questionParagraph, questionStem, answerChoices, feedbackPanel);
   nav.refresh();
@@ -150,7 +137,7 @@ const leave = () => { const home = './home.html' + (course ? '#' + course.slug +
 const stopwatch = (() => {
   const display = $('playerTimer'), pauseIcon = $('pauseIcon'), playIcon = $('playIcon');
   let seconds = 0, running = true;
-  const paint = () => { display.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; };
+  const paint = () => { display.textContent = clock(seconds); };
   setInterval(() => {
     if (!running || loadState !== 'ready' || document.hidden || resultsDialog.open) return;
     seconds++; paint();
@@ -196,58 +183,10 @@ resultsDialog.addEventListener('click', e => {
 resultsDialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(resultsDialog); });  // Esc
 
 // ── Footer question navigator ──
-const nav = (() => {
-  const panel = $('qNavPanel'), trigger = $('playerCounter'), grid = $('qNavGrid'), stats = $('qNavStats');
-  let isOpen = false;
-  const flag = '<span class="q-pill-flag"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>';
-  function position() {
-    if (window.innerWidth <= 480) { panel.style.removeProperty('--q-nav-bottom'); panel.style.removeProperty('--q-nav-left'); return; }
-    const rect = trigger.getBoundingClientRect(), half = (panel.offsetWidth || Math.min(420, window.innerWidth - 32)) / 2;
-    panel.style.setProperty('--q-nav-bottom', `${window.innerHeight - rect.top + 10}px`);
-    panel.style.setProperty('--q-nav-left', `${Math.max(half + 12, Math.min(rect.left + rect.width / 2, window.innerWidth - half - 12))}px`);
-  }
-  function setOpen(open, returnFocus = false) {
-    isOpen = open;
-    if (open) { refresh(); position(); }
-    panel.classList.toggle('is-open', open);
-    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
-    trigger.classList.toggle('is-open', open);
-    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    grid.querySelectorAll('.q-pill').forEach(p => p.setAttribute('tabindex', open ? '0' : '-1'));
-    if (open) setTimeout(() => (grid.querySelector('.q-pill.is-current') || grid.querySelector('.q-pill'))?.focus(), 280);
-    else if (returnFocus) trigger.focus();
-  }
-  function refresh() {
-    if (!questions.length) return;
-    if (!stats.childElementCount) stats.innerHTML = `
-      <div class="q-stat-item"><div class="q-legend-icon-correct"><span class="material-icons-round">check</span></div>Correct</div>
-      <div class="q-stat-item"><div class="q-legend-icon-incorrect"><span class="material-icons-round">close</span></div>Incorrect</div>
-      <div class="q-stat-item"><div class="q-legend-icon-flag"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.5"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>Flagged</div>
-      <div class="q-stat-item"><div class="q-legend-icon-attempted"></div>Attempted</div>
-      <span class="q-stat-total">${questions.length} total</span>`;
-    if (grid.childElementCount !== questions.length) {
-      grid.innerHTML = '';
-      questions.forEach((_, i) => {
-        const pill = document.createElement('button');
-        pill.type = 'button'; pill.className = 'q-pill'; pill.setAttribute('role', 'listitem'); pill.tabIndex = -1;
-        pill.addEventListener('click', () => { goTo(i); setOpen(false); });
-        grid.appendChild(pill);
-      });
-    }
-    grid.querySelectorAll('.q-pill').forEach((pill, i) => {
-      const q = questions[i], answered = Number.isInteger(state.answers[q.id]);
-      const status = !answered ? 'unanswered' : !state.checked[q.id] ? 'attempted' : state.answers[q.id] === q.answer ? 'correct' : 'incorrect';
-      pill.className = `q-pill is-${status}${i === state.index ? ' is-current' : ''}`;
-      pill.setAttribute('aria-label', `Question ${i + 1}${i === state.index ? ', current' : ''}, ${status}${state.flagged[q.id] ? ', flagged for review' : ''}`);
-      pill.innerHTML = String(i + 1) + (state.flagged[q.id] ? flag : '');
-    });
-  }
-  trigger.addEventListener('click', () => setOpen(!isOpen));
-  document.addEventListener('keydown', e => { if (isOpen && e.key === 'Escape') setOpen(false, true); });
-  document.addEventListener('pointerdown', e => { if (isOpen && !panel.contains(e.target) && !trigger.contains(e.target)) setOpen(false); });
-  window.addEventListener('resize', () => { if (isOpen) position(); }, { passive: true });
-  return { refresh };
-})();
+const nav = createNavigator({
+  getQuestions: () => questions, getIndex: () => state.index, isFlagged: q => state.flagged[q.id], goTo, graded: true,
+  status: q => !Number.isInteger(state.answers[q.id]) ? 'unanswered' : !state.checked[q.id] ? 'attempted' : state.answers[q.id] === q.answer ? 'correct' : 'incorrect',
+});
 
 // ── Events ──
 answerChoices.addEventListener('click', e => {

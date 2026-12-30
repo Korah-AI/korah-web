@@ -24,8 +24,13 @@ The feature follows the SAT question bank and reuses its styles (`sat/css/sat.cs
   filtering, session URLs, and progress. Each course loads only its own
   `data/<course>/mcqs.json`; a bank containing another course's questions is rejected.
 
-`mcq-player.html` was derived from `sat/questions.html` and keeps a copy of its
-inline player styles. If the SAT player's inline styles change, copy the change over.
+`mcq-player.html` was derived from `sat/questions.html`. `ap/css/player.css` holds a copy of
+that page's inline player styles. If the SAT player's inline styles change, copy the change over.
+
+The mock exam (`ap/exam.html`, `ap/js/ap-exam.js`, `ap/css/exam.css`) uses the same player shell
+and styles. `ap/js/player-ui.js` holds the answer rows, Mark for Review, clock and navigator code
+both pages import. The exam keeps its own state, with no Check, Explain or Ask Korah, and does not
+read or write question bank progress.
 
 Checked answers are stored per course in `localStorage`
 (`korah_ap_mcq_progress_<course>`). For signed-in users the player also writes each

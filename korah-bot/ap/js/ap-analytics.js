@@ -5,8 +5,8 @@
  *   users/{uid}/apAttempts/{auto}   — append-only log, one doc per submitted exam
  *   users/{uid}/apTotals/summary    — { exams, answered, correct, lastActivity }
  *
- * Call initApAnalytics(app, uid) once after auth. The module attaches itself
- * to window.KorahAPAnalytics for ap-exam.js, which is a plain script.
+ * Call initApAnalytics(app, uid) once after auth. exam.html hands the result to
+ * ap-exam.js as window.KorahAPAnalyticsReady.
  */
 
 import {

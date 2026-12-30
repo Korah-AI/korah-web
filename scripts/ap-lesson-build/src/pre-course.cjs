@@ -31,11 +31,14 @@ const all=[];
 function topic(id,title,link,rule,model,second,trap,quiz){
  const unit=+id[0],slug=id.replace('.','-')+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
  const [question,key,bad1,bad2,bad3]=quiz.split('|');
- const test=second[5]==='x'?0:second[5],ans=second[1](test);
+ const test=second[6];
  const options=[key,bad1,bad2,bad3].map((s,i)=>i?s.split('~'):[s]);
- const polar=second[9]==='polar';
- const nums=[.25,.5,.75,.125,.875,.375].map(k=>second[2]+(second[3]-second[2])*k);
+ const polar=second[10]==='polar';
+ // Evaluate the input the student actually sees, including rounded radians.
+ const nums=[.25,.5,.75,.125,.875,.375].map(k=>+(second[2]+(second[3]-second[2])*k).toFixed(3))
+   .filter(x=>second[10]!=='discrete'||Number.isInteger(x));
  const z=(polar?[0,Math.PI]:nums).find(n=>Number.isFinite(second[1](n))&&Math.abs(n-test)>.001&&Math.abs(second[1](n))<1000);
+ if(z===undefined)throw Error('No valid second input for '+id);
  const v=second[1](z),target=fmt(v),input=polar?(z?'π':'0'):fmt(z);
  const q=polar?'Find the signed radius for angle '+input+'.':'Find the given rule’s output at x = '+input+'.';
  const clip=val=>fmt(val);

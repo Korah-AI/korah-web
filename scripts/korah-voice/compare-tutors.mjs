@@ -1,6 +1,6 @@
 // Assemble a private, self-contained comparison with no credentials or network calls.
 import fs from 'node:fs';
-const folder=new URL('../../voice-auditions/Tutors/',import.meta.url);
+const folder=new URL('../../ap-media/voice-auditions/Tutors/',import.meta.url);
 const styles=['Quiet baritone','Conversational and light','Deep and measured','Bright and curious','Warm storyteller'];
 const tracks=fs.readdirSync(folder).filter(f=>/^0[1-5]-\w+\.wav$/.test(f)).sort();
 if(tracks.length!==5) throw Error('Five WAVs required');

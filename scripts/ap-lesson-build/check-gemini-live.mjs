@@ -34,5 +34,5 @@ await handler({ method: 'POST', headers: {}, body }, {
 console.log(text);
 if (!audio) throw Error('Expected a spoken reply');
 const dest = grade ? 'Korah-Gemini-grade.wav' : 'Korah-Gemini-reply.wav';
-fs.writeFileSync('../voice-auditions/' + dest, Buffer.from(audio, 'base64'));
+fs.writeFileSync('../ap-media/voice-auditions/' + dest, Buffer.from(audio, 'base64'));
 console.log('Saved', dest);

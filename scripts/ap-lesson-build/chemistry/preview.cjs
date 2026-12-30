@@ -43,8 +43,8 @@ $('play').onclick=()=>{
 };
 show();
 })();`},bundle:true,format:'iife',write:false,minify:true}).outputFiles[0].text;
-fs.mkdirSync('chemistry-preview',{recursive:true});
-fs.writeFileSync('chemistry-preview/Chemistry.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Korah • Chemistry sketchbook</title><style>${css}
+fs.mkdirSync('ap-media/chemistry-preview',{recursive:true});
+fs.writeFileSync('ap-media/chemistry-preview/Chemistry.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Korah • Chemistry sketchbook</title><style>${css}
 body{background:#f1eef8;color:#32204f;font:17px/1.5 system-ui;margin:3vw auto;width:94%;max-width:1180px}header,footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}strong{margin-right:auto}button,select{padding:10px 16px;background:white;border:1px solid #ddd2ee;border-radius:12px;color:#482773;font:600 15px system-ui;cursor:pointer;max-width:100%}#play{background:#6332b0;color:white;min-width:95px}#root{padding:24px 0;border-radius:20px;position:relative;display:flex;flex-direction:column;height:auto;min-height:0}#slider{flex:1;accent-color:#6332b0}#words{max-width:850px;margin:20px auto}.current{color:#6526c7;background:#e3d3fc}
 </style><header><strong>KORAH &nbsp; / &nbsp; AP Chemistry</strong><select id="pick" aria-label="Topic"></select><select id="mode" aria-label="Scene"><option>Drawing 1</option><option>Worked example 1</option><option>Drawing 2</option><option>Worked example 2</option></select></header><div class="lp-board" id="root"></div><footer><button id="play">Draw</button><input type="range" id="slider" min="0" aria-label="Animation position"><button id="prev">Previous</button><button id="next">Next</button></footer><div id="words"></div><script>${fs.readFileSync(ap+'vendor/katex/katex.min.js','utf8')}</script><script>const samples=${JSON.stringify(samples)};${js}</script></html><!--${fs.readFileSync(ap+'vendor/katex/LICENSE','utf8')}-->`);
 

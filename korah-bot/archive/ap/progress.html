@@ -40,15 +40,8 @@
 <link rel="stylesheet" href="../sat/css/sat.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
 <link rel="stylesheet" href="./css/ap.css"/>
-<style>
-  /* Progress page: sentence case instead of all caps. */
-  .ap-summary-label, .ap-panel-card > h3, .ap-detail-label { text-transform: none; letter-spacing: 0; }
-  .ap-panel-card > h3 { font-size: 0.875rem; }
-  .ap-summary-label, .ap-detail-label { font-size: 0.8125rem; }
-  .ap-meta-chips { gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
-  .sat-bank-backlink { height: 2.75rem; padding: 0 1.25rem; font-size: 0.9375rem; background: var(--tone-blue); border-color: var(--tone-blue); color: #fff; }
-  .sat-bank-backlink:hover { border-color: var(--tone-blue); }
-</style>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body class="sat-grey ap-flat">
@@ -158,24 +151,59 @@
       -->
       <header class="sat-bank-topline">
         <img src="../logo-images/newlogo10.png" class="sat-bank-topline-logo" alt="Korah logo"/>
-        <h1 class="sat-bank-title" id="progress-course-title">AP Progress</h1>
-        <a href="./index.html" class="sat-bank-backlink">All courses <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <h1 class="sat-bank-title">AP Progress</h1>
+        <a href="./frqs.html" class="sat-bank-backlink" id="progress-frq-link">Practice FRQs <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
       </header>
 
       <!-- Course switcher -->
+      <nav class="ap-course-switch" id="progress-course-chips" aria-label="Course"></nav>
+
+      <p id="progress-demo-note" class="ap-demo-note" hidden>Sample data. Sign in and grade an FRQ to see your own.</p>
+
+      <div id="progress-loading" class="ap-loading"><div class="ap-spinner"></div><div class="ap-loading-text">Loading progress...</div></div>
+
+      <!-- Shown until the first graded FRQ -->
+      <a class="ap-exam-row k-cell k-blue" id="progress-empty" href="./frqs.html" hidden>
+        <span class="ap-exam-text">
+          <strong>No graded FRQs yet</strong>
+          <span>Finish one to see your scores and the points you miss.</span>
+        </span>
+        <span class="k-chip">Pick an FRQ</span>
+      </a>
+
+      <div id="progress-body" hidden>
+        <section class="stats-grid" id="progress-summary"></section>
+
+        <div class="ap-progress-cols">
+          <section>
+            <h2 class="home-section-head"><span class="material-icons-round">trending_up</span> Score trend</h2>
+            <div class="ap-panel-card"><div id="progress-trend"></div></div>
+          </section>
+          <section>
+            <h2 class="home-section-head"><span class="material-icons-round">flag</span> Where you lose points</h2>
+            <div class="ap-panel-card"><div id="progress-weak"></div></div>
+          </section>
+        </div>
+
+        <h2 class="home-section-head"><span class="material-icons-round">history</span> Attempts</h2>
+        <div class="ap-panel-card ap-panel-rows" id="progress-attempts"></div>
+      </div>
+
+      <!-- Replaced by the shorter layout above:
+      [ Course switcher ]
       <div class="ap-meta-chips" id="progress-course-chips">
         <span class="ap-chip"><span class="material-icons-round" style="font-size:1rem;">pending</span> Loading...</span>
       </div>
 
       <div id="progress-demo-note" class="ap-answer-box-note" hidden>Demo data. Live progress shows when your account is connected and you have completed attempts.</div>
 
-      <!-- Summary cards -->
+      [ Summary cards ]
       <h2 class="ap-section-head"><span class="material-icons-round">insert_chart_outlined</span> Overview</h2>
       <div class="ap-summary-cards" id="progress-summary">
         <div class="ap-loading"><div class="ap-spinner"></div><div class="ap-loading-text">Loading progress...</div></div>
       </div>
 
-      <!-- The three sections below used to be bare: an h2.ap-panel-title with
+      [ The three sections below used to be bare: an h2.ap-panel-title with
            the chart, the bars or the attempt rows loose on the page under it.
            Each one is now a section head plus a grey .ap-panel-card.
       <div class="ap-panel">
@@ -192,9 +220,9 @@
         <h2 class="ap-panel-title">Attempts</h2>
         <div id="progress-attempts" class="ap-panel-empty">No attempts yet.</div>
       </div>
-      -->
+      ]
 
-      <!-- Score trend -->
+      [ Score trend ]
       <h2 class="ap-section-head">
         <span class="material-icons-round">trending_up</span> Score trend
         <a class="ap-head-cta" id="progress-frq-link" href="./frqs.html">Practice FRQs</a>
@@ -205,7 +233,7 @@
         <p class="ap-panel-hint" id="progress-trend-hint" hidden>Tap a bar to open that attempt below.</p>
       </div>
 
-      <!-- Weakness view -->
+      [ Weakness view ]
       <h2 class="ap-section-head"><span class="material-icons-round">flag</span> Rubric categories</h2>
       <div class="ap-panel-card ap-panel-weak">
         <h3>Where you lose points</h3>
@@ -213,12 +241,13 @@
         <p class="ap-panel-hint" id="progress-weak-hint" hidden>Ordered worst first. The meter is points earned out of points available.</p>
       </div>
 
-      <!-- Attempt list -->
+      [ Attempt list ]
       <h2 class="ap-section-head"><span class="material-icons-round">history</span> Attempts</h2>
       <div class="ap-panel-card ap-panel-attempts">
         <h3>Every graded FRQ</h3>
         <div id="progress-attempts" class="ap-panel-empty">No attempts yet.</div>
       </div>
+      -->
 
     </div>
   </div>
@@ -300,6 +329,9 @@
     let attempts = [];
     let usingPlaceholders = false;
     let rubricById = new Map(); // rubricPointId -> { partLabel, criterion }
+    let titleById = new Map(); // frqId -> title
+
+    const frqName = (id) => titleById.get(id) || id || 'Unknown FRQ';
 
     // One accent per course chip; the active chip fills solid with its color.
     const courseTones = { 'ap-calculus-ab': 'tone-blue', 'ap-us-history': 'tone-pink', 'ap-physics-1': 'tone-red', 'ap-physics-c-mechanics': 'tone-amber', 'ap-biology': 'tone-green', 'ap-physics-2': 'tone-orange', 'ap-precalculus': 'tone-teal', 'ap-chemistry': 'tone-pink', 'ap-environmental-science': 'tone-green', 'ap-us-government': 'tone-blue', 'ap-psychology': 'tone-amber' };
@@ -307,49 +339,42 @@
     function renderChips() {
       const chips = $('progress-course-chips');
       chips.innerHTML = window.KorahAP.getCourses().map((c) => `
-        <a class="ap-chip ${courseTones[c.slug] || 'tone-blue'}${c.slug === courseSlug ? ' is-active' : ''}"
-           href="./progress.html?course=${encodeURIComponent(c.slug)}" style="text-decoration:none;">
-          <span class="material-icons-round" style="font-size:1rem;">${c.icon}</span> ${esc(c.shortName)}
-        </a>`).join('');
+        <a class="k-chip ${courseTones[c.slug] || 'tone-blue'}${c.slug === courseSlug ? ' is-tone' : ''}"${c.slug === courseSlug ? ' aria-current="page"' : ''}
+           href="./progress.html?course=${encodeURIComponent(c.slug)}">${esc(c.shortName)}</a>`).join('');
     }
 
     function renderSummary() {
       const el = $('progress-summary');
-      if (!attempts.length) {
-        el.innerHTML = '<div class="ap-summary-card"><div class="ap-summary-label">Attempts</div><div class="ap-summary-value">0</div><div class="ap-summary-sub">No FRQs graded yet</div><span class="ap-summary-watermark material-icons-round">fact_check</span></div>';
-        return;
-      }
       const n = attempts.length;
       const sumScore = attempts.reduce((s, a) => s + (a.score || 0), 0);
       const sumTotal = attempts.reduce((s, a) => s + (a.totalPoints || 0), 0);
       const avg = sumTotal ? Math.round((sumScore / sumTotal) * 100) : 0;
       const best = attempts.reduce((m, a) => (!m || a.score / Math.max(1, a.totalPoints) > m.score / Math.max(1, m.totalPoints)) ? a : m, null);
       const hrs = attempts.reduce((s, a) => s + (a.timeSpentSec || 0), 0) / 3600;
-      el.innerHTML = `
-        <div class="ap-summary-card"><div class="ap-summary-label">Attempts</div><div class="ap-summary-value">${n}</div><div class="ap-summary-sub">${usingPlaceholders ? 'demo set' : 'graded FRQs'}</div><span class="ap-summary-watermark material-icons-round">fact_check</span></div>
-        <div class="ap-summary-card"><div class="ap-summary-label">Average points</div><div class="ap-summary-value">${sumScore}<span style="font-size:1rem;opacity:.75;"> /${sumTotal}</span></div><div class="ap-summary-sub">${avg}% earned overall</div><span class="ap-summary-watermark material-icons-round">bar_chart</span></div>
-        <div class="ap-summary-card"><div class="ap-summary-label">Best score</div><div class="ap-summary-value">${best ? best.score + '<span style="font-size:1rem;opacity:.75;"> /' + best.totalPoints + '</span>' : '0'}</div><div class="ap-summary-sub">${best ? esc(best.frqId) : ''}</div><span class="ap-summary-watermark material-icons-round">emoji_events</span></div>
-        <div class="ap-summary-card"><div class="ap-summary-label">Time practised</div><div class="ap-summary-value">${hrs.toFixed(1)}<span style="font-size:1rem;opacity:.75;">h</span></div><div class="ap-summary-sub">across ${n} attempts</div><span class="ap-summary-watermark material-icons-round">timer</span></div>`;
+      const card = (tone, label, value, sub, icon) => `
+        <div class="stat-card ${tone}">
+          <div class="stat-label">${label}</div>
+          <div class="stat-value">${value}</div>
+          <div class="stat-sub">${sub}</div>
+          <span class="card-watermark material-icons-round" aria-hidden="true">${icon}</span>
+        </div>`;
+      el.innerHTML =
+        card('k-blue', 'Graded FRQs', n, 'All-time', 'fact_check') +
+        card('k-green', 'Points earned', avg + '%', `${sumScore} of ${sumTotal}`, 'bar_chart') +
+        card('k-pink', 'Best score', `${best.score}/${best.totalPoints}`, dateLabel(best.createdAt), 'emoji_events') +
+        card('k-orange', 'Practice time', hrs.toFixed(1) + 'h', 'All-time', 'timer');
     }
-
-    let openedIndex = -1;
 
     function renderTrend() {
       const el = $('progress-trend');
-      $('progress-trend-hint').hidden = !attempts.length;
-      if (!attempts.length) {
-        el.className = 'ap-panel-empty';
-        el.innerHTML = 'No attempts yet. <a href="./frqs.html?course=' + encodeURIComponent(courseSlug) + '">Pick an FRQ</a> to start.';
-        return;
-      }
       const sorted = attempts.slice().sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
       const colFor = (a, i) => {
         const total = Math.max(1, a.totalPoints || 1);
         const pct = Math.max(8, Math.round(((a.score || 0) / total) * 100));
         return `
-          <div class="ap-trend-col" data-attempt="${i}" title="${esc(a.frqId)} · ${dateLabel(a.createdAt)} · ${a.score}/${a.totalPoints}">
+          <div class="ap-trend-col" data-attempt="${i}" title="${esc(frqName(a.frqId))} · ${dateLabel(a.createdAt)} · ${a.score}/${a.totalPoints}">
             <span class="ap-trend-value">${a.score}/${a.totalPoints}</span>
-            <div class="ap-trend-bar" style="height:${pct}%"></div>
+            <div class="ap-trend-bar" style="height:calc((100% - 3.5rem) * ${pct / 100})"></div>
             <span class="ap-trend-label">${dateLabel(a.createdAt)}</span>
           </div>`;
       };
@@ -365,40 +390,32 @@
 
     function renderWeakness() {
       const el = $('progress-weak');
-      const hint = $('progress-weak-hint');
       if (!attempts.length || !window.KorahAPProgress || !window.KorahAPProgress.computeWeakness) {
         el.className = 'ap-panel-empty';
         el.innerHTML = 'No rubric data yet. Grade an attempt to see your categories.';
-        hint.hidden = true;
         return;
       }
       window.KorahAPProgress.computeWeakness(attempts, courseSlug).then((rows) => {
         if (!rows.length) {
           el.className = 'ap-panel-empty';
           el.innerHTML = 'No rubric data yet. Grade an attempt to see your categories.';
-          hint.hidden = true;
           return;
         }
         el.className = 'ap-weak-list';
-        el.innerHTML = rows.map((r, i) => {
+        el.innerHTML = rows.map((r) => {
           const pct = Math.round(r.accuracy * 100);
           return `
             <div class="ap-weak-row">
-              <span class="ap-weak-rank">${i + 1}</span>
-              <div class="ap-weak-body">
-                <div class="ap-weak-head">
-                  <span class="ap-weak-name">${esc(r.label)}</span>
-                  <span class="ap-weak-nums">${r.earned}/${r.available} points · ${pct}%</span>
-                </div>
-                <div class="ap-weak-bar-track"><div class="ap-weak-bar-fill ${weaknessClass(r.accuracy)}" style="width:${Math.max(4, pct)}%"></div></div>
+              <div class="ap-weak-head">
+                <span class="ap-weak-name">${esc(r.label)}</span>
+                <span class="ap-weak-nums">${r.earned} of ${r.available}</span>
               </div>
+              <div class="ap-weak-bar-track"><div class="ap-weak-bar-fill ${weaknessClass(r.accuracy)}" style="width:${Math.max(4, pct)}%"></div></div>
             </div>`;
         }).join('');
-        hint.hidden = false;
       }).catch(() => {
         el.className = 'ap-panel-empty';
         el.innerHTML = 'Could not aggregate rubric categories right now.';
-        hint.hidden = true;
       });
     }
 
@@ -409,32 +426,24 @@
 
     function renderAttempts() {
       const el = $('progress-attempts');
-      if (!attempts.length) {
-        el.className = 'ap-panel-empty';
-        el.innerHTML = 'No attempts yet. <a href="./frqs.html?course=' + encodeURIComponent(courseSlug) + '">Pick an FRQ</a> and grade your first question.';
-        return;
-      }
       const sorted = attempts.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-      el.className = '';
       el.innerHTML = sorted.map((a, i) => {
-        const pct = a.totalPoints ? Math.round((a.score / a.totalPoints) * 100) : 0;
-        const pace = (a.timeSpentSec || 0) > (a.timeAllottedSec || 0) ? 'over time' : 'within time';
-        const disputed = (a.disputedPoints || []).length ? `<span class="ap-badge" style="color:var(--gold);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.1);"><span class="material-icons-round" style="font-size:0.6875rem;">flag</span>${(a.disputedPoints || []).length} disputed</span>` : '';
+        const disputed = (a.disputedPoints || []).length ? `<span class="ap-badge">${(a.disputedPoints || []).length} disputed</span>` : '';
         const verdicts = (a.rubricVerdicts || []).map((v) => {
           const got = v.earned;
           return `
             <div class="ap-detail-verdict ${got ? 'got' : 'lost'}">
               <span class="material-icons-round">${got ? 'check_circle' : 'cancel'}</span>
-              <span>${esc(verdictLabel(v.rubricPointId))}${got ? '' : ' — <b>Missing:</b> ' + esc(v.feedback || 'no feedback')}</span>
+              <span>${esc(verdictLabel(v.rubricPointId))}${got ? '' : '. <b>Missing:</b> ' + esc(v.feedback || 'no feedback')}</span>
             </div>`;
         }).join('');
         return `
           <div class="ap-attempt-row-wrap" data-attempt="${i}">
             <button type="button" class="ap-attempt-row">
-              <span class="ap-attempt-score">${a.score}<span style="color:var(--tx3);font-size:0.875rem;">/${a.totalPoints}</span></span>
+              <span class="ap-attempt-score">${a.score}/${a.totalPoints}</span>
               <span class="ap-attempt-main">
-                <span class="ap-attempt-name">${esc(a.frqId || 'Unknown FRQ')} · ${pct}%</span>
-                <span class="ap-attempt-sub">${dateLabel(a.createdAt)} · ${mmss(a.timeSpentSec)} spent (${pace}) ${esc(a.timeAllottedSec ? 'of ' + mmss(a.timeAllottedSec) : '')}</span>
+                <span class="ap-attempt-name">${esc(frqName(a.frqId))}</span>
+                <span class="ap-attempt-sub">${dateLabel(a.createdAt)}, ${mmss(a.timeSpentSec)}${a.timeAllottedSec ? ' of ' + mmss(a.timeAllottedSec) : ''}</span>
               </span>
               ${disputed}
               <span class="ap-attempt-carot"><span class="material-icons-round">expand_more</span></span>
@@ -452,9 +461,8 @@
 
     function applyCourseMeta() {
       const course = window.KorahAP.getCourse(courseSlug);
-      $('progress-course-title').textContent = course.name + ' Progress';
-      document.title = 'Korah AI — ' + course.name + ' Progress';
-      $('progress-frq-link').href = './frqs.html?course=' + encodeURIComponent(courseSlug);
+      document.title = 'Korah AI | ' + course.name + ' Progress';
+      $('progress-frq-link').href = $('progress-empty').href = './frqs.html?course=' + encodeURIComponent(courseSlug);
       renderChips();
     }
 
@@ -463,6 +471,7 @@
       try {
         const frqs = await window.KorahAP.loadFrqs(courseSlug);
         (frqs || []).forEach((f) => {
+          titleById.set(f.id, f.title);
           (f.parts || []).forEach((p) => {
             (p.rubricPoints || []).forEach((rp) => {
               rubricById.set(rp.id, { partLabel: p.label || '', criterion: rp.criterion || rp.id });
@@ -501,6 +510,10 @@
       await loadRubric();
       await gatherAttempts();
       $('progress-demo-note').hidden = !usingPlaceholders;
+      $('progress-loading').hidden = true;
+      $('progress-empty').hidden = attempts.length > 0;
+      $('progress-body').hidden = !attempts.length;
+      if (!attempts.length) return;
       renderSummary();
       renderTrend();
       renderWeakness();
@@ -515,7 +528,7 @@
         if (!col) return;
         const idx = Number(col.getAttribute('data-attempt'));
         const rows = document.querySelectorAll('#progress-attempts .ap-attempt-row-wrap');
-        const target = rows[idx];
+        const target = rows[rows.length - 1 - idx]; // the list is newest first, the chart oldest first
         if (!target) return;
         target.classList.toggle('open');
         target.scrollIntoView({ behavior: 'smooth', block: 'center' });

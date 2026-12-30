@@ -29,5 +29,5 @@ const t = Date.now();
 const generated = await speak({ text: 'Cohesion is the attraction between water molecules.' });
 assert.notDeepEqual(generated, saved);
 console.log('New reply in', Date.now()-t, 'ms;', (generated.length-44)/48000, 'seconds of audio');
-if (process.argv.includes('--save')) fs.writeFileSync('../voice-auditions/Korah-reply.wav', generated);
+if (process.argv.includes('--save')) fs.writeFileSync('../ap-media/voice-auditions/Korah-reply.wav', generated);
 

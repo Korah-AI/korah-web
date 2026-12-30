@@ -26,7 +26,7 @@
 <script src="../transitions/page-transitions.js"></script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Korah AI — AP FRQ Attempt</title>
+<title>Korah AI | AP free response</title>
 <link rel="icon" type="image/png" href="../logo-images/newlogo0.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -40,6 +40,8 @@
 <link rel="stylesheet" href="../sat/css/sat.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
 <link rel="stylesheet" href="./css/ap.css"/>
+<link rel="stylesheet" href="../app/ux.css"/>
+<script src="../app/ux.js" defer></script>
 </head>
 
 <body class="sat-grey ap-flat">
@@ -123,7 +125,7 @@
 
     <div class="chat-title-area">
       <div class="korah-status-dot"></div>
-      <span class="font-semibold tx text-sm" id="chat-title">AP FRQ Attempt</span>
+      <span class="font-semibold tx text-sm" id="chat-title">Free response</span>
     </div>
   </header>
 
@@ -134,7 +136,102 @@
   <div class="ap-page" id="ap-app-root" style="padding: 1.75rem clamp(1.25rem, 7vw, 7rem) 3.75rem; overflow-x: hidden;">
     <div class="ap-page-inner">
 
-      <a class="ap-back-link" href="./home.html" id="btn-back-frqs" hidden><span class="material-icons-round" style="font-size:1rem;">arrow_back</span> Back to questions</a>
+      <header class="sat-bank-topline">
+        <img src="../logo-images/newlogo2.png" class="sat-bank-topline-logo" alt="Korah logo"/>
+        <h1 class="sat-bank-title" id="ap-page-title">Loading question...</h1>
+        <a href="./home.html" class="sat-bank-backlink" id="btn-back-frqs" hidden>All questions <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </header>
+      <p class="ap-frq-from" id="ap-frq-breadcrumb"></p>
+
+      <!-- ═══ STATE 1: PRE-ATTEMPT ═══ -->
+      <div id="view-pre">
+        <div class="ap-exam-row k-cell k-blue">
+          <span class="ap-exam-text">
+            <strong id="pre-facts"></strong>
+            <span>The question appears when you start. You can keep writing after the time runs out.</span>
+          </span>
+          <button id="btn-start" class="k-chip" type="button">Start</button>
+        </div>
+      </div>
+
+      <!-- ═══ STATE 2: ACTIVE ATTEMPT ═══ -->
+      <div id="view-active" class="ap-attempt-cols" hidden>
+        <section class="ap-panel-card ap-question" id="frq-active-prompt" aria-label="Question"></section>
+        <section>
+          <h2 class="home-section-head">Your answer <span class="k-chip is-tone k-blue ap-timer" id="timer-pill"></span></h2>
+          <div id="answer-palette-host" class="ap-math-palette" aria-label="Math shortcut keys for typing your answer"></div>
+          <div id="answer-box" class="ap-answer-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Type your answer here. Equations you build with the math shortcut buttons appear as readable math." data-ph="Type your answer, or add photos of handwritten work"></div>
+          <div class="ap-transcript-meta"><span id="answer-count">0 / 20,000</span></div>
+          <button id="photo-drop" class="ap-photo-drop" type="button"><span class="material-icons-round">photo_camera</span> Add photos of handwritten work</button>
+          <input type="file" id="photo-input" accept="image/*" multiple hidden/>
+          <div id="photo-grid" class="ap-photo-grid"></div>
+          <div id="photo-warning" class="ap-photo-warning" hidden></div>
+          <div class="ap-actions-row">
+            <button id="btn-submit" class="ap-primary-btn" type="button">Submit for grading</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══ STATE 3+4: TRANSCRIPTION REVIEW ═══ -->
+      <div id="view-transcribe" hidden>
+        <h2 class="home-section-head">Check what we read</h2>
+        <div class="ap-panel-card">
+          <div id="transcribe-thumbs" class="ap-thumb-strip"></div>
+          <p class="ap-answer-box-note" id="transcribe-note"></p>
+          <div id="math-palette-host" class="ap-math-palette" aria-label="Math shortcut keys for correcting the transcription"></div>
+          <div id="transcript-editor" class="ap-transcript-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Review and correct the transcribed text. Equations appear as readable math." data-ph="Fix any mistakes, then grade it"></div>
+          <div class="ap-transcript-meta"><span id="transcript-count">0 / 20,000</span></div>
+          <div class="ap-actions-row">
+            <button id="btn-retranscribe" class="ap-ghost-btn" type="button">Undo my edits</button>
+            <button id="btn-confirm-transcript" class="ap-primary-btn" type="button">Grade it</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ STATE 5: GRADING ═══ -->
+      <div id="view-grading" hidden>
+        <div class="ap-loading">
+          <div class="ap-spinner"></div>
+          <div class="ap-loading-text">Grading your answer...</div>
+          <div class="ap-loading-sub">This usually takes 20 to 40 seconds</div>
+        </div>
+      </div>
+
+      <!-- ═══ STATE 6: FEEDBACK ═══ -->
+      <div id="view-feedback" class="ap-feedback" hidden>
+        <div id="feedback-head"></div>
+
+        <h2 class="home-section-head">Points</h2>
+        <div id="feedback-ledger" class="ap-panel-card ap-ledger"></div>
+
+        <h2 class="home-section-head">Fix this next</h2>
+        <p class="ap-panel-card ap-fix-text" id="fix-text"></p>
+
+        <div class="ap-compare">
+          <section>
+            <h2 class="home-section-head">Your answer</h2>
+            <p class="ap-panel-card ap-compare-text" id="compare-student"></p>
+          </section>
+          <section>
+            <h2 class="home-section-head">Sample answer</h2>
+            <p class="ap-panel-card ap-compare-text" id="compare-sample"></p>
+          </section>
+        </div>
+
+        <div class="ap-actions-row">
+          <!-- Removed with the AP Progress page (archive/ap/progress.html).
+          <a id="btn-view-progress" class="ap-ghost-btn" href="./progress.html">See progress</a>
+          -->
+          <a id="btn-try-another" class="ap-primary-btn" href="./home.html">Try another question</a>
+        </div>
+      </div>
+
+      <!-- Page-level status lines (visible across all states) -->
+      <div id="submit-panel" class="ap-status-line" role="status"></div>
+      <div id="photo-feedback" class="ap-status-line" role="status"></div>
+
+      <!-- Replaced by the shorter layout above:
+      <a class="ap-back-link" href="./index.html" id="btn-back-frqs" hidden><span class="material-icons-round" style="font-size:1rem;">arrow_back</span> Back to questions</a>
 
       <div class="ap-eyebrow-row">
         <img src="../logo-images/newlogo12.png" class="ap-eyebrow-logo" alt="Korah logo"/>
@@ -142,7 +239,7 @@
       </div>
       <h1 class="ap-page-title" id="ap-page-title">Loading question...</h1>
 
-      <!-- ═══ STATE 1: PRE-ATTEMPT ═══ -->
+      [ ═══ STATE 1: PRE-ATTEMPT ═══ ]
       <div id="view-pre">
         <div class="ap-meta-chips" id="frq-meta-chips"></div>
         <div class="ap-prompt-card">
@@ -159,7 +256,7 @@
         </div>
       </div>
 
-      <!-- ═══ STATE 2: ACTIVE ATTEMPT ═══ -->
+      [ ═══ STATE 2: ACTIVE ATTEMPT ═══ ]
       <div id="view-active" hidden>
         <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;" id="active-timer-bar" hidden>
           <span class="ap-timer-pill" id="timer-pill"><span class="material-icons-round">timer</span>00:00</span>
@@ -190,7 +287,7 @@
         </div>
       </div>
 
-      <!-- ═══ STATE 3+4: TRANSCRIPTION REVIEW ═══ -->
+      [ ═══ STATE 3+4: TRANSCRIPTION REVIEW ═══ ]
       <div id="view-transcribe" hidden>
         <div class="ap-prompt-card">
           <div class="ap-prompt-label">Review what was read</div>
@@ -206,7 +303,7 @@
         </div>
       </div>
 
-      <!-- ═══ STATE 5: GRADING ═══ -->
+      [ ═══ STATE 5: GRADING ═══ ]
       <div id="view-grading" hidden>
         <div class="ap-loading">
           <div class="ap-spinner"></div>
@@ -215,7 +312,7 @@
         </div>
       </div>
 
-      <!-- ═══ STATE 6: FEEDBACK ═══ -->
+      [ ═══ STATE 6: FEEDBACK ═══ ]
       <div id="view-feedback" hidden>
         <div id="feedback-head" class="ap-score-head"></div>
 
@@ -257,9 +354,10 @@
         </div>
       </div>
 
-      <!-- Page-level status lines (visible across all states) -->
+      [ Page-level status lines (visible across all states) ]
       <div id="submit-panel" class="ap-status-line" style="margin-top:1rem;color:var(--tx3);font-size:0.8125rem;"></div>
       <div id="photo-feedback" class="ap-status-line" style="margin-top:0.75rem;padding:0.625rem 0.875rem;border-radius:0.75rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.35);color:var(--red);font-size:0.8125rem;line-height:1.5;"></div>
+      -->
 
     </div>
   </div>

@@ -1,6 +1,6 @@
 // Generates reusable stroke paths and standalone specimen sheets.
 const fs=require('fs'),path=require('path');
-const root=path.join(__dirname,'../..'),dir=path.join(root,'biology-preview/Handwriting');
+const root=path.join(__dirname,'../..'),dir=path.join(root,'ap-media/biology-preview/Handwriting');
 fs.mkdirSync(dir,{recursive:true});
 const original = {
  a:'M6 5C1 1 -1 12 3 10Q5 9 6 4L6 10',

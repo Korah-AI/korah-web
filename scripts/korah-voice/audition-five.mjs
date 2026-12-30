@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {designVoice,profile,replyAudio} from '../../korah-bot/api/_lib/korah-gemini.js';
 const root=new URL('../../',import.meta.url);
 const folder=new URL('.korah-voice/tutors/',root);
-const output=new URL('voice-auditions/Tutors/',root);
+const output=new URL('ap-media/voice-auditions/Tutors/',root);
 const designs=[
  ['Rowan','A grounded baritone in his mid thirties. Soft rounded vowels, a very smooth, warm chest tone, intimate and quietly thoughtful. His pitch settles gently at the end of each observation.'],
  ['Eli','A young adult teaching assistant with a light, clear midrange voice. Slightly forward resonance, relaxed conversational contractions, a hint of a smile when something clicks.'],

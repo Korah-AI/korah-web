@@ -241,7 +241,7 @@ if __name__=='__main__':
     parser.add_argument('--delivery',type=Path,help='Alternate local 24 kHz delivery sample')
     args=parser.parse_args()
     root=HOME.parent
-    model=load_ac(args.delivery or root/'korah-pilot-0/preview-2.wav',root/'korah-pilot-3/original-1.wav')
+    model=load_ac(args.delivery or root/'ap-media/voice-auditions/korah-pilot-0/preview-2.wav',root/'ap-media/voice-auditions/korah-pilot-3/original-1.wav')
     sf.write(args.output,render(model,args.script.read_text(encoding='utf-8-sig'),args.seed,
                                 word_stress=args.word_stress),RATE,subtype='PCM_16')
 

@@ -142,6 +142,8 @@ docs/WIZARD-UI-PATTERNS.md. Scrollbar width stays at 6px.
 See `../README.md` for the API route map and the source-control tips (there is no
 working local preview — you commit and check the deployed site).
 
+**Adding or changing anything that moves?** Read `../docs/UX.md`.
+
 **Building any page, card, modal or toast?** Read `../docs/UI-DESIGN-SYSTEM.md` first. It is the
 UI source of truth: the flat neutral palette and tone pairs (colour only in text, icons and
 button fills), the page shell (topbar, scroller gutter, 74rem cap, stars behind the page),
@@ -166,7 +168,7 @@ in `korah-bot/sat/rush.html`, `css/sat-rush.css`, `js/sat-rush.js` and `sat/stud
   renaming the classes and pointing `--acc` at the control's tone:
 
   ```css
-  /* Panel: absolute under its trigger, flat --sf surface, grows from the trigger. */
+  /* Panel: absolute under its trigger, flat --sf surface, clip rolls from the trigger. */
   .x-menu {
       position: absolute;
       top: calc(100% + 0.4rem);
@@ -181,16 +183,14 @@ in `korah-bot/sat/rush.html`, `css/sat-rush.css`, `js/sat-rush.js` and `sat/stud
       display: none;
       flex-direction: column;
       gap: 0.125rem;
-      transform-origin: top left;
+      clip-path: inset(0 0 100% round 0.875rem);
+      transition: clip-path var(--ux-open) var(--ux-ease-in-out), display var(--ux-open) allow-discrete;
   }
   .x-dd.is-open .x-menu {
       display: flex;
-      animation: menuIn .16s cubic-bezier(.23, 1, .32, 1) both;
+      clip-path: inset(-64px round 0.875rem);
   }
-  @keyframes menuIn {
-      from { opacity: 0; transform: translateY(-0.375rem) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  @starting-style { .x-dd.is-open .x-menu { clip-path: inset(0 0 100% round 0.875rem); } }
 
   /* Trigger: grows on hover, presses in on click, caret flips when open. */
   .x-btn {
@@ -222,5 +222,5 @@ in `korah-bot/sat/rush.html`, `css/sat-rush.css`, `js/sat-rush.js` and `sat/stud
   ```
 
   Open and close by toggling `.is-open` on the wrapper, never by setting
-  `style.display` from JS. Keep the open animation at 0.16–0.2s. Close on an
+  `style.display` from JS. Both directions roll over `--ux-open`. Close on an
   outside click, and close any sibling menu first so only one is ever open.

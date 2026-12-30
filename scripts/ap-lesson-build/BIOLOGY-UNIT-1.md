@@ -51,7 +51,7 @@ All seven Unit 1 lessons are compiled and voiced. They contain 98 teaching segme
 
 The sketchbook uses pond-art.cjs and biology-illustrations.cjs for diagrams, sketch-pen.js for lettering and sketch-guide.js with korah-motion.js for 12 animated poses. Select a diagram to pause and enlarge it. Top captions use lesson-captions.js to group 4–9 words at a time. Word timing is estimated from recording duration and pauses.
 
-The app uses Gemini for student questions and written grading with optional spoken feedback. The standalone biology-preview/Unit-1.html includes explanations for self-review and runs offline.
+The app uses Gemini for student questions and written grading with optional spoken feedback. The standalone ap-media/biology-preview/Unit-1.html includes explanations for self-review and runs offline.
 
 ## Validation results
 

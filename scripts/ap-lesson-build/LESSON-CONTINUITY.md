@@ -28,7 +28,7 @@ Each lesson should answer a question the previous lesson made worth asking. Writ
 
 ## Narration
 
-Korah is the approved working voice name. Compare delivery against voice-auditions/Korah.wav. The local engine, saved MP3 builder and dynamic reply service are documented in [the Korah voice guide](../korah-voice/README.md). The audition includes hand edits, so generated delivery will vary.
+Korah is the approved working voice name. Compare delivery against ap-media/voice-auditions/Korah.wav. The local engine, saved MP3 builder and dynamic reply service are documented in [the Korah voice guide](../korah-voice/README.md). The audition includes hand edits, so generated delivery will vary.
 
 ## AP Calculus AB
 

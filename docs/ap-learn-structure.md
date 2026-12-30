@@ -1,7 +1,7 @@
 # AP Learn frontend structure
 
 A map of the AP Learn frontend (issue #91) for anyone adding saving or content to it.
-Everything here is on the `thanmaya/ap-learn` branch. No backend is connected yet.
+No backend is connected yet.
 
 ## Files
 
@@ -9,10 +9,13 @@ Everything here is on the `thanmaya/ap-learn` branch. No backend is connected ye
 korah-bot/ap/
   home.html                    AP hub and course page
   mcq-player.html              Question player and its results popup
+  exam.html                    Timed mock exam, in the same player
 
   css/
     ap.css                     Hub, class picker, tabs, flashcards, study guides
     mcq.css                    Question player and its results popup
+    player.css                 Player colors and layout, shared by mcq-player.html and exam.html
+    exam.css                   Mock exam start and results pages
 
   js/
     ap-home.js                 Hub, class picker popup, course page tabs
@@ -20,6 +23,8 @@ korah-bot/ap/
     ap-guide.js                Study guide page, chapter list and Ask Korah panel
     ap-learn-content.js        CONTENT: loads the guides, decks and cheatsheets for a course
     mcq-player.js              Questions, timer, results popup
+    ap-exam.js                 Mock exam: parts, countdown, scoring, results
+    player-ui.js               Answer rows and question navigator for both players
     ap-motion.js               Slides, fades and roll-open animations the pages share
     ap-time.js                 Turns seconds into "2 min 5 sec"
     ap-classes-store.js        SAVING: class picks and "how you learn" answers
@@ -54,7 +59,12 @@ korah-bot/ap/
 | Class list, for all resources or one option | `ap/home.html#subjects`, `#questions`, `#guides`, `#lessons`, `#flashcards` or `#cheatsheets` | `ap-home.js` |
 | Make your own tab | `ap/home.html#ap-biology/make` | `ap-learn.js` |
 | Flashcard and study guide results | shown in the tab after studying | `ap-learn.js` |
+| Mock exam | `ap/exam.html?exam=calc-ab-mock-1` | `ap-exam.js` |
 | Question results | popup in `ap/mcq-player.html` | `mcq-player.js` |
+
+Study guides, Flashcards, Cheatsheets and Make your own are locked until #124 is done. They show
+blurred under a "Coming soon!" note, and study guide links open the locked tab. To open one, take
+its name out of `SOON` in `ap-home.js`. Lessons are open.
 
 ## Saving (Ian)
 

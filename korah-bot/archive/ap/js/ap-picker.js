@@ -11,20 +11,12 @@
       if (!response.ok) throw new Error(`manifest returned ${response.status}`);
       const manifest = await response.json();
       list.innerHTML = manifest.exams.map((exam) => `
-        <a class="ap-course-card ${COURSE_TONES[exam.course] || "tone-blue"}" href="${window.KorahAP.examUrl(exam.id)}">
-          <div class="ap-course-card-top">
-            <div class="ap-exam-icon"><span class="material-icons-round">functions</span></div>
-            <span class="ap-badge ap-badge-timer">${window.KorahAP.formatDuration(exam.durationSec)}</span>
-          </div>
-          <div>
-            <div class="ap-course-name">${exam.title}</div>
-            <p class="ap-course-tagline">${exam.blurb}</p>
-          </div>
-          <div class="ap-course-stats">
-            <span><b>${exam.questionCount}</b> questions</span>
-            <span>${exam.courseTitle}</span>
-          </div>
-          <span class="ap-course-cta">Review exam setup <span class="material-icons-round" style="font-size:1.125rem;">arrow_forward</span></span>
+        <a class="ap-exam-row k-cell ${COURSE_TONES[exam.course] || "tone-blue"}" href="${window.KorahAP.examUrl(exam.id)}">
+          <span class="ap-exam-text">
+            <strong>${exam.courseTitle} ${exam.title.toLowerCase()}</strong>
+            <span>${exam.questionCount} questions, ${window.KorahAP.formatDuration(exam.durationSec)}</span>
+          </span>
+          <span class="k-chip">Open exam</span>
         </a>`).join("");
     } catch (error) {
       console.error("[AP picker]", error);
