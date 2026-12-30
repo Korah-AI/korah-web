@@ -126,7 +126,7 @@ Every authenticated page follows this pattern (see `dashboard.html:587-634`):
 - Alpine.js `activeTab` state on `<html>` `x-data` (default: `'sat'`)
 - Tab-specific nav sections use `<template x-if>` to show/hide
 - SAT tab: shows existing SAT Practice nav links
-- ACT/AP tabs: ACT links to its coming soon page (`/act/index.html`), AP to the AP hub (`/ap/home.html`)
+- ACT/AP tabs: link to their own coming soon pages (`/act/index.html`, `/ap/index.html`)
 - College Prep tab: shows "Essays" nav link to `/college-prep/index.html`
 - HOME section (Home, Ask Korah, Study) visible for all tabs
 - Selector state is managed by the shared React sidebar
@@ -332,7 +332,7 @@ const content = data.choices?.[0]?.message?.content;
 - Highlights are ProseMirror decorations (outside document text), survive typing automatically
 
 ### 5.9 ACT / AP Practice (Coming Soon)
-- `act/index.html`: Full Korah-layout page with "Coming Soon" content. AP is live at `ap/home.html`
+- `act/index.html` and `ap/index.html`: Full Korah-layout pages with "Coming Soon" content
 - Sidebar tab selector links to these pages when ACT/AP tabs are active
 
 ---

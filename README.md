@@ -10,7 +10,7 @@ Korah is a passion project that provides free exam prep resources to underrepres
 | --- | --- | --- |
 | **SAT prep** | Take timed, full-length tests, work through the question bank, or get a practice set based on your weakest skills. | [SAT dashboard](korah-bot/sat/dashboard.html) · [Practice tests](korah-bot/sat/practice-test/index.html) · [Tailored practice](korah-bot/sat/tailored.html) |
 | **Daily study** | Build a study plan around your test date, track progress, and practice SAT vocabulary with quizzes and flashcards. | [Study planner](korah-bot/sat/study-plan.html) · [Vocabulary](korah-bot/sat/vocab/learn.html) |
-| **AP prep** | Browse multiple-choice and free-response questions by course, and take practice exams. | [AP hub](korah-bot/ap/home.html) · [Question bank](korah-bot/ap/practice.html) |
+| **AP prep** | Browse multiple-choice and free-response questions by course, take practice exams, and review your progress. | [AP hub](korah-bot/ap/home.html) · [Question bank](korah-bot/ap/practice.html) · [Practice exams](korah-bot/ap/exams.html) |
 | **AI tutoring and study tools** | Ask Korah for help, work through math with Desmos, and create study guides, flashcards, or practice tests. | [Korah chat](korah-bot/chat.html) · [Math chat](korah-bot/sat/math-chat.html) · [Study tools](korah-bot/study/feed.html) |
 | **College prep** | Draft an essay and get feedback, or explore colleges with SAT score and admissions data. | [Essay tools](korah-bot/college-prep/index.html) · [College Match](korah-bot/sat/college-match/index.html) |
 

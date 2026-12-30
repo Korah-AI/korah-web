@@ -361,7 +361,8 @@
     el('compare-sample').innerHTML = safeHtml(frq.sampleResponse || 'This question has no sample answer yet.');
     renderMath(el('compare-sample'));
 
-    el('btn-try-another').href = `./home.html#${encodeURIComponent(courseSlug)}/frqs`;
+    el('btn-try-another').href = `./frqs.html?course=${encodeURIComponent(courseSlug)}`;
+    el('btn-view-progress').href = `./progress.html?course=${encodeURIComponent(courseSlug)}`;
 
     showView('feedback');
     window.scrollTo(0, 0);
@@ -464,7 +465,7 @@
     }
 
     if (!state.course) {
-      $('ap-app-root').innerHTML = '<p class="ap-panel-empty">We do not have that course yet. <a href="./home.html">See all courses</a></p>';
+      $('ap-app-root').innerHTML = '<p class="ap-panel-empty">We do not have that course yet. <a href="./index.html">See all courses</a></p>';
       return;
     }
 
@@ -495,7 +496,7 @@
 
     const frq = await window.KorahAP.getFrq(courseSlug, frqId);
     if (!frq) {
-      $('ap-app-root').innerHTML = `<p class="ap-panel-empty">We could not find that question. <a href="./home.html#${encodeURIComponent(courseSlug)}/frqs">See all ${esc(state.course.name)} questions</a></p>`;
+      $('ap-app-root').innerHTML = `<p class="ap-panel-empty">We could not find that question. <a href="./frqs.html?course=${encodeURIComponent(courseSlug)}">See all ${esc(state.course.name)} questions</a></p>`;
       return;
     }
     state.frq = frq;

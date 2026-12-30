@@ -22,7 +22,7 @@ const blank = (s) => s.replace(/[^\n]/g, ' '); // keeps offsets and line numbers
 
 // ---- file set ----
 const SKIP = ['korah-bot/archive/', 'korah-bot/ui-components/', 'korah-bot/next/', 'korah-bot/sidebar-react/node_modules/'];
-const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'korah-bot'], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'korah-bot'], { cwd: REPO, encoding: 'utf8' })
   .split('\n').filter(Boolean)
   .filter((f) => fs.existsSync(path.join(REPO, f)))
   .filter((f) => !SKIP.some((s) => f.startsWith(s)) && !f.endsWith('.min.js') && f !== 'korah-bot/app/sidebar-react.js')

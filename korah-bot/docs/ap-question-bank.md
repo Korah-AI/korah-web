@@ -34,8 +34,8 @@ home.html (hub)  ->  home.html#{course-slug} (selector)  ->  practice.html (play
 Shown when the URL has no hash. The sidebar Home button (AP tab) and the AP pill
 both link here.
 
-- Greeting, the exam date (`EXAM_START` in `ap-home.js`), and links to the
-  question bank and cheatsheets.
+- Greeting, countdown to the exam date (`EXAM_START` in `ap-home.js`), shortcut
+  pills, four stat cards, and one card per course.
 - Course cards are generated from `COURSES` in `mcq-bank.js`.
 - Stats come from `KorahAPQuestions.getSummary()` after sign-in: attempts,
   accuracy, saved questions, and recent errors. The Saved and Errors cards show
@@ -184,8 +184,8 @@ Example: AP Biology, slug `ap-biology`.
 2. **Course list.** Add an entry to `COURSES` in `ap/js/ap-bank.js`:
    `slug`, `name`, `shortName`, `description`, `tagline`, `format`, `icon`
    (a Material Icons Round name, shown as the card's corner icon), `frqLabel`,
-   `frqUnit`. This is used by the attempt page. The course's Free response tab in
-   `ap/home.html` reads `frqs.json` and says "coming soon" without one.
+   `frqUnit`. This also puts the course in the FRQ picker (`ap/index.html`), and
+   that page falls back to a placeholder when there is no `frqs.json`.
 3. **Card color.** Add the tone to one of the `:is(.ap-hub-course, ...)` groups in
    `ap/css/ap.css` (each sets `--acc` for the icon and `--acc-fill` for the button)
    and map the slug in `TONES` at the top of `ap/js/ap-home.js`.

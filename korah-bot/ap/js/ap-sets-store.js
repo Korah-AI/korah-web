@@ -24,16 +24,3 @@ export async function loadApSets() {
 export async function saveApSets(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; }
 }
-
-// Progress on Korah's own study guides and flashcards, by id:
-//   { 'ap-biology/guide/1.1': { learned, seconds }, 'ap-biology/cards/<deck id>': { learned, seconds } }
-const DONE_KEY = 'korah_ap_done';
-export async function loadApDone() {
-  try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch { return {}; }
-}
-// Changes one entry and keeps the rest. Resolves to false when the browser refused to save.
-export async function saveApDone(id, fields) {
-  const all = await loadApDone();
-  all[id] = { ...all[id], ...fields };
-  try { localStorage.setItem(DONE_KEY, JSON.stringify(all)); return true; } catch { return false; }
-}

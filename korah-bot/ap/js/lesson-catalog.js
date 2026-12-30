@@ -28,39 +28,26 @@ export async function renderCatalog({ progress = null, guest = false } = {}) {
     return;
   }
 
-  $('lcList').innerHTML = await lessonList(course, { progress, guest });
-}
-
-// The course's lessons with the student's progress on each: pct, and finished.
-// Also used by the Lessons tab in ap-learn.js.
-export async function loadLessons(course, progress = null) {
   const [index, done] = await Promise.all([
-    fetch(`./data/${course.slug}/lessons/index.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
-    progress ? progress.list(course.slug).catch(() => ({})) : {},
+    fetch(`./data/${slug}/lessons/index.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    progress ? progress.list(slug).catch(() => ({})) : {},
   ]);
-  return (index?.lessons || []).map(l => {
-    const p = done[l.slug], finished = p?.status === 'finished';
-    return { ...l, started: !!p, finished, pct: finished ? 100 : p ? Math.round(((p.furthestBeat || 0) + 1) / l.beats * 100) : 0 };
-  });
-}
-
-// The course's lessons as cards grouped by unit.
-async function lessonList(course, { progress = null, guest = false } = {}) {
-  const slug = course.slug;
-  const lessons = await loadLessons(course, progress);
+  const lessons = index?.lessons || [];
   if (!lessons.length) {
-    return '<div class="lc-empty">No lessons for this course yet.</div>';
+    $('lcList').innerHTML = '<div class="lc-empty">No lessons for this course yet.</div>';
+    return;
   }
 
   const units = [...new Set(lessons.map(l => l.unit))].sort((a, b) => a - b);
   let n = 0;
-  return units.map(u => `
+  $('lcList').innerHTML = units.map(u => `
     <section class="lc-unit">
       <h2 class="lc-unit-head"><span class="material-icons-round">school</span>${esc(unitLabel(course, u))}</h2>
       <div class="lc-cards">${lessons.filter(l => l.unit === u).map(l => {
-        const { pct } = l;
-        const state = l.finished ? '<span class="lc-state is-finished">Finished</span>'
-          : l.started ? `<span class="lc-state">${pct}%</span>` : '<span class="lc-state">Not started</span>';
+        const p = done[l.slug];
+        const pct = p?.status === 'finished' ? 100 : p ? Math.round(((p.furthestBeat || 0) + 1) / l.beats * 100) : 0;
+        const state = p?.status === 'finished' ? '<span class="lc-state is-finished">Finished</span>'
+          : p ? `<span class="lc-state">${pct}%</span>` : '<span class="lc-state">Not started</span>';
         return `
           <a class="lc-card" style="animation-delay:${Math.min(n++, 8) * 30}ms" href="./lesson.html?course=${slug}&lesson=${l.slug}" ${guest ? 'data-requires-auth' : ''}>
             <span class="lc-topic">Topic ${esc(l.topic)}</span>

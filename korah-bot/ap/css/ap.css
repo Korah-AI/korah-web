@@ -572,70 +572,111 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
   .ap-qb-check, .ap-qb-next { width: 100%; }
 }
 
-/* ── AP Hub (home.html): greeting, exam date, analytics strip, subject tiles, and
-      the per-course question bank section. ── */
-.ap-hub-top { display: grid; grid-template-columns: 1fr minmax(17.5rem, 25rem); gap: 1.5rem; align-items: center; margin-bottom: 2rem; }
-.ap-hub-greet { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; color: var(--tx); }
-.ap-hub-greet .name { color: var(--tx2); }
-.ap-hub-start { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1.375rem; }
-.ap-hub-start .ap-cls-btn { border-radius: 0.75rem; text-decoration: none; }
-.ap-hub-link {
-    display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--tx2);
-    font: inherit; font-size: 0.9375rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: color .18s ease;
+/* ── AP Hub (home.html): greeting, countdown, stat tiles, subject tiles, and
+      the per-course question bank section. Mirrors home.html: .home-hero,
+      .countdown-card, .home-section-head, .stat-card and .pt-card. ── */
+.ap-hub-top { display: grid; grid-template-columns: 1fr minmax(17.5rem, 22.5rem); gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.ap-hub-greet { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--tx); }
+.ap-hub-greet .name { font-weight: 700; color: var(--tx2); }
+.ap-hub-greet-sub { margin: 0.625rem 0 1.375rem; font-size: 0.9375rem; color: var(--tx2); }
+
+/* Shortcut pills: solid tone fill with white text and icon. ap-home.js still swaps
+   the pair every few seconds; the pills only fade in and out. */
+.ap-hub-jump { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.ap-hub-jump a {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 1rem; border-radius: 0.5rem;
+    background: var(--acc-fill); border: 0.0625rem solid var(--acc-fill); color: #fff;
+    font-size: 0.875rem; font-weight: 600; text-decoration: none;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .18s ease;
+    animation: apJumpIn .2s cubic-bezier(.23, 1, .32, 1) backwards;
 }
-.ap-hub-link:hover { color: var(--tx); }
-.ap-hub-link .material-icons-round { font-size: 1.125rem; }
-
-.ap-hub-exam { padding: 1.375rem 1.5rem; border: 0.0625rem solid var(--bd); border-radius: 1.125rem; background: var(--sf); }
-.ap-hub-exam p { margin: 0; font-size: 0.9375rem; font-weight: 500; color: var(--tx2); }
-.ap-hub-exam strong { display: block; margin: 0.875rem 0 1.125rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: var(--tx); }
-
-.ap-hub-section-head { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 0.875rem; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.01em; color: var(--tx2); }
-.ap-hub-section-head .material-icons-round { font-size: 1.375rem; opacity: .7; }
-
-/* One panel; the 1px gaps show its --bd background as dividers. */
-.ap-hub-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.0625rem; overflow: hidden; margin-bottom: 2.25rem; border: 0.0625rem solid var(--bd); border-radius: 1.125rem; background: var(--bd); }
-.ap-hub-stat { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 0.75rem; min-height: 6.25rem; padding: 1.125rem 1.375rem; align-content: center; background: var(--sf); }
-.ap-hub-stat > span { grid-column: 1 / -1; font-size: 0.9375rem; font-weight: 500; color: var(--tx2); }
-.ap-hub-stat strong { min-height: 2.25rem; font-size: 1.875rem; font-weight: 500; letter-spacing: -0.02em; line-height: 2.25rem; font-variant-numeric: tabular-nums; color: var(--tx); }
-.ap-hub-head-actions { display: flex; align-items: center; gap: 1.25rem; }
-.ap-hub-chip {
-    display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2.25rem; padding: 0 0.9375rem; border-radius: 1.125rem;
-    background: var(--sf2); color: var(--tx); font-size: 0.875rem; font-weight: 500; text-decoration: none; white-space: nowrap;
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1);
+.ap-hub-jump a:nth-child(2) { animation-delay: .06s; }
+/* Dark shade sweeps left to right in 4s, then holds full for the last second of JUMP_MS (ap-home.js) before the fade-out. */
+.ap-hub-jump a::after {
+    content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22);
+    transform: scaleX(0); transform-origin: left; pointer-events: none;
+    animation: apJumpTimer 4s linear forwards;
 }
-.ap-hub-chip[hidden] { display: none; }
-.ap-hub-chip:hover { transform: scale(1.03); }
-.ap-hub-chip:active { transform: scale(0.98); }
-.ap-hub-chip .material-icons-round { margin-right: -0.25rem; font-size: 1.125rem; color: var(--tx2); }
-:is(.ap-hub-link, .ap-hub-chip):focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.125rem; }
+@keyframes apJumpTimer { to { transform: scaleX(1); } }
+.ap-hub-jump.is-leaving a { animation: apJumpOut .3s ease forwards; pointer-events: none; }
+@keyframes apJumpIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes apJumpOut { to { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .ap-hub-jump a, .ap-hub-jump a::after { animation: none; } }
+.ap-hub-jump a:hover { transform: scale(1.03); }
+.ap-hub-jump a:active { transform: scale(0.98); }
+.ap-hub-jump .material-icons-round { font-size: 1.125rem; }
 
-/* Subject tiles: filled tone card, large faint corner icon, white CTA. */
+/* Filled tone cards: countdown and the four stat tiles are flat solid fills
+   with white text and a large faint corner icon. */
+.ap-hub-exam, .ap-hub-stat, .ap-hub-course {
+    position: relative; overflow: hidden; color: #fff;
+    background: var(--acc-fill); border: 0.0625rem solid var(--acc-fill);
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
+}
+.ap-hub-exam > :not(.ap-hub-stat-watermark), .ap-hub-stat > :not(.ap-hub-stat-watermark) { position: relative; z-index: 1; }
+.ap-hub-exam {
+    --acc-fill: var(--fill-amber);
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 10.75rem;
+    padding: 1.375rem 1.5rem 2rem; border-radius: 1.125rem;
+}
+.ap-hub-exam:hover { transform: scale(1.01); box-shadow: var(--lift); }
+.ap-hub-exam-label { margin-bottom: 0.875rem; font-size: 0.8125rem; font-weight: 600; }
+.ap-hub-exam-grid { display: flex; gap: 0.75rem; align-items: baseline; }
+.ap-hub-exam-num { font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ap-hub-exam-unit { margin-left: 0.125rem; font-size: 0.6875rem; font-weight: 600; }
+.ap-hub-exam-date { margin-top: 1rem; font-size: 0.875rem; }
+
+.ap-hub-section-head { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.875rem; font-size: 0.875rem; font-weight: 700; color: var(--tx); }
+.ap-hub-section-head .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
+
+.ap-hub-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+.ap-hub-stat { min-height: 7.375rem; padding: 1.125rem 1.25rem; border-radius: 1rem; }
+.ap-hub-stat:nth-child(2) { --acc-fill: var(--fill-green); }
+.ap-hub-stat:nth-child(3) { --acc-fill: var(--fill-pink); }
+.ap-hub-stat:nth-child(4) { --acc-fill: var(--fill-orange); }
+.ap-hub-stat:nth-child(5) { --acc-fill: var(--fill-teal); }
+.ap-hub-stat:hover { transform: scale(1.02); box-shadow: var(--lift); }
+.ap-hub-stat-label { font-size: 1rem; font-weight: 600; }
+.ap-hub-stat-value { margin-top: 0.375rem; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ap-hub-stat-action {
+    display: inline-flex; align-items: center; height: 2rem; margin-top: 0.5rem; padding: 0 0.875rem;
+    border: 0.0625rem solid transparent; border-radius: 0.5rem;
+    background: #fff; color: color-mix(in srgb, var(--acc-fill) 72%, #000);
+    font-size: 0.75rem; font-weight: 600; text-decoration: none;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease;
+}
+.ap-hub-stat-action[hidden] { display: none; }
+.ap-hub-stat-action:hover { transform: scale(1.03); filter: brightness(1.05); }
+.ap-hub-stat-action:active { transform: scale(0.98); }
+.ap-hub-stat-action.danger { background: #fff; color: #b91c1c; }
+.ap-hub-stat-watermark { position: absolute; right: 0.5rem; bottom: 0.25rem; z-index: 0; font-size: 5.5rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none; }
+
+/* Subject tiles: filled tone card like the stat tiles, large faint corner icon, white CTA. */
 .ap-hub-courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .ap-hub-course {
-    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
     min-height: 9.5rem; padding: 1.25rem 1.375rem; border-radius: 1rem; text-decoration: none;
-    color: #fff; background: var(--acc-fill); transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
 }
 .ap-hub-course:hover { transform: scale(1.02); box-shadow: var(--lift); }
 .ap-hub-course:active { transform: scale(0.98); }
 /* Course tones, snapped to the shared palette: --acc for text and icons,
    --acc-fill for solid fills under white text. */
-:is(.ap-hub-course, .ap-cls-tile):is(.tone-math, .tone-trig, .tone-civic) { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
-:is(.ap-hub-course, .ap-cls-tile):is(.tone-english, .tone-chem) { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
-:is(.ap-hub-course, .ap-cls-tile).tone-science { --acc: var(--tone-red); --acc-fill: var(--fill-red); }
-:is(.ap-hub-course, .ap-cls-tile):is(.tone-life, .tone-earth) { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
-:is(.ap-hub-course, .ap-cls-tile).tone-mech { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
-:is(.ap-hub-course, .ap-cls-tile).tone-wave { --acc: var(--tone-teal); --acc-fill: var(--fill-teal); }
-:is(.ap-hub-course, .ap-cls-tile).tone-mind { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile):is(.tone-math, .tone-trig, .tone-civic) { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile):is(.tone-english, .tone-chem) { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile).tone-science { --acc: var(--tone-red); --acc-fill: var(--fill-red); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile):is(.tone-life, .tone-earth) { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile).tone-mech { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile).tone-wave { --acc: var(--tone-teal); --acc-fill: var(--fill-teal); }
+:is(.ap-hub-course, .ap-mcq-units, .ap-hub-jump a, .ap-cls-tile).tone-mind { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
 .ap-hub-course-top { display: flex; align-items: center; gap: 0.875rem; }
-.ap-hub-course-icon { position: absolute; right: 0.5rem; bottom: 0.25rem; font-size: 7rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none; }
-.ap-hub-course-name { position: relative; z-index: 1; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-.ap-hub-course-meta { display: block; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, .85); }
+.ap-hub-course-icon { position: absolute; right: 0.5rem; bottom: 0.25rem; font-size: 5.5rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none; }
+.ap-hub-course-name { position: relative; z-index: 1; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+
 .ap-hub-course-open {
     position: relative; z-index: 1;
-    align-self: flex-start; display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.75rem 0 1rem; border-radius: 1.125rem;
-    background: #fff; color: #111; font-size: 0.875rem; font-weight: 600;
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 1rem; border-radius: 0.5rem;
+    background: #fff; color: color-mix(in srgb, var(--acc-fill) 72%, #000); font-size: 0.8125rem; font-weight: 600;
     transition: filter .18s ease;
 }
 .ap-hub-course:hover .ap-hub-course-open { filter: brightness(1.12); }
@@ -645,11 +686,6 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 .ap-hub-view.is-entering { animation: apHubIn .2s cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes apHubIn { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ap-hub-view.is-entering { animation: none; } }
-/* The old screen on its way out (swap() in ap-motion.js). */
-.ap-page-inner, .ap-hub-view, #learnPanel { position: relative; }
-.ap-ghost { position: absolute !important; z-index: 1; box-sizing: border-box; max-width: none !important; margin: 0 !important; pointer-events: none; }
-.ap-ghost, .ap-ghost * { animation: none !important; transition: none !important; }
-.ap-page:has(.ap-ghost) { overflow-x: hidden; }
 .ap-hub-skel-check { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; }
 
 .ap-hub-crumb { display: flex; align-items: center; gap: 0.375rem; max-width: 52rem; margin: 0 auto 0.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--tx); }
@@ -658,72 +694,75 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 .ap-hub-crumb .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
 .ap-hub-title { max-width: 52rem; margin: 0 auto 1.25rem; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; color: var(--tx); }
 
-/* Course page: one narrow column. */
-#courseView { max-width: 60rem; margin: 0 auto; padding-top: 2rem; color: var(--tx); }
-#courseView > :is(.ap-hub-crumb, .ap-hub-title) { max-width: none; }
-#courseView > .ap-hub-crumb { font-weight: 500; }
-#courseView > .ap-hub-title { margin-bottom: 1.75rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; }
-.ap-course-foot { margin: 3.5rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--tx2); }
-.ap-course-intro { margin: 0; font-size: 1rem; line-height: 1.7; color: var(--tx2); }
-
-.ap-hub-panel { display: flex; flex-direction: column; gap: 1.25rem; color: var(--tx); }
+/* The unit picker card, inline in the page flow. */
+.ap-hub-panel { max-width: 52rem; margin-inline: auto; display: flex; flex-direction: column; gap: 0.875rem; padding: 1.125rem 1.25rem; border-radius: 1rem; border: 0.0625rem solid var(--bd); background: var(--sf); color: var(--tx); animation: apPanelIn .2s cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes apPanelIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+.ap-hub-panel .sat-session-bar { justify-content: flex-start; }
 
-/* Unit rows in Study guides, Lessons and Flashcards. */
-.ap-units { display: grid; gap: 0.25rem; }
-.ap-hub-unit-row { display: flex; align-items: center; gap: 1rem; padding: 0 0.75rem; border-radius: 0.75rem; transition: background .18s ease; }
-.ap-hub-unit-row:hover { background: var(--cu); }
-.ap-hub-unit-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 1rem; min-height: 3.25rem; padding: 0.75rem 0; border: 0; background: transparent; color: var(--tx); font: inherit; text-align: left; cursor: pointer; }
-.ap-hub-unit-title { flex: 1; min-width: 0; font-size: 1.0625rem; font-weight: 500; }
-.ap-hub-unit-title small { display: flex; gap: 0.875rem; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 400; color: var(--tx2); }
-.ap-hub-unit.is-open .ap-learn-caret { transform: rotate(180deg); }
-/* How much of a unit or lesson is done. */
-.ap-ring { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: conic-gradient(var(--fill-green) var(--done), var(--bd) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 75%); mask: radial-gradient(closest-side, transparent 72%, #000 75%); }
-
-/* Question bank: units with a row per topic. */
-.ap-mcq-head, .ap-mcq-row { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 5.5rem 3rem 5rem; align-items: center; column-gap: 0.875rem; }
-.ap-mcq-head { padding: 0.75rem 0 0.875rem; border-bottom: 0.125rem solid var(--bd); font-size: 0.9375rem; font-weight: 500; color: var(--tx2); }
-.ap-mcq-head span:nth-child(1) { grid-column: 1 / 3; }
-.ap-mcq-head span:nth-child(2) { grid-column: 3 / 5; }
-.ap-mcq-head span:nth-child(3) { text-align: right; }
-.ap-mcq-unit { padding-top: 1.5rem; }
-.ap-mcq-unit-head { display: flex; align-items: center; gap: 0.875rem; }
-.ap-mcq-unit-head h2 { min-width: 0; margin: 0; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
-.ap-mcq-all { flex: none; min-height: 2rem; padding: 0 0.875rem; border: 0; border-radius: 0.875rem; background: var(--sf2); color: var(--tx); font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
-.ap-mcq-all:hover { transform: scale(1.03); }
-.ap-mcq-all:active { transform: scale(0.98); }
-.ap-mcq-toggle { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: auto; padding: 0; border: 0; background: transparent; color: var(--tx2); cursor: pointer; }
-.ap-mcq-toggle .material-icons-round { font-size: 1.25rem; transition: transform .2s ease; }
-.ap-mcq-unit.is-open .ap-mcq-toggle .material-icons-round { transform: rotate(180deg); }
-.ap-mcq-topics { padding-top: 0.75rem; }
-.ap-mcq-row { width: 100%; min-height: 2.875rem; padding: 0; border: 0; background: transparent; color: var(--tx); font: inherit; text-align: left; cursor: pointer; }
-.ap-mcq-row:hover .sat-check { border-color: var(--tx); }
-.ap-mcq-name { min-width: 0; font-weight: 500; }
-.ap-mcq-progress { position: relative; display: flex; align-items: center; height: 1.5rem; }
-.ap-mcq-progress .sat-progress-track { height: 0.5rem; border-radius: 0.25rem; background: var(--sf2); }
-.ap-mcq-frac, .ap-mcq-acc { color: var(--tx2); text-align: right; font-variant-numeric: tabular-nums; }
+.ap-hub-unit { border-top: 0.0625rem solid var(--bd); }
+.ap-hub-unit:first-child { border-top: 0; }
+.ap-hub-unit-row { display: flex; align-items: center; gap: 1rem; padding: 0.875rem 0.25rem; }
+.ap-hub-unit-row .sat-check { margin-top: 0; width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; border-color: var(--bd); }
+.ap-hub-unit-row .sat-check.is-active::after { top: 0.2rem; left: 0.45rem; }
+.ap-hub-unit-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; padding: 0; border: 0; background: transparent; color: var(--tx); font: inherit; text-align: left; cursor: pointer; }
+.ap-hub-unit-title { font-size: 1.0625rem; font-weight: 700; }
+.ap-hub-unit-meta { display: flex; gap: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--tx2); }
+.ap-hub-unit-caret { width: 1.25rem; height: 1.25rem; color: var(--tx); transition: transform .2s ease; }
+.ap-hub-unit.is-open .ap-hub-unit-caret { transform: rotate(180deg); }
+.ap-hub-unit-subs { display: none; padding: 0 0 0.75rem 2.5rem; }
+.ap-hub-unit.is-open .ap-hub-unit-subs { display: grid; gap: 0.125rem; }
+.ap-hub-sub { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0.5rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.9375rem; font-weight: 600; transition: background .12s ease; }
+.ap-hub-sub:hover { background: var(--sf2); }
+.ap-hub-sub .sat-check { margin-top: 0; }
+.ap-hub-sub-name { flex: 1; min-width: 0; }
+.ap-hub-sub-count { font-size: 0.8125rem; color: var(--tx2); }
+/* MCQ unit list: full-width rows in regular type, no card or column grid. */
+.ap-mcq-head, .ap-mcq-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 12rem 4.5rem; align-items: center; column-gap: 1rem; padding: 0.875rem 0.25rem; }
+.ap-mcq-head { font-size: 0.875rem; font-weight: 600; color: var(--tx2); }
+.ap-mcq-head span:first-child { grid-column: 1 / 3; }
+.ap-mcq-head span:last-child { text-align: right; }
+.ap-mcq-row { border-top: 0.0625rem solid var(--bd); font-size: 1rem; }
+.ap-mcq-row .sat-check { margin-top: 0; width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; border-color: var(--bd-hi); }
+.ap-mcq-row .sat-check.is-active::after { top: 0.2rem; left: 0.45rem; }
+.ap-mcq-row .sat-check:disabled, .ap-mcq-name:disabled { cursor: default; }
+.ap-mcq-row.is-empty { opacity: 0.5; }
+.ap-mcq-name { min-width: 0; padding: 0; border: 0; background: transparent; color: var(--tx); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.ap-mcq-all .ap-mcq-name { grid-column: 2 / -1; }
+.ap-mcq-progress { display: flex; align-items: center; gap: 0.5rem; }
 .ap-mcq-acc { display: flex; align-items: center; justify-content: flex-end; gap: 0.375rem; }
-.ap-mcq-progress:hover::after, .ap-mcq-progress:hover::before { position: absolute; left: 50%; bottom: calc(100% + 0.375rem); z-index: 5; pointer-events: none; }
-.ap-mcq-progress:hover::after { content: attr(data-tip); transform: translateX(-50%); padding: 0.375rem 0.75rem; border-radius: 0.5rem; background: var(--tx); color: var(--bg); font-size: 0.8125rem; white-space: nowrap; }
-.ap-mcq-progress:hover::before { content: ""; width: 0.5rem; height: 0.5rem; transform: translate(-50%, 50%) rotate(45deg); background: var(--tx); }
+.ap-hub-panel .sat-filter-note { font-size: 0.9375rem; font-weight: 600; letter-spacing: normal; text-transform: none; }
+.ap-mcq-units .sat-progress-fill { background: var(--acc-fill); }
+.ap-mcq-units .sat-progress-frac, .ap-mcq-units .sat-acc-val { font-size: 1rem; }
 @media (max-width: 40rem) {
-    .ap-mcq-head, .ap-mcq-row { grid-template-columns: 1.25rem minmax(0, 1fr) 2.75rem 4rem; }
+    .ap-mcq-head, .ap-mcq-row { grid-template-columns: 1.5rem minmax(0, 1fr) 4.5rem; }
     .ap-mcq-head span:nth-child(2), .ap-mcq-progress { display: none; }
-    .ap-mcq-head span:nth-child(3) { grid-column: 3 / 5; }
+}
+/* Five stat cards: three then two when the row gets tight. */
+@media (max-width: 80rem) and (min-width: 55.01rem) {
+    .ap-hub-stats { grid-template-columns: repeat(6, 1fr); }
+    .ap-hub-stat { grid-column: span 2; }
+    .ap-hub-stat:nth-child(n+4) { grid-column: span 3; }
 }
 .ap-hub-empty { margin: 0; padding: 0.4rem 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--tx2); }
 
 @media (max-width: 55rem) {
     .ap-hub-top { grid-template-columns: 1fr; }
     .ap-hub-stats { grid-template-columns: repeat(2, 1fr); }
+    .ap-hub-stat:nth-child(5) { grid-column: 1 / -1; }
     .ap-hub-courses { grid-template-columns: 1fr; }
 }
 @media (max-width: 32.5rem) { .ap-hub-stats { grid-template-columns: 1fr; } }
 
-/* ── My classes (home.html): "My AP subjects" on the hub, and the
-      "Which AP classes are you taking?" popup. Built by ap-home.js. ── */
+/* ── My classes (home.html): "My classes" / "All other classes" on the hub, and
+      the "Which AP classes are you taking?" popup. Built by ap-home.js. ── */
 .ap-cls-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.875rem; }
 .ap-cls-head .ap-hub-section-head { margin: 0; }
+#hubMine { margin-bottom: 2.5rem; }
+.ap-cls-empty {
+    grid-column: 1 / -1; display: grid; justify-items: center; gap: 0.875rem;
+    padding: 2rem 1.25rem; border: 0.125rem dashed var(--bd); border-radius: 1rem; text-align: center; color: var(--tx2);
+}
+.ap-cls-empty p { margin: 0; font-size: 0.9375rem; font-weight: 600; }
 
 /* Buttons: solid blue fill, ghost with a --bd border. 2.75rem tall for touch. */
 .ap-cls-btn {
@@ -749,68 +788,39 @@ html[data-theme="light"] body.ap-flat, html[data-theme="light"] .ap-page {
 }
 .ap-cls-dialog[open] { display: flex; flex-direction: column; animation: apClsIn .18s cubic-bezier(.23, 1, .32, 1); }
 .ap-cls-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
-.ap-cls-dialog.is-closing::backdrop { opacity: 0; transition: opacity .16s ease-out; }
 @keyframes apClsIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 
 .ap-cls-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.875rem 1rem 0 1.5rem; }
-/* Progress: each step fills from the left as its slide comes in. */
 .ap-cls-dots { display: flex; flex-wrap: wrap; gap: 0.375rem; }
-.ap-cls-dots i { width: 1.75rem; height: 0.375rem; border-radius: 0.1875rem; background: var(--bd); overflow: hidden; }
-.ap-cls-dots i::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--fill-blue); transform: scaleX(0); transform-origin: left; transition: transform .38s cubic-bezier(.23, 1, .32, 1); }
-.ap-cls-dots i.is-on::before { transform: none; }
+.ap-cls-dots i { width: 1.75rem; height: 0.375rem; border-radius: 0.1875rem; background: var(--bd); }
+.ap-cls-dots i.is-done { background: var(--bd-hi); }
+.ap-cls-dots i.is-on { background: var(--fill-blue); }
 .ap-cls-x {
     flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.5rem;
     background: transparent; color: var(--tx2); cursor: pointer; transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .18s ease;
 }
 .ap-cls-x:hover { background: var(--cu); color: var(--tx); transform: scale(1.05); }
 
-/* The body clips the slides while they move (slideTo in ap-home.js); each slide scrolls on short screens. */
-.ap-cls-body { position: relative; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-.ap-cls-slide { flex: 0 1 auto; min-height: 0; box-sizing: border-box; overflow-y: auto; padding: 0.75rem 1.5rem 1.5rem; }
-.ap-cls-slide.is-leaving { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.ap-cls-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0.75rem 1.5rem 1.5rem; }
 .ap-cls-body h2 { margin: 0; font-size: clamp(1.375rem, 3vw, 1.625rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 .ap-cls-body h2:focus { outline: none; }
 .ap-cls-count { margin: 0 0 0.25rem; font-size: 0.8125rem; font-weight: 600; color: var(--tx2); }
 .ap-cls-sub { margin: 0.375rem 0 1.25rem; font-size: 0.9375rem; color: var(--tx2); }
 
-.ap-cls-search { position: relative; }
-.ap-cls-search .material-icons-round { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); font-size: 1.25rem; color: var(--tx2); pointer-events: none; }
-.ap-cls-search input {
-    box-sizing: border-box; width: 100%; height: 2.75rem; padding: 0 0.875rem 0 2.625rem; border: 0.0625rem solid var(--bd); border-radius: 0.5rem;
-    background: var(--sf2); color: var(--tx); font: inherit; font-size: 1rem; transition: border-color .18s ease, box-shadow .18s ease;
-}
-.ap-cls-dialog .ap-cls-search input:focus { outline: none; border-color: var(--tone-blue); box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--tone-blue) 22%, transparent); }
-.ap-cls-group { margin-top: 1.25rem; }
-.ap-cls-group h3 { margin: 0 0 0.625rem; font-size: 0.9375rem; font-weight: 700; }
-.ap-cls-none { margin: 1.25rem 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--tx2); }
-.ap-cls-none:empty, .ap-cls-tile[hidden], .ap-cls-group[hidden] { display: none; }
-
-/* Course tiles: solid tone fill like the hub cards. Picked adds a white ring and a check. */
+/* Course tiles: flat at rest with the course tone on the icon and name; picked = solid tone fill, white text. */
 .ap-cls-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
 .ap-cls-tile {
-    position: relative; overflow: hidden; display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;
-    min-height: 5.25rem; padding: 0.875rem; border: 0; border-radius: 0.875rem; background: var(--acc-fill); color: #fff;
-    font: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 0 var(--acc-fill), inset 0 0 0 0 #fff;
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; min-height: 5.75rem; padding: 1rem;
+    border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf); color: var(--tx);
+    font: inherit; text-align: left; cursor: pointer;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .18s ease, background .18s ease;
 }
-.ap-cls-tile > .material-icons-round:last-child { position: absolute; right: 0.25rem; bottom: 0.125rem; font-size: 3rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none; }
-.ap-cls-tile-name { position: relative; z-index: 1; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; }
-.ap-cls-tick {
-    position: relative; z-index: 1; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 1.375rem; height: 1.375rem;
-    border: 0.125rem solid rgba(255, 255, 255, .7); border-radius: 50%; font-size: 1rem; color: transparent; transition: background .18s ease, color .18s ease;
-}
-button.ap-cls-tile:hover { transform: scale(1.02); }
-button.ap-cls-tile:active { transform: scale(0.98); }
-.ap-cls-tile.is-on { box-shadow: inset 0 0 0 0.1875rem var(--acc-fill), inset 0 0 0 0.375rem #fff; }
-.ap-cls-tile.is-on .ap-cls-tick { background: #fff; border-color: #fff; color: var(--acc-fill); }
-
-/* Closing slide */
-.ap-cls-end { display: grid; justify-items: center; padding-top: 0.5rem; text-align: center; }
-.ap-cls-end-icon { display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: 1rem; border-radius: 50%; background: var(--fill-green); color: #fff; font-size: 2.25rem; animation: apClsPop .4s .12s cubic-bezier(.23, 1, .32, 1) backwards; }
-.ap-cls-end ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.ap-cls-end li { align-items: center; min-height: 0; padding: 0.625rem 0.875rem; border-radius: 0.5rem; cursor: default; animation: apClsPop .32s calc(.2s + var(--i) * .04s) cubic-bezier(.23, 1, .32, 1) backwards; }
-.ap-cls-end li > .material-icons-round:last-child { position: static; order: -1; font-size: 1.125rem; color: #fff; }
-@keyframes apClsPop { from { opacity: 0; transform: scale(0.8); } }
+.ap-cls-tile .material-icons-round { font-size: 1.5rem; color: var(--acc); }
+.ap-cls-tile-name { font-size: 0.9375rem; font-weight: 700; line-height: 1.3; color: var(--acc); }
+.ap-cls-tile:hover { transform: scale(1.02); border-color: var(--bd-hi); }
+.ap-cls-tile:active { transform: scale(0.98); }
+.ap-cls-tile.is-on { background: var(--acc-fill); border-color: var(--acc-fill); }
+.ap-cls-tile.is-on .material-icons-round, .ap-cls-tile.is-on .ap-cls-tile-name { color: #fff; }
 
 /* Question chips: neutral at rest, solid blue when chosen. */
 .ap-cls-q + .ap-cls-q { margin-top: 1.25rem; }
@@ -826,131 +836,48 @@ button.ap-cls-tile:active { transform: scale(0.98); }
 .ap-cls-chip.is-on { background: var(--fill-blue); border-color: var(--fill-blue); color: #fff; }
 
 .ap-cls-hint { margin: 1.25rem 0 0; padding: 0.75rem 0.875rem; border: 0.0625rem solid var(--bd); border-radius: 0.5rem; background: var(--sf2); font-size: 0.9375rem; font-weight: 600; }
-/* In the popup the hint folds open, then fills left to right at a steady speed and folds away. */
-.ap-cls-fold { flex: none; display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .28s cubic-bezier(.23, 1, .32, 1), visibility .28s; }
-.ap-cls-fold.is-open { grid-template-rows: 1fr; visibility: visible; }
-.ap-cls-fold > div { min-height: 0; overflow: hidden; }
-.ap-cls-fold .ap-cls-hint { position: relative; overflow: hidden; margin: 0.75rem 1.5rem 1rem; }
-.ap-cls-hint i { position: absolute; inset: 0; background: color-mix(in srgb, var(--tone-blue) 28%, transparent); transform-origin: left; animation: apClsFill 5s .28s linear backwards; }
-.ap-cls-hint span { position: relative; }
-@keyframes apClsFill { from { transform: scaleX(0); } }
-.ap-cls-actions > span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; }
-.ap-cls-actions .ap-cls-btn { animation: apClsFade .2s ease backwards; }
-@keyframes apClsFade { from { opacity: 0; } }
 .ap-cls-actions { display: flex; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.5rem; border-top: 0.0625rem solid var(--bd); }
 
 @media (max-width: 40rem) {
     .ap-cls-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
     .ap-cls-top { padding-left: 1rem; }
-    .ap-cls-slide { padding: 0.75rem 1rem 1.25rem; }
-    .ap-cls-fold .ap-cls-hint { margin-inline: 1rem; }
+    .ap-cls-body { padding: 0.75rem 1rem 1.25rem; }
     .ap-cls-actions { padding: 0.875rem 1rem; }
     .ap-cls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 22rem) { .ap-cls-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
     .ap-cls-dialog[open] { animation: none; }
-    .ap-cls-end-icon, .ap-cls-end li, .ap-cls-hint i, .ap-cls-actions .ap-cls-btn { animation: none; }
-    .ap-cls-btn, .ap-cls-tile, .ap-cls-tick, .ap-cls-chip, .ap-cls-x, .ap-cls-fold, .ap-cls-dots i::before { transition: none; }
+    .ap-cls-btn, .ap-cls-tile, .ap-cls-chip, .ap-cls-x { transition: none; }
 }
 
 /* ── Course page tabs, and the Learn tabs drawn by ap-learn.js. Buttons, chips
       and hints reuse the .ap-cls-* styles above. ── */
 .ap-hub-panel[hidden], .ap-tab[hidden] { display: none; }
-.ap-tabs-bar { display: flex; margin: 0 0 1.75rem; border-bottom: 0.125rem solid var(--bd); }
-.ap-tabs { flex: 1; min-width: 0; display: flex; overflow-x: auto; margin-bottom: -0.125rem; }
+.ap-tabs { display: flex; max-width: 52rem; margin: 0 auto 1.25rem; overflow-x: auto; border-bottom: 0.0625rem solid var(--bd); }
 .ap-tab {
-    flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 0.6875rem;
-    position: relative; border: 0; background: transparent; color: var(--tx2); text-decoration: none;
-    font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: color .18s ease;
+    flex: none; display: inline-flex; align-items: center; gap: 0.25rem; min-height: 3rem; padding: 0 0.5rem;
+    border: 0; border-bottom: 0.1875rem solid transparent; background: transparent; color: var(--tx2); text-decoration: none;
+    font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: color .18s ease, border-color .18s ease;
 }
 .ap-tab .material-icons-round { font-size: 1.25rem; }
-.ap-tab-more { flex: none; margin-bottom: -0.125rem; }
-.ap-tab-more .sat-filter-menu { left: auto; right: 0; transform-origin: top right; }
-.ap-tab-more .sat-filter-option .material-icons-round { font-size: 1.25rem; }
 .ap-tab:hover { color: var(--tx); }
-.ap-tab.is-on { color: var(--tone-blue); }
-.ap-tab.is-on::after { content: ""; position: absolute; inset: auto 0 0; height: 0.125rem; background: var(--fill-blue); transform-origin: left; }
-.ap-tab:focus-visible, :is(#learnPanel, #questionsPanel, #testsPanel, #frqsPanel) :focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: -0.1875rem; }
+.ap-tab.is-on { color: var(--tone-blue); border-bottom-color: var(--fill-blue); }
+.ap-tab:focus-visible, #learnPanel :focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: -0.1875rem; }
 #learnPanel h2:focus-visible { outline: none; }
 
-/* All resources: an illustrated tile beside its title, description and count. */
-.ap-all h2 { margin: 2.75rem 0 1.25rem; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; color: var(--tx2); }
-.ap-all h2:first-child { margin-top: 0; }
-.ap-res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.75rem 2rem; }
-.ap-res { display: flex; align-items: center; gap: 1.125rem; padding: 0; border: 0; border-radius: 1.25rem; background: transparent; color: var(--tx); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
-.ap-res-art { flex: none; width: 5rem; height: 5rem; border: 0.0625rem solid var(--bd); border-radius: 1.25rem; background: var(--sf2); color: var(--acc); transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
-html[data-theme="light"] .ap-res-art { color: var(--acc-fill); }
-.ap-res-art .is-back { fill: color-mix(in srgb, currentColor 30%, var(--sf2)); }
-.ap-res-art .is-ring { stroke: var(--sf2); stroke-width: 3; }
-.ap-res-art .is-line { fill: none; stroke: currentColor; stroke-width: 3.25; }
-.ap-res-art .is-cut:not(.is-line) { fill: var(--sf2); }
-.ap-res-art .is-cut.is-line { stroke: var(--sf2); }
-.ap-res:hover .ap-res-art { transform: scale(1.05); }
-.ap-res:active .ap-res-art { transform: scale(0.98); }
-.ap-res:focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.375rem; }
-.ap-res-text { min-width: 0; display: grid; gap: 0.1875rem; font-size: 0.9375rem; line-height: 1.35; color: var(--tx2); }
-.ap-res-text b { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; color: var(--tx); }
-.ap-res-text small { min-height: 1.35em; font-size: 0.875rem; color: var(--tx3); }
-
-/* Study materials that are not open yet (SOON in ap-home.js): blurred and inert, with a note on top. */
-.ap-soon { position: relative; display: grid; min-height: 13rem; }
-.ap-soon[hidden] { display: none; }
-.ap-soon > * { grid-area: 1 / 1; }
-.ap-soon > [inert] { filter: blur(0.375rem); opacity: .55; user-select: none; }
-.ap-soon-note {
-    position: sticky; top: 1.5rem; z-index: 1; place-self: start center; max-width: min(100%, 24rem); margin: 2.5rem 0; padding: 1.25rem 1.5rem;
-    display: grid; gap: 0.25rem; border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf); color: var(--tx2);
-    font-size: 0.9375rem; line-height: 1.45; text-align: center;
-}
-.ap-soon-note b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--tx); }
-.ap-res-grid + .ap-soon { margin-top: 1.75rem; }
-
-/* Bordered lists: Practice tests and Free response. */
-.ap-list { overflow: hidden; border: 0.125rem solid var(--bd); border-radius: 1rem; }
-.ap-list-row { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem 1.375rem; border: 0; border-top: 0.125rem solid var(--bd); background: transparent; color: var(--tx); font: inherit; text-align: left; text-decoration: none; }
-.ap-list-row:first-child { border-top: 0; }
-.ap-list-text { flex: 1; min-width: 0; display: grid; gap: 0.25rem; }
-.ap-list-text > b { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
-.ap-list-text > span { font-size: 0.9375rem; color: var(--tx2); }
-.ap-test-meta { display: flex; align-items: center; gap: 0.375rem; }
-.ap-test-meta .material-icons-round { font-size: 1.125rem; }
-.ap-start { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem 0 1.125rem; border-radius: 1.375rem; background: var(--tx); color: var(--bg); font-weight: 500; text-decoration: none; transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
-.ap-start:hover { transform: scale(1.03); }
-.ap-start:active { transform: scale(0.98); }
-.ap-start .material-icons-round { font-size: 1.125rem; opacity: .7; }
-
-/* The SAT controls the question bank reuses, in this page's plain style. */
-#courseView .sat-check { width: 1.25rem; height: 1.25rem; margin: 0; border: 0.125rem solid var(--tx3); border-radius: 0.375rem; transition: border-color .18s ease, background .18s ease; }
-#courseView button.sat-check:not(:disabled):hover { border-color: var(--tx); }
-#courseView .sat-check:disabled { opacity: .4; cursor: default; }
-#courseView .sat-check.is-active { border-color: var(--fill-blue); background: var(--fill-blue); }
-#courseView .sat-check.is-active::after { top: 0.0625rem; left: 0.3125rem; width: 0.375rem; height: 0.6875rem; box-sizing: border-box; border-color: #fff; }
-#courseView .sat-filter-row { justify-content: flex-start; margin: 0; }
-#courseView .sat-filter-btn { height: 2.75rem; padding: 0 1rem; gap: 0.625rem; border: 0; border-radius: 0.75rem; background: var(--sf2); color: var(--tx); font-size: 0.9375rem; font-weight: 500; }
-#courseView .sat-filter-btn .sat-ico:not(.sat-caret) { color: var(--tx2); }
-#courseView .sat-filter-btn.is-active, #courseView .sat-filter-btn.is-active .sat-ico { color: var(--tone-blue); }
-#courseView .sat-reset-filters { font-weight: 500; }
-#courseView .sat-reset-filters[hidden] { display: none; }
-.ap-limit-label { padding: 0.375rem 0.375rem 0; font-size: 0.875rem; font-weight: 500; color: var(--tx2); }
-#courseView .sat-practice-all { padding: 1.5rem; border: 0.125rem solid var(--bd); border-radius: 1rem; background: transparent; }
-#courseView .sat-practice-all-title { font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.01em; }
-#courseView .sat-practice-all-desc { margin-top: 0.25rem; font-size: 0.9375rem; }
-#courseView .sat-practice-all-btn { height: 2.75rem; padding: 0 1.125rem; border: 0; border-radius: 0.75rem; background: var(--sf2); color: var(--tx); font-size: 0.9375rem; font-weight: 500; }
-#courseView .sat-practice-all-btn:disabled { opacity: .5; cursor: default; }
-#courseView .ap-qb-disclaimer { max-width: none; margin: 1.5rem 0 0; font-size: 0.8125rem; text-align: left; }
-
-.ap-learn-count { flex: none; font-size: 0.9375rem; color: var(--tx2); }
-.ap-learn-caret { flex: none; font-size: 1.25rem; color: var(--tx2); transition: transform .2s ease; }
-.ap-learn-unit-body { display: grid; justify-items: start; gap: 0.125rem; padding: 0.25rem 0.75rem 1.25rem; }
-.ap-learn-unit-body > .ap-cls-btn { margin-top: 0.75rem; }
+.ap-learn-unit { flex-direction: row; align-items: center; gap: 1rem; min-height: 2.75rem; }
+.ap-learn-unit .ap-hub-unit-title { flex: 1; min-width: 0; font-size: 1rem; }
+.ap-learn-count { flex: none; font-size: 0.875rem; color: var(--tx2); }
+.ap-learn-caret { flex: none; font-size: 1.25rem; }
+.ap-learn-unit-body { display: grid; justify-items: start; gap: 0.75rem; padding: 0 0.25rem 1.25rem; }
 .ap-learn-note { margin: 0; font-size: 0.875rem; color: var(--tx2); }
-.ap-learn-set { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; width: 100%; padding: 0.375rem 0.875rem; border-radius: 0.75rem; transition: background .18s ease; }
-.ap-learn-set:hover { background: var(--cu); }
+.ap-learn-set { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; width: 100%; padding: 0.5rem 0.5rem 0.5rem 0.875rem; border: 0.0625rem solid var(--bd); border-radius: 0.75rem; background: var(--sf2); }
 .ap-learn-set-name { flex: 1 1 10rem; min-width: 0; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--tx); font: inherit; font-size: 0.9375rem; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
 button.ap-learn-set-name { cursor: pointer; }
-.ap-learn-set-name .material-icons-round { color: var(--tx2); }
+.ap-learn-set-name .material-icons-round { color: var(--tone-blue); }
 .ap-learn-set-name small { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
+.ap-learn-set .ap-cls-x .material-icons-round { font-size: 1.25rem; }
 .ap-cls-btn.danger { background: #b91c1c; border-color: #b91c1c; }
 .ap-cls-btn.success { background: #15803d; border-color: #15803d; }
 
@@ -976,6 +903,7 @@ textarea.ap-learn-input { margin: 0.75rem 0 0.5rem; resize: vertical; }
 .ap-learn-card {
     display: grid; align-content: space-between; justify-items: center; gap: 1rem; width: 100%; min-height: 18rem; padding: 1.5rem;
     border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf2); color: var(--tx); font: inherit; text-align: center; cursor: pointer;
+    animation: apFade .2s ease;
 }
 .ap-learn-card span { max-width: 100%; font-size: 1.5rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .ap-learn-card.is-flipped span { font-size: 1.25rem; font-weight: 500; }
@@ -992,120 +920,6 @@ textarea.ap-learn-input { margin: 0.75rem 0 0.5rem; resize: vertical; }
 .ap-learn-guide { font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
 #learnPanel .ap-learn-guide h3 { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; }
 .ap-learn-guide p { margin: 0 0 0.75rem; }
-
-/* ── Subunits, the class list pages and the study guide page (ap-guide.js) ── */
-a.ap-learn-set-name { text-decoration: none; }
-.ap-learn-soon { display: flex; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0.75rem 0.875rem; font-size: 0.9375rem; color: var(--tx2); }
-#learnPanel .ap-learn-unit-body h3 { margin: 0.5rem 0 0; }
-.ap-learn-tag { width: fit-content; margin: 0 0 1rem; padding: 0.125rem 0.625rem; border: 0.0625rem solid var(--bd); border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--tx2); }
-#subjectsView > :is(.ap-hub-crumb, .ap-hub-title) { max-width: none; }
-.ap-subjects-desc { margin: 0 0 1.5rem; color: var(--tx2); }
-
-#guideView { position: relative; max-width: 48rem; margin: 0 auto; color: var(--tx); }
-#guideView .ap-hub-title { max-width: none; margin-bottom: 0.75rem; outline: none; overflow-wrap: anywhere; }
-.ap-guide-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.ap-guide-top > * { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--tx2); font: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: color .18s ease; }
-.ap-guide-top > *:hover, .ap-guide-top > [aria-expanded="true"] { color: var(--tx); }
-.ap-guide-top .material-icons-round { font-size: 1.25rem; }
-.ap-guide-contents { margin-bottom: 1.25rem; padding: 0.5rem; border: 0.0625rem solid var(--bd); border-radius: 0.875rem; background: var(--sf); }
-.ap-guide-contents[hidden] { display: none; }
-.ap-guide-contents ol { margin: 0; padding: 0; list-style: none; }
-.ap-guide-contents button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 0.5rem; background: none; color: var(--tx); font: inherit; text-align: left; cursor: pointer; transition: background .18s ease; }
-.ap-guide-contents button:hover { background: var(--cu); }
-.ap-guide-course { margin: 0 0 0.375rem; font-size: 0.9375rem; color: var(--tx2); }
-.ap-guide-body { font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
-.ap-guide-body h2 { margin: 2.25rem 0 0.75rem; font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; outline: none; scroll-margin-top: 1rem; }
-.ap-guide-body h3 { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; font-weight: 700; }
-.ap-guide-body p { margin: 0 0 1rem; }
-.ap-guide-body :is(ul, ol) { display: grid; gap: 0.5rem; margin: 0 0 1rem; padding-left: 1.5rem; }
-.ap-guide-body ul { list-style: disc; }
-.ap-guide-body ol { list-style: decimal; }
-.ap-guide-body li::marker { color: var(--tx2); }
-.ap-guide-math { margin: 0 0 1rem; overflow-x: auto; overflow-y: hidden; }
-.ap-guide-box { margin: 0 0 1.25rem; padding: 1.125rem 1.25rem; border-radius: 0.875rem; background: color-mix(in srgb, var(--box) 12%, var(--sf)); }
-.ap-guide-box.is-note { --box: var(--tone-green); }
-.ap-guide-box.is-example { --box: var(--tone-blue); }
-.ap-guide-box.is-tip { --box: var(--tone-amber); }
-.ap-guide-box h4 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--box); }
-.ap-guide-box > :last-child { margin-bottom: 0; }
-.ap-guide-foot { display: flex; justify-content: center; margin: 2rem 0; }
-.ap-guide-done { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: 0; font-weight: 600; color: var(--tone-green); }
-
-.ap-guide-bar { position: sticky; bottom: -2.5rem; z-index: 2; display: flex; width: fit-content; max-width: 100%; margin: 1.5rem auto 0; padding: 0.25rem; border: 0.0625rem solid var(--bd); border-radius: 1rem; background: var(--sf); box-shadow: var(--lift); }
-.ap-guide-bar > * { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 0.75rem; background: none; color: var(--tx); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background .18s ease, opacity .18s ease; }
-.ap-guide-bar > *:hover, .ap-guide-bar > [aria-expanded="true"] { background: var(--cu); }
-.ap-guide-bar > [aria-disabled] { opacity: 0.4; pointer-events: none; }
-.ap-guide-bar .material-icons-round { font-size: 1.25rem; }
-.ap-guide-bar img { object-fit: contain; }
-:is(.ap-guide-bar, .ap-guide-top, .ap-guide-contents) :focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.125rem; }
-
-.ap-guide-chapters-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem 0.75rem 1.5rem; border-bottom: 0.0625rem solid var(--bd); }
-.ap-guide-chapters-head h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
-.ap-guide-chapters { padding: 0 0.75rem 1rem; overflow-y: auto; }
-.ap-guide-chapters h3 { margin: 1.25rem 0.75rem 0.375rem; font-size: 0.9375rem; font-weight: 700; }
-.ap-guide-chapters > :is(a, div) { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.375rem 0.75rem; border-radius: 0.5rem; color: var(--tx); text-decoration: none; transition: background .18s ease; }
-.ap-guide-chapters > div { color: var(--tx2); }
-.ap-guide-chapters b { flex: none; min-width: 2.25rem; }
-.ap-guide-chapters small { flex: none; margin-left: auto; font-size: 0.8125rem; }
-.ap-guide-chapters a:hover { background: var(--cu); }
-.ap-guide-chapters a[aria-current] { background: color-mix(in srgb, var(--tone-blue) 16%, var(--sf)); }
-
-/* Cheatsheets. .ap-sheet is sized in em: small in the grid (2cqw is 2% of the card), full size in the popup. */
-.ap-sheets { display: grid; gap: 2rem; }
-.ap-sheet-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1rem; }
-.ap-sheet-card { display: block; min-width: 0; padding: 0; border: 0; background: none; color: var(--tx); font: inherit; text-align: left; transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
-button.ap-sheet-card { cursor: pointer; }
-button.ap-sheet-card:hover { transform: scale(1.03); }
-button.ap-sheet-card:active { transform: scale(0.98); }
-.ap-sheet-card:focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.25rem; border-radius: 0.875rem; }
-.ap-sheet-thumb { display: block; container-type: inline-size; aspect-ratio: 3 / 4; overflow: hidden; border: 0.0625rem solid var(--bd); border-radius: 0.875rem; background: var(--sf2); pointer-events: none; }
-.ap-sheet-thumb .ap-sheet { font-size: 2.6cqw; }
-.ap-sheet-thumb.is-empty { display: grid; place-items: center; border-style: dashed; background: none; font-size: 0.875rem; color: var(--tx2); }
-.ap-sheet-name { display: block; margin-top: 0.625rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
-.ap-sheet-name small { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
-.ap-sheet-full { overflow-y: auto; font-size: 1rem; }
-.ap-sheet { padding: 1.5em; line-height: 1.5; color: var(--tx); overflow-wrap: anywhere; }
-.ap-sheet-title { margin: 0 0 1em; font-size: 1.5em; font-weight: 800; line-height: 1.25; text-align: center; color: var(--tone-blue); }
-.ap-sheet-title small { display: block; font-size: 0.6em; font-weight: 600; color: var(--tx2); }
-.ap-sheet-cols { columns: 2; column-gap: 1em; }
-.ap-sheet section { break-inside: avoid; margin-bottom: 1em; padding: 0.875em 1em; border: 0.0625em solid var(--bd); border-radius: 0.75em; }
-.ap-sheet h2 { margin: 0 0 0.5em; font-size: 1.0625em; font-weight: 700; }
-.ap-sheet :is(p, ul, ol, .ap-guide-math) { margin: 0 0 0.5em; }
-.ap-sheet :is(ul, ol) { padding-left: 1.25em; }
-.ap-sheet ul { list-style: disc; }
-.ap-sheet ol { list-style: decimal; }
-.ap-sheet .katex-display { margin: 0.25em 0; }
-.ap-sheet .ap-guide-box { margin: 0; padding: 0.75em; border-radius: 0.625em; }
-.ap-sheet .ap-guide-box h4 { gap: 0.375em; margin: 0 0 0.25em; font-size: 1em; }
-.ap-sheet .material-icons-round { font-size: 1.25em; }
-.ap-sheet section > :last-child, .ap-sheet .ap-guide-box > :last-child { margin-bottom: 0; }
-
-/* Ask Korah slides in from the right. Wide screens make room for it; small ones are covered. */
-.ap-helper { position: fixed; inset: 0 0 0 auto; z-index: 1100; display: flex; flex-direction: column; width: min(22rem, 100vw); border-left: 0.0625rem solid var(--bd); background: var(--sf); color: var(--tx); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; visibility: hidden; transform: translateX(100%); transition: transform .38s cubic-bezier(.23, 1, .32, 1), visibility 0s .38s; }
-.ap-helper.is-open { visibility: visible; transform: none; transition-delay: 0s; }
-.ap-helper-head { display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem 0.75rem 0.75rem 1.25rem; border-bottom: 0.0625rem solid var(--bd); }
-.ap-helper-head h2 { flex: 1; margin: 0; font-size: 1.0625rem; font-weight: 700; }
-.ap-helper-head img { object-fit: contain; }
-.ap-helper-log { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; overflow-y: auto; }
-.ap-helper-msg { align-self: flex-start; max-width: 90%; margin: 0; padding: 0.625rem 0.875rem; border-radius: 0.875rem; background: var(--sf2); font-size: 0.9375rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
-.ap-helper-msg.is-mine { align-self: flex-end; background: var(--fill-blue); color: #fff; }
-.ap-helper-form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 0.0625rem solid var(--bd); }
-.ap-helper-form .ap-learn-input { flex: 1; min-width: 0; }
-@media (min-width: 64.01rem) {
-    .ap-page { transition: margin-right .38s cubic-bezier(.23, 1, .32, 1); }
-    .ap-helper-open .ap-page { margin-right: 22rem; }
-}
-@media (max-width: 40rem) {
-    .ap-sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ap-sheet-full .ap-sheet { padding: 1rem; }
-    .ap-sheet-full .ap-sheet-cols { columns: 1; }
-    .ap-guide-top { gap: 0.5rem; }
-    .ap-guide-top > * { gap: 0.25rem; font-size: 0.8125rem; white-space: nowrap; }
-    .ap-guide-bar > * { padding: 0 0.625rem; }
-    .ap-guide-bar > a > span:not(.material-icons-round) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .ap-helper { width: 100vw; }
-}
-@media (prefers-reduced-motion: reduce) { .ap-helper, .ap-page { transition: none; } }
 
 /* ═══ body.ap-flat: restyle the sat.css components these pages still use ═════
    The pages keep the .sat-grey body class (sat.css hangs checkboxes, filter

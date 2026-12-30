@@ -4,16 +4,12 @@ Entry: the AP hub, `/ap/home.html` (sidebar AP tab and Home). Pick a course tile
 
 The feature follows the SAT question bank and reuses its styles (`sat/css/sat.css`):
 
-- **Hub** (`ap/home.html`, `ap/js/ap-home.js`): one tile per course with its subtopic and unit counts (`subtopics` in `COURSES`; update it when
-  `lessons/index.json` changes), showing the
-  student's picked classes, or every class when none are picked. `#subjects` lists them all and `#questions` lists them for practice. A tile opens `home.html#<course-slug>`. Its other tabs (`#<course-slug>/guides`, `/flashcards`,
-  `/make`) are drawn by `ap/js/ap-learn.js`. The course opens on the All resources tab; the Question bank tab (`#<course-slug>/questions`) is the topic picker: a row of dropdowns, "Practice all topics", a
-  Progress and Accuracy column per topic, and the bottom selection pill with Start. Topics
-  are the course's subunits from `data/<course>/lessons/index.json` (`bankTopics` in `mcq-bank.js`).
-  `data/<course>/question-subunits.json` lists each subunit's question `skill` tags and single question
-  ids; add new skills there. Units without subunits show as one row. Dropdowns are
-  Calculator (Calculus and Precalculus), Question type (Physics and Chemistry), Status, Order,
-  and Limit. The Practice tests tab (`/tests`) lists the course's exams from `ap/data/manifest.json`, and the Free response tab (`/frqs`) lists `data/<course>/frqs.json` with the latest score on each. `ap/mcqs.html` and `ap/js/mcq.js` are the
+- **Hub** (`ap/home.html`, `ap/js/ap-home.js`): one tile per course, split into "My classes" and
+  "All other classes". A tile opens `home.html#<course-slug>`. Its other tabs (`#<course-slug>/guides`, `/flashcards`,
+  `/make`) are drawn by `ap/js/ap-learn.js`. The Questions tab is the unit picker with a question limit, filters, "Practice all units", a
+  Progress and Accuracy column per unit, and the bottom selection pill with
+  Randomize and Start. Filters are Calculator (Calculus and Precalculus), Question type
+  (Physics only), Completed, and Result. `ap/mcqs.html` and `ap/js/mcq.js` are the
   earlier standalone version of this page; nothing links to them anymore.
 - **Player** (`ap/mcq-player.html`, `ap/js/mcq-player.js`): the SAT player layout.
   History stimuli (excerpts, charts, tables) open in the left pane, as SAT Reading
@@ -37,7 +33,7 @@ Checked answers are stored per course in `localStorage`
 checked answer to `users/{uid}/apQuestionAttempts` (with `course` and `choice`) and
 Mark for Review to `users/{uid}/apQuestionBookmarks`, through
 `ap/js/ap-question-analytics.js`. The hub reads both for its stat cards, and copies
-the latest choice per question back into local progress so the topic columns match
+the latest choice per question back into local progress so the unit columns match
 across devices. Practice Saved and Practice Errors open
 `mcq-player.html?mode=saved|errors`, which pulls those ids from every course's bank.
 MCQ progress is separate from FRQ progress and mock-exam scores. Answer checking
