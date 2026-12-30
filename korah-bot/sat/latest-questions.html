@@ -204,8 +204,7 @@
      sat.css paints cards from the grey --sat-card-* / --sat-panel-* tokens
      (also used by the AP pages and the players), so they are repointed here
      at the app surfaces instead of editing it. html[data-theme] raises the
-     specificity above sat.css's light-theme token block. Tone-filled cards
-     (.is-tinted stats, the section tiles) are not touched. */
+     specificity above sat.css's light-theme token block. */
   html[data-theme] body.sat-grey {
     --sat-card-sf: var(--sf);
     --sat-card-sf2: var(--sf2);
@@ -216,15 +215,6 @@
   }
   .sat-grey .sat-trend-panel,
   .sat-grey .sat-panel { border-radius: 1rem; }
-  .sat-grey .sat-stat-card:not(.is-tinted) {
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s cubic-bezier(.23, 1, .32, 1), border-color .15s ease;
-  }
-  .sat-grey .sat-stat-card:not(.is-tinted):hover {
-    transform: scale(1.01);
-    border-color: var(--bd);
-    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, .45);
-  }
-  html[data-theme="light"] .sat-grey .sat-stat-card:not(.is-tinted):hover { box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, .12); }
   /* Tracks sit on --sf2, not the border colour */
   .sat-grey .sat-meter-track,
   .sat-grey .sat-progress-track { background: var(--sf2); }
@@ -350,62 +340,58 @@
 
       <h2 class="sat-stats-head">
         <span class="material-icons-round">insert_chart_outlined</span>
-        Your Stats
+        Your stats
         <a href="./dashboard.html" class="sat-head-cta">View full dashboard <svg class="sat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
       </h2>
 
-      <!-- Row one is tinted, row two is grey. A row is never mixed. -->
       <div class="sat-stats-grid" id="bankStatsGrid">
-        <div class="sat-stat-card is-tinted tone-blue">
-          <div class="sat-stat-label">Questions Answered</div>
+        <div class="sat-stat-card tone-blue">
+          <div class="sat-stat-label">Questions answered</div>
           <div class="sat-stat-value" id="bankStatAnswered">0</div>
           <div class="sat-stat-sub" id="bankStatAnsweredSub">Start practicing</div>
-          <span class="material-icons-round sat-stat-ico">check_circle</span>
+          <!-- <span class="material-icons-round sat-stat-ico">check_circle</span> -->
         </div>
-        <div class="sat-stat-card is-tinted tone-green">
-          <div class="sat-stat-label">Overall Accuracy</div>
+        <div class="sat-stat-card tone-green">
+          <div class="sat-stat-label">Overall accuracy</div>
           <div class="sat-stat-value" id="bankStatAccuracy">—</div>
           <div class="sat-stat-sub" id="bankStatAccuracySub">No data yet</div>
-          <span class="material-icons-round sat-stat-ico">bar_chart</span>
+          <!-- <span class="material-icons-round sat-stat-ico">bar_chart</span> -->
         </div>
-        <div class="sat-stat-card is-tinted tone-purple">
-          <div class="sat-stat-label">Saved Questions</div>
+        <div class="sat-stat-card tone-purple">
+          <div class="sat-stat-label">Saved questions</div>
           <div class="sat-stat-value" id="bankStatSaved">0</div>
           <div class="sat-stat-sub" id="bankStatSavedSub">Bookmarked questions</div>
-          <span class="material-icons-round sat-stat-ico">bookmark</span>
+          <!-- <span class="material-icons-round sat-stat-ico">bookmark</span> -->
         </div>
-        <div class="sat-stat-card is-tinted tone-amber">
+        <div class="sat-stat-card tone-amber">
           <div class="sat-stat-label">Total XP</div>
           <div class="sat-stat-value" id="bankStatXp">0</div>
           <div class="sat-stat-sub" id="bankStatXpSub">Level 0</div>
-          <span class="material-icons-round sat-stat-ico">bolt</span>
+          <!-- <span class="material-icons-round sat-stat-ico">bolt</span> -->
         </div>
-      </div>
-
-      <div class="sat-stats-grid">
         <div class="sat-stat-card tone-teal">
-          <div class="sat-stat-label">Practice Time</div>
+          <div class="sat-stat-label">Practice time</div>
           <div class="sat-stat-value" id="bankStatTime">0 min</div>
           <div class="sat-stat-sub" id="bankStatTimeSub">All-time</div>
-          <span class="material-icons-round sat-stat-ico">timer</span>
+          <!-- <span class="material-icons-round sat-stat-ico">timer</span> -->
         </div>
         <div class="sat-stat-card tone-pink">
-          <div class="sat-stat-label">This Week</div>
+          <div class="sat-stat-label">This week</div>
           <div class="sat-stat-value" id="bankStatWeek">0</div>
           <div class="sat-stat-sub" id="bankStatWeekSub">Last 7 days</div>
-          <span class="material-icons-round sat-stat-ico">calendar_today</span>
+          <!-- <span class="material-icons-round sat-stat-ico">calendar_today</span> -->
         </div>
         <div class="sat-stat-card tone-orange">
-          <div class="sat-stat-label">Time per Question</div>
+          <div class="sat-stat-label">Time per question</div>
           <div class="sat-stat-value" id="bankStatPace">—</div>
           <div class="sat-stat-sub" id="bankStatPaceSub">No timed attempts yet</div>
-          <span class="material-icons-round sat-stat-ico">speed</span>
+          <!-- <span class="material-icons-round sat-stat-ico">speed</span> -->
         </div>
         <div class="sat-stat-card tone-indigo">
-          <div class="sat-stat-label">Topics Covered</div>
+          <div class="sat-stat-label">Topics covered</div>
           <div class="sat-stat-value" id="bankStatTopics">0</div>
           <div class="sat-stat-sub" id="bankStatTopicsSub">Topics with practice</div>
-          <span class="material-icons-round sat-stat-ico">donut_large</span>
+          <!-- <span class="material-icons-round sat-stat-ico">donut_large</span> -->
         </div>
       </div>
       <p class="sat-bank-desc" id="bankStatsNote" hidden>Sign in to track your progress across sessions.</p>

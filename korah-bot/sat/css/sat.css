@@ -4706,7 +4706,7 @@ html[data-theme="light"] .sat-grey {
     pointer-events: none;
 }
 
-/* ── Section tiles, flat filled style ──
+/* ── Section tiles, outlined style ──
    Scoped by .sat-entry-grid--tiles (added in sat-bank.js renderEntries) because
    ap/mcqs.html also uses the .sat-entry-* classes above with its own styling. */
 .sat-entry-grid--tiles {
@@ -4717,53 +4717,52 @@ html[data-theme="light"] .sat-grey {
     .sat-entry-grid--tiles { grid-template-columns: 1fr; }
 }
 .sat-entry-grid--tiles .sat-entry-card {
-    --acc-fill: #3b82f6;
     gap: 0.5rem;
     min-height: 9rem;
-    padding: 1.25rem;
-    border-radius: 1rem;
-    border: 0.0625rem solid var(--acc-fill);
-    background: var(--acc-fill);
+    padding: 1.25rem 1.375rem;
+    border-radius: 1.125rem;
+    border: 0.0625rem solid var(--sat-panel-bd);
+    background: var(--sat-panel-sf);
     box-shadow: none;
-    color: #fff;
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s cubic-bezier(.23, 1, .32, 1);
+    color: var(--tx);
 }
-.sat-entry-grid--tiles .sat-entry-card.is-english { --acc-fill: #ec4899; }
-.sat-entry-grid--tiles .sat-entry-card.is-math { --acc-fill: #3b82f6; }
+.sat-entry-grid--tiles .sat-entry-card.is-english { --acc: var(--tone-pink); --acc-fill: #ec4899; }
+.sat-entry-grid--tiles .sat-entry-card.is-math { --acc: var(--tone-blue); --acc-fill: #3b82f6; }
 .sat-entry-grid--tiles .sat-entry-card:hover {
-    transform: scale(1.02);
-    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+    transform: scale(1.01);
+    box-shadow: none;
+    background: var(--sat-panel-sf2);
 }
-html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12); }
 .sat-entry-grid--tiles .sat-entry-card:active { transform: scale(0.98); }
 .sat-entry-grid--tiles .sat-entry-card:focus-visible { outline: 0.125rem solid var(--tx); outline-offset: 0.125rem; }
-.sat-entry-grid--tiles .sat-entry-card > :not(.sat-entry-watermark) { position: relative; z-index: 1; }
 .sat-entry-grid--tiles .sat-entry-watermark {
     position: absolute;
-    right: 0.5rem;
-    bottom: 0.25rem;
-    z-index: 0;
-    font-size: 5.5rem;
+    right: 1.25rem;
+    top: 1.25rem;
+    font-size: 1.5rem;
     line-height: 1;
-    color: rgba(255, 255, 255, 0.25);
+    color: var(--acc);
     pointer-events: none;
 }
 .sat-entry-grid--tiles .sat-entry-name {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.02em;
 }
-.sat-entry-grid--tiles .sat-entry-meta { font-weight: 600; color: #fff; }
+.sat-entry-grid--tiles .sat-entry-meta { font-weight: 500; color: var(--k-mute); }
+.sat-entry-grid--tiles .sat-entry-track { background: var(--sat-panel-sf2); }
+.sat-entry-grid--tiles .sat-entry-card:hover .sat-entry-track { background: var(--sat-panel-bd); }
+.sat-entry-grid--tiles .sat-entry-fill { background: var(--acc-fill); }
 .sat-entry-grid--tiles .sat-entry-open {
     height: 2.25rem;
     padding: 0 0.875rem;
-    border-radius: 0.5rem;
-    background: #fff;
-    color: var(--acc-fill);
+    border-radius: 1.125rem;
+    background: var(--sat-panel-sf2);
+    color: var(--tx);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 500;
 }
-.sat-entry-grid--tiles .sat-entry-card:hover .sat-entry-open { transform: scale(1.05); }
+.sat-entry-grid--tiles .sat-entry-card:hover .sat-entry-open { transform: scale(1.03); background: var(--sat-panel-bd); }
 
 /* ── Stats strip ── */
 .sat-stats-head {
@@ -4883,7 +4882,7 @@ html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shad
 .sat-trend-title {
     margin: 0;
     font-size: 0.9375rem;
-    font-weight: 800;
+    font-weight: 500;
     color: var(--tx);
 }
 .sat-trend-legend {
@@ -4902,8 +4901,8 @@ html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shad
     font-variant-numeric: tabular-nums;
 }
 .sat-trend-chip .material-icons-round { font-size: 0.875rem !important; }
-.sat-trend-chip.is-good { background: #22c55e; color: #fff; }
-.sat-trend-chip.is-bad { background: #ef4444; color: #fff; }
+.sat-trend-chip.is-good { background: color-mix(in srgb, var(--tone-green) 16%, transparent); color: var(--tone-green); }
+.sat-trend-chip.is-bad { background: color-mix(in srgb, var(--ux-bad) 16%, transparent); color: var(--ux-bad); }
 
 .sat-trend-ycap {
     font-size: 0.6875rem;
@@ -4997,7 +4996,7 @@ html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shad
 .sat-panel-title {
     margin: 0 0 0.875rem;
     font-size: 0.9375rem;
-    font-weight: 800;
+    font-weight: 500;
     color: var(--tx);
 }
 .sat-panel-empty {
@@ -5014,7 +5013,7 @@ html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shad
     gap: 0.75rem;
     margin-bottom: 0.375rem;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--tx);
 }
 .sat-meter-sub {
@@ -5056,7 +5055,7 @@ html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shad
     flex: 1;
     min-width: 0;
     font-size: 0.875rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 .sat-focus-sub {
     font-size: 0.75rem;
@@ -5066,7 +5065,7 @@ html[data-theme="light"] .sat-entry-grid--tiles .sat-entry-card:hover { box-shad
 .sat-focus-acc {
     flex: none;
     font-size: 0.8125rem;
-    font-weight: 800;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 .sat-focus-cta {

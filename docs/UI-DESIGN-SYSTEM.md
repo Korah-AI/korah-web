@@ -9,7 +9,7 @@ Reference pages, in order of how cleanly they show the style:
 | File | Use it for |
 | --- | --- |
 | `korah-bot/index.html` | The landing page. The `--ln-*` tokens at the top are the source of the whole palette. |
-| `korah-bot/home.html` | The app version: shell, filled tone cards, watermark icons, buttons, onboarding modal. |
+| `korah-bot/home.html` | The app version: shell, two-column layout, outlined panels, chips, onboarding modal. |
 | `korah-bot/ap/home.html` and `ap/css/ap.css` | The page shell and spacing the other pages copy. |
 | `korah-bot/app/chat-ui.css` | The chat surface shared by `chat.html` and `sat/math-chat.html`. |
 | `korah-bot/app/toast.css` | Toasts. |
@@ -19,8 +19,8 @@ Reference pages, in order of how cleanly they show the style:
 - **Flat and neutral.** Surfaces are `--bg`, `--sf`, `--sf2` with a hairline `--bd` border.
   No gradients, glows, glass blur, spotlight or tilt scripts, pulsing or shimmer loops,
   gradient text, purple halos, 3D bottom-edge shadows or emoji labels.
-- **Colour lives in text, icons and button fills.** Keep it vibrant. A card is neutral
-  unless it is a headline stat card, which may be a flat solid tone fill with white text.
+- **Colour lives in text, icons and button fills.** Cards are neutral.
+  Stat rows, countdowns and banners are outlined, never filled.
 - **Sentence case.** No uppercase, no letter-spaced labels. Tight tracking (`-0.02em` to
   `-0.035em`) on headings only.
 - **Plain copy.** Direct, no marketing tone, no filler, no em dashes, no exclamation marks
@@ -48,8 +48,8 @@ Defined at the top of `korah-bot/app/korah-chat.css` under `[data-theme="dark"]`
 
 ### Tones
 
-A tone is a pair: a bright colour for text and icons, and a fill for buttons and
-stat cards. `home.html` defines them under `.korah-grey`:
+A tone is a pair: a bright colour for text and icons, and a fill for buttons, bars and
+selected options. `home.html` defines them under `.korah-grey`:
 
 | Tone | Text (dark) | Text (light) | Fill |
 | --- | --- | --- | --- |
@@ -82,8 +82,8 @@ body > #bg-canvas (stars)  + #sidebar-root
   padding, so the scrollbar stays at the window edge. The inner wrapper caps content at
   74rem. Wizard and reading pages (Rush, POTD, practice tests) keep a centered 46rem
   column with the same gutter. Chat uses a 48rem message column.
-- **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 0.875rem, weight 700,
-  `margin: 0 0 .875rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
+- **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 1.0625rem, weight 500, grey
+  (`--k-mute`), `margin: 0 0 .75rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
   end with margin-bottom 2.5rem.
 - **Stars.** Pages with `<canvas id="bg-canvas">` use `class="fixed inset-0 -z-10
   pointer-events-none"` and `#bg-canvas { background: transparent; }`. The canvas sits
@@ -129,22 +129,25 @@ pair for dark and light). Rules:
 - Default: `background: var(--sf); border: 1px solid var(--bd); border-radius: 1rem`.
   Title and icon in the tone text colour. Hover: `scale(1.01)` with a lift shadow
   (`0 .75rem 2rem rgba(0,0,0,.45)` dark, `.12` light).
-- **Filled tone card** (headline stats, countdown, focus, momentum, tip, result cards):
-  `background: var(--acc-fill)`, border the same, all text `#fff`, buttons inside invert to
-  white with fill-coloured text. Set `--acc: #fff; --tx: #fff; --tx2: #fff` on the card so
-  child rules that read those variables turn white. A per-card tone rule that sets `--acc`
-  at the same specificity will win, so raise the specificity of the filled rule
-  (`.korah-grey.korah-grey .stat-card`).
-- **Corner watermark:** a Material icon at 5.5rem, `rgba(255,255,255,.25)`, absolute at the
-  bottom-right, behind the content (`.card-watermark`; siblings get `position: relative;
-  z-index: 1`).
+- **Titles:** page titles are weight 600 at `clamp(1.625rem, 3vw, 2rem)`; the greeting goes
+  up to 2.5rem with the name in grey. Both are set in `app/ux.css`.
+- **Outlined panel** (`.k-panel` with `.k-cell` children, `app/ux.css`): one `--bd` border
+  around the group, cells divided by 1px lines. Use it for stats and paired facts instead of
+  separate cards. `.stats-grid` (dashboard) and `.sat-stats-grid` (question bank) get the
+  same treatment.
+- **Stat cell:** the number first (`.k-num`, 1.75rem, weight 500), its grey label under it
+  (`.k-label`). A cell that links somewhere is an `<a>` with a chevron in the label.
+- **Chip** (`.k-chip`): 2.25rem tall, fully rounded, `--sf2` background, weight 500. For
+  secondary actions and "View all" links in section headings. `.is-blue` is the soft blue
+  version for the one chip that matters in a panel.
+- One solid blue button per screen area. Everything else is a chip.
 - Selected option cards (wizards, choices): a solid tone fill with white text.
 
 ### Buttons
 
 Solid tone fill, white text, `border-radius: .5rem`, height 2.25 to 2.5rem, weight 600.
-Hover `scale(1.03)` plus `brightness(1.12)`, press `scale(.98)`. On a filled card the
-button is white with fill-coloured text. Ghost buttons use a `--bd` border and fill with
+Hover `scale(1.03)` plus `brightness(1.12)`, press `scale(.98)`. On the home and dashboard
+pages buttons are `.75rem` radius, weight 500, and the main one is 2.75rem tall. Ghost buttons use a `--bd` border and fill with
 `--cu` on hover. Primary actions are blue unless the page has a stronger tone (green for
 "Start", red for destructive).
 

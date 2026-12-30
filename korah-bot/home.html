@@ -42,7 +42,7 @@
 <style>
   /* Home uses the same neutral duotone as index.html: flat --sf cards, hairline
      --bd borders, no gradients, glows, or blur. Colour lives in text, icons and
-     button fills only (the --acc / --acc-fill pair on each card). Hover and press
+     button fills only. Hover and press
      scale, they never translate (korah-bot/CLAUDE.md). */
 
   /* Transparent so the stars sit on the body colour behind the content, not over it. */
@@ -78,226 +78,85 @@
     --lift: 0 0.75rem 2rem rgba(0, 0, 0, 0.12);
   }
 
-  .korah-grey .opportunities-banner { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
-  .korah-grey .countdown-card,
-  .korah-grey .tip-card,
-  .korah-grey .pt-continue    { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
-  .korah-grey .stat-card:nth-child(2),
   .korah-grey .flashcard-back { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
-  .korah-grey .stat-card:nth-child(3) { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
-  .korah-grey .stat-card:nth-child(4) { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
-  .korah-grey .plan-card,
-  .korah-grey .pt-empty       { --acc: var(--tone-teal); --acc-fill: var(--fill-teal); }
-  .korah-grey .weakness-card  { --acc: var(--tone-red); --acc-fill: var(--fill-red); }
 
-  /* ── Hero ── */
+  /* ── Hero ── Title, section heads, chips and .k-panel come from app/ux.css. */
   .home-hero {
-    display: grid; grid-template-columns: 1fr minmax(17.5rem, 22.5rem); gap: 1.5rem;
-    align-items: center; margin-bottom: 1.5rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem;
+    align-items: center; margin: 1rem 0 2rem;
   }
-  .home-hero .opportunities-banner { margin-bottom: 0; }
   @media (max-width: 55rem) { .home-hero { grid-template-columns: 1fr; } }
+  .greeting-sub { color: var(--tx2); font-size: 1rem; margin: 0.625rem 0 1.375rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
 
-  .greeting-title {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em;
-    color: var(--tx); line-height: 1.05; margin: 0;
-  }
-  .greeting-title .name { color: var(--tx2); font-weight: 700; }
-  .greeting-sub { color: var(--tx2); font-size: 0.9375rem; margin: 0.625rem 0 1.375rem; }
+  .countdown .home-section-head { margin-bottom: 0; }
+  .countdown-line { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; color: var(--tx); font-variant-numeric: tabular-nums; }
+  .countdown-date { margin-top: 0.125rem; font-size: 0.875rem; color: var(--tx2); }
 
-  /* ── Cards: one flat surface ── */
-  .countdown-card, .score-banner, .opportunities-banner, .stat-card, .plan-card,
-  .plan-side, .plan-stat, .pt-card, .weakness-card, .gauge-card, .tip-card,
-  .flashcard-face {
-    background: var(--sf);
-    border: 0.0625rem solid var(--bd);
-    border-radius: 1rem;
-    color: var(--tx);
+  /* ── Outlined rows and cards ── */
+  .home-row, .pt-card, .tip-card, .flashcard-face {
+    background: var(--sf); border: 0.0625rem solid var(--bd); border-radius: 1.125rem; color: var(--tx);
   }
-  .stat-card, .plan-card, .plan-side, .pt-card, .weakness-card, .gauge-card,
-  .tip-card, .countdown-card {
-    transition: border-color .18s ease, transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
-  }
-  .stat-card:hover, .plan-card:hover, .plan-side:hover, .pt-card:hover,
-  .weakness-card:hover, .gauge-card:hover, .tip-card:hover, .countdown-card:hover {
-    border-color: var(--bd-hi); transform: scale(1.01); box-shadow: var(--lift);
-  }
+  .home-row { display: flex; align-items: center; gap: 0.875rem; padding: 0.875rem 1.125rem; font-size: 0.9375rem; text-decoration: none; }
+  .home-row .material-icons-round { font-size: 1.25rem; color: var(--tx2); }
+  .home-row img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+  .home-row .row-text { flex: 1; min-width: 0; }
+  .home-row .row-text small { display: block; margin-top: 0.125rem; font-size: 0.8125rem; color: var(--tx2); }
 
-  /* ── Buttons: solid tone fill, white text ── */
-  .cta-primary, .cta-btn, .banner-cta, .pt-card-btn, .fix-btn, .stat-action,
-  .tip-next-btn, .fc-btn, .onboard-btn {
+  /* ── Two columns: what to do on the left, where you stand on the right ── */
+  .home-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: start; margin-top: 2rem; }
+  .home-cols > div { display: grid; gap: 1.75rem; min-width: 0; }
+  @media (max-width: 55rem) { .home-cols { grid-template-columns: 1fr; } }
+
+  /* ── Buttons: solid fill, white text ── */
+  .cta-primary, .cta-btn, .pt-card-btn, .onboard-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-    height: 2.25rem; padding: 0 1rem; border-radius: 0.5rem;
+    height: 2.25rem; padding: 0 1rem; border-radius: 0.75rem;
     border: 0.0625rem solid transparent;
     background: var(--acc-fill); color: #fff;
-    font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+    font-family: inherit; font-size: 0.875rem; font-weight: 500;
     cursor: pointer; text-decoration: none; white-space: nowrap;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease,
                 background .18s ease, border-color .18s ease;
   }
-  .cta-primary:hover, .cta-btn:hover, .banner-cta:hover, .pt-card-btn:hover, .fix-btn:hover,
-  .stat-action:hover, .tip-next-btn:hover, .fc-btn:hover, .onboard-btn:hover {
-    transform: scale(1.03); filter: brightness(1.12);
-  }
-  .cta-primary:active, .cta-btn:active, .banner-cta:active, .pt-card-btn:active, .fix-btn:active,
-  .stat-action:active, .tip-next-btn:active, .fc-btn:active, .onboard-btn:active { transform: scale(0.98); }
-  .cta-primary, .cta-btn { height: 2.5rem; padding: 0 1.25rem; font-size: 0.875rem; }
+  .cta-primary:hover, .cta-btn:hover, .pt-card-btn:hover, .onboard-btn:hover { transform: scale(1.03); filter: brightness(1.12); }
+  .cta-primary:active, .cta-btn:active, .pt-card-btn:active, .onboard-btn:active { transform: scale(0.98); }
+  .cta-primary, .cta-btn { height: 2.75rem; padding: 0 1.25rem; font-size: 0.9375rem; }
   .cta-btn { align-self: flex-start; }
-  .pt-card-btn, .fix-btn { align-self: flex-start; }
 
-  /* ── Countdown ── */
-  .countdown-card {
-    border-radius: 1.125rem;
-    padding: 1.375rem 1.5rem 2rem;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 10.75rem;
-  }
-  .countdown-card .label { font-size: 0.8125rem; font-weight: 600; color: var(--acc); margin-bottom: 0.875rem; }
-  .countdown-grid { display: flex; gap: 0.75rem; align-items: baseline; justify-content: flex-start; }
-  .countdown-num { font-size: 1.75rem; font-weight: 800; color: var(--tx); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .countdown-unit { font-size: 0.6875rem; color: var(--tx2); margin-left: 0.125rem; font-weight: 600; }
-  .countdown-date { margin-top: 1rem; color: var(--tx2); font-size: 0.875rem; }
+  /* ── Today's focus ── */
+  .focus-cell { display: flex; flex-direction: column; align-items: flex-start; }
+  .focus-title { margin: 0.5rem 0 0.25rem; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
+  .focus-sub { font-size: 0.8125rem; color: var(--tx2); }
+  .focus-cell .k-chip { margin-top: auto; }
+  .focus-cell .focus-sub { margin-bottom: 1.125rem; }
+  .score-track { width: 100%; height: 0.375rem; margin-top: 0.875rem; background: var(--sf2); border-radius: 62.4375rem; overflow: hidden; }
+  .score-fill { height: 100%; width: 0%; border-radius: 62.4375rem; background: var(--fill-blue); transition: width .5s cubic-bezier(.23, 1, .32, 1); }
+  .score-fill.green { background: var(--fill-green); }
+  .score-sub { margin-top: 0.625rem; font-size: 0.8125rem; color: var(--tx2); }
 
-  /* ── Banners ── */
-  .score-banner, .opportunities-banner {
-    display: flex; align-items: center; gap: 0.875rem; flex-wrap: wrap;
-    padding: 0.875rem 1.125rem;
-    margin-bottom: 2.25rem;
-  }
-  .score-banner .banner-icon, .opportunities-banner .banner-icon {
-    width: 2.25rem; height: 2.25rem; flex-shrink: 0;
-    border-radius: 0.5rem;
-    background: var(--sf2); border: 0.0625rem solid var(--bd);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.125rem;
-  }
-  .score-banner .banner-text, .opportunities-banner .banner-text {
-    flex: 1; min-width: 8.75rem; font-size: 0.875rem; color: var(--tx);
-  }
-  .score-banner .banner-text strong, .opportunities-banner .banner-text strong { font-weight: 700; color: var(--acc); }
-  .score-banner .banner-text a { color: var(--tx); text-decoration: underline; text-underline-offset: 0.1875rem; }
-  .score-banner .help-dot {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 1rem; height: 1rem; border-radius: 62.4375rem;
-    background: var(--sf2); border: 0.0625rem solid var(--bd); color: var(--tx2);
-    font-size: 0.625rem; font-weight: 700; margin-left: 0.125rem;
-  }
-
-  .home-section-head {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.875rem; font-weight: 700; color: var(--tx);
-    margin: 0 0 0.875rem;
-  }
-  .home-section-head .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
-
-  /* ── Stats ── */
-  .stats-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
-    margin-bottom: 2.5rem;
-  }
-  @media (max-width: 55rem) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 32.5rem) { .stats-grid { grid-template-columns: 1fr; } }
-
-  .stat-card { padding: 1.125rem 1.25rem; min-height: 7.375rem; }
-  .stat-card:hover { transform: scale(1.02); }
-  .stat-card .stat-label { font-size: 1rem; font-weight: 600; color: var(--acc); }
-  .stat-card .stat-value { font-size: 2.25rem; font-weight: 800; color: var(--tx); margin-top: 0.375rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .stat-action { height: 2rem; margin-top: 0.5rem; padding: 0 0.875rem; font-size: 0.75rem; }
-  .stat-action.danger { background: var(--fill-red); }
-
-  /* ── Study plan ── */
-  .study-plan-grid {
-    display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem;
-    align-items: stretch;
-  }
-  @media (max-width: 55rem) { .study-plan-grid { grid-template-columns: 1fr; } }
-
-  .plan-card { padding: 2.25rem 1.75rem; text-align: center; }
-  .plan-card .plan-icon { font-size: 3.25rem; line-height: 1; }
-  .plan-card h3 { font-size: 1.375rem; font-weight: 700; color: var(--acc); margin: 0.875rem 0 0.375rem; letter-spacing: -0.02em; }
-  .plan-card p { font-size: 0.875rem; color: var(--tx2); margin: 0; max-width: 26.25rem; margin-inline: auto; }
-
-  .plan-side {
-    padding: 2.5rem 1.625rem;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .plan-side .plan-stat-label { font-size: 1.5rem; font-weight: 700; color: var(--tx); letter-spacing: -0.02em; margin-bottom: 1rem; }
-  .plan-side .score-sub { font-size: 0.75rem; color: var(--tx2); margin-top: 1rem; text-align: center; }
-  .plan-stat { padding: 1rem 1.125rem; }
-  .plan-stat .plan-stat-label { font-size: 0.8125rem; font-weight: 600; color: var(--tx); }
-  .plan-stat .plan-stat-value { font-size: 1.75rem; font-weight: 700; color: var(--tx); margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
-
-  /* Score Journey: a flat track with a solid tone fill */
-  .score-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.375rem; }
-  .score-row .score-name { font-size: 0.8125rem; font-weight: 600; color: var(--acc); }
-  .score-row .score-val { font-size: 0.8125rem; font-weight: 600; color: var(--tx); font-variant-numeric: tabular-nums; }
-  .score-track { height: 0.5rem; background: var(--sf2); border-radius: 62.4375rem; overflow: hidden; }
-  .score-fill { height: 100%; width: 0%; border-radius: 62.4375rem; background: var(--acc-fill); transition: width .5s cubic-bezier(.23, 1, .32, 1); }
-  .score-fill.blue { --acc-fill: var(--fill-blue); }
-  .score-fill.green { --acc-fill: var(--fill-green); }
-
-  .two-col-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
-    align-items: stretch; margin-bottom: 2.5rem;
-  }
+  .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: stretch; margin-bottom: 2.5rem; }
   @media (max-width: 55rem) { .two-col-grid { grid-template-columns: 1fr; } }
 
   /* ── Full-length practice test ── */
-  .pt-widget-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
-    align-items: stretch; margin-bottom: 2.5rem;
-  }
-  @media (max-width: 55rem) { .pt-widget-grid { grid-template-columns: 1fr; } }
-  .pt-card {
-    padding: 1.5rem 1.625rem;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
-  }
+  .pt-widget-grid { display: grid; gap: 1rem; }
+  .pt-card { padding: 1.25rem 1.375rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
   .pt-card.is-hidden { display: none; }
-  .pt-continue { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
-  .pt-result   { --acc: var(--tone-blue);  --acc-fill: var(--fill-blue); }
-  .pt-empty    { grid-column: 1 / -1; }
-  .pt-card-top { display: flex; align-items: center; gap: 0.875rem; }
-  .pt-card-icon {
-    width: 3rem; height: 3rem; flex: 0 0 3rem; border-radius: 0.5rem;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--sf2); border: 0.0625rem solid var(--bd);
-    color: var(--acc); font-size: 1.5rem;
-  }
-  .pt-card-title { font-size: 1.125rem; font-weight: 700; color: var(--tx); letter-spacing: -0.02em; }
+  .pt-card-top { flex: 1; min-width: 14rem; }
+  .pt-card-title { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.02em; }
   .pt-card-sub { font-size: 0.8125rem; color: var(--tx2); margin-top: 0.25rem; }
-  .pt-result-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-  .pt-score-block { text-align: center; padding: 0.75rem 0.5rem; border-radius: 0.5rem; background: var(--sf2); border: 0.0625rem solid var(--bd); }
-  .pt-score-value { font-size: 1.75rem; font-weight: 700; color: var(--tx); font-variant-numeric: tabular-nums; line-height: 1.1; }
-  .pt-score-label { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.25rem; }
+  .pt-result-scores { display: flex; gap: 2rem; flex-basis: 100%; order: 1; }
 
-  /* ── Today's focus ── */
-  .weakness-card { padding: 1.5rem 1.625rem; display: flex; flex-direction: column; justify-content: space-between; }
-  .weakness-card .stat-label { font-size: 0.875rem; font-weight: 600; color: var(--acc); }
-  .weakness-skill { font-size: 1.5rem; font-weight: 700; color: var(--tx); margin: 0.625rem 0 0.25rem; letter-spacing: -0.02em; line-height: 1.2; }
-  .weakness-acc { font-size: 0.8125rem; color: var(--tx2); margin-bottom: 1rem; }
-
-  .gauge-card { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); padding: 1.5rem; display: flex; flex-direction: column; }
-  .gauge-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-  .gauge-card .stat-label { font-size: 1.125rem; font-weight: 600; color: var(--acc); }
-  .gauge-streak { font-size: 1.5rem; }
-  .momentum-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; margin-bottom: 1rem; }
-  .momentum-stat { display: flex; flex-direction: column; }
-  .momentum-stat-num { font-size: 1.75rem; font-weight: 700; color: var(--tx); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .momentum-stat-label { font-size: 0.75rem; color: var(--tx2); font-weight: 500; margin-top: 0.25rem; }
-  .momentum-bar { height: 0.5rem; background: var(--sf2); border-radius: 62.4375rem; overflow: hidden; }
-  .momentum-bar-fill { height: 100%; background: var(--acc-fill); border-radius: 62.4375rem; transition: width .5s cubic-bezier(.23, 1, .32, 1); }
-  .gauge-sub { font-size: 0.75rem; color: var(--tx2); margin-top: 0.75rem; }
-
-  /* ── Learn & prep ── */
-  .tip-card { padding: 1.375rem 1.5rem; display: flex; flex-direction: column; }
-  .tip-icon { font-size: 2.1875rem; margin-bottom: 0.625rem; line-height: 1; }
-  .tip-label { font-size: 1.125rem; font-weight: 700; color: var(--acc); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
-  .tip-text { font-size: 1rem; color: var(--tx); line-height: 1.6; flex: 1; }
+  /* ── Learn ── */
+  .tip-card { padding: 1.25rem 1.375rem; display: flex; flex-direction: column; }
+  .tip-icon { margin-bottom: 0.625rem; line-height: 1; }
+  .tip-label { font-size: 0.875rem; font-weight: 500; color: var(--tx2); margin-bottom: 0.5rem; }
+  .tip-text { font-size: 1rem; line-height: 1.6; flex: 1; }
   .tip-nav { display: flex; gap: 0.375rem; margin-top: 1rem; align-items: center; }
+  .tip-nav .k-chip { margin-left: auto; }
   .tip-dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--bd-hi); cursor: pointer; transition: background .18s ease, transform .18s cubic-bezier(.23, 1, .32, 1); }
   .tip-dot:hover { transform: scale(1.3); }
-  .tip-dot.active { background: var(--acc); transform: scale(1.2); }
-  .tip-next-btn { margin-left: auto; height: 2rem; font-size: 0.75rem; }
+  .tip-dot.active { background: var(--tx); transform: scale(1.2); }
 
   .flashcard-container { display: flex; flex-direction: column; gap: 0.625rem; }
   .flashcard-wrapper { perspective: 62.5rem; height: 11.5625rem; }
@@ -313,54 +172,15 @@
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     display: flex; flex-direction: column; justify-content: center;
   }
-  .flashcard-front { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
   .flashcard-back { transform: rotateY(180deg); }
-  .fc-badge { font-size: 0.8125rem; font-weight: 600; color: var(--acc); margin-bottom: 0.5rem; }
-  .fc-word { font-size: 1.875rem; font-weight: 700; color: var(--tx); letter-spacing: -0.03em; line-height: 1.1; }
-  .fc-pos { font-size: 0.75rem; color: var(--tx2); margin-top: 0.25rem; font-weight: 500; }
-  .fc-hint { font-size: 0.75rem; color: var(--tx2); margin-top: auto; padding-top: 0.625rem; }
-  .fc-def { font-size: 0.9375rem; color: var(--tx); line-height: 1.55; }
-  .fc-ex { font-size: 0.8125rem; color: var(--tx2); margin-top: 0.5rem; font-style: italic; line-height: 1.4; }
+  .fc-badge { font-size: 0.875rem; font-weight: 500; color: var(--tx2); margin-bottom: 0.5rem; }
+  .fc-word { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  .fc-pos { font-size: 0.8125rem; color: var(--tx2); margin-top: 0.25rem; }
+  .fc-hint { font-size: 0.8125rem; color: var(--tx2); margin-top: auto; padding-top: 0.625rem; }
+  .fc-def { font-size: 0.9375rem; line-height: 1.55; }
+  .fc-ex { font-size: 0.8125rem; color: var(--tx2); margin-top: 0.5rem; line-height: 1.4; }
   .flashcard-nav { display: flex; align-items: center; gap: 0.5rem; }
-  .fc-btn { --acc-fill: var(--fill-blue); height: 2rem; font-size: 0.75rem; }
-  .fc-counter { font-size: 0.75rem; color: var(--tx2); flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
-
-  /* ── Filled tone cards ──
-     The countdown, banner, stat row, focus, momentum, tip and practice-test
-     cards carry their tone as a flat solid fill with white text. --acc flips to
-     white so every label that reads var(--acc) turns white, and buttons invert
-     to white with fill-coloured text. */
-  /* .korah-grey twice: the per-card tone rules (e.g. .stat-card:nth-child(2)) set --acc at
-     the same specificity as a single .korah-grey and would leave those labels tinted. */
-  .korah-grey.korah-grey .countdown-card, .korah-grey.korah-grey .opportunities-banner,
-  .korah-grey.korah-grey .stat-card, .korah-grey.korah-grey .weakness-card,
-  .korah-grey.korah-grey .gauge-card, .korah-grey.korah-grey .tip-card,
-  .korah-grey.korah-grey .pt-card, .korah-grey.korah-grey .flashcard-face {
-    --acc: #fff; --tx: #fff; --tx2: #fff;
-    background: var(--acc-fill); border-color: var(--acc-fill); color: #fff;
-  }
-  .korah-grey .opportunities-banner .banner-icon,
-  .korah-grey .pt-card-icon { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .3); color: #fff; }
-  .korah-grey .pt-score-block { background: rgba(0, 0, 0, .18); border-color: rgba(255, 255, 255, .18); }
-  .korah-grey .opportunities-banner .banner-cta, .korah-grey .stat-card .stat-action,
-  .korah-grey .weakness-card .fix-btn, .korah-grey .tip-card .tip-next-btn,
-  .korah-grey .tip-card .cta-primary, .korah-grey .pt-card .pt-card-btn {
-    background: #fff; color: color-mix(in srgb, var(--acc-fill) 72%, #000);
-  }
-  .korah-grey .stat-card .stat-action.danger { background: #fff; color: #b91c1c; }
-  .korah-grey .momentum-bar { background: rgba(255, 255, 255, .25); }
-  .korah-grey .momentum-bar-fill { background: #fff; }
-  .korah-grey .tip-dot { background: rgba(255, 255, 255, .4); }
-  .korah-grey .tip-dot.active { background: #fff; }
-
-  /* Large faint icon in the corner of a filled card, behind its content */
-  .korah-grey .countdown-card, .korah-grey .stat-card, .korah-grey .weakness-card,
-  .korah-grey .gauge-card, .korah-grey .tip-card { position: relative; overflow: hidden; }
-  .korah-grey .card-watermark {
-    position: absolute; right: 0.5rem; bottom: 0.25rem; z-index: 0;
-    font-size: 5.5rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none;
-  }
-  .korah-grey :is(.countdown-card, .stat-card, .weakness-card, .gauge-card, .tip-card) > :not(.card-watermark) { position: relative; z-index: 1; }
+  .fc-counter { font-size: 0.8125rem; color: var(--tx2); flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
 
   /* ── Onboarding modal ── */
   .onboard-modal {
@@ -642,8 +462,166 @@
     <section class="home-hero">
       <div>
         <h1 class="greeting-title"><span id="greeting-prefix">Good morning,</span> <span class="name" id="greeting-name">guest</span></h1>
+        <p class="greeting-sub">"Is it better to cook, or to get cooked?" - Korah, 2026</p>
+        <div class="hero-actions">
+          <a href="sat/study-plan.html" class="cta-primary">Open my study plan</a>
+          <a href="sat/index.html" class="k-chip" style="height: 2.75rem; padding: 0 1.125rem; border-radius: 0.75rem;">Question bank</a>
+        </div>
+      </div>
+
+      <div class="countdown">
+        <h2 class="home-section-head"><span class="material-icons-round">schedule</span> SAT countdown</h2>
+        <div class="countdown-line"><span id="cd-days">—</span> days to go</div>
+        <div class="countdown-date" id="cd-date">Set an exam date</div>
+      </div>
+    </section>
+
+    <div class="home-row">
+      <span class="material-icons-round">auto_awesome</span>
+      <span class="row-text">The AP Question Bank is here</span>
+      <a href="ap/home.html" class="k-chip is-blue">Check it out</a>
+    </div>
+
+    <div class="home-cols">
+      <div>
+        <section>
+          <h2 class="home-section-head"><span class="material-icons-round">my_location</span> Today's focus <a href="sat/tailored.html" class="k-chip">Tailored practice</a></h2>
+          <div class="k-panel is-stacking">
+            <div class="k-cell focus-cell">
+              <div class="focus-sub" style="margin-bottom: 0;">Weakest skill</div>
+              <div class="focus-title" id="weakness-skill">Start practicing</div>
+              <div class="focus-sub" id="weakness-acc">Answer a few questions to see your weaknesses</div>
+              <a class="k-chip is-blue" id="weakness-btn" href="sat/questions.html?limit=10">Start practicing</a>
+            </div>
+            <div class="k-cell">
+              <div class="focus-sub">Done today</div>
+              <div class="focus-title"><span id="today-questions">0</span> questions, <span id="today-xp">0</span> XP</div>
+              <div class="score-track"><div class="score-fill" id="momentum-fill"></div></div>
+              <div class="score-sub" id="gauge-sub">10 more to daily goal</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="home-section-head"><span class="material-icons-round">timer</span> Full-length practice test</h2>
+          <div class="pt-widget-grid" id="pt-widgets">
+
+            <!-- Shown when a test is in progress -->
+            <div class="pt-card is-hidden" id="pt-continue-card">
+              <div class="pt-card-top">
+                <div class="pt-card-title">Resume your practice test</div>
+                <div class="pt-card-sub" id="pt-continue-detail">Pick up right where you left off.</div>
+              </div>
+              <a class="pt-card-btn" id="pt-continue-link" href="sat/practice-test/index.html">Continue</a>
+            </div>
+
+            <!-- Shown after finishing a test -->
+            <div class="pt-card is-hidden" id="pt-result-card">
+              <div class="pt-card-top">
+                <div class="pt-card-title">Most recent score</div>
+                <div class="pt-card-sub" id="pt-result-date">Your last full-length practice test.</div>
+              </div>
+              <div class="pt-result-scores" id="pt-result-scores">
+                <div><div class="k-num" id="pt-result-total">—</div><div class="k-label">Total</div></div>
+                <div><div class="k-num" id="pt-result-rw">—</div><div class="k-label">Reading &amp; Writing</div></div>
+                <div><div class="k-num" id="pt-result-math">—</div><div class="k-label">Math</div></div>
+              </div>
+              <a class="k-chip" href="sat/practice-test/index.html">New test</a>
+            </div>
+
+            <!-- Shown when no test has been started -->
+            <div class="pt-card is-hidden" id="pt-empty-card">
+              <div class="pt-card-top">
+                <div class="pt-card-title">Take your first practice test</div>
+                <div class="pt-card-sub">A timed SAT shows you where your score stands.</div>
+              </div>
+              <a class="pt-card-btn" href="sat/practice-test/index.html">Choose a test</a>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2 class="home-section-head"><span class="material-icons-round">flag</span> Score goal <a href="sat/dashboard.html#goal" class="k-chip">Edit</a></h2>
+          <div class="k-panel">
+            <div class="k-cell">
+              <div class="k-num" id="plan-english-label">— / —</div>
+              <div class="k-label">Reading &amp; Writing</div>
+              <div class="score-track"><div class="score-fill" id="plan-english-bar"></div></div>
+            </div>
+            <div class="k-cell">
+              <div class="k-num" id="plan-math-label">— / —</div>
+              <div class="k-label">Math</div>
+              <div class="score-track"><div class="score-fill green" id="plan-math-bar"></div></div>
+            </div>
+          </div>
+          <div class="score-sub" id="plan-score-sub">Set a goal to track your progress.</div>
+        </section>
+
+        <section>
+          <h2 class="home-section-head"><span class="material-icons-round">insert_chart_outlined</span> Analytics <a href="sat/dashboard.html" class="k-chip">View all</a></h2>
+          <div class="k-panel">
+            <div class="k-cell"><div class="k-num" id="stat-attempted">0</div><div class="k-label">Questions</div></div>
+            <div class="k-cell"><div class="k-num" id="stat-accuracy">—</div><div class="k-label">Accuracy</div></div>
+            <a class="k-cell" id="stat-saved-link" href="sat/dashboard.html#saved"><div class="k-num" id="stat-saved">0</div><div class="k-label">Saved <span class="material-icons-round" aria-hidden="true">chevron_right</span></div></a>
+            <a class="k-cell" id="stat-errors-link" href="sat/dashboard.html"><div class="k-num" id="stat-errors">0</div><div class="k-label">Mistakes <span class="material-icons-round" aria-hidden="true">chevron_right</span></div></a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Learn -->
+    <h2 class="home-section-head" style="margin-top: 2rem;"><span class="material-icons-round">lightbulb</span> Learn</h2>
+    <section class="two-col-grid" style="margin-bottom: 1.25rem;">
+      <!-- SAT strategy tip -->
+      <div class="tip-card" id="tipCard">
+        <div class="tip-label" id="tipLabel">Math strategy</div>
+        <div class="tip-text" id="tipText">If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.</div>
+        <div class="tip-nav">
+          <div id="tipDots"></div>
+          <button class="k-chip" onclick="nextTip()">Next tip</button>
+        </div>
+      </div>
+
+      <!-- Word flashcard -->
+      <div class="flashcard-container">
+        <div class="flashcard-wrapper">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-badge">Word of the day</div>
+              <div class="fc-word" id="fc-word">Pragmatic</div>
+              <div class="fc-pos" id="fc-pos">adjective</div>
+              <div class="fc-hint">Tap to see the definition</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-def" id="fc-def">Dealing with things realistically, based on practical rather than theoretical considerations.</div>
+              <div class="fc-ex" id="fc-ex">"A pragmatic approach helped solve the budget crisis."</div>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-nav">
+          <button class="k-chip" onclick="prevCard()">Previous</button>
+          <span class="fc-counter" id="fc-counter">1 / 6</span>
+          <button class="k-chip" onclick="nextCard()">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-row">
+      <img src="logo-images/newlogo2.png" alt=""/>
+      <span class="row-text">Learn how to use Desmos<small>Desmos Chat shows you the calculator tricks for SAT math.</small></span>
+      <a href="sat/math-chat.html" class="k-chip">Open Desmos Chat</a>
+    </div>
+
+    <!-- Replaced by the two-column layout above (solid colour cards, watermark icons):
+    [ Hero ]
+    <section class="home-hero">
+      <div>
+        <h1 class="greeting-title"><span id="greeting-prefix">Good morning,</span> <span class="name" id="greeting-name">guest</span></h1>
         <p class="greeting-sub"> <strong> "Is it better to cook, or to get cooked?" </strong> - Korah, 2026</p>
-        <!-- Replaced by the AP Question Bank banner below.
+        [ Replaced by the AP Question Bank banner below.
         <div class="opportunities-banner" style="margin-top: 0.875rem;">
           <div class="banner-icon"><img src="logo-images/newlogo10.png" alt="Korah" style="width: 100%; height: 100%; object-fit: contain;"/></div>
           <div class="banner-text">
@@ -651,8 +629,8 @@
           </div>
           <a href="college-prep/index.html" class="banner-cta opportunities-cta">Check it out</a>
         </div>
-        -->
-        <!-- AP Question Bank Banner -->
+        ]
+        [ AP Question Bank Banner ]
         <div class="opportunities-banner" style="margin-top: 0.875rem;">
           <div class="banner-icon"><img src="logo-images/newlogo10.png" alt="Korah" style="width: 100%; height: 100%; object-fit: contain;"/></div>
           <div class="banner-text">
@@ -676,7 +654,7 @@
     </section>
 
 
-    <!-- My Stats -->
+    [ My Stats ]
 
     <h2 class="home-section-head"><span class="material-icons-round">insert_chart_outlined</span> My Stats</h2>
     <section class="stats-grid">
@@ -715,7 +693,7 @@
         <p>Get started in <strong>Desmos Chat</strong> to get that math score up, fast. </p>
       </a>
 
-      <!-- Replaced by the flat score tracks below (gradient bars with glow and shimmer).
+      [ Replaced by the flat score tracks below (gradient bars with glow and shimmer).
       <div class="plan-side" style="gap: 1.125rem;">
         <div class="plan-stat-label">Score Journey</div>
         <div style="width:100%; display:flex; flex-direction:column; gap:1rem;">
@@ -744,7 +722,7 @@
         </div>
         <div class="score-sub" id="plan-score-sub" style="margin-top:0;">Set a goal to track your progress.</div>
       </div>
-      -->
+      ]
       <div class="plan-side" style="gap: 1.125rem;">
         <div class="plan-stat-label">Score Journey</div>
         <div style="width:100%; display:flex; flex-direction:column; gap:1rem;">
@@ -767,11 +745,11 @@
       </div>
     </section>
 
-    <!-- Full-Length Practice Test -->
+    [ Full-Length Practice Test ]
     <h2 class="home-section-head" style="margin-top: 2.5rem"><span class="material-icons-round">timer</span> Full-Length Practice Test</h2>
     <section class="pt-widget-grid" id="pt-widgets">
 
-      <!-- Continue Practice Test (shown when a test is in progress) -->
+      [ Continue Practice Test (shown when a test is in progress) ]
       <div class="pt-card pt-continue is-hidden" id="pt-continue-card">
         <div class="pt-card-top">
           <div class="pt-card-icon"><span class="material-icons-round">play_circle</span></div>
@@ -783,7 +761,7 @@
         <a class="pt-card-btn" id="pt-continue-link" href="sat/practice-test/index.html">Continue Test →</a>
       </div>
 
-      <!-- Most Recent Performance (shown after finishing a test) -->
+      [ Most Recent Performance (shown after finishing a test) ]
       <div class="pt-card pt-result is-hidden" id="pt-result-card">
         <div class="pt-card-top">
           <div class="pt-card-icon"><span class="material-icons-round">insights</span></div>
@@ -809,7 +787,7 @@
         <a class="pt-card-btn" href="sat/practice-test/index.html">Start New Test →</a>
       </div>
 
-      <!-- Empty state (shown when no test has ever been started) -->
+      [ Empty state (shown when no test has ever been started) ]
       <div class="pt-card pt-empty is-hidden" id="pt-empty-card">
         <div class="pt-card-top">
           <div class="pt-card-icon"><span class="material-icons-round">flag</span></div>
@@ -823,10 +801,10 @@
 
     </section>
 
-    <!-- Today's Focus -->
+    [ Today's Focus ]
     <h2 class="home-section-head" style = "margin-top: 2.5rem"><span class="material-icons-round" >my_location</span> Today's Focus</h2>
     <section class="two-col-grid" >
-      <!-- Weakness Targeted Card -->
+      [ Weakness Targeted Card ]
       <div class="weakness-card" id="weakness-card-container">
         <div>
           <div class="stat-label">#1 Weakness to Fix</div>
@@ -837,7 +815,7 @@
         <span class="card-watermark material-icons-round">my_location</span>
       </div>
 
-      <!-- Today's Momentum Card -->
+      [ Today's Momentum Card ]
       <div class="gauge-card">
         <div class="gauge-header">
           <div class="stat-label" style = "font-size: 1.25rem;">Today's Momentum</div>
@@ -859,10 +837,10 @@
       </div>
     </section>
 
-    <!-- Learn & Prep -->
+    [ Learn & Prep ]
     <h2 class="home-section-head"><span class="material-icons-round">lightbulb</span> Learn & Prep</h2>
     <section class="two-col-grid">
-      <!-- SAT Strategy Tip -->
+      [ SAT Strategy Tip ]
       <div class="tip-card" id="tipCard">
         <div class="tip-icon" id="tipIcon"><span class="material-icons-round" style="color: var(--tx2); font-size: 1.25rem;" aria-label="ruler">straighten</span></div>
         <div class="tip-label" id="tipLabel">Math Strategy</div>
@@ -874,7 +852,7 @@
         <span class="card-watermark material-icons-round">lightbulb</span>
       </div>
 
-      <!-- Word Flashcard -->
+      [ Word Flashcard ]
       <div class="flashcard-container">
         <div class="flashcard-wrapper">
           <div class="flashcard" id="flashcard" onclick="flipCard()">
@@ -897,6 +875,7 @@
         </div>
       </div>
     </section>
+    -->
 
   </div><!-- end home-page (SAT) -->
 
@@ -1222,9 +1201,6 @@
     ];
 
     const daysEl = document.getElementById('cd-days');
-    const hrsEl = document.getElementById('cd-hours');
-    const minsEl = document.getElementById('cd-mins');
-    const secsEl = document.getElementById('cd-secs');
     const dateEl = document.getElementById('cd-date');
     const planDaysEl = document.getElementById('plan-days-exam');
 
@@ -1243,8 +1219,6 @@
       if (!target) {
         if (dateEl) dateEl.textContent = 'No upcoming dates';
         if (daysEl) daysEl.textContent = '—';
-        if (hrsEl) hrsEl.textContent = '—';
-        if (minsEl) minsEl.textContent = '—';
         if (planDaysEl) planDaysEl.textContent = '—';
         return;
       }
@@ -1254,14 +1228,8 @@
       if (diff < 0) diff = 0;
 
       const day = Math.floor(diff / 86400000);
-      const hr = Math.floor((diff % 86400000) / 3600000);
-      const mn = Math.floor((diff % 3600000) / 60000);
-      const sec = Math.floor((diff % 60000) / 1000);
 
       if (daysEl) daysEl.textContent = day;
-      if (hrsEl) hrsEl.textContent = hr;
-      if (minsEl) minsEl.textContent = mn;
-      if (secsEl) secsEl.textContent = sec;
       if (planDaysEl) planDaysEl.textContent = day;
       if (dateEl) dateEl.textContent = target.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
     }
@@ -1303,19 +1271,16 @@
       if (savedLink && savedCount > 0) {
         const ids = bookmarks.map(b => b.questionId).slice(0, 50).join(',');
         savedLink.href = `sat/questions.html?questionIds=${ids}`;
-        savedLink.textContent = 'Practice Saved';
       }
 
-      const reviewBtn = document.querySelector('.stat-action.danger');
+      const reviewBtn = document.getElementById('stat-errors-link');
       if (reviewBtn) {
         if (missedCount > 0) {
           const params = new URLSearchParams();
           params.set("questionIds", missedIds.join(","));
           reviewBtn.href = `sat/questions.html?${params.toString()}`;
-          reviewBtn.textContent = "Start Review";
         } else {
           reviewBtn.href = "sat/dashboard.html";
-          reviewBtn.textContent = "View Stats";
         }
       }
 
@@ -1337,14 +1302,14 @@
           const params = new URLSearchParams();
           params.set('questionIds', skillMissed.join(','));
           weakBtn.href = `sat/questions.html?${params.toString()}`;
-          weakBtn.textContent = 'Review Mistakes →';
+          weakBtn.textContent = 'Review mistakes';
         } else {
           const wp = new URLSearchParams();
           if (top.domain) wp.set('domains', top.domain);
           if (top.skillCd) wp.set('skills', top.skillCd);
           wp.set('limit', '10');
           weakBtn.href = `sat/questions.html?${wp.toString()}`;
-          weakBtn.textContent = top.attempts > 0 ? 'Fix This →' : 'Start Practicing →';
+          weakBtn.textContent = top.attempts > 0 ? 'Practice this' : 'Start practicing';
         }
       }
 
@@ -1363,12 +1328,10 @@
       const momentumGoal = 10;
       const momentumPct = Math.min(1, todayQCount / momentumGoal);
       document.getElementById('momentum-fill').style.width = `${momentumPct * 100}%`;
-      const momentumMsg = todayQCount === 0 ? "Start practicing to build momentum!"
+      const momentumMsg = todayQCount === 0 ? `${momentumGoal} more to daily goal`
         : todayQCount < momentumGoal ? `${momentumGoal - todayQCount} more to daily goal`
-        : "Daily goal crushed! <span class=\"material-icons-round\" style=\"color: var(--ac); font-size: 1.125rem; vertical-align: middle;\" aria-label=\"celebration\">celebration</span>";
+        : "Daily goal done";
       document.getElementById('gauge-sub').textContent = momentumMsg;
-      const streakIcon = todayQCount === 0 ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#3b82f6;"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>' : todayQCount < 5 ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:#3b82f6;"><path d="M12 1c.8 0 1.6.4 2 1l7 11c.4.6.4 1.4 0 2l-7 11c-.4.6-1.2 1-2 1s-1.6-.4-2-1l-7-11c-.4-.6-.4-1.4 0-2l7-11c.4-.6 1.2-1 2-1zm0 3.5L6.5 13l5.5 8.5 5.5-8.5-5.5-8.5z"/></svg>' : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#3b82f6;"><path d="M12 2c1.6 1.5 2 3 2 5 0 2-1 4-3 5 1 .5 2 1 2.5 2 1 2 .5 4-.5 6-1 2-3 3-5 3s-4-1-5-3c-1-2-1.5-4-.5-6 .5-1 1.5-1.5 2.5-2-2-1-3-3-3-5 0-2 .4-3.5 2-5z"/></svg>';
-      document.getElementById('streak-emoji').innerHTML = streakIcon;
 
       // Score Progress (Plan-side — two section bars)
       const enCur  = profile?.englishScore ?? null;
@@ -1404,7 +1367,7 @@
         const total  = enLeft + maLeft;
         subEl2.textContent = total > 0
           ? `${enLeft > 0 ? `+${enLeft} R&W` : ''}${enLeft > 0 && maLeft > 0 ? ' · ' : ''}${maLeft > 0 ? `+${maLeft} Math` : ''} to go`
-          : "Both goals reached! Set new ones.";
+          : "Both goals reached. Set new ones.";
       } else if (enGoal || maGoal) {
         subEl2.textContent = "Log a score to track section progress.";
       } else {
@@ -1442,7 +1405,7 @@
       continued.classList.remove('is-hidden');
       const MOD = ['Reading & Writing · Module 1', 'Reading & Writing · Module 2', 'Math · Module 1', 'Math · Module 2'][mIdx] || 'your test';
       const detail = document.getElementById('pt-continue-detail');
-      if (detail) detail.textContent = `Pick up where you left off — Test ${testId} · ${MOD}.`;
+      if (detail) detail.textContent = `Test ${testId} · ${MOD}`;
       const link = document.getElementById('pt-continue-link');
       if (link) link.href = `sat/practice-test/player.html?test=${encodeURIComponent(testId)}`;
     } else if (continued) {
@@ -1494,18 +1457,17 @@
 <script>
   // SAT Strategy Tips
   const SAT_TIPS = [
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M3 21h18M3 3h18M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>', label: 'Math Strategy', text: 'If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>', label: 'Time Strategy', text: 'Skip hard questions and come back later. Every question is worth the same point — don\'t spend 5 minutes on one.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', label: 'Reading Strategy', text: 'Read the question before the passage. Know exactly what you\'re looking for before you start reading.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>', label: 'Process of Elimination', text: 'Eliminate answers with extreme language ("never", "always") first. The SAT rarely deals in absolutes.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 9h6M9 15h6"/></svg>', label: 'Calculator Tip', text: 'For Module 1, practice without a calculator. It trains you to recognize patterns and mental math tricks faster.' },
-    { icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', label: 'Grammar Tip', text: 'When two answers seem similar, pick the shorter, more concise one — the SAT consistently rewards clarity and brevity.' },
+    { label: 'Math Strategy', text: 'If a problem has variables in both the question and answers, try plugging in simple numbers like 2 or 3.' },
+    { label: 'Time Strategy', text: 'Skip hard questions and come back later. Every question is worth the same point — don\'t spend 5 minutes on one.' },
+    { label: 'Reading Strategy', text: 'Read the question before the passage. Know exactly what you\'re looking for before you start reading.' },
+    { label: 'Process of Elimination', text: 'Eliminate answers with extreme language ("never", "always") first. The SAT rarely deals in absolutes.' },
+    { label: 'Calculator Tip', text: 'For Module 1, practice without a calculator. It trains you to recognize patterns and mental math tricks faster.' },
+    { label: 'Grammar Tip', text: 'When two answers seem similar, pick the shorter, more concise one — the SAT consistently rewards clarity and brevity.' },
   ];
 
   let tipIdx = 0;
   function renderTip(idx) {
     const t = SAT_TIPS[idx];
-    document.getElementById('tipIcon').innerHTML = t.icon;
     document.getElementById('tipLabel').textContent = t.label;
     document.getElementById('tipText').textContent = t.text;
     const dots = document.getElementById('tipDots');

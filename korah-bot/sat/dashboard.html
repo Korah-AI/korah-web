@@ -50,10 +50,9 @@
   .home-page { max-width: 74rem; margin: 0 auto; }
 
   /* Dashboard follows home.html: flat --sf cards, hairline --bd borders, no
-     gradients, glows, blur, spotlight or tilt. Colour lives in text, icons and
-     button fills (the --acc / --acc-fill pair on each card). The headline cards
-     (countdown, focus banner, stat row, section scores) are flat solid tone fills
-     with white text. Hover and press scale, they never translate. */
+     gradients, glows, blur, spotlight or tilt. Colour lives in bars, charts and
+     button fills. Title, section heads, chips and the stat row come from
+     app/ux.css. Hover and press scale, they never translate. */
 
   /* Transparent so the stars sit on the body colour behind the content, not over it. */
   #bg-canvas { background: transparent; }
@@ -82,23 +81,18 @@
   }
 
   /* One tone per card. Reading & Writing is blue and Math is green everywhere. */
-  .korah-grey .countdown-card,
   .korah-grey .pacing-panel               { --acc: var(--tone-amber); --acc-fill: var(--fill-amber); }
   .korah-grey .score-banner,
-  .korah-grey .stat-card:nth-child(1),
   .korah-grey .section-card.reading,
   .korah-grey .trend-panel,
   .korah-grey .suggestions-panel,
   .korah-grey .reading-skills-panel       { --acc: var(--tone-blue); --acc-fill: var(--fill-blue); }
-  .korah-grey .stat-card:nth-child(2),
   .korah-grey .section-card.math,
   .korah-grey .pace-panel,
   .korah-grey .domain-panel,
   .korah-grey .math-skills-panel,
   .korah-grey .heatmap-panel              { --acc: var(--tone-green); --acc-fill: var(--fill-green); }
-  .korah-grey .stat-card:nth-child(3),
   .korah-grey .retry-panel                { --acc: var(--tone-pink); --acc-fill: var(--fill-pink); }
-  .korah-grey .stat-card:nth-child(4),
   .korah-grey .time-panel,
   .korah-grey .recent-panel               { --acc: var(--tone-orange); --acc-fill: var(--fill-orange); }
   .korah-grey .progress-card,
@@ -108,73 +102,56 @@
 
   /* ── Hero ── */
   .home-hero {
-    display: grid; grid-template-columns: 1fr minmax(17.5rem, 22.5rem); gap: 1.5rem;
-    align-items: center; margin-bottom: 1.5rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem;
+    align-items: center; margin: 1rem 0 2rem;
   }
   @media (max-width: 55rem) { .home-hero { grid-template-columns: 1fr; } }
 
-  .greeting-title {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em;
-    color: var(--tx); line-height: 1.05; margin: 0;
-  }
-  .greeting-title .name { color: var(--tx2); font-weight: 700; }
   .greeting-sub { color: var(--tx2); font-size: 0.9375rem; margin: 0.625rem 0 1.375rem; }
 
   /* ── Cards: one flat surface ── */
-  .countdown-card, .score-banner, .stat-card, .section-card, .progress-card, .panel-card {
+  .score-banner, .section-card, .progress-card, .panel-card {
     background: var(--sf);
     border: 0.0625rem solid var(--bd);
     border-radius: 1rem;
     color: var(--tx);
   }
-  .countdown-card, .stat-card, .section-card {
-    transition: border-color .18s ease, transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s ease;
-  }
-  .countdown-card:hover, .stat-card:hover, .section-card:hover {
-    border-color: var(--bd-hi); transform: scale(1.01); box-shadow: var(--lift);
-  }
-  .stat-card:hover { transform: scale(1.02); }
-  .progress-card, .panel-card { transition: border-color .18s ease; }
-  .progress-card:hover, .panel-card:hover { border-color: var(--bd-hi); }
 
   /* ── Buttons: solid tone fill, white text ── */
-  .cta-primary, .banner-cta, .practice-btn, .sec-btn {
+  .cta-primary, .banner-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-    border: 0.0625rem solid transparent; border-radius: 0.5rem;
+    border: 0.0625rem solid transparent; border-radius: 0.75rem;
     background: var(--acc-fill); color: #fff;
-    font-family: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+    font-family: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), filter .18s ease,
                 background .18s ease, border-color .18s ease;
   }
-  .cta-primary:hover, .banner-cta:hover, .practice-btn:hover, .sec-btn:hover { transform: scale(1.03); filter: brightness(1.12); }
-  .cta-primary:active, .banner-cta:active, .practice-btn:active, .sec-btn:active { transform: scale(0.98); }
-  .cta-primary { height: 2.5rem; padding: 0 1.25rem; font-size: 0.875rem; }
+  .cta-primary:hover, .banner-cta:hover { transform: scale(1.03); filter: brightness(1.12); }
+  .cta-primary:active, .banner-cta:active { transform: scale(0.98); }
+  .cta-primary { height: 2.75rem; padding: 0 1.25rem; font-size: 0.9375rem; }
   .banner-cta { height: 2.25rem; padding: 0 1rem; font-size: 0.8125rem; }
-  .practice-btn { padding: 0.3125rem 0.75rem; font-size: 0.75rem; }
-  .sec-btn { padding: 0.375rem 0.75rem; font-size: 0.75rem; }
+  .practice-btn, .sec-btn {
+    display: inline-flex; align-items: center; height: 2rem; padding: 0 0.875rem; border-radius: 1rem;
+    background: var(--sf2); color: var(--tx); font-size: 0.8125rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+    transition: transform .18s cubic-bezier(.23, 1, .32, 1);
+  }
+  .practice-btn:hover, .sec-btn:hover { transform: scale(1.03); }
 
   .cta-ghost {
     display: inline-flex; align-items: center; justify-content: center;
-    height: 2.5rem; padding: 0 1.25rem; margin-left: 0.625rem;
-    border-radius: 0.5rem; background: var(--sf2); border: 0.0625rem solid var(--bd);
-    color: var(--tx); font-family: inherit; font-weight: 600; font-size: 0.875rem;
+    height: 2.75rem; padding: 0 1.125rem; margin: 0.25rem 0 0.25rem 0.375rem;
+    border-radius: 0.75rem; background: var(--sf2); border: 0;
+    color: var(--tx); font-family: inherit; font-weight: 500; font-size: 0.875rem;
     cursor: pointer; text-decoration: none;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .18s ease;
   }
-  .cta-ghost:hover { transform: scale(1.03); border-color: var(--bd-hi); }
+  .cta-ghost:hover { transform: scale(1.03); }
   .cta-ghost:active { transform: scale(0.98); }
 
   /* ── Countdown ── */
-  .countdown-card {
-    padding: 1.375rem 1.5rem 2rem; border-radius: 1.125rem;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 10.75rem;
-  }
-  .countdown-card .label { font-size: 0.8125rem; font-weight: 600; color: var(--acc); margin-bottom: 0.875rem; }
-  .countdown-grid { display: flex; gap: 0.75rem; align-items: baseline; justify-content: flex-start; }
-  .countdown-num { font-size: 1.75rem; font-weight: 800; color: var(--tx); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .countdown-unit { font-size: 0.6875rem; color: var(--tx2); margin-left: 0.125rem; font-weight: 600; }
-  .countdown-date { margin-top: 1rem; color: var(--tx2); font-size: 0.875rem; }
+  .countdown .home-section-head { margin-bottom: 0; }
+  .countdown-line { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .countdown-date { margin-top: 0.125rem; color: var(--tx2); font-size: 0.875rem; }
 
   /* ── Focus banner ── */
   .score-banner {
@@ -187,35 +164,16 @@
     display: flex; align-items: center; justify-content: center; font-size: 1.125rem;
   }
   .score-banner .banner-text { flex: 1; min-width: 15rem; font-size: 0.875rem; color: var(--tx); }
-  .score-banner .banner-text strong { font-weight: 700; color: var(--acc); }
-
-  .home-section-head {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.875rem; font-weight: 700; color: var(--tx);
-    margin: 0 0 0.875rem;
-  }
-  .home-section-head .material-icons-round { font-size: 1.125rem; color: var(--tx2); }
-  .home-section-head .head-cta {
-    margin-left: auto; font-size: 0.75rem; font-weight: 600;
-    color: var(--tx); text-decoration: none;
-    padding: 0.375rem 0.75rem; border-radius: 0.5rem;
-    background: var(--sf2); border: 0.0625rem solid var(--bd);
-    transition: transform .18s cubic-bezier(.23, 1, .32, 1), border-color .18s ease;
-  }
-  .home-section-head .head-cta:hover { transform: scale(1.03); border-color: var(--bd-hi); }
+  .score-banner .banner-text strong { font-weight: 500; color: var(--tx2); }
 
   /* ── Stats ── */
   .stats-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
     margin-bottom: 2.5rem;
   }
   @media (max-width: 61.25rem) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 32.5rem) { .stats-grid { grid-template-columns: 1fr; } }
 
-  .stat-card { padding: 1.125rem 1.25rem; min-height: 7.375rem; }
-  .stat-card .stat-label { font-size: 1rem; font-weight: 600; color: var(--acc); }
-  .stat-card .stat-value { font-size: 2.25rem; font-weight: 800; color: var(--tx); margin-top: 0.375rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .stat-card .stat-sub { font-size: 0.75rem; color: var(--tx2); margin-top: 0.25rem; }
 
   /* ── Score progress (current to goal) ── */
   .score-progress-grid {
@@ -236,9 +194,9 @@
   .progress-circle img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
   .progress-circle.reached { background: color-mix(in srgb, var(--fill-green) 18%, var(--sf2)); }
   .progress-text-block { flex: 1; min-width: 0; }
-  .progress-pct { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; color: var(--tx); font-variant-numeric: tabular-nums; line-height: 1; }
-  .progress-label { font-size: 1.25rem; font-weight: 700; color: var(--tx2); margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
-  .score-bar { height: 1.25rem; background: var(--sf2); border-radius: 0.5rem; overflow: hidden; position: relative; }
+  .progress-pct { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; color: var(--tx); font-variant-numeric: tabular-nums; line-height: 1; }
+  .progress-label { font-size: 1rem; font-weight: 500; color: var(--tx2); margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
+  .score-bar { height: 0.5rem; background: var(--sf2); border-radius: 0.5rem; overflow: hidden; position: relative; }
   .score-bar-fill { height: 100%; background: var(--acc-fill); transition: width .5s ease; border-radius: 0.5rem; }
 
   .section-stack { display: flex; flex-direction: column; gap: 0.875rem; }
@@ -246,8 +204,8 @@
     padding: 1rem 1.125rem;
     display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   }
-  .section-card .sec-label { font-size: 0.8125rem; font-weight: 600; color: var(--acc); }
-  .section-card .sec-value { font-size: 1.5rem; font-weight: 800; color: var(--tx); margin-top: 0.125rem; font-variant-numeric: tabular-nums; }
+  .section-card .sec-label { font-size: 0.875rem; font-weight: 500; color: var(--tx2); }
+  .section-card .sec-value { font-size: 1.5rem; font-weight: 500; color: var(--tx); margin-top: 0.125rem; font-variant-numeric: tabular-nums; }
   .section-card .sec-sub   { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.125rem; }
 
   /* ── Panels ── */
@@ -259,7 +217,7 @@
 
   .panel-card { padding: 1.25rem 1.375rem; }
   .panel-card h3 {
-    font-size: 0.9375rem; font-weight: 700; color: var(--acc);
+    font-size: 0.9375rem; font-weight: 500; color: var(--tx);
     margin: 0 0 0.875rem;
   }
 
@@ -273,7 +231,7 @@
   .skill-row:last-child { border-bottom: none; }
   .skill-row .rank {
     width: 1.5rem; height: 1.5rem; border-radius: 0.5rem;
-    background: var(--acc-fill); color: #fff; font-size: 0.6875rem; font-weight: 700;
+    background: var(--sf2); color: var(--tx2); font-size: 0.75rem; font-weight: 500;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .skill-meta { flex: 1; min-width: 0; }
@@ -302,14 +260,14 @@
   /* ── Progress report ── */
   .range-chips { margin-left: auto; display: inline-flex; gap: 0.375rem; }
   .range-chips button {
-    font-size: 0.75rem; font-weight: 600; color: var(--tx); font-family: inherit;
-    background: var(--sf2); border: 0.0625rem solid var(--bd); border-radius: 0.5rem;
-    padding: 0.375rem 0.75rem; cursor: pointer;
+    font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--tx); font-family: inherit;
+    background: var(--sf2); border: 0; border-radius: 1.125rem;
+    height: 2.25rem; padding: 0 0.875rem; cursor: pointer;
     transition: transform .18s cubic-bezier(.23, 1, .32, 1), background .18s ease, border-color .18s ease;
   }
-  .range-chips button:hover { transform: scale(1.03); border-color: var(--bd-hi); }
+  .range-chips button:hover { transform: scale(1.03); }
   .range-chips button:active { transform: scale(0.98); }
-  .range-chips button.active { background: var(--acc-fill); border-color: var(--acc-fill); color: #fff; }
+  .range-chips button.active { background: var(--acc-fill); color: #fff; }
 
   .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2.5rem; align-items: stretch; }
   @media (max-width: 55rem) { .report-grid { grid-template-columns: 1fr; } }
@@ -320,10 +278,10 @@
   .trend-chip {
     display: inline-flex; align-items: center; gap: 0.375rem;
     font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.75rem; border-radius: 0.5rem;
-    font-variant-numeric: tabular-nums; color: #fff;
+    font-variant-numeric: tabular-nums;
   }
-  .trend-chip.good { background: var(--fill-green); }
-  .trend-chip.bad  { background: var(--fill-red); }
+  .trend-chip.good { background: color-mix(in srgb, var(--tone-green) 16%, transparent); color: var(--tone-green); }
+  .trend-chip.bad  { background: color-mix(in srgb, var(--tone-red) 16%, transparent); color: var(--tone-red); }
 
   .trend-ycap { font-size: 0.6875rem; font-weight: 600; color: var(--tx2); margin-bottom: 0.25rem; }
   .trend-plot { display: flex; gap: 0.5rem; }
@@ -353,7 +311,7 @@
   }
   .mini-stat.hl { border-color: var(--acc); }
   .mini-stat .m-label { font-size: 0.75rem; font-weight: 600; color: var(--tx2); }
-  .mini-stat .m-value { font-size: 1.375rem; font-weight: 800; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .mini-stat .m-value { font-size: 1.375rem; font-weight: 500; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .mini-stat .m-sub { font-size: 0.6875rem; color: var(--tx2); margin-top: 0.125rem; }
   .pace-target { font-size: 0.9375rem; font-weight: 700; color: var(--acc); margin-top: 0.875rem; }
   .delta-row { display: flex; gap: 0.875rem; margin-top: 0.75rem; flex-wrap: wrap; }
@@ -369,7 +327,7 @@
   }
   .report-donut::after { content: ''; position: absolute; inset: 0.9375rem; border-radius: 50%; background: var(--sf); }
   .donut-center { position: relative; z-index: 1; text-align: center; }
-  .donut-center .d-value { font-size: 1rem; font-weight: 800; color: var(--tx); font-variant-numeric: tabular-nums; }
+  .donut-center .d-value { font-size: 1rem; font-weight: 500; color: var(--tx); font-variant-numeric: tabular-nums; }
   .donut-center .d-label { font-size: 0.625rem; color: var(--tx2); }
   .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
   .donut-legend .l-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--tx2); }
@@ -386,7 +344,7 @@
   .quad-tile { border-radius: 0.75rem; padding: 0.75rem 0.875rem; background: var(--sf2); border: 0.0625rem solid var(--bd); }
   .quad-tile .q-label { display: flex; align-items: center; gap: 0.3125rem; font-size: 0.75rem; font-weight: 600; }
   .quad-tile .q-label .material-icons-round { font-size: 0.875rem; }
-  .quad-tile .q-value { font-size: 1.25rem; font-weight: 800; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+  .quad-tile .q-value { font-size: 1.25rem; font-weight: 500; color: var(--tx); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
   .quad-tile .q-sub { font-size: 0.625rem; color: var(--tx2); margin-top: 0.125rem; }
 
   .heat-grid { display: flex; gap: 0.1875rem; }
@@ -394,30 +352,6 @@
   .heat-cell { width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; background: var(--sf2); }
   .heat-scale { display: flex; align-items: center; gap: 0.3125rem; margin-top: 0.625rem; font-size: 0.625rem; color: var(--tx2); }
   .heat-scale .heat-cell { width: 0.625rem; height: 0.625rem; }
-
-  /* ── Filled tone cards ──
-     The countdown, focus banner, stat row and section scores carry their tone as
-     a flat solid fill with white text. --acc flips to white so every label that
-     reads var(--acc) turns white, and buttons invert to white with fill-coloured
-     text. .korah-grey twice: the per-card tone rules set --acc at the same
-     specificity as a single .korah-grey and would leave those labels tinted. */
-  .korah-grey.korah-grey .countdown-card, .korah-grey.korah-grey .score-banner,
-  .korah-grey.korah-grey .stat-card, .korah-grey.korah-grey .section-card {
-    --acc: #fff; --tx: #fff; --tx2: #fff;
-    background: var(--acc-fill); border-color: var(--acc-fill); color: #fff;
-  }
-  .korah-grey .score-banner .banner-icon { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .3); }
-  .korah-grey .score-banner .banner-cta, .korah-grey .section-card .sec-btn, .korah-grey .stat-card .practice-btn {
-    background: #fff; color: color-mix(in srgb, var(--acc-fill) 72%, #000);
-  }
-
-  /* Large faint icon in the corner of a filled card, behind its content */
-  .korah-grey .countdown-card, .korah-grey .stat-card { position: relative; overflow: hidden; }
-  .korah-grey .card-watermark {
-    position: absolute; right: 0.5rem; bottom: 0.25rem; z-index: 0;
-    font-size: 5.5rem; line-height: 1; color: rgba(255, 255, 255, .25); pointer-events: none;
-  }
-  .korah-grey :is(.countdown-card, .stat-card) > :not(.card-watermark) { position: relative; z-index: 1; }
 
   .korah-grey input, .korah-grey textarea, .korah-grey select, .korah-grey button {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -640,6 +574,7 @@
         <button id="editGoalBtn" type="button" class="cta-ghost">Edit goal</button>
       </div>
 
+      <!-- Replaced by the quiet countdown below:
       <div class="countdown-card">
         <div class="label">Time left to SAT exam</div>
         <div class="countdown-grid">
@@ -650,6 +585,12 @@
         </div>
         <div class="countdown-date" id="cd-date">Set an exam date</div>
         <span class="card-watermark material-icons-round">schedule</span>
+      </div>
+      -->
+      <div class="countdown">
+        <h2 class="home-section-head"><span class="material-icons-round">schedule</span> SAT countdown</h2>
+        <div class="countdown-line"><span id="cd-days">—</span> days to go</div>
+        <div class="countdown-date" id="cd-date">Set an exam date</div>
       </div>
     </section>
 
@@ -664,7 +605,7 @@
 
     <!-- Score Progress -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">trending_up</span> Score Progress
+      <span class="material-icons-round">trending_up</span> Score progress
     </h2>
     <section class="score-progress-grid">
       <div class="progress-card">
@@ -721,7 +662,7 @@
 
     <!-- My SAT Stats -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">insert_chart_outlined</span> My SAT Stats
+      <span class="material-icons-round">insert_chart_outlined</span> My stats
     </h2>
     <section class="stats-grid">
       <div class="stat-card">
@@ -729,34 +670,34 @@
         <div class="stat-value" id="stat-answered">0</div>
         <div class="stat-sub" id="stat-answered-sub">Start practicing</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">check_circle</span> -->
-        <span class="card-watermark material-icons-round">check_circle</span>
+        <!-- <span class="card-watermark material-icons-round">check_circle</span> -->
       </div>
       <div class="stat-card">
         <div class="stat-label">Overall accuracy</div>
         <div class="stat-value" id="stat-accuracy">—</div>
         <div class="stat-sub" id="stat-accuracy-sub">No data yet</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">bar_chart</span> -->
-        <span class="card-watermark material-icons-round">bar_chart</span>
+        <!-- <span class="card-watermark material-icons-round">bar_chart</span> -->
       </div>
       <div class="stat-card">
         <div class="stat-label">Total XP</div>
         <div class="stat-value" id="stat-xp">0</div>
         <div class="stat-sub" id="stat-xp-sub">Level 0</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">bolt</span> -->
-        <span class="card-watermark material-icons-round">bolt</span>
+        <!-- <span class="card-watermark material-icons-round">bolt</span> -->
       </div>
       <div class="stat-card">
         <div class="stat-label">Practice time</div>
         <div class="stat-value" id="stat-time">0<span style="font-size:1.125rem; color:var(--tx2); margin-left:0.25rem;">min</span></div>
         <div class="stat-sub" id="stat-time-sub">All-time</div>
         <!-- Replaced by .card-watermark (home.html style): <span class="stat-watermark material-icons-round">timer</span> -->
-        <span class="card-watermark material-icons-round">timer</span>
+        <!-- <span class="card-watermark material-icons-round">timer</span> -->
       </div>
     </section>
 
     <!-- Progress Report (mirrors the mobile Analytics tab) -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">query_stats</span> Progress Report
+      <span class="material-icons-round">query_stats</span> Progress report
       <span class="range-chips" id="reportRangeChips">
         <button type="button" data-days="7">7 days</button>
         <button type="button" data-days="30">30 days</button>
@@ -836,7 +777,7 @@
 
     <!-- What to study next + Domain breakdown -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">flag</span> Study These Next
+      <span class="material-icons-round">flag</span> Study these next
       <a href="./index.html" class="head-cta">Open question bank</a>
     </h2>
     <section class="focus-grid">
@@ -857,7 +798,7 @@
 
     <!-- Skills insights split -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">psychology</span> Skill Insights
+      <span class="material-icons-round">psychology</span> Skill insights
     </h2>
     <section class="focus-grid" style="grid-template-columns: 1fr 1fr;">
       <div class="panel-card reading-skills-panel">
@@ -876,7 +817,7 @@
 
     <!-- Saved Questions -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">bookmark</span> Saved Questions
+      <span class="material-icons-round">bookmark</span> Saved questions
       <span id="savedCountBadge" style="display:none; margin-left:0.25rem; font-size:0.75rem; font-weight:700; background:var(--sf2); color:var(--tone-teal); padding:0.125rem 0.5rem; border-radius:0.5rem; border:1px solid var(--bd);"></span>
       <a id="practiceAllSavedLink" href="#" class="head-cta" style="display:none;">Practice all saved</a>
     </h2>
@@ -890,7 +831,7 @@
 
     <!-- Recent activity -->
     <h2 class="home-section-head">
-      <span class="material-icons-round">history</span> Recent Activity
+      <span class="material-icons-round">history</span> Recent activity
     </h2>
     <section style="margin-bottom: 2.5rem;">
       <div class="panel-card recent-panel">
@@ -972,9 +913,6 @@
     ];
 
     const daysEl = document.getElementById('cd-days');
-    const hrsEl = document.getElementById('cd-hours');
-    const minsEl = document.getElementById('cd-mins');
-    const secsEl = document.getElementById('cd-secs');
     const dateEl = document.getElementById('cd-date');
 
     function getNextDate() {
@@ -992,8 +930,6 @@
       if (!target) {
         if (dateEl) dateEl.textContent = 'No upcoming dates';
         if (daysEl) daysEl.textContent = '—';
-        if (hrsEl) hrsEl.textContent = '—';
-        if (minsEl) minsEl.textContent = '—';
         return;
       }
 
@@ -1002,14 +938,8 @@
       if (diff < 0) diff = 0;
 
       const day = Math.floor(diff / 86400000);
-      const hr = Math.floor((diff % 86400000) / 3600000);
-      const mn = Math.floor((diff % 3600000) / 60000);
-      const sec = Math.floor((diff % 60000) / 1000);
 
       if (daysEl) daysEl.textContent = day;
-      if (hrsEl) hrsEl.textContent = hr;
-      if (minsEl) minsEl.textContent = mn;
-      if (secsEl) secsEl.textContent = sec;
       if (dateEl) dateEl.textContent = target.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
     }
 
@@ -1762,6 +1692,12 @@
       maGoalIn.value = p?.mathGoal     ?? "";
       modal.classList.add("show");
     });
+    // Home links here as #goal to edit the scores.
+    if (location.hash === "#goal") {
+      const open = () => document.getElementById("editGoalBtn").click();
+      if (window.KorahSATAnalytics) open();
+      else window.addEventListener("korahSATAnalyticsReady", open, { once: true });
+    }
     document.getElementById("sat-onboarding-skip").addEventListener("click", () => modal.classList.remove("show"));
     document.getElementById("sat-onboarding-save").addEventListener("click", async () => {
       const englishScore = enCurIn.value  ? Number(enCurIn.value)  : null;
