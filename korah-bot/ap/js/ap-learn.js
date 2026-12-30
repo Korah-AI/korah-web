@@ -248,7 +248,7 @@ function studyView() {
   const card = queue[0], known = cards.length - queue.length;
   return `${head}
     <div class="ap-learn-progress"><div class="sat-progress-track"><span class="sat-progress-fill" style="width:${known / cards.length * 100}%"></span></div><span>${known} of ${cards.length} known</span></div>
-    <button class="ap-learn-card${flipped ? ' is-flipped' : ''}" type="button" data-do="flip" aria-live="polite"><small>${flipped ? 'Definition' : 'Term'}${card.tries ? ' · Back again' : ''}</small><span>${cardText(flipped ? card.back : card.front)}</span><small>${flipped ? 'Tap to see the term' : 'Tap to see the definition'}</small></button>
+    <button class="ap-learn-card ap-paper${flipped ? ' is-flipped' : ''}" type="button" data-do="flip" aria-live="polite"><small>${flipped ? 'Definition' : 'Term'}${card.tries ? ' · Back again' : ''}</small><span>${cardText(flipped ? card.back : card.front)}</span><small>${flipped ? 'Tap to see the term' : 'Tap to see the definition'}</small></button>
     <div class="ap-learn-ask" role="group" aria-labelledby="learnAsk"><h3 id="learnAsk">Do you know this one?</h3>
       <div class="ap-learn-rate"><button class="ap-cls-btn danger" type="button" data-do="rate" data-id="0">Not yet</button><button class="ap-cls-btn success" type="button" data-do="rate" data-id="1">I know it</button></div>
       <p class="ap-learn-note">Cards you don't know yet will come back around.</p></div>
