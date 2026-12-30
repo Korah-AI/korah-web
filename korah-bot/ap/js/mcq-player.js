@@ -3,8 +3,9 @@
 // lettered answer rows with eliminate buttons, Check, an explanation panel, and
 // the footer question navigator. Questions come from this course's own JSON bank,
 // or, for ?mode=saved|errors, from every course's bank.
-import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
+import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, loadSubunits, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
 import { formatTime } from './ap-time.js';
+import { closeDialog } from './ap-motion.js';
 import { KEYS, escape, clock, NEXT_LABEL, answerRows, paintReview, createNavigator } from './player-ui.js';
 
 const $ = id => document.getElementById(id);
@@ -130,7 +131,7 @@ function goTo(index) {
   render();
   $('playerScroll').scrollTop = 0;
 }
-const leave = () => { const home = './home.html' + (course ? '#' + course.slug : ''); if (window.KorahTransitions?.go) window.KorahTransitions.go(home); else location.href = home; };
+const leave = () => { const home = './home.html' + (course ? '#' + course.slug + '/questions' : ''); if (window.KorahTransitions?.go) window.KorahTransitions.go(home); else location.href = home; };
 
 // ── Stopwatch: time on the current question ──
 const stopwatch = (() => {
@@ -175,10 +176,11 @@ resultsBtn.addEventListener('click', openResults);
 resultsDialog.addEventListener('click', e => {
   const target = e.target.closest('[data-result]')?.dataset.result;
   if (!target) return;
-  resultsDialog.close();
-  if (target === 'leave') leave();
-  else if (target !== 'close') goTo(Number(target));
+  if (target === 'leave') return leave();
+  if (target !== 'close') goTo(Number(target));
+  closeDialog(resultsDialog);
 });
+resultsDialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(resultsDialog); });  // Esc
 
 // ── Footer question navigator ──
 const nav = createNavigator({
@@ -264,6 +266,7 @@ async function load() {
     else {
       document.title = `Korah AI — ${course.name} MCQ Practice`;
       banks[course.slug] = await loadBank(course.slug);
+      if (session.topics.length) await loadSubunits(banks[course.slug]);
       questions = buildSession(banks[course.slug], session, loadProgress(course.slug));
     }
     loadState = 'ready';
