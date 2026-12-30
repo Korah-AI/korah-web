@@ -1,11 +1,11 @@
-// AP hub: course tiles at "#", and the MCQ unit picker for a course at
+// AP hub: course tiles at "#", and the MCQ topic picker for a course at
 // "#<course-slug>", which opens on All resources; the other tabs are at "#<course-slug>/<tab>". Courses, banks, and progress come from mcq-bank.js (see
 // docs/ap-mcq-bank.md); the Start buttons hand the selection to mcq-player.html.
-import { COURSES, getCourse, unitLabel, loadBank, filterQuestions, unitStats, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
+import { COURSES, getCourse, unitLabel, loadBank, loadSubunits, bankTopics, filterQuestions, loadProgress, saveProgress, playerUrl } from './mcq-bank.js';
 import { loadApClasses, saveApClasses } from './ap-classes-store.js';
-import { showLearn, leaveStudy, setsLearned } from './ap-learn.js';
+import { showLearn, leaveStudy, deckPick } from './ap-learn.js';
 import { showGuide, leaveGuide } from './ap-guide.js';
-import { loadContent } from './ap-learn-content.js';
+import { loadContent, esc, icon } from './ap-learn-content.js';
 import { EASE, SLIDE_MS, noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 import { LESSON_COURSES, LESSON_PILOTS } from './lesson-format.js';
 
@@ -16,40 +16,44 @@ const $ = (id) => document.getElementById(id);
 const SVG = (body, extra = '') => `<svg class="sat-ico ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 const ICONS = {
   calculator: SVG('<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="12" y1="16" x2="12.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>'),
-  completed: SVG('<circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/>'),
-  result: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 3 a9 9 0 0 1 0 18 z" fill="currentColor" stroke="none"/>'),
+  status: SVG('<circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/>'),
   kind: SVG('<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/>'),
   caret: SVG('<polyline points="6 9 12 15 18 9"/>', 'sat-caret'),
   check: SVG('<polyline points="20 6 9 17 4 12"/>', 'sat-filter-check'),
+  order: SVG('<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>'),
+  limit: SVG('<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'),
   reset: SVG('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
 };
 const FILTERS = [
   { key: 'calculator', label: 'Calculator', calculatorOnly: true, options: [{ value: '', label: 'All questions' }, { value: 'non-calculator', label: 'No calculator' }, { value: 'calculator', label: 'Calculator' }] },
   { key: 'kind', label: 'Question type', kindsOnly: true, options: [{ value: '', label: 'All questions' }, { value: 'conceptual', label: 'Conceptual' }, { value: 'quantitative', label: 'Calculation' }] },
-  { key: 'completed', label: 'Completed', options: [{ value: 'all', label: 'All questions' }, { value: 'completed', label: 'Completed' }, { value: 'incomplete', label: 'Not completed' }] },
-  { key: 'result', label: 'Result', options: [{ value: 'all', label: 'All questions' }, { value: 'correct', label: 'Correct' }, { value: 'incorrect', label: 'Incorrect' }] },
+  { key: 'status', label: 'Status', options: [{ value: '', label: 'All questions' }, { value: 'incomplete', label: 'Not completed' }, { value: 'completed', label: 'Completed' }, { value: 'correct', label: 'Correct' }, { value: 'incorrect', label: 'Incorrect' }] },
+  { key: 'order', label: 'Order', options: [{ value: '', label: 'In order' }, { value: 'random', label: 'Random order' }] },
 ];
 
 const banks = {};      // slug -> validated bank, or null when it failed to load
 const progress = {};   // slug -> { questionId: chosenIndex }
-const state = { course: null, units: [], calculator: '', kind: '', completed: 'all', result: 'all', limit: null, random: false };
+const NO_FILTERS = { calculator: '', kind: '', status: '', order: '', limit: null };
+const state = { course: null, topics: [], ...NO_FILTERS };  // topics: the picked ones, by key (see bankTopics)
 
-const limitInput = $('limitInput'), limitDropdown = $('limitDropdown'), limitToggle = $('limitToggle'), limitToggleLabel = $('limitToggleLabel');
-const filtersToggle = $('filtersToggle'), filtersBadge = $('filtersBadge'), filterRow = $('filterRow');
-const hubPill = $('hubPill'), hubPillCount = $('hubPillCount'), hubPillRandomize = $('hubPillRandomize');
+const filterRow = $('filterRow'), hubPill = $('hubPill');
 
 // "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means All resources.
-const TABS = ['all', 'questions', 'lessons', 'guides', 'flashcards', 'cheatsheets', 'make'];
+const TABS = ['all', 'questions', 'tests', 'guides', 'lessons', 'flashcards', 'frqs', 'cheatsheets', 'make'];
 let tab = 'all';
+// The words after the class name in the page title.
+const TAB_TITLES = { all: 'study resources', questions: 'practice questions', tests: 'practice tests', frqs: 'free response', guides: 'study guides', lessons: 'lessons', flashcards: 'flashcards', cheatsheets: 'cheatsheets' };
 // One page that lists every class, for each of these. Only the words change.
 const SUBJECT_PAGES = {
+  subjects: { title: 'AP subjects', desc: 'Every AP class on Korah. Pick one to see its study resources.' },
+  questions: { title: 'Question bank', desc: 'Practice questions for every unit. Pick a class to start practicing.' },
   guides: { title: 'Study guides', desc: 'Short guides for every subunit, with examples and tips. Pick a class to start reading.' },
   lessons: { title: 'Lessons', desc: 'Short lessons that teach each subunit step by step. Pick a class to start learning.', },
   flashcards: { title: 'Flashcards', desc: 'Learn the key terms and skills for every subunit. Pick a class to start practicing.' },
   cheatsheets: { title: 'Cheatsheets', desc: 'One-page summaries of every subunit for quick review. Pick a class to see them.' },
 };
 const VIEWS = { hub: 'hubView', subjects: 'subjectsView', course: 'courseView', guide: 'guideView' };  // from the top level down
-// The address: #guides, #ap-biology, #ap-biology/flashcards or #ap-biology/guides/1.1
+// The address: #subjects, #guides, #ap-biology, #ap-biology/flashcards or #ap-biology/guides/1.1
 function readHash() {
   const [slug, name, topic] = location.hash.slice(1).split('/');
   const view = SUBJECT_PAGES[slug] ? 'subjects' : !getCourse(slug) ? 'hub' : name === 'guides' && topic ? 'guide' : 'course';
@@ -61,20 +65,26 @@ const tabsFor = slug => TABS.filter(t => t !== 'lessons' || hasLessons(slug));
 
 const activeFilters = () => FILTERS.filter(f => (!f.calculatorOnly || getCourse(state.course)?.hasCalculator) && (!f.kindsOnly || getCourse(state.course)?.hasKinds));
 const accClass = pct => (pct >= 60 ? 'is-good' : pct >= 35 ? 'is-mid' : 'is-low');
-const matching = (slug, units = []) => banks[slug] ? filterQuestions(banks[slug], { ...state, units }, progress[slug]) : [];
+// The filters as mcq-bank.js and the player know them.
+const session = topics => ({
+  course: state.course, topics, calculator: state.calculator, kind: state.kind, limit: state.limit, random: state.order === 'random',
+  completed: ['completed', 'incomplete'].includes(state.status) ? state.status : 'all',
+  result: ['correct', 'incorrect'].includes(state.status) ? state.status : 'all',
+});
+const matching = (slug, topics = []) => banks[slug] ? filterQuestions(banks[slug], session(topics), progress[slug]) : [];
 
 // ── Hub ──
 function renderHub() {
   const hour = new Date().getHours();
   $('hubGreeting').textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   $('hubName').textContent = localStorage.getItem('korah_first_name') || 'guest';
+  $('hubExamTitle').textContent = `${EXAM_START.getFullYear()} exams start ${EXAM_START.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
   $('hubExamDate').textContent = EXAM_START.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  renderJump();
 }
 
 // ── My classes ──
 // The student's picks and setup answers (ap-classes-store.js). Picked courses
-// show under "My classes", the rest under "All other classes".
+// show under "My AP subjects"; with none picked, the hub shows every course.
 const QUESTIONS = [
   { key: 'feel', label: 'How do you feel about this class?', options: ['Lost', 'Getting there', 'Confident'] },
   { key: 'how', label: 'What helps you learn it best?', options: ['Reading notes', 'Flashcards', 'Practice questions'] },
@@ -98,20 +108,16 @@ const courseCard = (c, link = `#${c.slug}`) => `
     <a class="ap-hub-course tone-${c.tone}" href="${link}">
       <div class="ap-hub-course-top">
         <span class="material-icons-round ap-hub-course-icon">${COURSE_ICONS[c.slug]}</span>
-        <div class="ap-hub-course-name">${c.name}</div>
+        <div class="ap-hub-course-name">${c.name}<span class="ap-hub-course-meta">${c.subtopics ? `${c.subtopics} subtopics · ` : ''}${c.units.length} ${c.noun}s</span></div>
       </div>
       <span class="ap-hub-course-open">Open <span class="material-icons-round">chevron_right</span></span>
     </a>`;
 function renderCourses() {
   const mine = saved.courses.map(getCourse).filter(Boolean);
-  const others = COURSES.filter(c => !mine.includes(c));
-  $('hubMine').innerHTML = mine.length ? mine.map(c => courseCard(c)).join('') : `
-    <div class="ap-cls-empty">
-      <p>You haven't picked any classes yet.</p>
-      <button class="ap-cls-btn" type="button" data-open-classes>Choose classes</button>
-    </div>`;
-  $('hubOthers').innerHTML = others.map(c => courseCard(c)).join('');
-  $('hubOthersWrap').hidden = !others.length;
+  $('hubMineTitle').textContent = mine.length ? 'My AP subjects' : 'AP subjects';
+  $('hubEditClasses').textContent = mine.length ? 'Edit classes' : 'Choose classes';
+  $('hubMore').hidden = !mine.length || mine.length === COURSES.length;
+  $('hubMine').innerHTML = (mine.length ? mine : COURSES).map(c => courseCard(c)).join('');
 }
 
 // opener: the button that opened the popup, focused again when it closes.
@@ -296,9 +302,8 @@ classesDialog.addEventListener('close', () => {
   const d = draft;
   draft = null;
   classesDialog.innerHTML = '';
-  // Safari does not focus a clicked button, and "Choose classes" is gone once classes are saved,
-  // so focus goes back by hand: to the opener if it is still there, else to Edit classes.
-  const refocus = () => { if (d?.opener && !d.routedAway) (d.opener.isConnected ? d.opener : $('hubEditClasses')).focus(); };
+  // Safari does not focus a clicked button, so focus goes back by hand.
+  const refocus = () => { if (!d?.routedAway) d?.opener?.focus(); };
   if (!d) return;
   if (d.done) return refocus();
   if (d.routedAway) { if (!d.editing) autoOpened = false; return; }  // first time, left for a course: open again on the hub
@@ -307,21 +312,6 @@ classesDialog.addEventListener('close', () => {
   saveApClasses({ courses, answers: answeredOnly(courses, d.answers) }).then(data => { saved = data; renderCourses(); refocus(); });
 });
 $('hubEditClasses').addEventListener('click', e => openClasses(e.currentTarget));
-$('hubMine').addEventListener('click', e => { const btn = e.target.closest('[data-open-classes]'); if (btn) openClasses(btn); });
-
-// Two shortcut pills at a time. After JUMP_MS they fade out, then two courses
-// that are not on screen replace them. The last pair is remembered so a reload starts on others.
-const JUMP_MS = 5000, JUMP_OUT_MS = 350;
-let jumpPair = [];
-try { jumpPair = JSON.parse(localStorage.getItem('korah_ap_jump') || '[]'); } catch { /* start fresh */ }
-function renderJump() {
-  const pool = COURSES.filter(c => !jumpPair.includes(c.slug));
-  jumpPair = [...pool].sort(() => Math.random() - 0.5).slice(0, 2).map(c => c.slug);
-  try { localStorage.setItem('korah_ap_jump', JSON.stringify(jumpPair)); } catch { /* storage blocked */ }
-  $('hubJump').innerHTML = jumpPair.map(getCourse).map(c => `<a class="tone-${c.tone}" href="#${c.slug}"><span class="material-icons-round">${COURSE_ICONS[c.slug]}</span>${c.name}</a>`).join('');
-  setTimeout(() => $('hubJump').classList.add('is-leaving'), JUMP_MS);
-  setTimeout(() => { $('hubJump').classList.remove('is-leaving'); renderJump(); }, JUMP_MS + JUMP_OUT_MS);
-}
 
 async function renderStats() {
   const api = window.KorahAPQuestions;
@@ -350,112 +340,115 @@ async function renderStats() {
   }
 }
 
-function tickCountdown() {
-  const ms = Math.max(0, EXAM_START - Date.now());
-  const pad = (n) => String(n).padStart(2, '0');
-  $('hubCdDays').textContent = Math.floor(ms / 864e5);
-  $('hubCdHours').textContent = pad(Math.floor(ms / 36e5) % 24);
-  $('hubCdMins').textContent = pad(Math.floor(ms / 6e4) % 60);
-  $('hubCdSecs').textContent = pad(Math.floor(ms / 1e3) % 60);
-}
-
 // ── Filters ──
+const dropdown = (key, label, menu, attrs = '') => `
+    <div class="sat-filter-dd" data-filter="${key}">
+      <button class="sat-filter-btn" type="button" data-filter-btn="${key}" aria-haspopup="true" aria-expanded="false">${ICONS[key]}<span class="sat-filter-btn-label">${label}</span>${ICONS.caret}</button>
+      <div class="sat-filter-menu"${attrs}>${menu}</div>
+    </div>`;
 function renderFilters() {
-  filterRow.innerHTML = activeFilters().map(f => `
-    <div class="sat-filter-dd" data-filter="${f.key}">
-      <button class="sat-filter-btn" type="button" data-filter-btn="${f.key}" aria-haspopup="true" aria-expanded="false">
-        ${ICONS[f.key]}<span class="sat-filter-btn-label">${f.label}</span><span class="sat-filter-btn-count" data-count-for="${f.key}"></span>${ICONS.caret}
-      </button>
-      <div class="sat-filter-menu" role="menu" aria-label="${f.label}">
-        ${f.options.map(o => `<button class="sat-filter-option" type="button" role="menuitemradio" data-filter="${f.key}" data-value="${o.value}"><span class="sat-filter-option-label">${o.label}</span>${ICONS.check}</button>`).join('')}
-      </div>
-    </div>`).join('') + `<button id="resetFiltersBtn" class="sat-reset-filters t-btn" type="button">${ICONS.reset}<span>Reset filters</span></button>`;
+  filterRow.innerHTML = activeFilters().map(f => dropdown(f.key, f.label, f.options.map(o => `<button class="sat-filter-option" type="button" role="menuitemradio" data-filter="${f.key}" data-value="${o.value}"><span class="sat-filter-option-label">${o.label}</span>${ICONS.check}</button>`).join(''), ` role="menu" aria-label="${f.label}"`)).join('')
+    + dropdown('limit', 'Limit', '<label class="ap-limit-label" for="limitInput">Number of questions</label><input id="limitInput" type="text" inputmode="numeric" class="sat-limit-input" autocomplete="off" placeholder="No limit">')
+    + `<button id="resetFiltersBtn" class="sat-reset-filters" type="button" hidden>${ICONS.reset}<span>Reset</span></button>`;
 }
+// A dropdown that is set shows its choice in place of its name.
 function updateFilterUI() {
-  let active = 0;
+  const show = (key, name, choice) => {
+    const btn = filterRow.querySelector(`[data-filter-btn="${key}"]`);
+    btn.querySelector('.sat-filter-btn-label').textContent = choice || name;
+    btn.setAttribute('aria-label', choice ? `${name}: ${choice}` : name);
+    btn.classList.toggle('is-active', !!choice);
+  };
   activeFilters().forEach(f => {
-    const value = state[f.key], isDefault = value === f.options[0].value;
     filterRow.querySelectorAll(`.sat-filter-option[data-filter="${f.key}"]`).forEach(opt => {
-      opt.classList.toggle('is-selected', opt.dataset.value === value);
-      opt.setAttribute('aria-checked', opt.dataset.value === value ? 'true' : 'false');
+      opt.classList.toggle('is-selected', opt.dataset.value === state[f.key]);
+      opt.setAttribute('aria-checked', opt.dataset.value === state[f.key]);
     });
-    filterRow.querySelector(`[data-count-for="${f.key}"]`).textContent = isDefault ? '' : f.options.find(o => o.value === value).label;
-    filterRow.querySelector(`[data-filter-btn="${f.key}"]`).classList.toggle('is-active', !isDefault);
-    if (!isDefault) active++;
+    show(f.key, f.label, state[f.key] && f.options.find(o => o.value === state[f.key]).label);
   });
-  filtersBadge.textContent = String(active);
-  filtersBadge.hidden = active === 0;
-  filtersToggle.classList.toggle('is-set', active > 0);
+  show('limit', 'Limit', state.limit && `Limit: ${state.limit}`);
+  $('resetFiltersBtn').hidden = !filterRow.querySelector('.is-active');
 }
+// Closes the filters and the three-dots menu in the tab bar.
 function closeMenus() {
-  filterRow.querySelectorAll('.sat-filter-dd.is-open').forEach(dd => dd.classList.remove('is-open'));
-  filterRow.querySelectorAll('[data-filter-btn]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-}
-function closeLimitMenu() {
-  limitDropdown.classList.remove('is-open');
-  limitToggle.classList.remove('is-open');
-  limitToggle.setAttribute('aria-expanded', 'false');
+  $('courseView').querySelectorAll('.sat-filter-dd.is-open').forEach(dd => {
+    dd.classList.remove('is-open');
+    dd.querySelector('[data-filter-btn]').setAttribute('aria-expanded', 'false');
+  });
 }
 
-// ── Unit picker ──
-function renderUnits() {
-  const course = getCourse(state.course);
-  if (!course) { $('unitList').innerHTML = ''; return; }
-  const all = matching(course.slug), stats = unitStats(banks[course.slug], all, progress[course.slug]);
-  const allSelected = state.units.length === course.units.length;
-  const rows = course.units.map((_, i) => {
-    const unit = i + 1, { total, attempts, correct } = stats[i];
-    const pct = total ? Math.round(attempts / total * 100) : 0, accuracy = attempts ? Math.round(correct / attempts * 100) : null;
-    const label = unitLabel(course, unit), on = state.units.includes(unit);
-    return `<div class="ap-mcq-row${total ? '' : ' is-empty'}">
-      <button class="sat-check ${on ? 'is-active' : ''}" type="button" data-select-unit="${unit}" aria-pressed="${on}" aria-label="Select ${label}"${total ? '' : ' disabled'}></button>
-      <button class="ap-mcq-name" type="button" data-select-unit="${unit}"${total ? '' : ' disabled'}>${label}</button>
-      <div class="ap-mcq-progress">${total ? `<div class="sat-progress-track"><span class="sat-progress-fill" style="width:${pct}%"></span></div><span class="sat-progress-frac"><b>${attempts}</b>/${total}</span>` : '<span class="sat-progress-frac sat-acc-empty">0 match</span>'}</div>
-      <div class="ap-mcq-acc">${accuracy === null ? '<span class="sat-acc-val sat-acc-empty">–</span>' : `<span class="sat-acc-dot ${accClass(accuracy)}"></span><span class="sat-acc-val">${accuracy}%</span>`}</div>
-    </div>`;
-  }).join('');
-  $('unitList').innerHTML = `<div class="ap-mcq-units tone-${course.tone}">
-    <div class="ap-mcq-head"><span>Unit</span><span>Progress</span><span>Accuracy</span></div>
-    <div class="ap-mcq-row ap-mcq-all">
-      <button class="sat-check ${allSelected ? 'is-active' : ''}" type="button" data-select-all aria-pressed="${allSelected}" aria-label="Select all units"></button>
-      <button class="ap-mcq-name" type="button" data-select-all>All ${course.noun}s</button>
-    </div>
-    ${rows}
-  </div>`;
-  $('practiceAllDesc').textContent = all.length
-    ? `Start practicing all ${course.units.length} ${course.noun}s in ${course.name} (${all.length} question${all.length === 1 ? '' : 's'}).`
-    : 'No questions match these filters. Reset the filters to see the full bank.';
-  $('practiceAllBtn').disabled = !all.length;
+// ── Topic picker ──
+const closedUnits = new Set();
+let topics = [];  // the course's topics that match the filters, with the student's results
+function renderTopics() {
+  const course = getCourse(state.course), done = progress[course.slug];
+  const found = new Map(matching(course.slug).map(q => [q.id, q]));
+  topics = bankTopics(banks[course.slug]).map(t => {
+    const questions = t.ids.map(id => found.get(id)).filter(Boolean), checked = questions.filter(q => Number.isInteger(done[q.id]));
+    return { ...t, total: questions.length, checked: checked.length, correct: checked.filter(q => done[q.id] === q.answer).length };
+  }).filter(t => t.total);
+  const row = t => {
+    const accuracy = t.checked ? Math.round(t.correct / t.checked * 100) : null;
+    return `<button class="ap-mcq-row" type="button" role="checkbox" data-topic="${t.key}">
+      <span class="sat-check"></span><span class="ap-mcq-name">${esc(t.name)}</span>
+      <span class="ap-mcq-progress" data-tip="${t.checked} completed · ${t.total - t.checked} unanswered (${t.total} total)"><span class="sat-progress-track"><span class="sat-progress-fill" style="width:${t.checked / t.total * 100}%"></span></span></span>
+      <span class="ap-mcq-frac">${t.checked}/${t.total}</span>
+      <span class="ap-mcq-acc">${accuracy === null ? '–' : `<span class="sat-acc-dot ${accClass(accuracy)}"></span>${accuracy}%`}</span>
+    </button>`;
+  };
+  $('unitList').innerHTML = topics.length ? `<div class="ap-mcq-head"><span>Topic</span><span>Progress</span><span>Accuracy</span></div>${course.units.map((_, i) => {
+    const unit = i + 1, rows = topics.filter(t => t.unit === unit), label = unitLabel(course, unit), open = !closedUnits.has(unit);
+    return rows.length ? `<section class="ap-mcq-unit${open ? ' is-open' : ''}">
+      <div class="ap-mcq-unit-head"><h2>${label}</h2><button class="ap-mcq-all" type="button" data-select-unit="${unit}"></button>
+        <button class="ap-mcq-toggle" type="button" data-toggle-unit="${unit}" aria-expanded="${open}" aria-label="${label}">${icon('expand_more')}</button></div>
+      <div class="ap-mcq-topics"${open ? '' : ' hidden'}>${rows.map(row).join('')}</div>
+    </section>` : '';
+  }).join('')}` : '';
+  $('practiceAllDesc').textContent = topics.length ? `${topics.length} topic${topics.length === 1 ? '' : 's'} match${topics.length === 1 ? 'es' : ''} your filters.` : 'No questions match your filters. Reset them to see every topic.';
+  $('practiceAllBtn').disabled = !topics.length;
+  updatePicks();
 }
+const unitKeys = unit => topics.filter(t => t.unit === unit).map(t => t.key);
+const allPicked = keys => keys.every(k => state.topics.includes(k));
+// Marks the picked topics without redrawing the list, so focus stays where it was.
+function updatePicks() {
+  $('unitList').querySelectorAll('[data-topic]').forEach(b => {
+    const on = state.topics.includes(b.dataset.topic);
+    b.setAttribute('aria-checked', on);
+    b.firstElementChild.classList.toggle('is-active', on);
+  });
+  $('unitList').querySelectorAll('[data-select-unit]').forEach(b => { b.textContent = allPicked(unitKeys(Number(b.dataset.selectUnit))) ? 'Clear all' : 'Select all'; });
+  renderPill();
+}
+// The bar at the bottom: picked topics in the question bank, or picked decks in Flashcards.
+function topicPick() {
+  const n = state.topics.length;
+  if (!n) return null;
+  const count = matching(state.course, state.topics).length;
+  return { label: `${n} topic${n === 1 ? '' : 's'} selected · ${count} question${count === 1 ? '' : 's'}`, start: () => start(state.topics) };
+}
+const currentPick = () => !state.course ? null : tab === 'questions' ? topicPick() : tab === 'flashcards' ? deckPick() : null;
 function renderPill() {
-  const course = getCourse(state.course), n = state.units.length;
-  if (course && n > 0 && tab === 'questions') {
-    const count = matching(course.slug, state.units).length;
-    hubPill.removeAttribute('hidden');
-    hubPillCount.textContent = `${n} ${course.noun}${n === 1 ? '' : 's'} selected · ${count} question${count === 1 ? '' : 's'}`;
-    $('hubPillStart').disabled = count === 0;
-  } else hubPill.setAttribute('hidden', '');
-  hubPillRandomize.classList.toggle('is-active', state.random);
-  hubPillRandomize.setAttribute('aria-pressed', state.random ? 'true' : 'false');
+  const pick = currentPick();
+  hubPill.toggleAttribute('hidden', !pick);
+  if (pick) $('hubPillCount').textContent = pick.label;
 }
+window.addEventListener('korahApPick', renderPill);
 function renderSources(slug) {
   const bank = banks[slug];
-  const escape = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const html = bank ? Object.values(bank.sources).filter(s => /^https:\/\//.test(s.url))
-    .map(s => `<p><a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.title)}</a> — ${escape(s.note)}</p>`).join('') : '';
+    .map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> — ${esc(s.note)}</p>`).join('') : '';
   $('mcqSourceList').innerHTML = html;
   $('mcqSources').hidden = !html;
 }
-function renderAll() { updateFilterUI(); renderUnits(); renderPill(); }
+function renderAll() { updateFilterUI(); renderTopics(); }
 
 async function openCourse(slug) {
   const course = getCourse(slug);
-  Object.assign(state, { course: slug, units: [], calculator: '', kind: '', completed: 'all', result: 'all', limit: null, random: false });
-  limitInput.value = '';
-  limitToggleLabel.textContent = 'Question Limit';
-  limitToggle.classList.remove('is-set');
+  Object.assign(state, { course: slug, topics: [], ...NO_FILTERS });
+  closedUnits.clear();
+  filterRow.innerHTML = '';
   $('crumbCourse').textContent = course.name;
-  $('courseTitle').textContent = course.name;
   $('practiceAllBtn').disabled = true;
   $('practiceAllDesc').textContent = '';
   $('mcqSources').hidden = true;
@@ -471,9 +464,9 @@ async function openCourse(slug) {
   renderAll();
   renderSources(slug);
 }
-function start(units) {
-  if (!state.course || !matching(state.course, units).length) return;
-  const url = playerUrl({ ...state, units });
+function start(picked) {
+  if (!state.course || !matching(state.course, picked).length) return;
+  const url = playerUrl(session(picked));
   if (window.KorahTransitions?.go) window.KorahTransitions.go(url); else location.href = url;
 }
 
@@ -481,78 +474,136 @@ function start(units) {
 const loading = {};
 function ensureBank(slug) {
   progress[slug] = loadProgress(slug);
-  return loading[slug] ||= loadBank(slug).then(bank => { banks[slug] = bank; }).catch(error => { console.error('[AP MCQ]', slug, error); banks[slug] = null; });
+  return loading[slug] ||= loadBank(slug).then(bank => loadSubunits(bank)).then(bank => { banks[slug] = bank; }).catch(error => { console.error('[AP MCQ]', slug, error); banks[slug] = null; });
 }
 
 // ── All resources ──
-// One card per thing a course offers. Cards with data-tab switch tabs; the rest open their own page.
-function resourceCard({ id, tab: to, href, icon, tone, title, desc }) {
-  const tag = to ? 'button' : 'a';
-  return `<${tag} class="ap-all-card" style="--acc-fill: var(--fill-${tone})" data-res="${id}" ${to ? `type="button" data-tab="${to}"` : `href="${href}"`}>
-    <span class="ap-all-icon material-icons-round" aria-hidden="true">${icon}</span>
-    <span class="ap-all-text"><b>${title}</b><span>${desc}</span><small></small></span>
-  </${tag}>`;
+// One tile per thing a course offers. Each switches to its tab.
+// The pictures are flat shapes on a 72 by 72 grid, in one tone: .is-back is its dim shade,
+// .is-cut is the tile's own colour, and everything else is the full tone.
+const art = (tone, shapes) => `<svg class="ap-res-art tone-${tone}" viewBox="0 0 72 72" fill="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes}</svg>`;
+const paper = '<rect class="is-back" x="18" y="13" width="32" height="44" rx="5"/><path class="is-line" d="M25 24h18M25 32h18M25 40h10"/>';
+const badge = mark => `<circle class="is-ring" cx="49" cy="49" r="12"/>${mark}`;
+const RES_ART = {
+  questions: art('blue', '<rect class="is-back" x="16" y="17" width="30" height="38" rx="6" transform="rotate(-12 31 36)"/><rect class="is-ring" x="25" y="16" width="31" height="41" rx="6" transform="rotate(6 40 36)"/><path class="is-line is-cut" d="M36 31.5a5 5 0 1 1 7.4 4.4c-1.7 1-2.6 2-2.6 3.8M40.4 46v.1"/>'),
+  tests: art('red', paper + badge('<path class="is-cut" d="m49 41.8 2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z"/>')),
+  frqs: art('teal', paper + '<path class="is-ring" d="m36 54 1.6-7.2L52.8 31.6l5.6 5.6L43.2 52.4z"/>'),
+  guides: art('amber', '<path d="M20 14h32a5 5 0 0 1 5 5v24L43 57H20a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z"/><path class="is-back" d="M57 43H47a4 4 0 0 0-4 4v10z"/><path class="is-line is-cut" d="M24 25h24M24 33h24M24 41h11"/>'),
+  lessons: art('orange', '<rect class="is-back" x="20" y="14" width="32" height="14" rx="5"/><rect class="is-ring" x="14" y="21" width="44" height="35" rx="6"/><path class="is-cut" d="M31.5 31.3v14.4a1.2 1.2 0 0 0 1.8 1l11.7-7.2a1.2 1.2 0 0 0 0-2l-11.7-7.2a1.2 1.2 0 0 0-1.8 1z"/>'),
+  flashcards: art('pink', '<rect class="is-back" x="20" y="14" width="34" height="26" rx="5" transform="rotate(8 37 27)"/><rect class="is-ring" x="14" y="25" width="42" height="30" rx="6"/><path class="is-cut" d="M35 30.5c1.3 6 3.5 8.2 9.5 9.5-6 1.3-8.2 3.5-9.5 9.5-1.3-6-3.5-8.2-9.5-9.5 6-1.3 8.2-3.5 9.5-9.5z"/>'),
+  cheatsheets: art('green', '<rect class="is-back" x="25" y="12" width="31" height="41" rx="6"/><rect class="is-ring" x="16" y="18" width="32" height="41" rx="6"/><path class="is-cut" d="M34.5 25 24.5 40.5h7L29.5 52l10-15.5h-7z"/>'),
+  make: art('blue', paper + badge('<path class="is-line is-cut" d="M49 43.5v11M43.5 49h11"/>')),
+};
+const resourceTile = ({ id, title, desc }) => `<button class="ap-res" type="button" data-tab="${id}">
+    ${RES_ART[id]}<span class="ap-res-text"><b>${title}</b><span>${desc}</span><small></small></span>
+  </button>`;
+// The mock exams listed in data/manifest.json, for every course.
+let exams = null;
+const loadExams = () => exams ??= fetch('./data/manifest.json').then(r => r.json()).then(m => m.exams).catch(() => []);
+const duration = sec => [Math.floor(sec / 3600) && `${Math.floor(sec / 3600)} hr`, Math.round(sec % 3600 / 60) && `${Math.round(sec % 3600 / 60)} min`].filter(Boolean).join(' ');
+async function renderTests(slug) {
+  $('testsPanel').innerHTML = '';
+  const list = (await loadExams()).filter(e => e.course === slug);
+  if (state.course !== slug) return;
+  $('testsPanel').innerHTML = list.length ? `<p class="ap-course-intro">Every test is the full multiple-choice section, with the same timing and calculator rules as the real exam.</p>
+    <div class="ap-list">${list.map(e => `<div class="ap-list-row">
+      <span class="ap-list-text"><b>${esc(e.title)}</b><span class="ap-test-meta">${icon('format_list_bulleted')}Multiple choice · ${e.questionCount} questions · ${duration(e.durationSec)}</span></span>
+      <a class="ap-start" href="./exam.html?exam=${encodeURIComponent(e.id)}" aria-label="Start ${esc(e.title)}">Start${icon('chevron_right')}</a>
+    </div>`).join('')}</div>` : '<p class="ap-course-intro">Practice tests for this class are coming soon.</p>';
 }
+// Free response questions, each with a link to its timer and grader (attempt.html).
+// Signed-in students also see their latest score on the ones they have tried.
+const frqs = {};
+const loadFrqs = slug => frqs[slug] ??= fetch(`./data/${slug}/frqs.json`).then(r => r.json()).catch(() => []);
+async function renderFrqs(slug) {
+  $('frqsPanel').innerHTML = '';
+  const [list, tried] = await Promise.all([loadFrqs(slug), window.KorahAPProgress?.getFrqAttemptCounts?.(slug).catch(() => null)]);
+  if (state.course !== slug) return;
+  const unit = slug === 'ap-us-history' ? 'SAQ' : 'FRQ';
+  $('frqsPanel').innerHTML = list.length ? `<p class="ap-course-intro">Answer by hand or by typing, then get point-by-point feedback against the rubric.</p>
+    <div class="ap-list">${list.map(f => {
+      const last = tried?.get(f.id), points = f.parts.reduce((n, p) => n + p.rubricPoints.length, 0);
+      return `<div class="ap-list-row">
+        <span class="ap-list-text"><b>${esc(f.title)}</b><span>${esc(f.topic)}</span>
+          <span>${f.modeledOn ? 'Modeled on ' : ''}${f.year} ${unit} ${f.questionNumber} · ${points} points · ${f.timeAllottedMin} min${getCourse(slug).hasCalculator ? ` · ${f.calculatorAllowed ? 'Calculator' : 'No calculator'}` : ''}${last ? ` · <b>Last score ${last.lastScore}/${last.totalPoints}</b>` : ''}</span></span>
+        <a class="ap-start" href="./attempt.html?course=${slug}&frq=${encodeURIComponent(f.id)}" aria-label="Start ${esc(f.title)}">Start${icon('chevron_right')}</a>
+      </div>`;
+    }).join('')}</div>` : '<p class="ap-course-intro">Free response questions for this class are coming soon.</p>';
+}
+window.addEventListener('korahAPProgressReady', () => { if (state.course) renderFrqs(state.course); });
 async function renderResources(slug) {
-  const group = (name, cards) => `<h2>${name}</h2><div class="ap-all-grid">${cards.map(resourceCard).join('')}</div>`;
+  const group = (name, rows) => `<h2>${name}</h2><div class="ap-res-grid">${rows.map(resourceTile).join('')}</div>`;
   $('allPanel').innerHTML = group('Practice', [
-    { id: 'questions', tab: 'questions', icon: 'quiz', tone: 'blue', title: 'Question bank', desc: 'Multiple choice practice by unit' },
-    { id: 'frqs', href: `./frqs.html?course=${slug}`, icon: 'edit_note', tone: 'pink', title: 'Free response', desc: 'Written questions with AI grading' },
-    // Calculus AB is the only course with a mock exam (data/manifest.json).
-    ...(slug === 'ap-calculus-ab' ? [{ id: 'exams', href: './exams.html', icon: 'timer', tone: 'red', title: 'Mock exams', desc: 'Full-length timed exams' }] : []),
+    { id: 'questions', title: 'Question bank', desc: 'Multiple choice practice by topic' },
+    { id: 'tests', title: 'Practice tests', desc: 'Timed multiple-choice exams' },
+    { id: 'frqs', title: 'Free response', desc: 'Written questions with AI grading' },
   ]) + group('Learn', [
-    { id: 'guides', tab: 'guides', icon: 'menu_book', tone: 'amber', title: 'Study guides', desc: 'Short guides with examples and tips' },
-    ...(hasLessons(slug) ? [{ id: 'lessons', tab: 'lessons', icon: 'co_present', tone: 'orange', title: 'Lessons', desc: 'Step-by-step voiced lessons' }] : []),
-    { id: 'flashcards', tab: 'flashcards', icon: 'style', tone: 'teal', title: 'Flashcards', desc: 'Key terms and skills for every subunit' },
-    { id: 'cheatsheets', tab: 'cheatsheets', icon: 'summarize', tone: 'green', title: 'Cheatsheets', desc: 'One-page summaries for quick review' },
-    { id: 'make', tab: 'make', icon: 'add_circle', tone: 'blue', title: 'Make your own', desc: 'Turn your notes into flashcards or a guide' },
+    { id: 'guides', title: 'Study guides', desc: 'Short guides with examples and tips' },
+    ...(hasLessons(slug) ? [{ id: 'lessons', title: 'Lessons', desc: 'Step-by-step voiced lessons' }] : []),
+    { id: 'flashcards', title: 'Flashcards', desc: 'Key terms and skills for every subunit' },
+    { id: 'cheatsheets', title: 'Cheatsheets', desc: 'One-page summaries for quick review' },
+    { id: 'make', title: 'Make your own', desc: 'Turn your notes into flashcards or a guide' },
   ]);
-  const [topics, lessons] = await Promise.all([
+  const [subunits, exams, frqList, lessons] = await Promise.all([
     loadContent(slug),
+    loadExams(),
+    loadFrqs(slug),
     hasLessons(slug) ? fetch(`./data/${slug}/lessons/index.json`).then(r => r.json()).catch(() => null) : null,
     ensureBank(slug),
   ]);
   if (state.course !== slug) return;
   const count = (id, n, word) => {
-    const el = $('allPanel').querySelector(`[data-res="${id}"] small`);
+    const el = $('allPanel').querySelector(`[data-tab="${id}"] small`);
     if (el) el.textContent = n ? `${n} ${word}${n === 1 ? '' : 's'}` : 'Coming soon';
   };
   if (banks[slug]) count('questions', banks[slug].questions.length, 'question');
+  count('tests', exams.filter(e => e.course === slug).length, 'test');
+  count('frqs', frqList.length, 'question');
   if (lessons) count('lessons', lessons.lessons.length, 'lesson');
-  count('guides', topics.filter(t => t.guide).length, 'study guide');
-  count('flashcards', topics.reduce((n, t) => n + t.decks.length, 0), 'deck');
-  count('cheatsheets', topics.filter(t => t.sheet).length, 'cheatsheet');
+  count('guides', subunits.filter(t => t.guide).length, 'study guide');
+  count('flashcards', subunits.reduce((n, t) => n + t.decks.length, 0), 'deck');
+  count('cheatsheets', subunits.filter(t => t.sheet).length, 'cheatsheet');
 }
 $('allPanel').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
 
 // ── Tabs ──
-const panelId = t => t === 'all' ? 'allPanel' : t === 'questions' ? 'questionsPanel' : 'learnPanel';
+const panelId = t => ({ all: 'allPanel', questions: 'questionsPanel', tests: 'testsPanel', frqs: 'frqsPanel' }[t] || 'learnPanel');
+// Free response, Cheatsheets and Make your own are in the three-dots menu, so its button stands for them in the bar.
+const tabButton = t => $(`tab-${t}`).closest('.ap-tab-more') ? $('moreTabs') : $(`tab-${t}`);
 function showTab(name) {
   leaveStudy();
   tab = name;
-  $('courseTabs').querySelectorAll('[data-tab]').forEach(b => {
+  closeMenus();
+  $('courseTitle').textContent = [getCourse(state.course).name, TAB_TITLES[name]].filter(Boolean).join(' ');
+  $('moreTabs').classList.toggle('is-on', tabButton(name) === $('moreTabs'));
+  $('courseTabs').querySelectorAll('.sat-filter-option').forEach(b => {
+    b.classList.toggle('is-selected', b.dataset.tab === name);
+    b.setAttribute('aria-checked', b.dataset.tab === name);
+  });
+  $('courseTabs').querySelectorAll('[role="tab"]').forEach(b => {
     const on = b.dataset.tab === name;
     b.classList.toggle('is-on', on);
     b.setAttribute('aria-selected', on);
     b.tabIndex = on ? 0 : -1;
     if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
-  ['allPanel', 'questionsPanel', 'learnPanel'].forEach(id => { $(id).hidden = id !== panelId(name); });
+  if (tabButton(name) === $('moreTabs')) $('tab-all').tabIndex = 0;  // keeps the tabs reachable with the Tab key
+  ['allPanel', 'questionsPanel', 'testsPanel', 'frqsPanel', 'learnPanel'].forEach(id => { $(id).hidden = id !== panelId(name); });
   $('learnPanel').setAttribute('aria-labelledby', `tab-${name}`);
   if (panelId(name) === 'learnPanel') showLearn(getCourse(state.course), name);
   renderPill();
 }
-// Replaces the hash without a hashchange, so the picked units stay and Back returns to the hub.
+// Replaces the hash without a hashchange, so the picked topics stay and Back returns to the hub.
 function goTab(name) {
   history.replaceState(null, '', `#${state.course}${name === 'all' ? '' : `/${name}`}`);
   tellSidebar();
   const dir = Math.sign(TABS.indexOf(name) - TABS.indexOf(tab));
   if (!dir) return showTab(name);
-  const panelFor = t => $(panelId(t)), was = $(`tab-${tab}`).getBoundingClientRect();
+  const panelFor = t => $(panelId(t)), was = tabButton(tab).getBoundingClientRect();
   swap($('courseView'), panelFor(tab), () => { showTab(name); return panelFor(name); }, slide(dir));
   // The line under the tabs slides over from the old tab.
-  const now = $(`tab-${name}`).getBoundingClientRect();
-  if (!noMotion.matches) $(`tab-${name}`).animate({ transform: [`translateX(${was.left - now.left}px) scaleX(${was.width / now.width})`, 'none'] }, { duration: SLIDE_MS, easing: EASE, pseudoElement: '::after' });
+  const now = tabButton(name).getBoundingClientRect();
+  if (!noMotion.matches) tabButton(name).animate({ transform: [`translateX(${was.left - now.left}px) scaleX(${was.width / now.width})`, 'none'] }, { duration: SLIDE_MS, easing: EASE, pseudoElement: '::after' });
 }
 $('courseTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
 $('courseTabs').addEventListener('keydown', e => {
@@ -561,7 +612,7 @@ $('courseTabs').addEventListener('keydown', e => {
   e.preventDefault();
   const tabs = tabsFor(state.course);
   goTab(tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]);
-  $(`tab-${tab}`).focus();
+  tabButton(tab).focus();
 });
 window.addEventListener('korahApTab', e => goTab(e.detail));
 
@@ -581,19 +632,21 @@ function route() {
     if (from === 'guide') leaveGuide();
     // Back/forward to another view while the popup is open closes it without counting as a skip.
     if (view !== 'hub' && classesDialog.open) { draft.routedAway = true; classesDialog.close(); }
-    if (view !== 'course') { leaveStudy(); state.course = null; state.units = []; renderPill(); }
+    if (view !== 'course') { leaveStudy(); state.course = null; state.topics = []; renderPill(); }
     order.forEach(v => { $(VIEWS[v]).hidden = v !== view; });
-    if (view === 'hub') { maybeAutoOpen(); setsLearned().then(n => { $('hubLearned').textContent = n; }); }
+    if (view === 'hub') maybeAutoOpen();
     if (view === 'subjects') {
       $('subjectsCrumb').textContent = $('subjectsTitle').textContent = SUBJECT_PAGES[slug].title;
       $('subjectsDesc').textContent = SUBJECT_PAGES[slug].desc;
-      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, `#${c.slug}/${slug}`)).join('');
+      $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, slug === 'subjects' ? undefined : `#${c.slug}/${slug}`)).join('');
     }
     if (view === 'course') {
       openCourse(slug);
       loadContent(slug);  // so the Learn tabs are ready to slide in
       $('tab-lessons').hidden = !hasLessons(slug);
       renderResources(slug);
+      renderTests(slug);
+      renderFrqs(slug);
       showTab(hashTab);
     }
     if (view === 'guide') showGuide(getCourse(slug), topic);
@@ -608,59 +661,49 @@ function route() {
 
 // ── Events ──
 $('unitList').addEventListener('click', e => {
-  const course = getCourse(state.course);
-  if (!course) return;
-  if (e.target.closest('[data-select-all]')) state.units = state.units.length === course.units.length ? [] : course.units.map((_, i) => i + 1);
-  else {
-    const unit = Number(e.target.closest('[data-select-unit]')?.dataset.selectUnit);
-    if (!unit) return;
-    state.units = state.units.includes(unit) ? state.units.filter(u => u !== unit) : [...state.units, unit];
+  const topic = e.target.closest('[data-topic]')?.dataset.topic, all = e.target.closest('[data-select-unit]'), toggleUnit = e.target.closest('[data-toggle-unit]');
+  if (topic) state.topics = state.topics.includes(topic) ? state.topics.filter(k => k !== topic) : [...state.topics, topic];
+  if (all) {
+    const keys = unitKeys(Number(all.dataset.selectUnit)), rest = state.topics.filter(k => !keys.includes(k));
+    state.topics = allPicked(keys) ? rest : [...rest, ...keys];
   }
-  renderAll();
+  if (toggleUnit) {
+    const unit = Number(toggleUnit.dataset.toggleUnit), box = toggleUnit.closest('.ap-mcq-unit'), list = box.querySelector('.ap-mcq-topics'), open = closedUnits.delete(unit);
+    if (!open) closedUnits.add(unit);
+    box.classList.toggle('is-open', open);
+    toggleUnit.setAttribute('aria-expanded', open);
+    if (open) { list.hidden = false; roll(list); } else roll(list, false, () => { list.hidden = true; });
+    return;
+  }
+  updatePicks();
 });
-limitInput.addEventListener('input', () => {
-  const parsed = Number(limitInput.value.trim());
+filterRow.addEventListener('input', e => {
+  const parsed = Number(e.target.value.trim());
   state.limit = Number.isInteger(parsed) && parsed > 0 ? parsed : null;
-  limitToggleLabel.textContent = state.limit !== null ? `Limit: ${state.limit}` : 'Question Limit';
-  limitToggle.classList.toggle('is-set', state.limit !== null);
-});
-limitToggle.addEventListener('click', () => {
-  const willOpen = !limitDropdown.classList.contains('is-open');
-  limitDropdown.classList.toggle('is-open', willOpen);
-  limitToggle.classList.toggle('is-open', willOpen);
-  limitToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-  if (willOpen) { closeMenus(); setTimeout(() => limitInput.focus(), 50); }
-});
-filtersToggle.addEventListener('click', () => {
-  const willOpen = !filtersToggle.classList.contains('is-open');
-  closeLimitMenu();
-  if (willOpen) { filterRow.hidden = false; roll(filterRow); } else { closeMenus(); roll(filterRow, false, () => { filterRow.hidden = true; }); }
-  filtersToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-  filtersToggle.classList.toggle('is-open', willOpen);
+  updateFilterUI();
 });
 filterRow.addEventListener('click', e => {
-  if (e.target.closest('#resetFiltersBtn')) { Object.assign(state, { calculator: '', kind: '', completed: 'all', result: 'all' }); closeMenus(); renderAll(); return; }
   const option = e.target.closest('.sat-filter-option');
-  if (option) {
-    state[option.dataset.filter] = option.dataset.value;
-    // A unit left with no matching questions cannot stay selected.
-    state.units = state.units.filter(u => matching(state.course, [u]).length);
-    closeMenus(); renderAll(); return;
-  }
+  if (e.target.closest('#resetFiltersBtn')) { Object.assign(state, NO_FILTERS); $('limitInput').value = ''; }
+  else if (option) state[option.dataset.filter] = option.dataset.value;
+  else return;
+  // A topic left with no matching questions cannot stay picked.
+  state.topics = state.topics.filter(k => matching(state.course, [k]).length);
+  closeMenus();
+  renderAll();
+});
+$('courseView').addEventListener('click', e => {
   const btn = e.target.closest('[data-filter-btn]');
-  if (btn) {
-    const dd = btn.closest('.sat-filter-dd'), willOpen = !dd.classList.contains('is-open');
-    closeMenus();
-    if (willOpen) { closeLimitMenu(); dd.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
-  }
+  if (!btn) return;
+  const dd = btn.closest('.sat-filter-dd'), willOpen = !dd.classList.contains('is-open');
+  closeMenus();
+  dd.classList.toggle('is-open', willOpen);
+  btn.setAttribute('aria-expanded', willOpen);
+  if (willOpen) dd.querySelector('input')?.focus();
 });
-document.addEventListener('click', e => {
-  if (!filterRow.contains(e.target) && !filtersToggle.contains(e.target)) closeMenus();
-  if (!limitDropdown.contains(e.target)) closeLimitMenu();
-});
+document.addEventListener('click', e => { if (!e.target.closest('.sat-filter-dd')) closeMenus(); });
 $('practiceAllBtn').addEventListener('click', () => start([]));
-hubPillRandomize.addEventListener('click', () => { state.random = !state.random; renderPill(); });
-$('hubPillStart').addEventListener('click', () => start(state.units));
+$('hubPillStart').addEventListener('click', () => currentPick()?.start());
 
 // A bare "#" link would be treated as a new page by page-transitions.js, so
 // the breadcrumb clears the hash in place instead.
@@ -671,11 +714,12 @@ document.querySelectorAll('.ap-hub-crumb a').forEach(a => a.addEventListener('cl
 }));
 
 // Returning from the player via the back button restores this page from the
-// back/forward cache, so re-read progress to refresh the unit rows.
+// back/forward cache, so re-read progress to refresh the topic rows.
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
   COURSES.forEach(c => { progress[c.slug] = loadProgress(c.slug); });
   if (state.course && banks[state.course]) renderAll();
+  if (state.course) renderFrqs(state.course);
   renderStats();
 });
 window.addEventListener('hashchange', route);
@@ -683,7 +727,5 @@ COURSES.forEach(c => ensureBank(c.slug));
 window.addEventListener('korahAPQuestionsReady', renderStats);
 renderStats();
 renderHub();
-tickCountdown();
-setInterval(tickCountdown, 1000);
 route();
 loadApClasses().then(data => { saved = data; renderCourses(); maybeAutoOpen(); });

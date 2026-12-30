@@ -78,9 +78,9 @@ body > #bg-canvas (stars)  + #sidebar-root
 ```
 
 - **Gutter on the scroller, cap on the inner wrapper.** The scroller (`.home-scroll`,
-  `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.potd-page`, `.rush-page`) carries the
+  `.ap-page`, `.cp-scroll`, `.tailored-scroll`, `.rush-page`) carries the
   padding, so the scrollbar stays at the window edge. The inner wrapper caps content at
-  74rem. Wizard and reading pages (Rush, POTD, practice tests) keep a centered 46rem
+  74rem. Wizard and reading pages (Rush, practice tests) keep a centered 46rem
   column with the same gutter. Chat uses a 48rem message column.
 - **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 0.875rem, weight 700,
   `margin: 0 0 .875rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections

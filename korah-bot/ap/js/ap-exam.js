@@ -25,6 +25,7 @@
   function renderPreExam(entry) {
     document.title = `${state.exam.title} | Korah`;
     $("pre-course").textContent = entry.courseTitle;
+    document.querySelectorAll("[data-exams-link]").forEach(a => { a.href = `./home.html#${entry.course}/tests`; });
     $("pre-title").textContent = state.exam.title;
     $("pre-parts").innerHTML = state.exam.parts.map((part, index) => `
       <div class="ap-part-row"><span class="ap-part-number">${index + 1}</span><span><strong>${part.title}</strong><br><small>${part.questions.length} questions</small></span><span>${window.KorahAP.formatDuration(part.durationSec)}<br><small>Calculator ${part.calculator}</small></span></div>`).join("");

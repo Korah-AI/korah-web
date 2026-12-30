@@ -16,7 +16,7 @@ korah-bot/ap/
 
   js/
     ap-home.js                 Hub, class picker popup, course page tabs
-    ap-learn.js                Study guides, Flashcards, Cheatsheets and Make your own tabs
+    ap-learn.js                Study guides, Lessons, Flashcards, Cheatsheets and Make your own tabs
     ap-guide.js                Study guide page, chapter list and Ask Korah panel
     ap-learn-content.js        CONTENT: loads the guides, decks and cheatsheets for a course
     mcq-player.js              Questions, timer, results popup
@@ -29,6 +29,7 @@ korah-bot/ap/
 
   data/<course-slug>/          CONTENT: one folder per course, for example ap-biology
     mcqs.json                  Questions (already there)
+    question-subunits.json     Which subunit each question belongs to
     study-guides.json          Study guides (only a sample in ap-calculus-ab so far)
     flashcards.json            Flashcard decks (only a sample in ap-calculus-ab so far)
     cheatsheets.json           Cheatsheets (only a sample in ap-calculus-ab so far)
@@ -39,15 +40,18 @@ korah-bot/ap/
 
 | Screen | Link | File |
 | --- | --- | --- |
-| Hub, with My classes and All other classes | `ap/home.html` | `ap-home.js` |
+| Hub, with the analytics strip and My AP subjects | `ap/home.html` | `ap-home.js` |
 | Class picker and "how you learn" questions | popup on the hub | `ap-home.js` |
 | All resources tab | `ap/home.html#ap-biology` | `ap-home.js` |
-| Questions tab | `ap/home.html#ap-biology/questions` | `ap-home.js` |
+| Question bank tab | `ap/home.html#ap-biology/questions` | `ap-home.js` |
+| Practice tests tab | `ap/home.html#ap-biology/tests` | `ap-home.js` |
+| Free response tab | `ap/home.html#ap-biology/frqs` | `ap-home.js` |
 | Study guides tab | `ap/home.html#ap-biology/guides` | `ap-learn.js` |
+| Lessons tab | `ap/home.html#ap-biology/lessons` | `ap-learn.js` |
 | Flashcards tab | `ap/home.html#ap-biology/flashcards` | `ap-learn.js` |
 | Study guide page | `ap/home.html#ap-calculus-ab/guides/1.1` | `ap-guide.js` |
 | Cheatsheets tab | `ap/home.html#ap-biology/cheatsheets` | `ap-learn.js` |
-| Class list for one Learn option | `ap/home.html#guides`, `#lessons`, `#flashcards` or `#cheatsheets` | `ap-home.js` |
+| Class list, for all resources or one option | `ap/home.html#subjects`, `#questions`, `#guides`, `#lessons`, `#flashcards` or `#cheatsheets` | `ap-home.js` |
 | Make your own tab | `ap/home.html#ap-biology/make` | `ap-learn.js` |
 | Flashcard and study guide results | shown in the tab after studying | `ap-learn.js` |
 | Question results | popup in `ap/mcq-player.html` | `mcq-player.js` |

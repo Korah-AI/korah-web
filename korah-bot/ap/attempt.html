@@ -134,7 +134,7 @@
   <div class="ap-page" id="ap-app-root" style="padding: 1.75rem clamp(1.25rem, 7vw, 7rem) 3.75rem; overflow-x: hidden;">
     <div class="ap-page-inner">
 
-      <a class="ap-back-link" href="./index.html" id="btn-back-frqs" hidden><span class="material-icons-round" style="font-size:1rem;">arrow_back</span> Back to questions</a>
+      <a class="ap-back-link" href="./home.html" id="btn-back-frqs" hidden><span class="material-icons-round" style="font-size:1rem;">arrow_back</span> Back to questions</a>
 
       <div class="ap-eyebrow-row">
         <img src="../logo-images/newlogo12.png" class="ap-eyebrow-logo" alt="Korah logo"/>
@@ -247,10 +247,12 @@
         </div>
 
         <div class="ap-feedback-foot">
-          <p style="margin:0;font-size:0.75rem;color:var(--tx3);">Flagged points are stored on this attempt as "disputed" and show up in your Progress page.</p>
+          <p style="margin:0;font-size:0.75rem;color:var(--tx3);">Flagged points are saved with this attempt as "disputed".</p>
           <div class="ap-actions-row" style="margin-top:0;">
-            <a id="btn-try-another" class="ap-ghost-btn" href="./frqs.html" style="text-decoration:none;">Try another FRQ</a>
+            <a id="btn-try-another" class="ap-primary-btn" href="./home.html" style="text-decoration:none;">Try another FRQ</a>
+            <!-- Removed with the AP Progress page (archive/ap/progress.html).
             <a id="btn-view-progress" class="ap-primary-btn" href="./progress.html" style="text-decoration:none;">View in Progress</a>
+            -->
           </div>
         </div>
       </div>
@@ -296,7 +298,7 @@
     const p = new URLSearchParams(location.search);
     const back = document.getElementById('btn-back-frqs');
     if (back && p.get('course')) {
-      back.href = './frqs.html?course=' + encodeURIComponent(p.get('course'));
+      back.href = './home.html#' + encodeURIComponent(p.get('course')) + '/frqs';
       back.hidden = false;
     }
   })();

@@ -3,7 +3,7 @@
 // lettered answer rows with eliminate buttons, Check, an explanation panel, and
 // the footer question navigator. Questions come from this course's own JSON bank,
 // or, for ?mode=saved|errors, from every course's bank.
-import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
+import { COURSES, getCourse, unitLabel as courseUnitLabel, loadBank, loadSubunits, parseSession, buildSession, loadProgress, saveProgress } from './mcq-bank.js';
 import { formatTime } from './ap-time.js';
 import { closeDialog } from './ap-motion.js';
 
@@ -327,6 +327,7 @@ async function load() {
     else {
       document.title = `Korah AI — ${course.name} MCQ Practice`;
       banks[course.slug] = await loadBank(course.slug);
+      if (session.topics.length) await loadSubunits(banks[course.slug]);
       questions = buildSession(banks[course.slug], session, loadProgress(course.slug));
     }
     loadState = 'ready';

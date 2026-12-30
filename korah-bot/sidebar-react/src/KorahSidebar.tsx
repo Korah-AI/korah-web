@@ -38,7 +38,6 @@ interface Group {
 const home: Destination = { label: "Home", path: "/home.html", icon: "home", accent: ["#c4b5fd", "#6d28d9"] };
 const apHub: Destination = { label: "AP Hub", path: "/ap/home.html", icon: "home", accent: ["#c4b5fd", "#6d28d9"] };
 const ask: Destination = { label: "Ask Korah Tutor", path: "/chat.html", icon: "chat", accent: ["#22d3ee", "#0d6e88"] };
-const potd: Destination = { label: "Problem of the Day", path: "/potd/index.html", icon: "emoji_objects", accent: ["#34d399", "#037252"] };
 
 const satGroups: Group[] = [
   {
@@ -67,17 +66,6 @@ const satGroups: Group[] = [
   },
 ];
 
-const apGroups: Group[] = [
-  {
-    label: "AP practice",
-    items: [
-      { label: "FRQ Practice", path: "/ap/index.html", icon: "assignment", accent: ["#fda4af", "#9f1239"] },
-      { label: "Mock Exams", path: "/ap/exams.html", icon: "functions", accent: ["#fcd6a4", "#854d0e"] },
-      { label: "AP Progress", path: "/ap/progress.html", icon: "trending_up", accent: ["#5eead4", "#0e7068"] },
-    ],
-  },
-];
-
 // These are all ap/home.html, told apart by the part after the #.
 const learnGroup: Group = {
   label: "Learn",
@@ -88,7 +76,7 @@ const learnGroup: Group = {
     { label: "Cheatsheets", path: "/ap/home.html#cheatsheets", icon: "summarize", accent: ["#4ade80", "#127236"] },
   ],
 };
-apGroups.push(learnGroup);
+const apGroups: Group[] = [learnGroup];
 
 const collegeGroups: Group[] = [
   {
@@ -165,7 +153,7 @@ export function KorahSidebar({ base }: { base: string }) {
   const groups = tab === "ap" ? apGroups : tab === "college-prep" ? collegeGroups : satGroups;
   const homeGroup: Group = {
     label: "Home",
-    items: [tab === "ap" ? apHub : home, ask, potd],
+    items: [tab === "ap" ? apHub : home, ask],
   };
 
   return (

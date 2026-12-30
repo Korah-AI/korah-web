@@ -391,8 +391,7 @@
     el('compare-sample').innerHTML = safeHtml(frq.sampleResponse || 'No sample response authored for this FRQ yet.');
     renderMath(el('compare-sample'));
 
-    el('btn-try-another').href = `./frqs.html?course=${encodeURIComponent(courseSlug)}`;
-    el('btn-view-progress').href = `./progress.html?course=${encodeURIComponent(courseSlug)}`;
+    el('btn-try-another').href = `./home.html#${encodeURIComponent(courseSlug)}/frqs`;
 
     showView('feedback');
     window.scrollTo(0, 0);
@@ -500,7 +499,7 @@
     }
 
     if (!state.course) {
-      $('ap-app-root').innerHTML = '<div class="ap-page" style="padding:1.25rem"><p>Unknown course. <a href="./index.html" style="color:var(--tone-blue)">Back to courses</a>.</p></div>';
+      $('ap-app-root').innerHTML = '<div class="ap-page" style="padding:1.25rem"><p>Unknown course. <a href="./home.html" style="color:var(--tone-blue)">Back to courses</a>.</p></div>';
       return;
     }
 
@@ -531,7 +530,7 @@
 
     const frq = await window.KorahAP.getFrq(courseSlug, frqId);
     if (!frq) {
-      $('ap-app-root').innerHTML = `<div class="ap-page" style="padding:1.25rem"><p>FRQ not found. <a href="./frqs.html?course=${encodeURIComponent(courseSlug)}" style="color:var(--tone-blue)">Back to ${esc(state.course.name)}</a>.</p></div>`;
+      $('ap-app-root').innerHTML = `<div class="ap-page" style="padding:1.25rem"><p>FRQ not found. <a href="./home.html#${encodeURIComponent(courseSlug)}/frqs" style="color:var(--tone-blue)">Back to ${esc(state.course.name)}</a>.</p></div>`;
       return;
     }
     state.frq = frq;

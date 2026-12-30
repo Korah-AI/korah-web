@@ -5,7 +5,7 @@ import { unitLabel } from './mcq-bank.js';
 import { loadApSets, saveApSets, loadApDone, saveApDone } from './ap-sets-store.js';
 import { loadContent, esc, icon, rich, typeset, blocks } from './ap-learn-content.js';
 import { formatTime } from './ap-time.js';
-import { lessonList } from './lesson-catalog.js';
+import { loadLessons } from './lesson-catalog.js';
 import { noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
 
 const TYPES = {
@@ -19,7 +19,8 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 let sets = [];
 let topics = [], done = {};  // Korah's subunits for this course, and the student's progress on them
-let lessons = '';        // the Lessons tab's cards
+let lessons = [];        // the course's lessons with the student's progress, for the Lessons tab
+let picked = new Set();  // unit numbers ticked in Flashcards, to study their decks together
 let course = null, tab = '';
 let open = new Set();   // expanded unit numbers
 let form = null;        // the Make your own form: { id, type, unit, title, text, hint }
@@ -27,9 +28,6 @@ let asking = '';        // id of the set waiting for a delete confirmation
 let focusNext = '';      // what to focus once the next tab is drawn
 let study = null;       // the open set: { set, cards, queue, flipped, done, ms, since }, see startStudy()
 const ready = loadApSets().then(list => { sets = list; });
-
-// For the "Sets Learned" card on the hub.
-export const setsLearned = async () => { await ready; await saving; return [...sets, ...Object.values(await loadApDone())].filter(s => s.learned).length; };
 
 const blankForm = (type = 'cards', unit = 0) => ({ id: '', type, unit, title: '', text: '', hint: '' });
 const shortUnit = unit => unit ? `${course.noun[0].toUpperCase()}${course.noun.slice(1)} ${unit + (course.unitOffset || 0)}` : `All ${course.noun}s`;
@@ -79,34 +77,57 @@ function setRow(s) {
 // Korah's own content: a guide or some decks per subunit.
 const deckSet = d => { const id = `${course.slug}/cards/${d.id}`; return { id, korah: true, type: 'cards', title: d.title, cards: d.cards, ...done[id] }; };
 const findSet = id => sets.find(s => s.id === id) || topics.flatMap(t => t.decks).map(deckSet).find(s => s.id === id);
+const ring = pct => `<span class="ap-ring" style="--done: ${pct}%" role="img" aria-label="${pct}% done"></span>`;
+const lessonRow = l => `<div class="ap-learn-set"><a class="ap-learn-set-name" href="./lesson.html?course=${course.slug}&lesson=${esc(l.slug)}"${window.KorahLessonProgress ? '' : ' data-requires-auth'}>${ring(l.pct)}<span>${esc(l.topic)} ${rich(l.title)}<small>${l.minutes} min · ${plural(l.checks, 'check')} · ${l.voiced ? 'Narrated' : 'Captions'}${l.finished ? ' · Finished' : ''}</small></span></a></div>`;
 function topicRows(t, type) {
   const name = `${esc(t.topic)} ${rich(t.title)}`, sample = t.sample ? ' · Sample' : '';
-  const row = (tag, attrs, title, small) => `<div class="ap-learn-set"><${tag} class="ap-learn-set-name" ${attrs}>${icon(TYPES[type].icon)}<span>${title}<small>${small}</small></span></${tag}></div>`;
+  const row = (tag, attrs, title, small) => `<div class="ap-learn-set"><${tag} class="ap-learn-set-name" ${attrs}><span>${title}<small>${small}</small></span></${tag}></div>`;
   if (type === 'guide' && t.guide) return row('a', `href="#${course.slug}/guides/${esc(t.topic)}"`, name, `${plural(t.guide.sections.length, 'section')}${done[`${course.slug}/guide/${t.topic}`]?.learned ? ' · Finished' : ''}${sample}`);
   if (type === 'cards' && t.decks.length) return t.decks.map(deckSet).map(s => row('button', `type="button" data-do="study" data-id="${esc(s.id)}"`, rich(s.title), `${name} · ${plural(s.cards.length, 'card')}${s.seconds ? ` · ${formatTime(s.seconds)} studied` : ''}${s.learned ? ' · Learned' : ''}${sample}`)).join('');
   return `<p class="ap-learn-soon"><span>${name}</span>Coming soon</p>`;
 }
+// One row per unit that rolls open. type is 'guide', 'cards' or 'lesson'.
 function unitsView(type) {
-  const T = TYPES[type];
+  const T = TYPES[type];  // lessons have none: students can't make them
   const mine = sets.filter(s => s.course === course.slug && s.type === type);
   const row = unit => {
     const items = mine.filter(s => s.unit === unit), subs = topics.filter(t => t.unit === unit), on = open.has(unit);
-    const total = items.length + subs.reduce((n, t) => n + (type === 'guide' ? +!!t.guide : t.decks.length), 0);
-    const count = [subs.length ? plural(subs.length, 'subunit') : '', total ? plural(total, type === 'guide' ? 'guide' : 'set') : subs.length ? '' : 'None yet'].filter(Boolean).join(' · ');
+    const taught = type === 'lesson' ? lessons.filter(l => l.unit === unit) : [];
+    const title = unit ? unitLabel(course, unit) : `All ${course.noun}s`;
+    const total = type === 'cards' ? unitDecks(unit).length : type === 'lesson' ? taught.length : items.length + subs.filter(t => t.guide).length;
+    const count = total ? plural(total, { cards: 'deck', guide: 'guide', lesson: 'lesson' }[type]) : 'Coming soon';
+    const ticked = picked.has(unit);
+    const lead = type === 'lesson' ? ring(Math.round(taught.filter(l => l.finished).length / (total || 1) * 100))
+      : type === 'cards' ? `<button class="sat-check${ticked ? ' is-active' : ''}" type="button" role="checkbox" aria-checked="${ticked}" aria-label="Select ${title}" data-do="pick" data-id="${unit}"${total ? '' : ' disabled'}></button>` : '';
     return `<div class="ap-hub-unit${on ? ' is-open' : ''}">
-      <div class="ap-hub-unit-row"><button class="ap-hub-unit-main ap-learn-unit" type="button" data-do="unit" data-id="${unit}" aria-expanded="${on}">
-        <span class="ap-hub-unit-title">${unit ? unitLabel(course, unit) : `All ${course.noun}s`}</span>
-        <span class="ap-learn-count">${count}</span>
-        <span class="material-icons-round ap-hub-unit-caret ap-learn-caret" aria-hidden="true">expand_more</span>
+      <div class="ap-hub-unit-row">${lead}<button class="ap-hub-unit-main" type="button" data-do="unit" data-id="${unit}" aria-expanded="${on}">
+        <span class="ap-hub-unit-title">${title}${type === 'cards' ? '' : `<small>${subs.length ? `<span>${plural(subs.length, 'subunit')}</span>` : ''}<span>${count}</span></small>`}</span>
+        ${type === 'cards' ? `<span class="ap-learn-count">${count}</span>` : ''}
+        <span class="material-icons-round ap-learn-caret" aria-hidden="true">expand_more</span>
       </button></div>
       ${on ? `<div class="ap-learn-unit-body">
-        ${subs.map(t => topicRows(t, type)).join('')}
+        ${type === 'lesson' ? taught.map(lessonRow).join('') : `${subs.map(t => topicRows(t, type)).join('')}
         ${subs.length && items.length ? '<h3>Made by you</h3>' : ''}${items.map(setRow).join('') || (subs.length ? '' : `<p class="ap-learn-note">No ${T.one}s for this ${unit ? course.noun : 'class'} yet.</p>`)}
-        <button class="ap-cls-btn ghost" type="button" data-do="new" data-id="${type}|${unit}">${icon('add')}Make a ${T.one}</button>
+        <button class="ap-cls-btn ghost" type="button" data-do="new" data-id="${type}|${unit}">${icon('add')}Make a ${T.one}</button>`}
       </div>` : ''}
     </div>`;
   };
-  return `<div>${course.units.map((_, i) => row(i + 1)).join('')}${mine.some(s => !s.unit) ? row(0) : ''}</div>`;
+  return `<div class="ap-units">${course.units.map((_, i) => row(i + 1)).join('')}${mine.some(s => !s.unit) ? row(0) : ''}</div>`;
+}
+
+// ── Studying the decks of the ticked units together ──
+const cardsOf = s => s.cards || (s.type === 'cards' ? parseCards(s.text).cards : []);
+const unitDecks = unit => [...topics.filter(t => t.unit === unit).flatMap(t => t.decks).map(deckSet), ...sets.filter(s => s.course === course.slug && s.type === 'cards' && s.unit === unit)];
+// What the bar at the bottom of the page shows while units are ticked (ap-home.js draws it).
+export function deckPick() {
+  if (study || !picked.size) return null;
+  const parts = [...picked].sort((a, b) => a - b).flatMap(unitDecks), cards = parts.flatMap(p => cardsOf(p).map(c => ({ ...c, from: p.id })));
+  if (!cards.length) return null;
+  const name = plural(parts.length, 'deck');
+  return {
+    label: `${name} selected · ${plural(cards.length, 'card')}`,
+    start: () => { picked.clear(); openSet(parts.length === 1 ? parts[0] : { id: 'mix', korah: true, type: 'cards', title: name, parts, cards }); },
+  };
 }
 
 // ── Cheatsheets: a grid of small pages per unit; clicking one opens it full size ──
@@ -159,7 +180,7 @@ function makeView() {
 // Cards wait in a queue. "I know it" takes a card out; "Not yet" sends it to the
 // back, so it keeps coming around until the student knows it.
 function startStudy(set, cards = []) {
-  study = { set, cards: cards.map(({ front, back }) => ({ front, back, ms: 0, tries: 0, known: false })), flipped: false, done: false, ms: 0, since: Date.now() };
+  study = { set, cards: cards.map(({ front, back, from }) => ({ front, back, from, ms: 0, tries: 0, known: false })), flipped: false, done: false, ms: 0, since: Date.now() };
   study.queue = [...study.cards];
 }
 // Adds the time since the last call to the set, and to the card on screen.
@@ -176,11 +197,23 @@ document.addEventListener('visibilitychange', clock);
 let saving = null;
 function saveTime(extra = {}) {
   clock();
+  if (study.set.parts) return saving = saveParts(extra);
   const { set, ms, savedMs = 0 } = study;
   study.savedMs = ms;
   study.before ??= done[set.id]?.seconds || 0;  // a Korah deck: the time from earlier visits
   saving = set.korah ? saveApDone(set.id, { seconds: Math.round(study.before + ms / 1000), ...extra }).then(async ok => { done = await loadApDone(); return ok; }) : commit(sets.map(s => s.id === set.id ? { ...s, seconds: Math.round((s.seconds || 0) + (ms - savedMs) / 1000), ...extra } : s), () => {});
   return saving;
+}
+// Several decks studied together: each one gets the time spent on its own cards.
+async function saveParts(extra) {
+  const changes = study.set.parts.map(p => {
+    const ms = study.cards.filter(c => c.from === p.id).reduce((n, c) => n + c.ms, 0);
+    return { id: p.id, korah: p.korah, fields: { seconds: Math.round((findSet(p.id)?.seconds || 0) + ms / 1000), ...extra } };
+  });
+  for (const c of changes.filter(c => c.korah)) await saveApDone(c.id, c.fields);
+  done = await loadApDone();
+  const own = changes.filter(c => !c.korah);
+  return !own.length || commit(sets.map(s => ({ ...s, ...own.find(c => c.id === s.id)?.fields })), () => {});
 }
 // Closes the open set, keeping its time. ap-home.js calls this when the tab or page changes.
 export function leaveStudy() {
@@ -226,9 +259,10 @@ function studyView() {
 
 // ── Rendering and events ──
 function render(focus) {
-  panel.innerHTML = study ? studyView() : tab === 'lessons' ? `<div class="ap-lessons tone-${course.tone}">${lessons}</div>` : tab === 'make' ? makeView() : tab === 'cheatsheets' ? sheetsView() : unitsView(tab === 'guides' ? 'guide' : 'cards');
+  panel.innerHTML = study ? studyView() : tab === 'make' ? makeView() : tab === 'cheatsheets' ? sheetsView() : unitsView({ guides: 'guide', lessons: 'lesson', flashcards: 'cards' }[tab]);
   if (study?.set.korah || tab === 'cheatsheets') typeset(panel);
   if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });
+  window.dispatchEvent(new Event('korahApPick'));
 }
 // Slides to another screen inside the tab: a set, its results, or back to the list.
 const screen = (dir, update) => swap(panel.parentElement, panel, () => { update(); return panel; }, slide(dir));
@@ -256,19 +290,19 @@ const fadeIn = el => { if (!noMotion.matches) el?.animate({ opacity: [0, 1] }, {
 function showHint(focus) { render(focus); roll(panel.querySelector('.ap-cls-hint')); }
 
 export async function showLearn(nextCourse, nextTab) {
-  if (course !== nextCourse) { open = new Set([1]); form = blankForm(); panel.innerHTML = ''; }
+  if (course !== nextCourse) { open = new Set(); picked = new Set(); form = blankForm(); panel.innerHTML = ''; }
   if (nextTab === 'lessons' && tab !== nextTab) panel.innerHTML = '';
   course = nextCourse; tab = nextTab; asking = '';
   if (form.id) form = blankForm();  // leaving an edit drops it
   const content = loadContent(course.slug), waiting = setTimeout(() => { panel.innerHTML = '<p class="ap-hub-empty">Loading…</p>'; }, 150);
   await ready;
   await saving;
-  // Signed-in students get their progress; without it the cards are gated for guests.
-  const list = nextTab === 'lessons' ? lessonList(nextCourse, { progress: window.KorahLessonProgress, guest: !window.KorahLessonProgress }) : '';
-  const [found, progress, cards] = await Promise.all([content, loadApDone(), list]);
+  // Signed-in students get their progress; without it the links are gated for guests.
+  const list = nextTab === 'lessons' ? loadLessons(nextCourse, window.KorahLessonProgress) : [];
+  const [found, progress, taught] = await Promise.all([content, loadApDone(), list]);
   clearTimeout(waiting);
   if (course !== nextCourse || tab !== nextTab) return;
-  topics = found; done = progress; lessons = cards;
+  topics = found; done = progress; lessons = taught;
   render(focusNext);
   focusNext = '';
 }
@@ -276,6 +310,7 @@ export async function showLearn(nextCourse, nextTab) {
 window.addEventListener('korahAPQuestionsReady', () => { if (tab === 'lessons' && !panel.hidden) showLearn(course, tab); });
 const goTab = name => window.dispatchEvent(new CustomEvent('korahApTab', { detail: name }));
 
+function openSet(set) { screen(1, () => { startStudy(set, cardsOf(set)); render('#learnStudyTitle'); }); }
 async function commit(next, onSaved) {
   if (!await saveApSets(next)) return false;
   sets = next;
@@ -332,7 +367,8 @@ const ACTIONS = {
     box.inert = true;
     commit(sets.filter(s => s.id !== id), () => roll(box, false, () => { if (box.isConnected) render('button'); }));
   },
-  study(id) { const s = findSet(id); screen(1, () => { startStudy(s, s.cards || (s.type === 'cards' ? parseCards(s.text).cards : [])); render('#learnStudyTitle'); }); },
+  pick(id) { const u = Number(id); if (!picked.delete(u)) picked.add(u); render(`[data-do="pick"][data-id="${id}"]`); },
+  study(id) { openSet(findSet(id)); },
   async exit() { const { id } = study.set; leaveStudy(); await saving; screen(-1, () => render(`[data-do="study"][data-id="${id}"]`)); },
   flip() { study.flipped = !study.flipped; changeCard(FLIP); },
   rate(id) {
@@ -352,7 +388,7 @@ const ACTIONS = {
     sheetDialog.showModal();
   },
   finish: endStudy,
-  restart() { ACTIONS.study(study.set.id); },
+  restart() { openSet(study.set); },
   // Only some of the cards, so finishing them does not mark the whole set as learned.
   tricky() {
     const wholeSetKnown = study.cards.every(c => c.known) && !study.partial;
