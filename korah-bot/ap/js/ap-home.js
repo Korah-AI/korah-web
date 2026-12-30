@@ -38,6 +38,9 @@ const hubPill = $('hubPill'), hubPillCount = $('hubPillCount'), hubPillRandomize
 // "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means Questions.
 const TABS = ['questions', 'guides', 'flashcards', 'make'];
 let tab = 'questions';
+// Study materials with no content or account saving yet (#124). They show blurred under a "Coming soon!" note.
+// Take a name out of this list to open it.
+const SOON = ['guides', 'flashcards', 'make'];
 function readHash() {
   const [slug, name] = location.hash.slice(1).split('/');
   return { slug, tab: TABS.includes(name) ? name : 'questions' };
@@ -400,6 +403,11 @@ function ensureBank(slug) {
 }
 
 // ── Tabs ──
+// The blurred page behind a locked tab: the class's real units, with nothing to open.
+function renderSoon(course) {
+  $('soonPanel').innerHTML = `<div inert>${course.units.map((_, i) => `<div class="ap-hub-unit"><div class="ap-hub-unit-row"><span class="ap-hub-unit-main ap-learn-unit"><span class="ap-hub-unit-title">${unitLabel(course, i + 1)}</span><span class="material-icons-round ap-hub-unit-caret" aria-hidden="true">expand_more</span></span></div></div>`).join('')}</div>
+    <div class="ap-soon-note"><b>Coming soon!</b><span>We are still working on study guides and flashcards. Lessons and practice questions are open now.</span></div>`;
+}
 function showTab(name) {
   tab = name;
   $('courseTabs').querySelectorAll('[data-tab]').forEach(b => {
@@ -410,9 +418,12 @@ function showTab(name) {
     if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
   $('questionsPanel').hidden = name !== 'questions';
-  $('learnPanel').hidden = name === 'questions';
-  $('learnPanel').setAttribute('aria-labelledby', `tab-${name}`);
-  if (name !== 'questions') showLearn(getCourse(state.course), name);
+  const soon = SOON.includes(name);
+  $('soonPanel').hidden = !soon;
+  $('learnPanel').hidden = name === 'questions' || soon;
+  $(soon ? 'soonPanel' : 'learnPanel').setAttribute('aria-labelledby', `tab-${name}`);
+  if (soon) renderSoon(getCourse(state.course));
+  else if (name !== 'questions') showLearn(getCourse(state.course), name);
   renderPill();
 }
 // Replaces the hash without a hashchange, so the picked units stay and Back returns to the hub.
