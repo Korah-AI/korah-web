@@ -12,6 +12,7 @@ import { createInk } from './lesson-ink.js';
 import { roundMarker } from './round-marker.js';
 import { acknowledgement } from './lesson-encouragement.js';
 import { getCourse, unitLabel } from './mcq-bank.js';
+import { korahFrame } from './korah-motion.js';
 
 const API = '/api/ap/lesson';
 const TONES = { math: 'blue', life: 'green' };
@@ -49,12 +50,15 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   page.style.setProperty('--acc', `var(--tone-${tone})`);
   page.style.setProperty('--acc-fill', `var(--fill-${tone})`);
   document.title = `Korah AI — ${lesson.title}`;
-  $('crumbCourse').textContent = course.name;
-  $('crumbLessons').href = `./lessons.html?course=${courseSlug}`;
-  $('lpKicker').textContent = `${unitLabel(course, lesson.unit)} · Topic ${lesson.topic}`;
+  $('lpClose').href = `./lessons.html?course=${courseSlug}`;
+  $('chat-title').textContent = lesson.title;
+  $('lpKorah').innerHTML = korahFrame('Welcome', 0);
+  $('lpKicker').textContent = `${course.name} · ${unitLabel(course, lesson.unit)} · Topic ${lesson.topic}`;
   $('lpTitle').textContent = lesson.title;
   $('lpObjectives').innerHTML = lesson.objectives.map(o => `<li><strong>${esc(o.code)}</strong> ${renderRich(o.statement)}</li>`).join('');
+  // The stage is laid out behind the start screen, because drawings are measured as they are built.
   $('lpStage').hidden = false;
+  $('lpStage').inert = true;
 
   const beats = lesson.beats;
   const boardEl = $('lpBoard');
@@ -169,7 +173,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   function bringIntoView(node, edge = 'bottom') {
     if (!follow || !node) return;
     const r = node.getBoundingClientRect();
-    const top = page.getBoundingClientRect().top + 16 + (sketch ? $('lpCaption').offsetHeight : 0);
+    // The caption sticks to the top of the page, below the progress bar on phones.
+    const top = page.getBoundingClientRect().top + 16 + (sketch ? $('lpCaption').offsetHeight + parseFloat(getComputedStyle($('lpCaption')).top) : 0);
     const bottom = $('lpDock').getBoundingClientRect().top - 24;
     let dy = 0;
     if (edge === 'top' || r.top < top) dy = r.top - top;
@@ -282,6 +287,7 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
     stop();
     playing = true;
     $('lpStart').hidden = true;
+    $('lpStage').inert = false;
     if (voiced()) {
       audio.playbackRate = rate;
       const id = revision;
@@ -689,7 +695,8 @@ export async function startLessonPlayer({ courseSlug, lessonSlug, progress }) {
   $('lpStartLabel').textContent = resumeAt > 0 ? `Resume at "${beats[resumeAt].title}"` : 'Start lesson';
   $('lpStartOver').hidden = resumeAt === 0;
   $('lpMeta').textContent = `${beats.length} parts · ${beats.filter(b => b.kind === 'check').length} checks · about ${Math.max(1, Math.round(beats.reduce((s, b) => s + b.audio.durationMs + (b.reveal?.audio.durationMs || 0), 0) / 60000))} min · ${mode}`;
-  function begin() { $('lpStart').hidden = true; play(); }
+  $('lpStartActions').hidden = false;
+  function begin() { play(); }
   $('lpStartBtn').addEventListener('click', begin);
-  $('lpStartOver').addEventListener('click', () => { $('lpStart').hidden = true; setFollow(true); load(0, 'main', true); });
+  $('lpStartOver').addEventListener('click', () => { setFollow(true); load(0, 'main', true); });
 }
