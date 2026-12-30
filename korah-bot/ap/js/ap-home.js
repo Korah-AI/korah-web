@@ -41,6 +41,9 @@ const filterRow = $('filterRow'), hubPill = $('hubPill');
 // "#ap-biology/flashcards" -> { slug, tab }. No tab, or an unknown one, means All resources.
 const TABS = ['all', 'questions', 'tests', 'guides', 'lessons', 'flashcards', 'frqs', 'cheatsheets', 'make'];
 let tab = 'all';
+// Study materials with no content or saving yet (#124). They show blurred under a "Coming soon!" note.
+// Take a name out of this list to open it.
+const SOON = ['guides', 'flashcards', 'cheatsheets', 'make'];
 // The words after the class name in the page title.
 const TAB_TITLES = { all: 'study resources', questions: 'practice questions', tests: 'practice tests', frqs: 'free response', guides: 'study guides', lessons: 'lessons', flashcards: 'flashcards', cheatsheets: 'cheatsheets' };
 // One page that lists every class, for each of these. Only the words change.
@@ -56,7 +59,7 @@ const VIEWS = { hub: 'hubView', subjects: 'subjectsView', course: 'courseView', 
 // The address: #subjects, #guides, #ap-biology, #ap-biology/flashcards or #ap-biology/guides/1.1
 function readHash() {
   const [slug, name, topic] = location.hash.slice(1).split('/');
-  const view = SUBJECT_PAGES[slug] ? 'subjects' : !getCourse(slug) ? 'hub' : name === 'guides' && topic ? 'guide' : 'course';
+  const view = SUBJECT_PAGES[slug] ? 'subjects' : !getCourse(slug) ? 'hub' : name === 'guides' && topic && !SOON.includes(name) ? 'guide' : 'course';
   return { view, slug, topic, tab: tabsFor(slug).includes(name) ? name : 'all' };
 }
 // Courses without voiced lessons have no Lessons tab.
@@ -427,7 +430,7 @@ function topicPick() {
   const count = matching(state.course, state.topics).length;
   return { label: `${n} topic${n === 1 ? '' : 's'} selected · ${count} question${count === 1 ? '' : 's'}`, start: () => start(state.topics) };
 }
-const currentPick = () => !state.course ? null : tab === 'questions' ? topicPick() : tab === 'flashcards' ? deckPick() : null;
+const currentPick = () => !state.course ? null : tab === 'questions' ? topicPick() : tab === 'flashcards' && !SOON.includes(tab) ? deckPick() : null;
 function renderPill() {
   const pick = currentPick();
   hubPill.toggleAttribute('hidden', !pick);
@@ -531,8 +534,13 @@ async function renderFrqs(slug) {
     }).join('')}</div>` : '<p class="ap-course-intro">Free response questions for this class are coming soon.</p>';
 }
 window.addEventListener('korahAPProgressReady', () => { if (state.course) renderFrqs(state.course); });
+const soonNote = '<div class="ap-soon-note"><b>Coming soon!</b><span>We are still writing the study guides, flashcards and cheatsheets.</span></div>';
 async function renderResources(slug) {
-  const group = (name, rows) => `<h2>${name}</h2><div class="ap-res-grid">${rows.map(resourceTile).join('')}</div>`;
+  const grid = (rows, attrs = '') => rows.length ? `<div class="ap-res-grid"${attrs}>${rows.map(resourceTile).join('')}</div>` : '';
+  const group = (name, rows) => {
+    const soon = rows.filter(r => SOON.includes(r.id));
+    return `<h2>${name}</h2>${grid(rows.filter(r => !SOON.includes(r.id)))}${soon.length ? `<div class="ap-soon">${grid(soon, ' inert')}${soonNote}</div>` : ''}`;
+  };
   $('allPanel').innerHTML = group('Practice', [
     { id: 'questions', title: 'Question bank', desc: 'Multiple choice practice by topic' },
     { id: 'tests', title: 'Practice tests', desc: 'Timed multiple-choice exams' },
@@ -554,7 +562,7 @@ async function renderResources(slug) {
   if (state.course !== slug) return;
   const count = (id, n, word) => {
     const el = $('allPanel').querySelector(`[data-tab="${id}"] small`);
-    if (el) el.textContent = n ? `${n} ${word}${n === 1 ? '' : 's'}` : 'Coming soon';
+    if (el && !SOON.includes(id)) el.textContent = n ? `${n} ${word}${n === 1 ? '' : 's'}` : 'Coming soon';
   };
   if (banks[slug]) count('questions', banks[slug].questions.length, 'question');
   count('tests', exams.filter(e => e.course === slug).length, 'test');
@@ -567,7 +575,11 @@ async function renderResources(slug) {
 $('allPanel').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
 
 // ── Tabs ──
-const panelId = t => ({ all: 'allPanel', questions: 'questionsPanel', tests: 'testsPanel', frqs: 'frqsPanel' }[t] || 'learnPanel');
+// The blurred page behind a locked tab: the class's real units, with nothing to open.
+function renderSoon(course) {
+  $('soonPanel').innerHTML = `<div class="ap-units" inert>${course.units.map((_, i) => `<div class="ap-hub-unit-row"><span class="ap-hub-unit-main"><span class="ap-hub-unit-title">${unitLabel(course, i + 1)}</span>${icon('expand_more')}</span></div>`).join('')}</div>${soonNote}`;
+}
+const panelId = t => SOON.includes(t) ? 'soonPanel' : ({ all: 'allPanel', questions: 'questionsPanel', tests: 'testsPanel', frqs: 'frqsPanel' }[t] || 'learnPanel');
 // Free response, Cheatsheets and Make your own are in the three-dots menu, so its button stands for them in the bar.
 const tabButton = t => $(`tab-${t}`).closest('.ap-tab-more') ? $('moreTabs') : $(`tab-${t}`);
 function showTab(name) {
@@ -588,8 +600,9 @@ function showTab(name) {
     if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
   if (tabButton(name) === $('moreTabs')) $('tab-all').tabIndex = 0;  // keeps the tabs reachable with the Tab key
-  ['allPanel', 'questionsPanel', 'testsPanel', 'frqsPanel', 'learnPanel'].forEach(id => { $(id).hidden = id !== panelId(name); });
+  ['allPanel', 'questionsPanel', 'testsPanel', 'frqsPanel', 'learnPanel', 'soonPanel'].forEach(id => { $(id).hidden = id !== panelId(name); });
   $('learnPanel').setAttribute('aria-labelledby', `tab-${name}`);
+  $('soonPanel').setAttribute('aria-labelledby', `tab-${name}`);
   if (panelId(name) === 'learnPanel') showLearn(getCourse(state.course), name);
   renderPill();
 }
@@ -639,12 +652,18 @@ function route() {
       $('subjectsCrumb').textContent = $('subjectsTitle').textContent = SUBJECT_PAGES[slug].title;
       $('subjectsDesc').textContent = SUBJECT_PAGES[slug].desc;
       $('subjectsList').innerHTML = COURSES.map(c => courseCard(c, slug === 'subjects' ? undefined : `#${c.slug}/${slug}`)).join('');
+      const soon = SOON.includes(slug);
+      $('subjectsList').inert = soon;
+      $('subjectsWrap').classList.toggle('ap-soon', soon);
+      $('subjectsWrap').querySelector('.ap-soon-note')?.remove();
+      if (soon) $('subjectsWrap').insertAdjacentHTML('beforeend', soonNote);
     }
     if (view === 'course') {
       openCourse(slug);
       loadContent(slug);  // so the Learn tabs are ready to slide in
       $('tab-lessons').hidden = !hasLessons(slug);
       renderResources(slug);
+      renderSoon(getCourse(slug));
       renderTests(slug);
       renderFrqs(slug);
       showTab(hashTab);

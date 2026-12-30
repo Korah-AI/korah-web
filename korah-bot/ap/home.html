@@ -220,7 +220,10 @@
             <h1 class="ap-hub-greet"><span id="hubGreeting">Hello</span>, <span class="name" id="hubName">guest</span></h1>
             <div class="ap-hub-start">
               <a class="ap-cls-btn" href="#questions"><span class="material-icons-round" aria-hidden="true">play_arrow</span>Start practicing</a>
+              <!-- Back when cheatsheets open (SOON in ap-home.js).
               <a class="ap-hub-link" href="#cheatsheets">View cheatsheets<span class="material-icons-round" aria-hidden="true">north_east</span></a>
+              -->
+              <a class="ap-hub-link" href="#lessons">Watch lessons<span class="material-icons-round" aria-hidden="true">north_east</span></a>
             </div>
           </div>
           <aside class="ap-hub-exam">
@@ -320,10 +323,10 @@
             <button class="ap-tab" type="button" role="tab" id="tab-all" data-tab="all" aria-controls="allPanel"><span class="material-icons-round" aria-hidden="true">dashboard</span>All resources</button>
             <button class="ap-tab" type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="questionsPanel"><span class="material-icons-round" aria-hidden="true">help</span>Question bank</button>
             <button class="ap-tab" type="button" role="tab" id="tab-tests" data-tab="tests" aria-controls="testsPanel"><span class="material-icons-round" aria-hidden="true">timer</span>Practice tests</button>
-            <button class="ap-tab" type="button" role="tab" id="tab-guides" data-tab="guides" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">sticky_note_2</span>Study guides</button>
+            <button class="ap-tab" type="button" role="tab" id="tab-guides" data-tab="guides" aria-controls="soonPanel"><span class="material-icons-round" aria-hidden="true">sticky_note_2</span>Study guides</button>
             <!-- Hidden for courses without voiced lessons. -->
             <button class="ap-tab" type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="learnPanel" hidden><span class="material-icons-round" aria-hidden="true">layers</span>Lessons</button>
-            <button class="ap-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="learnPanel"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</button>
+            <button class="ap-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="soonPanel"><span class="material-icons-round" aria-hidden="true">style</span>Flashcards</button>
           </div>
           <div class="sat-filter-dd ap-tab-more">
             <button class="ap-tab" type="button" id="moreTabs" data-filter-btn="more" aria-haspopup="true" aria-expanded="false" aria-label="More study options"><span class="material-icons-round" aria-hidden="true">more_horiz</span></button>
@@ -338,6 +341,7 @@
         <section class="ap-hub-panel" id="testsPanel" role="tabpanel" aria-labelledby="tab-tests" hidden></section>
         <section class="ap-hub-panel" id="frqsPanel" role="tabpanel" aria-labelledby="tab-frqs" hidden></section>
         <section class="ap-hub-panel" id="learnPanel" role="tabpanel" hidden></section>
+        <section class="ap-soon" id="soonPanel" role="tabpanel" hidden></section>
         <section class="ap-hub-panel" id="questionsPanel" role="tabpanel" aria-labelledby="tab-questions">
           <!-- Replaced by one row of dropdowns, with the question limit as the last one.
           <div class="sat-session-bar">
@@ -396,7 +400,7 @@
         </nav>
         <h1 class="ap-hub-title" id="subjectsTitle"></h1>
         <p class="ap-subjects-desc" id="subjectsDesc"></p>
-        <div class="ap-hub-courses" id="subjectsList"></div>
+        <div id="subjectsWrap"><div class="ap-hub-courses" id="subjectsList"></div></div>
       </section>
 
       <!-- Study guide page: #<course>/guides/<topic>, filled by ap-guide.js -->
