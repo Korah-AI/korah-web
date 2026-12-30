@@ -1,6 +1,6 @@
 # AP FRQ Tutor Spec
 
-> **Status:** Implemented (`ap/frqs.html`, `ap/attempt.html`, `ap/js/ap-grader.js`). Sections below may drift from the code.
+> **Status:** Implemented (Free response tab in `ap/home.html`, `ap/attempt.html`, `ap/js/ap-grader.js`). The course picker (`ap/index.html`), FRQ picker (`ap/frqs.html`) and Progress page (`ap/progress.html`) described below are archived in `korah-bot/archive/ap/`; the tab replaces both pickers. Sections below may drift from the code.
 >
 > **Scope:** AP Calculus AB and AP US History SAQ, plus AP Physics 1, AP Physics 2,
 > AP Physics C: Mechanics, AP Biology, AP Precalculus, AP Chemistry, AP Environmental

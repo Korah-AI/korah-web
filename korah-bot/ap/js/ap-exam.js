@@ -31,13 +31,14 @@ async function loadExam() {
   const id = new URLSearchParams(location.search).get('exam') || 'calc-ab-mock-1';
   const manifest = await loadJson('./data/manifest.json');
   const entry = manifest.exams.find(e => e.id === id);
-  if (!entry) return showError('We couldn’t find this exam', 'Pick one from the mock exams page.');
+  if (!entry) return showError('We couldn’t find this exam', 'Pick a class on the AP hub to see its practice tests.');
   state.exam = await loadJson(entry.path);
   state.examPath = new URL(entry.path, location.href);
 
   document.title = `${state.exam.title} | Korah`;
   $('pre-course').textContent = entry.courseTitle;
   $('pre-title').textContent = entry.title;
+  document.querySelectorAll('[data-exams-link]').forEach(a => { a.href = `./home.html#${entry.course}/tests`; });
   $('pre-parts').innerHTML = state.exam.parts.map((p, i) => `<div class="k-cell ${['k-blue', 'k-pink', 'k-green'][i % 3]}">
     <div class="k-num">${escape(p.title)}</div>
     <div class="k-label">${plural(p.questions.length, 'question')}, ${formatDuration(p.durationSec)}<br>${calculatorRule(p)}</div>
@@ -46,7 +47,7 @@ async function loadExam() {
 }
 
 function showError(title, body) {
-  $('loading-view').innerHTML = `<div role="alert"><h1>${title}</h1><p>${body}</p></div><div class="ap-exam-actions"><a class="sat-button sat-button-primary" href="./exams.html">Back to mock exams</a></div>`;
+  $('loading-view').innerHTML = `<div role="alert"><h1>${title}</h1><p>${body}</p></div><div class="ap-exam-actions"><a class="sat-button sat-button-primary" href="./home.html">Back to the AP hub</a></div>`;
 }
 
 function startPart(index) {

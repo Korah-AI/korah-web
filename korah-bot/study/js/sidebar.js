@@ -6,7 +6,7 @@
 
 // ── Action Confirmation Modal Handlers ──
 function injectActionModals() {
-  // Inject Clear Data and Logout modals if they don't exist
+  // Inject the Clear Data, Logout, Rename and Delete modals if they don't exist
   if (!document.getElementById("clear-data-modal")) {
     const clearDataHTML = `
       <div id="clear-data-modal" class="delete-modal">
@@ -61,6 +61,39 @@ function injectActionModals() {
       </div>
     `;
     document.body.insertAdjacentHTML('beforeend', logoutHTML);
+  }
+
+  // The chat list's rename and delete buttons need these on every page. Icons are set in initActionModals.
+  if (!document.getElementById("rename-modal")) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div id="rename-modal" class="delete-modal">
+        <div class="delete-modal-content">
+          <div class="delete-modal-icon"></div>
+          <h3 class="delete-modal-title">Rename</h3>
+          <p class="delete-modal-desc" id="rename-modal-desc">Enter a new name</p>
+          <input id="rename-modal-input" type="text" class="create-input" style="width:100%; margin-top:0.25rem;" placeholder="New name…"/>
+          <div class="delete-modal-actions">
+            <button id="rename-modal-cancel" class="delete-modal-btn cancel t-btn">Cancel</button>
+            <button id="rename-modal-confirm" class="delete-modal-btn confirm t-btn">Rename</button>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+  if (!document.getElementById("delete-modal")) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div id="delete-modal" class="delete-modal">
+        <div class="delete-modal-content">
+          <div class="delete-modal-icon"></div>
+          <h3 class="delete-modal-title">Delete?</h3>
+          <p class="delete-modal-desc">This will permanently delete <span id="delete-modal-name"></span>. This cannot be undone.</p>
+          <div class="delete-modal-actions">
+            <button id="delete-modal-cancel" class="delete-modal-btn cancel t-btn">Cancel</button>
+            <button id="delete-modal-confirm" class="delete-modal-btn confirm t-btn">Delete</button>
+          </div>
+        </div>
+      </div>
+    `);
   }
 }
 
