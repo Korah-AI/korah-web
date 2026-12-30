@@ -83,6 +83,9 @@ body > #bg-canvas (stars)  + #sidebar-root
   padding, so the scrollbar stays at the window edge. The inner wrapper caps content at
   74rem. Wizard and reading pages (Rush, study plan, practice tests) keep a centered 46rem
   column with the same gutter. Chat uses a 48rem message column.
+- **Small desktops.** `app/ux.css` and `ux.js` scale the root font size from 100% down to 80% on
+  desktop windows smaller than 1470 x 920, so a Chromebook gets the same layout, smaller. Size
+  things in `rem`; `px` sizes do not scale.
 - **Rhythm.** Hero block margin-bottom 1.5rem. Section heading 1.0625rem, weight 500, with a
   grey icon, `margin: 0 0 .75rem`. Card grids gap 1rem, larger two-column panels 1.25rem. Sections
   end with margin-bottom 2.5rem.

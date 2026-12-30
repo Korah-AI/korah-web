@@ -20,6 +20,12 @@ html[data-theme="light"] {
   --k-mute: #6c6c76;
 }
 
+/* Desktop windows smaller than a 13-inch MacBook's get the same layout, scaled down, down to 80%.
+   ux.js sets --ui-scale. Only sizes in rem scale. Phones, tablets and narrow windows stay at 100%. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html { font-size: calc(100% * clamp(0.8, var(--ui-scale, 1), 1)); }
+}
+
 /* Press and hover */
 :where(button, [role="button"]) {
   transition: transform var(--ux-fast) var(--ux-ease), background-color var(--ux-fast) var(--ux-ease),
