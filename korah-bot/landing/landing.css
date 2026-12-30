@@ -113,20 +113,19 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); letter-spacing: -0.04em; word-spaci
 .ln-wrap { max-width: 74rem; margin: 0 auto; }
 .ln-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .ln-head .ln-btn { margin-top: 1.25rem; }
+.ln-intro { display: grid; justify-items: center; gap: 1.25rem; max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center; }
 .ln-split { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .ln-split.is-flipped { grid-template-columns: 1fr 1.45fr; }
-.ln-split.is-flipped > .ln-well { order: 1; }
+.ln-split.is-flipped > .ln-shot { order: 1; }
 .ln-split h2, .ln-pair h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
 .ln-split .ln-lead, .ln-pair .ln-lead { margin-top: 1rem; }
 .ln-split > *, .ln-pair > *, .ln-head > * { min-width: 0; }
 
-/* A product recording or demo on a solid block of its tone */
-.ln-well { padding: clamp(1rem, 3vw, 2.5rem); border-radius: 1.5rem; background: var(--acc-fill); }
-.ln-well.is-wide { padding: clamp(1rem, 6vw, 5rem) clamp(1rem, 9vw, 8rem) 0; overflow: clip; }
-.ln-well video { width: 100%; height: auto; border-radius: 0.875rem; background: #121212; }
-.ln-well.is-wide video { border-radius: 0.875rem 0.875rem 0 0; }
-.ln-well .kdemo { max-width: none; margin: 0; border: 0; --kd-sf: #1a1a1a; --kd-sf2: #0a0a0a; --kd-bd: #242424; --kd-tx: #fff; }
-html[data-theme="light"] .ln-well .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --kd-bd: #e4e4e7; --kd-tx: #09090b; }
+/* A product recording or demo, straight on the page */
+.ln-shot { border: 0.0625rem solid var(--bd); border-radius: 1.125rem; background: #121212; overflow: clip; }
+.ln-shot video { display: block; width: 100%; height: auto; }
+.ln-shot .kdemo { border-radius: 0; max-width: none; margin: 0; border: 0; --kd-sf: #1a1a1a; --kd-sf2: #0a0a0a; --kd-bd: #242424; --kd-tx: #fff; }
+html[data-theme="light"] .ln-shot .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --kd-bd: #e4e4e7; --kd-tx: #09090b; }
 
 .ln-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.5rem; }
 .ln-points li, .ln-rows li { font-size: 0.9375rem; font-weight: 500; }
@@ -178,11 +177,12 @@ html[data-theme="light"] .ln-well .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
 
 /* Essays and tutoring side by side */
 .ln-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
-.ln-pair .ln-well { display: grid; align-items: center; height: clamp(20rem, 38vw, 30rem); margin-bottom: 1.75rem; }
+:is(.ln-shot, .ln-well) + h2 { margin-top: 1.75rem; }
 .ln-pair .ln-btn { margin-top: 1.25rem; }
-.ln-well.is-phone { align-items: start; justify-items: center; padding-bottom: 0; overflow: clip; }
+/* The tutoring phone sits on a solid block, the same shape as the demo beside it */
+.ln-well { display: grid; align-items: start; justify-items: center; aspect-ratio: 1280 / 838; min-height: 0; padding: clamp(1rem, 3vw, 2.5rem) 1rem 0; border-radius: 1.125rem; background: var(--acc-fill); overflow: clip; }
 .ln-phone { width: min(17rem, 78%); padding: 0.5rem; border-radius: 2.25rem; background: #000; }
-.ln-phone video { border-radius: 1.75rem; }
+.ln-phone video { display: block; width: 100%; height: auto; border-radius: 1.75rem; }
 
 /* Numbers and close */
 .ln-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -196,8 +196,8 @@ html[data-theme="light"] .ln-well .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
 .ln-close h2 { max-width: 9em; font-size: clamp(2.25rem, 5.4vw, 4rem); }
 .ln-close p { max-width: 24rem; margin: 1rem 0 1.75rem; font-size: 1.125rem; font-weight: 500; }
 .ln-close > div { position: relative; z-index: 1; }
-/* The picture has clear space under Korah's feet; the offset puts them on the panel's edge */
-.ln-close > img { --w: clamp(17rem, 40vw, 30rem); position: absolute; right: clamp(0rem, 3vw, 3rem); bottom: calc(var(--w) * -0.17); width: var(--w); }
+/* The picture has a little clear space under Korah; the offset seats them on the panel's edge */
+.ln-close > img { --w: clamp(15rem, 32vw, 24rem); position: absolute; right: clamp(0.5rem, 4vw, 4rem); bottom: calc(var(--w) * -0.02); width: var(--w); }
 
 /* Footer */
 .ln-footer { padding: 3rem clamp(1rem, 5vw, 4rem) 2.5rem; border-top: 0.0625rem solid var(--bd); font-size: 0.875rem; color: var(--tx2); }
@@ -211,9 +211,8 @@ html[data-theme="light"] .ln-well .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
 
 @media (max-width: 55rem) {
   .ln-head, .ln-split, .ln-split.is-flipped, .ln-pair, .ln-try { grid-template-columns: minmax(0, 1fr); }
-  .ln-split.is-flipped > .ln-well { order: 0; }
-  .ln-pair .ln-well { height: auto; }
-  .ln-pair .ln-well.is-phone { height: 26rem; }
+  .ln-split.is-flipped > .ln-shot { order: 0; }
+  .ln-well { height: 26rem; aspect-ratio: auto; }
   .ln-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ln-class { padding-right: 1rem; }
   .ln-stats { grid-template-columns: minmax(0, 1fr); }
@@ -229,10 +228,10 @@ html[data-theme="light"] .ln-well .kdemo { --kd-sf: #fff; --kd-sf2: #f4f4f5; --k
   .ln-close { align-items: start; min-height: 34rem; }
 }
 
-/* The question bank opens up as it scrolls in */
+/* The wide recordings open up as they scroll in */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .ln-well.is-wide { animation: ln-open linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .ln-shot.is-wide { animation: ln-open linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes ln-open { from { transform: scale(0.88); } }
   }
 }

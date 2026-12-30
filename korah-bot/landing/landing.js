@@ -22,7 +22,7 @@
   $('marqueeTrack').innerHTML = `${row}<span aria-hidden="true" style="display:contents">${row}</span>`;
 
   /* Recordings play only while they are on screen. With reduced motion they wait for the play button. */
-  const videos = document.querySelectorAll('.ln-well video');
+  const videos = document.querySelectorAll(':is(.ln-shot, .ln-well) video');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     videos.forEach((v) => { v.controls = true; });
   } else {
