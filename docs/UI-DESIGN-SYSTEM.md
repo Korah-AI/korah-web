@@ -17,7 +17,7 @@ Reference pages, in order of how cleanly they show the style:
 ## 1. Principles
 
 - **Flat and neutral.** Surfaces are `--bg`, `--sf`, `--sf2` with a hairline `--bd` border.
-  No gradients, glows, glass blur (floating surfaces get the glass rim in `UX.md`), spotlight or tilt scripts, pulsing or shimmer loops,
+  No gradients, glows, glass blur, spotlight or tilt scripts, pulsing or shimmer loops,
   gradient text, purple halos, 3D bottom-edge shadows or emoji labels.
 - **Colour lives in text, icons and button fills.** Keep it vibrant. A card is neutral
   unless it is a headline stat card, which may be a flat solid tone fill with white text.

@@ -11,13 +11,11 @@
   --ux-open: 280ms;
   --ux-roll: 440ms;
   --ux-glass: rgba(18, 18, 18, 0.92);
-  --ux-rim: linear-gradient(118deg, rgba(147, 197, 253, 0.8), rgba(96, 165, 250, 0.24) 16%, rgba(255, 255, 255, 0.1) 38%, rgba(255, 255, 255, 0.1) 62%, rgba(96, 165, 250, 0.22) 85%, rgba(219, 234, 254, 0.7));
 }
 html[data-theme="light"] {
   --ux-accent: #1d4ed8;
   --ux-bad: #dc2626;
   --ux-glass: rgba(255, 255, 255, 0.94);
-  --ux-rim: linear-gradient(118deg, rgba(59, 130, 246, 0.6), rgba(59, 130, 246, 0.18) 16%, rgba(9, 9, 11, 0.09) 38%, rgba(9, 9, 11, 0.09) 62%, rgba(59, 130, 246, 0.18) 85%, rgba(59, 130, 246, 0.5));
 }
 
 /* Press and hover */
@@ -43,15 +41,6 @@ details[open]::details-content { height: auto; opacity: 1; }
 }
 .ux-reveal > div { min-width: 0; min-height: 0; overflow-y: clip; overflow-clip-margin: 4px; }
 .ux-reveal[inert] { grid-template-rows: 0fr; margin-top: 0; opacity: 0; }
-
-/* Glass rim: a hairline that catches light at two opposite corners */
-:where(.ux-glass, .k-toast, .delete-modal-content) { position: relative; }
-.ux-glass::before, .field-alert::before, .k-toast::before, .delete-modal-content::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.2px; pointer-events: none;
-  background: var(--ux-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
 
 /* What is wrong with a field: rolls out from the field's edge. Set up in ux.js. */
 .field-alert {

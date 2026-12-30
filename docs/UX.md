@@ -36,7 +36,6 @@ Defined in `ux.css`. Use the token, not the raw value.
 | `--ux-roll` | 440ms | Forms and tall panels |
 | `--ux-accent` | `#60a5fa`, light `#1d4ed8` | Focus ring, selection |
 | `--ux-glass` | `#121212` at 92%, light white at 94% | Floating surfaces |
-| `--ux-rim` | blue-tinted gradient | The hairline on glass |
 
 ## Buttons
 
@@ -111,11 +110,10 @@ adds its `-slides`, `-slide`, `-title`, `-desc` and `-content` classes to those 
 The browser's "Please fill out this field" bubble is never shown. `ux.js` replaces it: keep using
 `required`, `setCustomValidity` and `reportValidity`, and the message rolls out from the field.
 
-## Glass
+## Floating surfaces
 
-Floating surfaces (toasts, modals, field alerts) have a hairline that catches light at two opposite
-corners. Add `.ux-glass` for the rim on a new one, with its own background and radius. Cards that
-are part of the page are not glass: they stay `--sf` with a `--bd` border.
+Toasts and field alerts sit on `--ux-glass` with a plain border or none. No light-catching edge.
+Cards that are part of the page stay `--sf` with a `--bd` border.
 
 ## Errors and empty states
 
