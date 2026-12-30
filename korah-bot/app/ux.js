@@ -1,4 +1,4 @@
-// Replaces the browser's "Please fill out this field" bubble on every page (docs/UX.md, "Field alerts").
+// Shared behavior (docs/UX.md). Replaces the browser's "Please fill out this field" bubble on every page (docs/UX.md, "Field alerts").
 (function () {
   let dismiss = () => {};
 
@@ -60,6 +60,21 @@
       dismiss();
     }, on);
   }
+
+  // Intro carousels take the height of the slide in view, and ux.css eases between them.
+  const tracks = '.kintro-slides, .cm-intro-slides, .potd-intro-slides, .cp-intro-slides, .feature-intro-slides, .onboard-slides';
+  document.querySelectorAll(tracks).forEach((track) => {
+    const fit = () => {
+      const slide = track.querySelector(':scope > .is-active, :scope > .active');
+      if (slide && slide.offsetHeight) track.style.height = `${slide.offsetHeight}px`;
+    };
+    const resized = new ResizeObserver(fit);
+    const switched = new MutationObserver(fit);
+    for (const slide of track.children) {
+      resized.observe(slide);
+      switched.observe(slide, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
 
   if (!HTMLElement.prototype.showPopover) return; // older browsers keep the native bubble
 

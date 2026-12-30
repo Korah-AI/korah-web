@@ -101,8 +101,8 @@ element that stays mounted. Wait about 700ms after page load before adding it.
 ### Unroll and carousel
 
 The six intro carousels unroll upward from the bottom edge over 900ms and roll back in 460ms. Their
-slides sit on one track (800ms), and the title then body follow in. Both are in `ux.css`, keyed on
-the class names, so a carousel script only has to move `.is-active` between slides. A new carousel
+slides sit on one track (800ms), and the title then body follow in. The box eases to the height of
+the slide in view (`ux.js`). All are keyed on the class names, so a carousel script only has to move `.is-active` between slides. A new carousel
 adds its `-slides`, `-slide`, `-title`, `-desc` and `-content` classes to those lists.
 
 ### Field alerts
