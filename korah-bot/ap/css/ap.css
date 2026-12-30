@@ -1050,20 +1050,27 @@ a.ap-learn-set-name { text-decoration: none; }
 .ap-guide-chapters a:hover { background: var(--cu); }
 .ap-guide-chapters a[aria-current] { background: color-mix(in srgb, var(--tone-blue) 16%, var(--sf)); }
 
-/* Cheatsheets. .ap-sheet is sized in em: small in the grid (2cqw is 2% of the card), full size in the popup. */
+/* White paper in both themes: the light colors, whatever the page uses. */
+.ap-paper {
+    --sf: #fff; --sf2: #f4f4f5; --bd: #e4e4e7; --tx: #09090b; --tx2: #6c6c76; --cu: rgba(0, 0, 0, 0.05);
+    --tone-blue: #1d4ed8; --tone-green: #15803d; --tone-amber: #92400e;
+    border: 0.0625rem solid var(--bd); border-radius: 1rem; background: #fff; color: var(--tx);
+}
+
+/* Cheatsheets. .ap-sheet is sized in em: small in the grid (2cqw is 2% of the card), full size in its own section. */
 .ap-sheets { display: grid; gap: 2rem; }
 .ap-sheet-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1rem; }
-.ap-sheet-card { display: block; min-width: 0; padding: 0; border: 0; background: none; color: var(--tx); font: inherit; text-align: left; transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
+.ap-sheet-card { display: block; min-width: 0; padding: 0; overflow: hidden; font: inherit; text-align: left; transition: transform .18s cubic-bezier(.23, 1, .32, 1); }
 button.ap-sheet-card { cursor: pointer; }
 button.ap-sheet-card:hover { transform: scale(1.03); }
 button.ap-sheet-card:active { transform: scale(0.98); }
-.ap-sheet-card:focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.25rem; border-radius: 0.875rem; }
-.ap-sheet-thumb { display: block; container-type: inline-size; aspect-ratio: 3 / 4; overflow: hidden; border: 0.0625rem solid var(--bd); border-radius: 0.875rem; background: var(--sf2); pointer-events: none; }
+.ap-sheet-card:focus-visible { outline: 0.1875rem solid var(--tone-blue); outline-offset: 0.25rem; }
+.ap-sheet-thumb { display: block; container-type: inline-size; aspect-ratio: 3 / 4; overflow: hidden; pointer-events: none; }
 .ap-sheet-thumb .ap-sheet { font-size: 2.6cqw; }
-.ap-sheet-thumb.is-empty { display: grid; place-items: center; border-style: dashed; background: none; font-size: 0.875rem; color: var(--tx2); }
-.ap-sheet-name { display: block; margin-top: 0.625rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
+.ap-sheet-thumb.is-empty { display: grid; place-items: center; font-size: 0.875rem; color: var(--tx2); }
+.ap-sheet-name { display: block; padding: 0.75rem 0.875rem 0.875rem; border-top: 0.0625rem solid var(--bd); font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
 .ap-sheet-name small { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--tx2); }
-.ap-sheet-full { overflow-y: auto; font-size: 1rem; }
+.ap-sheet-full { font-size: 1rem; }
 .ap-sheet { padding: 1.5em; line-height: 1.5; color: var(--tx); overflow-wrap: anywhere; }
 .ap-sheet-title { margin: 0 0 1em; font-size: 1.5em; font-weight: 800; line-height: 1.25; text-align: center; color: var(--tone-blue); }
 .ap-sheet-title small { display: block; font-size: 0.6em; font-weight: 600; color: var(--tx2); }

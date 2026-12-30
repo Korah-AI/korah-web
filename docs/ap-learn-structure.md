@@ -55,7 +55,7 @@ korah-bot/ap/
 | Lessons tab | `ap/home.html#ap-biology/lessons` | `ap-learn.js` |
 | Flashcards tab | `ap/home.html#ap-biology/flashcards` | `ap-learn.js` |
 | Study guide page | `ap/home.html#ap-calculus-ab/guides/1.1` | `ap-guide.js` |
-| Cheatsheets tab | `ap/home.html#ap-biology/cheatsheets` | `ap-learn.js` |
+| Cheatsheets tab, and each cheatsheet in its own section | `ap/home.html#ap-biology/cheatsheets` | `ap-learn.js` |
 | Class list, for all resources or one option | `ap/home.html#subjects`, `#questions`, `#guides`, `#lessons`, `#flashcards` or `#cheatsheets` | `ap-home.js` |
 | Make your own tab | `ap/home.html#ap-biology/make` | `ap-learn.js` |
 | Flashcard and study guide results | shown in the tab after studying | `ap-learn.js` |

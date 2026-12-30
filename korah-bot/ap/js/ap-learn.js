@@ -6,7 +6,7 @@ import { loadApSets, saveApSets, loadApDone, saveApDone } from './ap-sets-store.
 import { loadContent, esc, icon, rich, typeset, blocks } from './ap-learn-content.js';
 import { formatTime } from './ap-time.js';
 import { loadLessons } from './lesson-catalog.js';
-import { noMotion, slide, swap, roll, closeDialog } from './ap-motion.js';
+import { noMotion, slide, swap, roll } from './ap-motion.js';
 
 const TYPES = {
   cards: { tab: 'flashcards', name: 'Flashcards', one: 'flashcard set', icon: 'style' },
@@ -26,6 +26,7 @@ let open = new Set();   // expanded unit numbers
 let form = null;        // the Make your own form: { id, type, unit, title, text, hint }
 let asking = '';        // id of the set waiting for a delete confirmation
 let focusNext = '';      // what to focus once the next tab is drawn
+let sheet = null;       // the open cheatsheet's subunit
 let study = null;       // the open set: { set, cards, queue, flipped, done, ms, since }, see startStudy()
 const ready = loadApSets().then(list => { sets = list; });
 
@@ -130,23 +131,21 @@ export function deckPick() {
   };
 }
 
-// ── Cheatsheets: a grid of small pages per unit; clicking one opens it full size ──
+// ── Cheatsheets: a grid of small pages per unit; clicking one opens it in its own section ──
 // The small page and the big one are the same HTML. Its sizes are in em, so it scales with the text.
-const sheetDialog = document.getElementById('sheetDialog');
 const sheetPage = t => `<div class="ap-sheet"><p class="ap-sheet-title"><small>${course.name}</small>${esc(t.topic)} ${rich(t.sheet.title)}</p><div class="ap-sheet-cols">${t.sheet.sections.map(s => `<section><h2>${rich(s.title)}</h2>${blocks(s.blocks)}</section>`).join('')}</div></div>`;
 function sheetsView() {
+  if (sheet) return `<div class="ap-learn-head"><button class="ap-cls-btn ghost" type="button" data-do="sheets">${icon('arrow_back')}Back</button><h2 id="sheetTitle" tabindex="-1">Cheatsheet</h2></div><article class="ap-sheet-full ap-paper" aria-labelledby="sheetTitle">${sheetPage(sheet)}</article>`;
   const card = t => {
     const name = `<span class="ap-sheet-name">${esc(t.topic)} ${rich(t.title)}${t.sheet && t.sample ? '<small>Sample</small>' : ''}</span>`;
-    return t.sheet ? `<button class="ap-sheet-card" type="button" data-do="sheet" data-id="${esc(t.topic)}" aria-label="${esc(t.topic)} ${esc(t.title)}"><span class="ap-sheet-thumb" inert>${sheetPage(t)}</span>${name}</button>`
-      : `<div class="ap-sheet-card"><span class="ap-sheet-thumb is-empty">Coming soon</span>${name}</div>`;
+    return t.sheet ? `<button class="ap-sheet-card ap-paper" type="button" data-do="sheet" data-id="${esc(t.topic)}" aria-label="${esc(t.topic)} ${esc(t.title)}"><span class="ap-sheet-thumb" inert>${sheetPage(t)}</span>${name}</button>`
+      : `<div class="ap-sheet-card ap-paper"><span class="ap-sheet-thumb is-empty">Coming soon</span>${name}</div>`;
   };
   return `<div class="ap-sheets">${course.units.map((_, i) => {
     const subs = topics.filter(t => t.unit === i + 1);
     return `<section><h3>${unitLabel(course, i + 1)}</h3>${subs.some(t => t.sheet) ? `<div class="ap-sheet-grid">${subs.map(card).join('')}</div>` : `<p class="ap-learn-note">Cheatsheets for this ${course.noun} are coming soon.</p>`}</section>`;
   }).join('')}</div>`;
 }
-sheetDialog.addEventListener('click', e => { if (e.target === sheetDialog || e.target.closest('[data-close]')) closeDialog(sheetDialog); });
-sheetDialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(sheetDialog); });
 
 // ── Make your own ──
 const chips = (key, options) => options.map(([value, label]) => {
@@ -215,11 +214,10 @@ async function saveParts(extra) {
   const own = changes.filter(c => !c.korah);
   return !own.length || commit(sets.map(s => ({ ...s, ...own.find(c => c.id === s.id)?.fields })), () => {});
 }
-// Closes the open set, keeping its time. ap-home.js calls this when the tab or page changes.
+// Closes the open cheatsheet or set, keeping the set's time. ap-home.js calls this when the tab or page changes.
 export function leaveStudy() {
   if (study && !study.done) saveTime();
-  study = null;
-  if (sheetDialog.open) sheetDialog.close();
+  study = sheet = null;
 }
 
 async function endStudy() {
@@ -381,12 +379,8 @@ const ACTIONS = {
     if (!study.queue.length) return endStudy();
     changeCard(nextCard(card.known));
   },
-  sheet(id) {
-    const t = topics.find(x => x.topic === id);
-    sheetDialog.innerHTML = `<div class="ap-guide-chapters-head"><h2 id="sheetTitle">Cheatsheet</h2><button class="ap-cls-x" type="button" data-close aria-label="Close">${icon('close')}</button></div><div class="ap-sheet-full">${sheetPage(t)}</div>`;
-    typeset(sheetDialog);
-    sheetDialog.showModal();
-  },
+  sheet(id) { screen(1, () => { sheet = topics.find(t => t.topic === id); render('#sheetTitle'); }); },
+  sheets() { const { topic } = sheet; screen(-1, () => { sheet = null; render(`[data-do="sheet"][data-id="${topic}"]`); }); },
   finish: endStudy,
   restart() { openSet(study.set); },
   // Only some of the cards, so finishing them does not mark the whole set as learned.
