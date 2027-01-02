@@ -88,6 +88,7 @@
     $("question-assets").innerHTML = (question.assets || []).map((asset) => `<img src="${new URL(asset.path, examUrl).href}" alt="${window.KorahAP.escapeHtml(asset.alt)}">`).join("");
     $("answer-list").innerHTML = `<legend class="sr-only">Answer choices</legend>` + question.choices.map((choice) => `
       <label class="ap-choice"><input type="radio" name="answer" value="${choice.key}" ${state.answers.get(question.id) === choice.key ? "checked" : ""}><span class="ap-choice-key">${choice.key}</span><span>${window.KorahAP.escapeHtml(choice.text)}</span></label>`).join("");
+    translateVisibleQuestion(question);
     $("answer-list").querySelectorAll("input").forEach((input) => input.addEventListener("change", () => { state.answers.set(question.id, input.value); updateNavigator(); }));
     $("previous-question").disabled = state.questionIndex === 0;
     $("next-question").innerHTML = state.questionIndex === part.questions.length - 1 ? `Review part <i class="material-icons-round">fact_check</i>` : `Next <i class="material-icons-round">arrow_forward</i>`;
@@ -100,6 +101,37 @@
     void card.offsetWidth;
     card.classList.add("is-entering");
     updateNavigator();
+  }
+
+  document.addEventListener('korah:localechange', () => {
+    if (state.exam) renderQuestion();
+  });
+
+  async function translateVisibleQuestion(question) {
+    const translator = window.KorahQuestionTranslation;
+    if (!translator || window.KorahLocale?.locale !== 'es') return;
+    const id = question.id;
+    const parts = {
+      stem: question.stem || '',
+      choices: (question.choices || []).map((choice) => ({ key: choice.key, text: choice.text || '' })),
+      assets: (question.assets || []).map((asset) => ({ alt: asset.alt || '' }))
+    };
+    try {
+      const translated = await translator.translate(id, parts);
+      if (!translated || window.KorahLocale?.locale !== 'es' || currentQuestion()?.id !== id) return;
+      if (typeof translated.stem !== 'string' || !Array.isArray(translated.choices) || translated.choices.length !== parts.choices.length) return;
+      if (translated.choices.some((choice, index) => choice?.key !== parts.choices[index]?.key || typeof choice.text !== 'string')) return;
+      $("question-stem").textContent = translated.stem;
+      $("answer-list").querySelectorAll('.ap-choice').forEach((label, index) => {
+        const choiceText = label.querySelectorAll('span')[1];
+        if (choiceText && typeof translated.choices[index]?.text === 'string') choiceText.textContent = translated.choices[index].text;
+      });
+      $("question-assets").querySelectorAll('img').forEach((image, index) => {
+        if (typeof translated.assets?.[index]?.alt === 'string') image.alt = translated.assets[index].alt;
+      });
+    } catch (error) {
+      console.warn('[Korah question translation] Could not translate question', error);
+    }
   }
 
   function updateNavigator() {

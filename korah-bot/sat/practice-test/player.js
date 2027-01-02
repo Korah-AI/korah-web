@@ -501,7 +501,52 @@ function renderQuestion() {
       });
     }
   }
+  translateVisibleQuestion(q);
   updateQMenuCounts();
+}
+
+document.addEventListener("korah:localechange", () => {
+  if (state.step === "module") translateVisibleQuestion(currentQuestions()[qIdx]);
+});
+
+async function translateVisibleQuestion(q) {
+  const translator = window.KorahQuestionTranslation;
+  if (!translator || window.KorahLocale?.locale !== "es" || !q) return;
+  const id = `${testId}:${MODULES[state.currentMod].key}:${q.n}`;
+  const parts = {
+    passage: q.passage || "",
+    stem: q.stemHtml || q.stem || "",
+    stemHtml: !!q.stemHtml,
+    choices: (q.options || []).map((text, index) => ({
+      key: String.fromCharCode(65 + index),
+      text: q.optionHtml?.[index] || text.replace(/^[A-D\)]\s*/, ""),
+      html: !!q.optionHtml?.[index]
+    }))
+  };
+  try {
+    const translated = await translator.translate(id, parts);
+    const current = currentQuestions()[qIdx];
+    if (!translated || window.KorahLocale?.locale !== "es" || current !== q) return;
+    if (typeof translated.stem !== "string" || !Array.isArray(translated.choices) || translated.choices.length !== parts.choices.length) return;
+    if (translated.choices.some((choice, index) => choice?.key !== parts.choices[index]?.key || typeof choice.text !== "string")) return;
+    const passage = document.querySelector("#qCard .passage");
+    if (passage && typeof translated.passage === "string") passage.innerHTML = window.KorahQuestionContent.html(translated.passage);
+    const stem = document.querySelector("#qCard .stem");
+    if (stem) stem.innerHTML = parts.stemHtml
+      ? window.KorahQuestionContent.html(translated.stem)
+      : `<p>${window.KorahQuestionContent.html(translated.stem)}</p>`;
+    document.querySelectorAll("#qCard .option").forEach((option, index) => {
+      const translatedChoice = translated.choices[index];
+      if (!translatedChoice) return;
+      const key = option.querySelector(".opt-key")?.outerHTML || "";
+      const body = parts.choices[index].html
+        ? window.KorahQuestionContent.html(translatedChoice.text)
+        : `<span>${window.KorahQuestionContent.html(translatedChoice.text)}</span>`;
+      option.innerHTML = key + body;
+    });
+  } catch (error) {
+    console.warn("[Korah question translation] Could not translate question", error);
+  }
 }
 
 function renderStem(q) {

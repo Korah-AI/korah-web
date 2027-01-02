@@ -518,8 +518,50 @@
       renderChoices(q);
     }
 
+    translateVisibleQuestion(q);
+
     startTimer();
     prefetchAhead();
+  }
+
+  document.addEventListener('korah:localechange', () => translateVisibleQuestion(currentQ()));
+
+  async function translateVisibleQuestion(q) {
+    const translator = window.KorahQuestionTranslation;
+    if (!q || !q.loaded || !q.stem) return;
+    const locale = window.KorahLocale?.locale;
+    if (locale !== 'es') {
+      setHtml($('rushParagraph'), q.paragraph || '');
+      $('rushParagraph').classList.toggle('is-hidden', !q.paragraph);
+      setHtml($('rushStem'), q.stem);
+      $('rushChoices').querySelectorAll('.rush-choice-text').forEach((node, index) => {
+        if (q.options?.[index]) node.textContent = q.options[index].text || '';
+      });
+      return;
+    }
+    if (!translator) return;
+    const id = q.id || currentPoolIdx();
+    const parts = {
+      paragraph: q.paragraph || '',
+      stem: q.stem || '',
+      options: (q.options || []).map((option) => ({ key: option.key, text: option.text || '' }))
+    };
+    try {
+      const translated = await translator.translate(id, parts);
+      if (!translated || window.KorahLocale?.locale !== 'es' || currentQ() !== q) return;
+      if (typeof translated.stem !== 'string' || !Array.isArray(translated.options) || translated.options.length !== parts.options.length) return;
+      if (translated.options.some((option, index) => option?.key !== parts.options[index]?.key || typeof option.text !== 'string')) return;
+      if (typeof translated.paragraph === 'string') {
+        setHtml($('rushParagraph'), translated.paragraph);
+        $('rushParagraph').classList.toggle('is-hidden', !translated.paragraph);
+      }
+      setHtml($('rushStem'), translated.stem);
+      $('rushChoices').querySelectorAll('.rush-choice-text').forEach((node, index) => {
+        if (typeof translated.options[index]?.text === 'string') node.textContent = translated.options[index].text;
+      });
+    } catch (error) {
+      console.warn('[Korah question translation] Could not translate question', error);
+    }
   }
 
   function renderChoices(q) {
