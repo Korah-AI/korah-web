@@ -22,8 +22,60 @@
   document.head.appendChild(css);
 
   const js = document.createElement('script');
-  js.src = `${base}/app/sidebar-react.js`;
-  document.head.appendChild(js);
+  const localeStyles = document.createElement('link');
+  localeStyles.rel = 'stylesheet';
+  localeStyles.href = `${base}/app/i18n.css`;
+  document.head.appendChild(localeStyles);
+
+  function startSidebar() {
+    window.addEventListener('korahSidebarReady', () => {
+      const actions = document.querySelector('.ksb-actions');
+      if (!actions || actions.querySelector('[data-korah-locale-selector]')) return;
+
+      const label = document.createElement('label');
+      label.className = 'korah-locale-control';
+      const labelText = document.createElement('span');
+      labelText.className = 'korah-locale-visually-hidden';
+      labelText.dataset.i18n = 'shared.language';
+      labelText.textContent = 'Language';
+      const select = document.createElement('select');
+      select.className = 'korah-locale-select';
+      select.dataset.korahLocaleSelector = '';
+      select.dataset.i18nAriaLabel = 'shared.language';
+      select.setAttribute('aria-label', 'Language');
+      [['en', 'English'], ['es', 'Español']].forEach(([value, text]) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = text;
+        select.appendChild(option);
+      });
+      label.append(labelText, select);
+      actions.prepend(label);
+      window.KorahLocale?.apply(label);
+    }, { once: true });
+
+    js.src = `${base}/app/sidebar-react.js`;
+    document.head.appendChild(js);
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  loadScript(`${base}/app/i18n/en.js`)
+    .then(() => loadScript(`${base}/app/i18n/es.js`))
+    .then(() => loadScript(`${base}/app/i18n.js`))
+    .then(startSidebar)
+    .catch((error) => {
+      console.error('[Korah locale] Could not load localization', error);
+      startSidebar();
+    });
 })();
 
 

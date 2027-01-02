@@ -4,7 +4,19 @@
   const storageKey = 'korah.locale';
   const messages = window.KorahLocaleMessages || {};
   const dynamicValues = new WeakMap();
+  const englishKeyByText = new Map();
+  const spanishKeyByText = new Map();
   let activeLocale = 'en';
+  const normalizeText = (value) => value.trim().replace(/\s+/g, ' ');
+
+  Object.keys(messages.en || {}).forEach((key) => {
+    const text = messages.en[key];
+    if (typeof text === 'string' && !englishKeyByText.has(normalizeText(text))) englishKeyByText.set(normalizeText(text), key);
+  });
+  Object.keys(messages.es || {}).forEach((key) => {
+    const text = messages.es[key];
+    if (typeof text === 'string' && !spanishKeyByText.has(normalizeText(text))) spanishKeyByText.set(normalizeText(text), key);
+  });
 
   function supportedLocale(value) {
     if (typeof value !== 'string') return null;
@@ -58,6 +70,36 @@
       return key;
     }
     return interpolate(message, values);
+  }
+
+  function legacyKeyFor(value) {
+    if (typeof value !== 'string') return null;
+    const source = normalizeText(value);
+    return englishKeyByText.get(source) || spanishKeyByText.get(source) || null;
+  }
+
+  function applyKnownText(root) {
+    const target = root || document;
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script, style, textarea, [contenteditable="true"], .sat-question-stem, #questionParagraph, .question-content, .sat-answer-choice, .ap-choice-text, .sat-feedback-body, .explain-cb-body, [data-user-content]')) continue;
+      const value = node.nodeValue.trim();
+      const key = legacyKeyFor(value);
+      if (!key || !value) continue;
+      const translated = translate(key);
+      if (translated !== value) node.nodeValue = node.nodeValue.replace(value, translated);
+    }
+
+    elementsWithin(target, '*').forEach((element) => {
+      ['placeholder', 'title', 'aria-label', 'alt'].forEach((attribute) => {
+        if (element.hasAttribute('data-i18n-' + attribute)) return;
+        const value = element.getAttribute(attribute);
+        const key = legacyKeyFor(value);
+        if (key) element.setAttribute(attribute, translate(key));
+      });
+    });
   }
 
   function elementsWithin(root, selector) {
@@ -143,6 +185,7 @@
     elementsWithin(target, '[data-korah-locale-selector]').forEach(function (select) {
       select.value = activeLocale;
     });
+    applyKnownText(target);
     applySidebar(target);
   }
 
@@ -186,15 +229,24 @@
   });
 
   apply(document);
+  document.dispatchEvent(new CustomEvent('korah:localechange', {
+    detail: { locale: activeLocale }
+  }));
 
   if (typeof MutationObserver === 'function' && document.body) {
     const observer = new MutationObserver(function (records) {
       records.forEach(function (record) {
         record.addedNodes.forEach(function (node) {
           if (node.nodeType === Node.ELEMENT_NODE) apply(node);
-          else if (node.nodeType === Node.TEXT_NODE) localizeSidebarElement(node.parentElement);
+          else if (node.nodeType === Node.TEXT_NODE) {
+            applyKnownText(node.parentElement);
+            localizeSidebarElement(node.parentElement);
+          }
         });
-        if (record.type === 'characterData') localizeSidebarElement(record.target.parentElement);
+        if (record.type === 'characterData') {
+          applyKnownText(record.target.parentElement);
+          localizeSidebarElement(record.target.parentElement);
+        }
       });
     });
     observer.observe(document.body, { childList: true, characterData: true, subtree: true });
