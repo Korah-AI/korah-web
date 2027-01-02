@@ -292,7 +292,7 @@
   "login.6-characters": "6+ characters",
   "shared.language": "Language",
   "shared.english": "English",
-  "shared.spanish": "EspaÃ±ol",
+  "shared.spanish": "Español",
   "home.language": "Language",
   "home.time-strategy": "Time Strategy",
   "home.reading-strategy": "Reading Strategy",

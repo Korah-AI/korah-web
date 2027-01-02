@@ -84,7 +84,7 @@
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
-      if (!parent || parent.closest('script, style, textarea, [contenteditable="true"], .sat-question-stem, #questionParagraph, .question-content, .sat-answer-choice, .ap-choice-text, .sat-feedback-body, .explain-cb-body, [data-user-content]')) continue;
+      if (!parent || parent.closest('script, style, textarea, option, [data-korah-locale-selector], [contenteditable="true"], .gl-ch, .gl-word, .sat-question-stem, #questionParagraph, .question-content, .sat-answer-choice, .ap-choice-text, .sat-feedback-body, .explain-cb-body, [data-user-content]')) continue;
       const value = node.nodeValue.trim();
       const key = legacyKeyFor(value);
       if (!key || !value) continue;
