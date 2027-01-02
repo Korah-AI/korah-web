@@ -86,6 +86,12 @@
       const parent = node.parentElement;
       if (!parent || parent.closest('script, style, textarea, option, [data-korah-locale-selector], [contenteditable="true"], .gl-ch, .gl-word, .sat-question-stem, #questionParagraph, .question-content, .sat-answer-choice, .ap-choice-text, .sat-feedback-body, .explain-cb-body, [data-user-content]')) continue;
       const value = node.nodeValue.trim();
+      const totalCount = value.match(/^(\d+)\s+total$/i);
+      if (totalCount) {
+        const translatedCount = translate('common.totalCount', { count: totalCount[1] });
+        if (translatedCount !== value) node.nodeValue = node.nodeValue.replace(value, translatedCount);
+        continue;
+      }
       const key = legacyKeyFor(value);
       if (!key || !value) continue;
       const translated = translate(key);

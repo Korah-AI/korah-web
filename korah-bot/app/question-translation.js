@@ -5,27 +5,20 @@
   const inFlight = new Map();
 
   async function requestTranslation(parts) {
-    const response = await fetch('/api/r', {
+    const response = await fetch('/api/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'gemini-2.5-flash',
-        temperature: 0,
-        response_format: { type: 'json_object' },
-        messages: [
-          {
-            role: 'system',
-            content: 'Translate only natural language in the supplied JSON into Spanish. Keep every JSON key, array order, HTML tag, attribute, URL, identifier, answer key, and math expression unchanged. Do not solve, explain, shorten, or add content. Return only a JSON object with the same shape and string fields.'
-          },
-          { role: 'user', content: JSON.stringify(parts) }
-        ]
+        parts,
+        target: 'es'
       })
     });
     if (!response.ok) throw new Error(`Question translation failed with HTTP ${response.status}`);
-    const payload = await response.json();
-    const content = payload?.choices?.[0]?.message?.content;
-    if (typeof content !== 'string') throw new Error('Question translation returned no text');
-    return JSON.parse(content);
+    const translated = await response.json();
+    if (!translated || typeof translated !== 'object' || Array.isArray(translated)) {
+      throw new Error('Question translation returned an invalid object');
+    }
+    return translated;
   }
 
   async function translate(questionId, parts) {
