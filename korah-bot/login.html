@@ -5,7 +5,7 @@
 <script src="transitions/page-transitions.js"></script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Korah A.I — Login</title>
+<title data-i18n="login.title">Korah A.I — Login</title>
 <link rel="icon" type="image/png" href="logo-images/newlogo0.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -239,8 +239,10 @@
     .kl-marquee-track { animation: none; }
   }
 </style>
+  <link rel="stylesheet" href="app/i18n.css">
 </head>
 <body>
+<label class="korah-locale-control korah-locale-floating"><span class="korah-locale-visually-hidden" data-i18n="shared.language">Language</span><select class="korah-locale-select" data-korah-locale-selector data-i18n-aria-label="shared.language" aria-label="Language"><option value="en">English</option><option value="es">Español</option></select></label>
 
 <canvas id="dotCanvas" class="kl-dots" aria-hidden="true"></canvas>
 <div class="kl-vignette" aria-hidden="true"></div>
@@ -249,18 +251,18 @@
   <!-- 🪨 AUTH CARD -->
   <div class="kl-card">
     <img class="kl-logo" src="logo-images/newlogo2.png" alt=""/>
-    <h1 class="kl-title" id="cardTitle">Sign in to Korah A.I</h1>
-    <p class="kl-sub" id="cardSub">Continue your journey to a better score.</p>
+    <h1 class="kl-title" id="cardTitle"><span data-i18n="login.mode.loginTitle">Sign in to Korah A.I</span></h1>
+    <p class="kl-sub" id="cardSub"><span data-i18n="login.mode.loginSubtitle">Continue your journey to a better score.</span></p>
 
     <form class="kl-form" id="loginForm" novalidate>
       <div class="kl-field">
-        <input class="kl-input" id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email"/>
+        <input class="kl-input" id="loginEmail" type="email" placeholder="you@example.com" data-i18n-placeholder="login.emailPlaceholder" autocomplete="email"/>
         <span class="kl-field-err" id="loginEmailErr"></span>
       </div>
       <div class="kl-field">
         <div class="kl-pw">
-          <input class="kl-input" id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password"/>
-          <button type="button" class="kl-pw-toggle" data-target="loginPassword" aria-label="Show password">
+          <input class="kl-input" id="loginPassword" type="password" placeholder="Your password" data-i18n-placeholder="login.your-password" autocomplete="current-password"/>
+          <button type="button" class="kl-pw-toggle" data-target="loginPassword" aria-label="Show password" data-i18n-aria-label="login.show-password">
             <svg class="kl-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
             </svg>
@@ -273,29 +275,29 @@
       </div>
       <button type="submit" class="kl-btn kl-btn-primary" id="loginSubmit">
         <span class="kl-spinner" hidden></span>
-        <span class="kl-btn-label">Sign In</span>
+        <span class="kl-btn-label"><span data-i18n="login.sign-in">Sign In</span></span>
       </button>
     </form>
 
     <form class="kl-form" id="registerForm" novalidate hidden>
       <div class="kl-row">
         <div class="kl-field">
-          <input class="kl-input" id="regFirst" type="text" placeholder="First name" autocomplete="given-name"/>
+          <input class="kl-input" id="regFirst" type="text" placeholder="First name" data-i18n-placeholder="login.first-name" autocomplete="given-name"/>
           <span class="kl-field-err" id="regFirstErr"></span>
         </div>
         <div class="kl-field">
-          <input class="kl-input" id="regLast" type="text" placeholder="Last name" autocomplete="family-name"/>
+          <input class="kl-input" id="regLast" type="text" placeholder="Last name" data-i18n-placeholder="login.last-name" autocomplete="family-name"/>
           <span class="kl-field-err" id="regLastErr"></span>
         </div>
       </div>
       <div class="kl-field">
-        <input class="kl-input" id="regEmail" type="email" placeholder="you@example.com" autocomplete="email"/>
+        <input class="kl-input" id="regEmail" type="email" placeholder="you@example.com" data-i18n-placeholder="login.emailPlaceholder" autocomplete="email"/>
         <span class="kl-field-err" id="regEmailErr"></span>
       </div>
       <div class="kl-field">
         <div class="kl-pw">
-          <input class="kl-input" id="regPassword" type="password" placeholder="6+ characters" autocomplete="new-password"/>
-          <button type="button" class="kl-pw-toggle" data-target="regPassword" aria-label="Show password">
+          <input class="kl-input" id="regPassword" type="password" placeholder="6+ characters" data-i18n-placeholder="login.6-characters" autocomplete="new-password"/>
+          <button type="button" class="kl-pw-toggle" data-target="regPassword" aria-label="Show password" data-i18n-aria-label="login.show-password">
             <svg class="kl-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
             </svg>
@@ -308,11 +310,11 @@
       </div>
       <button type="submit" class="kl-btn kl-btn-primary" id="registerSubmit">
         <span class="kl-spinner" hidden></span>
-        <span class="kl-btn-label">Create Account</span>
+        <span class="kl-btn-label"><span data-i18n="login.create-account">Create Account</span></span>
       </button>
     </form>
 
-    <div class="kl-divider">or</div>
+    <div class="kl-divider"><span data-i18n="login.or">or</span></div>
 
     <button id="googleBtn" class="kl-btn" type="button">
       <span class="kl-spinner" hidden></span>
@@ -322,26 +324,26 @@
         <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
         <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
       </svg>
-      <span class="kl-btn-label">Continue with Google</span>
+      <span class="kl-btn-label"><span data-i18n="login.continue-with-google">Continue with Google</span></span>
     </button>
 
     <p class="kl-error" id="formError" role="alert"></p>
 
     <p class="kl-switch">
-      <span id="switchText">Don't have an account?</span>
-      <button type="button" id="switchBtn">Sign Up</button>
+      <span id="switchText"><span data-i18n="login.don-t-have-an-account">Don't have an account?</span></span>
+      <button type="button" id="switchBtn"><span data-i18n="login.sign-up">Sign Up</span></button>
     </p>
 
     <p class="kl-terms">
-      By continuing, you agree to our
-      <a href="support/index.html#terms">Terms of Service</a> and
-      <a href="support/index.html#privacy">Privacy Policy</a>.
+      <span data-i18n="login.by-continuing-you-agree-to-our">By continuing, you agree to our</span>
+      <a href="support/index.html#terms"><span data-i18n="login.terms-of-service">Terms of Service</span></a> <span data-i18n="login.and">and</span>
+      <a href="support/index.html#privacy"><span data-i18n="login.privacy-policy">Privacy Policy</span></a>.
     </p>
   </div>
 
   <!-- 🪨 UNIVERSITY MARQUEE -->
   <section class="kl-marquee-wrap">
-    <p class="kl-marquee-label">Where Korah students are headed</p>
+    <p class="kl-marquee-label"><span data-i18n="login.where-korah-students-are-headed">Where Korah students are headed</span></p>
     <div class="kl-marquee">
       <div class="kl-marquee-track" id="marqueeTrack"></div>
     </div>
@@ -530,17 +532,20 @@
   const formError    = $('formError');
   const buttons      = [$('loginSubmit'), $('registerSubmit'), googleBtn];
   let mode = 'login';
+  const setLocalizedText = (element, key) => {
+    window.KorahLocale.setText(element, key);
+  };
 
   const LABELS = {
-    loginSubmit:    ['Sign In', 'Signing in...'],
-    registerSubmit: ['Create Account', 'Creating...'],
-    googleBtn:      ['Continue with Google', 'Signing in...']
+    loginSubmit:    ['login.sign-in', 'login.button.signingIn'],
+    registerSubmit: ['login.create-account', 'login.button.creating'],
+    googleBtn:      ['login.continue-with-google', 'login.button.signingIn']
   };
 
   function setBusy(btn, on) {
     buttons.forEach(b => { b.disabled = on; });
     btn.querySelector('.kl-spinner').hidden = !on;
-    btn.querySelector('.kl-btn-label').textContent = LABELS[btn.id][on ? 1 : 0];
+    setLocalizedText(btn.querySelector('.kl-btn-label'), LABELS[btn.id][on ? 1 : 0]);
     if (btn === googleBtn) googleIcon.style.display = on ? 'none' : '';
   }
 
@@ -548,14 +553,17 @@
   const FIELDS = ['loginEmail', 'loginPassword', 'regFirst', 'regLast', 'regEmail', 'regPassword'];
 
   function clearErrors() {
+    formError.removeAttribute('data-i18n');
     formError.textContent = '';
     FIELDS.forEach(f => {
-      $(f + 'Err').textContent = '';
+      const errorEl = $(f + 'Err');
+      errorEl.removeAttribute('data-i18n');
+      errorEl.textContent = '';
       $(f).classList.remove('invalid');
     });
   }
-  function setError(field, msg) {
-    $(field + 'Err').textContent = msg;
+  function setError(field, key) {
+    setLocalizedText($(field + 'Err'), key);
     $(field).classList.add('invalid');
   }
   function hasError(...fields) {
@@ -570,11 +578,10 @@
     clearErrors();
     loginForm.hidden    = !isLogin;
     registerForm.hidden = isLogin;
-    $('cardTitle').textContent  = isLogin ? 'Sign in to Korah A.I' : 'Create your Korah account';
-    $('cardSub').textContent    = isLogin ? 'Continue your journey to a better score.'
-                                          : 'Start your journey to a better score.';
-    $('switchText').textContent = isLogin ? "Don't have an account?" : 'Already have an account?';
-    $('switchBtn').textContent  = isLogin ? 'Sign Up' : 'Sign In';
+    setLocalizedText($('cardTitle'), isLogin ? 'login.mode.loginTitle' : 'login.mode.createTitle');
+    setLocalizedText($('cardSub'), isLogin ? 'login.mode.loginSubtitle' : 'login.mode.createSubtitle');
+    setLocalizedText($('switchText'), isLogin ? 'login.mode.noAccount' : 'login.mode.alreadyAccount');
+    setLocalizedText($('switchBtn'), isLogin ? 'login.mode.signUp' : 'login.mode.signIn');
   });
 
   /* 🪨 PASSWORD VISIBILITY */
@@ -583,7 +590,8 @@
       const input = $(toggle.dataset.target);
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
-      toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      toggle.dataset.i18nAriaLabel = show ? 'login.hide-password' : 'login.show-password';
+      window.KorahLocale.apply(toggle);
       toggle.querySelector('.kl-eye').hidden = show;
       toggle.querySelector('.kl-eye-off').hidden = !show;
     });
@@ -598,14 +606,14 @@
     const password = $('loginPassword').value.trim();
 
     if (!email && !password) {
-      formError.textContent = 'Please fill in all fields.';
+      setLocalizedText(formError, 'login.form.fillFields');
       $('loginEmail').classList.add('invalid');
       $('loginPassword').classList.add('invalid');
       return;
     }
-    if (!email) setError('loginEmail', 'Email is required.');
-    else if (!email.includes('@')) setError('loginEmail', 'Enter a valid email.');
-    if (!password) setError('loginPassword', 'Password is required.');
+    if (!email) setError('loginEmail', 'login.form.emailRequired');
+    else if (!email.includes('@')) setError('loginEmail', 'login.form.emailInvalid');
+    if (!password) setError('loginPassword', 'login.form.passwordRequired');
     if (hasError('loginEmail', 'loginPassword')) return;
 
     setBusy($('loginSubmit'), true);
@@ -613,12 +621,12 @@
       await signInWithEmailAndPassword(auth, email, password);
     } catch (err) {
       setBusy($('loginSubmit'), false);
-      if (err.code === 'auth/invalid-email')  return setError('loginEmail', 'Invalid email.');
-      if (err.code === 'auth/user-not-found') return setError('loginEmail', 'Email not found.');
-      if (err.code === 'auth/user-disabled')  return setError('loginEmail', 'Account disabled.');
-      if (err.code === 'auth/wrong-password') return setError('loginPassword', 'Invalid password.');
-      setError('loginEmail', 'Invalid email or password.');
-      setError('loginPassword', 'Invalid email or password.');
+      if (err.code === 'auth/invalid-email')  return setError('loginEmail', 'login.auth.invalidEmail');
+      if (err.code === 'auth/user-not-found') return setError('loginEmail', 'login.auth.userNotFound');
+      if (err.code === 'auth/user-disabled')  return setError('loginEmail', 'login.auth.userDisabled');
+      if (err.code === 'auth/wrong-password') return setError('loginPassword', 'login.auth.invalidPassword');
+      setError('loginEmail', 'login.auth.invalidCredentials');
+      setError('loginPassword', 'login.auth.invalidCredentials');
       return;
     }
     setBusy($('loginSubmit'), false);
@@ -635,16 +643,16 @@
     const password = $('regPassword').value.trim();
 
     if (!first && !last && !email && !password) {
-      formError.textContent = 'Please fill in all fields.';
+      setLocalizedText(formError, 'login.form.fillFields');
       ['regFirst', 'regLast', 'regEmail', 'regPassword'].forEach(f => $(f).classList.add('invalid'));
       return;
     }
-    if (!first) setError('regFirst', 'First name is required.');
-    if (!last)  setError('regLast', 'Last name is required.');
-    if (!email) setError('regEmail', 'Email is required.');
-    else if (!email.includes('@')) setError('regEmail', 'Enter a valid email.');
-    if (!password) setError('regPassword', 'Password is required.');
-    else if (password.length < 6) setError('regPassword', 'Password must be 6+ characters.');
+    if (!first) setError('regFirst', 'login.form.firstNameRequired');
+    if (!last)  setError('regLast', 'login.form.lastNameRequired');
+    if (!email) setError('regEmail', 'login.form.emailRequired');
+    else if (!email.includes('@')) setError('regEmail', 'login.form.emailInvalid');
+    if (!password) setError('regPassword', 'login.form.passwordRequired');
+    else if (password.length < 6) setError('regPassword', 'login.form.passwordWeak');
     if (hasError('regFirst', 'regLast', 'regEmail', 'regPassword')) return;
 
     setBusy($('registerSubmit'), true);
@@ -653,10 +661,10 @@
       localStorage.setItem('korah_first_name', first);
     } catch (err) {
       setBusy($('registerSubmit'), false);
-      if (err.code === 'auth/email-already-in-use') return setError('regEmail', 'Email already in use.');
-      if (err.code === 'auth/invalid-email')        return setError('regEmail', 'Invalid email.');
-      if (err.code === 'auth/weak-password')        return setError('regPassword', 'Password too weak.');
-      setError('regEmail', 'Registration failed.');
+      if (err.code === 'auth/email-already-in-use') return setError('regEmail', 'login.auth.emailInUse');
+      if (err.code === 'auth/invalid-email')        return setError('regEmail', 'login.auth.invalidEmail');
+      if (err.code === 'auth/weak-password')        return setError('regPassword', 'login.auth.passwordWeak');
+      setError('regEmail', 'login.auth.registrationFailed');
       return;
     }
     setBusy($('registerSubmit'), false);
@@ -691,9 +699,7 @@
     } catch (e) {
       setBusy(googleBtn, false);
       if (e.message !== 'popup-closed') {
-        formError.textContent = mode === 'login'
-          ? 'Failed Login: Try again in a few seconds.'
-          : 'Failed Registration: Try again in a few seconds.';
+        setLocalizedText(formError, mode === 'login' ? 'login.auth.loginFailed' : 'login.auth.signupFailed');
       }
       return;
     }
@@ -703,5 +709,8 @@
   document.documentElement.classList.add('korah-page-ready');
 </script>
 
+<script src="app/i18n/en.js"></script>
+<script src="app/i18n/es.js"></script>
+<script src="app/i18n.js"></script>
 </body>
 </html>

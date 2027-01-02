@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Free SAT Prep, AI Tutoring and Practice | Korah"/>
 <meta name="twitter:description" content="Free SAT and AP prep from a nonprofit: practice, AI tutoring, Desmos guidance, and essay feedback."/>
 <meta name="twitter:image" content="https://korah.app/logo-images/newlogo0.png"/>
-<title>Korah | Free SAT Prep</title>
+<title data-i18n="landing.title">Korah | Free SAT Prep</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -798,6 +798,7 @@
   }
   ──────────────────────────────────────────────────────────────────────── */
 </style>
+  <link rel="stylesheet" href="app/i18n.css">
 </head>
 
 <body class="ln-page" x-cloak style="overflow-x:hidden;">
@@ -837,18 +838,18 @@
 
   <div class="ln-navpills nav-links hidden lg:flex items-center gap-0.5 rounded-full px-1.5 py-1.5" style="white-space:nowrap;position:relative;">
     <div class="nav-indicator" id="navIndicator"></div>
-    <a href="#home"     class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">home</span><span class="nav-link-text">Home</span></a>
-    <a href="#sat"      class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">calculate</span><span class="nav-link-text">Desmos tutor</span></a>
-    <a href="#chat"     class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">assignment</span><span class="nav-link-text">Question bank</span></a>
-    <a href="#essays"   class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">edit_note</span><span class="nav-link-text">Essays</span></a>
-    <a href="#tutoring" class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">school</span><span class="nav-link-text">Tutoring</span></a>
+    <a href="#home"     class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">home</span><span class="nav-link-text"><span data-i18n="landing.home">Home</span></span></a>
+    <a href="#sat"      class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">calculate</span><span class="nav-link-text"><span data-i18n="landing.desmos-tutor">Desmos tutor</span></span></a>
+    <a href="#chat"     class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">assignment</span><span class="nav-link-text"><span data-i18n="landing.question-bank">Question bank</span></span></a>
+    <a href="#essays"   class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">edit_note</span><span class="nav-link-text"><span data-i18n="landing.essays">Essays</span></span></a>
+    <a href="#tutoring" class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">school</span><span class="nav-link-text"><span data-i18n="landing.tutoring">Tutoring</span></span></a>
     <a href="#ap"       class="nav-link nav-pill text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">workspace_premium</span><span class="nav-link-text">AP</span></a>
-    <a href="code/interns.html" class="nav-link text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">workspace_premium</span><span class="nav-link-text">Intern work</span></a>
+    <a href="code/interns.html" class="nav-link text-[0.84375rem] font-medium px-3.5 py-1.5 rounded-full no-underline"><span class="material-icons-round nav-link-icon">workspace_premium</span><span class="nav-link-text"><span data-i18n="landing.intern-work">Intern work</span></span></a>
   </div>
 
   <div class="flex items-center gap-2 justify-self-end" style="grid-column:3;">
-    <button @click="theme = theme==='dark' ? 'light' : 'dark'; localStorage.setItem('korah_theme', theme)"
-        class="ln-theme-btn" aria-label="Toggle theme">
+    <label class="korah-locale-control"><span class="korah-locale-visually-hidden" data-i18n="shared.language">Language</span><select class="korah-locale-select" data-korah-locale-selector data-i18n-aria-label="shared.language" aria-label="Language"><option value="en">English</option><option value="es">Español</option></select></label>
+    <button @click="theme = theme==='dark' ? 'light' : 'dark'; localStorage.setItem('korah_theme', theme)" class="ln-theme-btn" aria-label="Toggle theme" data-i18n-aria-label="landing.toggleTheme">
       <svg x-show="theme==='light'" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
         <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
       </svg>
@@ -864,8 +865,8 @@
         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
       </svg>
     </button>
-    <button class="ln-btn ln-btn-soft ln-btn-sm hidden sm:inline-flex" onclick="window.KorahTransitions.go('login.html')">Log in</button>
-    <button class="ln-btn ln-btn-primary ln-btn-sm" onclick="window.KorahTransitions.go('home.html')">Open app</button>
+    <button class="ln-btn ln-btn-soft ln-btn-sm hidden sm:inline-flex" onclick="window.KorahTransitions.go('login.html')"><span data-i18n="landing.log-in">Log in</span></button>
+    <button class="ln-btn ln-btn-primary ln-btn-sm" onclick="window.KorahTransitions.go('home.html')"><span data-i18n="landing.open-app">Open app</span></button>
   </div>
 </nav>
 
@@ -1080,56 +1081,56 @@ window.addEventListener('DOMContentLoaded', function () {
              Each slot ends its line, so the dead width a short phrase leaves is
              trailing space nobody can see. -->
         <h1 class="ln-h1">
-          <span class="ln-rot-line">Your
+          <span class="ln-rot-line"><span data-i18n="landing.your">Your</span>
             <span class="ln-rot-slot" id="rotRole">
-              <span class="ln-rot is-on" style="color:var(--ln-rot-1);">Desmos tutor</span>
-              <span class="ln-rot" style="color:var(--ln-rot-2);" aria-hidden="true">question bank</span>
-              <span class="ln-rot" style="color:var(--ln-rot-3);" aria-hidden="true">AI tutor</span>
-              <span class="ln-rot" style="color:var(--ln-rot-4);" aria-hidden="true">study buddy</span>
-              <span class="ln-rot" style="color:var(--ln-rot-5);" aria-hidden="true">study planner</span>
-              <span class="ln-rot" style="color:var(--ln-rot-6);" aria-hidden="true">Dream Score</span>
+              <span class="ln-rot is-on" style="color:var(--ln-rot-1);"><span data-i18n="landing.desmos-tutor">Desmos tutor</span></span>
+              <span class="ln-rot" style="color:var(--ln-rot-2);" aria-hidden="true"><span data-i18n="landing.question-bank">question bank</span></span>
+              <span class="ln-rot" style="color:var(--ln-rot-3);" aria-hidden="true"><span data-i18n="landing.ai-tutor">AI tutor</span></span>
+              <span class="ln-rot" style="color:var(--ln-rot-4);" aria-hidden="true"><span data-i18n="landing.study-buddy">study buddy</span></span>
+              <span class="ln-rot" style="color:var(--ln-rot-5);" aria-hidden="true"><span data-i18n="landing.study-planner">study planner</span></span>
+              <span class="ln-rot" style="color:var(--ln-rot-6);" aria-hidden="true"><span data-i18n="landing.dream-score">Dream Score</span></span>
             </span>
           </span>
           <span class="ln-rot-line">
             <span class="ln-rot-slot" id="rotTail">
-              <span class="ln-rot is-on">for
+              <span class="ln-rot is-on"><span data-i18n="landing.for">for</span>
                 <span class="ln-rot-slot" id="rotSubject">
-                  <span class="ln-rot is-on">the SAT.</span>
-                  <span class="ln-rot" aria-hidden="true">unlimited practice.</span>
-                  <span class="ln-rot" aria-hidden="true">every question.</span>
-                  <span class="ln-rot" aria-hidden="true">every session.</span>
-                  <span class="ln-rot" aria-hidden="true">test day.</span>
+                  <span class="ln-rot is-on"><span data-i18n="landing.the-sat">the SAT.</span></span>
+                  <span class="ln-rot" aria-hidden="true"><span data-i18n="landing.unlimited-practice">unlimited practice.</span></span>
+                  <span class="ln-rot" aria-hidden="true"><span data-i18n="landing.every-question">every question.</span></span>
+                  <span class="ln-rot" aria-hidden="true"><span data-i18n="landing.every-session">every session.</span></span>
+                  <span class="ln-rot" aria-hidden="true"><span data-i18n="landing.test-day">test day.</span></span>
                 </span>
               </span>
-              <span class="ln-rot" aria-hidden="true">starts here.</span>
+              <span class="ln-rot" aria-hidden="true"><span data-i18n="landing.starts-here">starts here.</span></span>
             </span>
           </span>
         </h1>
 
         <p class="ln-lead">
-          Test prep shouldn't depend on what your family can afford. Korah is a nonprofit offering SAT and AP prep, tutoring, and college essay help at no cost.
+          <span data-i18n="landing.test-prep-shouldn-t-depend-on-what-your-family-can-afford-korah-is-a-nonprofit-offering-sat-and-ap-prep-tutoring-and-college-essay-help-at-no-cost">Test prep shouldn't depend on what your family can afford. Korah is a nonprofit offering SAT and AP prep, tutoring, and college essay help at no cost.</span>
         </p>
 
         <div class="ln-actions">
           <a href="https://apps.apple.com/us/app/korah/id6757345573" target="_blank" rel="noopener" class="ln-btn ln-btn-primary ln-btn-lg">
-            Download on iOS
+            <span data-i18n="landing.download-on-ios">Download on iOS</span>
             <span class="material-icons-round" style="font-size:1rem;">arrow_forward</span>
           </a>
-          <a href="home.html" class="ln-btn ln-btn-glass ln-btn-lg">Use the web app</a>
+          <a href="home.html" class="ln-btn ln-btn-glass ln-btn-lg"><span data-i18n="landing.use-the-web-app">Use the web app</span></a>
         </div>
 
         <div class="ln-hero-stats">
           <div class="ln-hero-stat">
             <b>3,500+</b>
-            <span>Practice questions</span>
+            <span><span data-i18n="landing.practice-questions">Practice questions</span></span>
           </div>
           <div class="ln-hero-stat">
             <b>AP</b>
-            <span>Class Prep</span>
+            <span><span data-i18n="landing.class-prep">Class Prep</span></span>
           </div>
           <div class="ln-hero-stat">
             <b>$0</b>
-            <span>Free, no card needed</span>
+            <span><span data-i18n="landing.free-no-card-needed">Free, no card needed</span></span>
           </div>
         </div>
       </div>
@@ -1137,29 +1138,29 @@ window.addEventListener('DOMContentLoaded', function () {
       <!-- ── Signup content (after transition) ── -->
       <div id="signupContent" style="display:none;opacity:0;">
         <div id="signupFormWrap">
-          <h2 class="ln-h2" style="margin-bottom:0.5rem;">Join the waitlist</h2>
+          <h2 class="ln-h2" style="margin-bottom:0.5rem;"><span data-i18n="landing.join-the-waitlist">Join the waitlist</span></h2>
           <p class="ln-body" style="margin:0 0 1.75rem;max-width:24rem;">
-            Be first in line when Korah launches this August.
+            <span data-i18n="landing.be-first-in-line-when-korah-launches-this-august">Be first in line when Korah launches this August.</span>
           </p>
           <form id="wl-form" onsubmit="return submitWaitlist(event)" novalidate style="display:flex;flex-direction:column;gap:0.85rem;max-width:24rem;text-align:left;">
             <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
               <div style="flex:1;min-width:9rem;">
-                <label class="signup-label" for="wl-first">First name</label>
-                <input id="wl-first" class="signup-input" type="text" placeholder="Jane">
+                <label class="signup-label" for="wl-first"><span data-i18n="landing.first-name">First name</span></label>
+                <input id="wl-first" class="signup-input" type="text" placeholder="Jane" data-i18n-placeholder="landing.firstNamePlaceholder">
                 <div class="signup-error" id="wl-first-error"></div>
               </div>
               <div style="flex:1;min-width:9rem;">
-                <label class="signup-label" for="wl-last">Last name</label>
-                <input id="wl-last" class="signup-input" type="text" placeholder="Doe">
+                <label class="signup-label" for="wl-last"><span data-i18n="landing.last-name">Last name</span></label>
+                <input id="wl-last" class="signup-input" type="text" placeholder="Doe" data-i18n-placeholder="landing.lastNamePlaceholder">
                 <div class="signup-error" id="wl-last-error"></div>
               </div>
             </div>
             <div>
-              <label class="signup-label" for="wl-email">Email</label>
-              <input id="wl-email" class="signup-input" type="email" placeholder="jane@email.com">
+              <label class="signup-label" for="wl-email"><span data-i18n="landing.email">Email</span></label>
+              <input id="wl-email" class="signup-input" type="email" placeholder="jane@email.com" data-i18n-placeholder="landing.emailPlaceholder">
               <div class="signup-error" id="wl-email-error"></div>
             </div>
-            <button type="submit" class="ln-btn ln-btn-primary ln-btn-lg" id="wl-submit-btn" style="margin-top:0.5rem;">Join waitlist</button>
+            <button type="submit" class="ln-btn ln-btn-primary ln-btn-lg" id="wl-submit-btn" style="margin-top:0.5rem;"><span data-i18n="landing.join-waitlist">Join waitlist</span></button>
           </form>
 
           <!--
@@ -1181,8 +1182,8 @@ window.addEventListener('DOMContentLoaded', function () {
           <div style="width:3.25rem;height:3.25rem;border-radius:624.938rem;background:#22c55e;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h2 class="ln-h2" style="margin-bottom:0.75rem;">You're in.</h2>
-          <p class="ln-body" style="max-width:22rem;">We'll email you when we release early August.</p>
+          <h2 class="ln-h2" style="margin-bottom:0.75rem;"><span data-i18n="landing.you-re-in">You're in.</span></h2>
+          <p class="ln-body" style="max-width:22rem;"><span data-i18n="landing.we-ll-email-you-when-we-release-early-august">We'll email you when we release early August.</span></p>
         </div>
       </div>
 
@@ -1210,42 +1211,42 @@ window.addEventListener('DOMContentLoaded', function () {
               <!-- One real product screen per headline rotation, in the same
                    order as the variants in the h1 above. -->
               <div class="phone-slide is-on">
-                <img src="logo-images/phone-preview.png" alt="Korah app preview">
+              <img src="logo-images/phone-preview.png" alt="Korah app preview" data-i18n-alt="landing.alt.appPreview">
               </div>
               <div class="phone-slide">
                 <!-- Replaced by the real AP prep screenshot.
                 <span class="phone-slide-ph">AP exam prep<em>logo-images/phone-ap.png</em></span>
                 -->
                 <!-- <img src="logo-images/phone-ap.png" alt="Korah AP exam prep"> -->
-                <img src="logo-images/phone-qbank.png" alt="Korah SAT question bank">
+                <img src="logo-images/phone-qbank.png" alt="Korah SAT question bank" data-i18n-alt="landing.alt.satQuestionBank">
               </div>
               <div class="phone-slide">
                 <!-- Replaced by the real college essay editor screenshot.
                 <span class="phone-slide-ph">College essay editor<em>logo-images/phone-essay.png</em></span>
                 -->
                 <!-- <img src="logo-images/phone-essay.png" alt="Korah college essay editor"> -->
-                <img src="logo-images/phone-tutor.png" alt="Korah AI tutor chat">
+                <img src="logo-images/phone-tutor.png" alt="Korah AI tutor chat" data-i18n-alt="landing.alt.aiTutorChat">
               </div>
               <div class="phone-slide">
                 <!-- Replaced by the real study plan screenshot.
                 <span class="phone-slide-ph">Study plan<em>logo-images/phone-plan.png</em></span>
                 -->
                 <!-- <img src="logo-images/phone-plan.png" alt="Korah personalized study plan"> -->
-                <img src="logo-images/phone-buddy.png" alt="Korah study buddy home screen">
+                <img src="logo-images/phone-buddy.png" alt="Korah study buddy home screen" data-i18n-alt="landing.alt.studyBuddyHome">
               </div>
               <div class="phone-slide">
                 <!-- Replaced by the real Korah chat screenshot.
                 <span class="phone-slide-ph">Finals cram<em>logo-images/phone-cram.png</em></span>
                 -->
                 <!-- <img src="logo-images/phone-cram.png" alt="Korah finals study assistant"> -->
-                <img src="logo-images/phone-planner.png" alt="Korah study planner calendar">
+                <img src="logo-images/phone-planner.png" alt="Korah study planner calendar" data-i18n-alt="landing.alt.studyPlannerCalendar">
               </div>
               <div class="phone-slide">
                 <!-- Replaced by the real SAT dashboard screenshot.
                 <span class="phone-slide-ph">Score report<em>logo-images/phone-score.png</em></span>
                 -->
                 <!-- <img src="logo-images/phone-score.png" alt="Korah SAT score progress dashboard"> -->
-                <img src="logo-images/phone-dream.png" alt="Korah home screen">
+                <img src="logo-images/phone-dream.png" alt="Korah home screen" data-i18n-alt="landing.alt.homeScreen">
               </div>
 
               <div class="phone-glare"></div>
@@ -1269,8 +1270,8 @@ window.addEventListener('DOMContentLoaded', function () {
     </defs>
   </svg>
 
-  <a href="#accepted" class="ln-scroll-cue" aria-label="Scroll to where Korah students get accepted">
-    <span class="ln-scroll-cue-text">Scroll to see more</span>
+  <a href="#accepted" class="ln-scroll-cue" aria-label="Scroll to where Korah students get accepted" data-i18n-aria-label="landing.scrollAccepted">
+    <span class="ln-scroll-cue-text"><span data-i18n="landing.scroll-to-see-more">Scroll to see more</span></span>
     <span class="material-icons-round" aria-hidden="true">keyboard_arrow_down</span>
   </a>
 </section>
@@ -1422,7 +1423,7 @@ window.addEventListener('DOMContentLoaded', function () {
 <!-- ═══ WHERE STUDENTS ARE HEADED ═══ -->
 <section id="accepted" class="ln-section ln-alt" style="padding:3.25rem 0;">
   <div class="ln-marquee-wrap">
-    <p class="ln-marquee-label">Korah students are headed to...</p>
+    <p class="ln-marquee-label"><span data-i18n="landing.korah-students-are-headed-to">Korah students are headed to...</span></p>
     <div class="ln-marquee">
       <div class="ln-marquee-track" id="marqueeTrack"></div>
     </div>
@@ -1437,28 +1438,28 @@ window.addEventListener('DOMContentLoaded', function () {
   <div class="ln-wrap reveal">
 
     <div class="ln-eyebrow">
-      <span>Our mission</span>
+      <span><span data-i18n="landing.our-mission">Our mission</span></span>
     </div>
 
     <div class="ln-feature-head">
-      <h2 class="ln-h2">Quality test prep should be free</h2>
+      <h2 class="ln-h2"><span data-i18n="landing.quality-test-prep-should-be-free">Quality test prep should be free</span></h2>
       <p class="ln-lead">
-        Our goal at Korah AI is to bridge the gap between quality test prep and the underserved communities that raised us.
+        <span data-i18n="landing.our-goal-at-korah-ai-is-to-bridge-the-gap-between-quality-test-prep-and-the-underserved-communities-that-raised-us">Our goal at Korah AI is to bridge the gap between quality test prep and the underserved communities that raised us.</span>
       </p>
     </div>
 
     <div class="ln-stats">
       <div class="ln-card ln-stat">
         <b>100k+</b>
-        <span>Students reached across our social media, where we break down real SAT and AP problems.</span>
+        <span><span data-i18n="landing.students-reached-across-our-social-media-where-we-break-down-real-sat-and-ap-problems">Students reached across our social media, where we break down real SAT and AP problems.</span></span>
       </div>
       <div class="ln-card ln-stat">
         <b>400+</b>
-        <span>Students studying in the app from across the United States and around the world.</span>
+        <span><span data-i18n="landing.students-studying-in-the-app-from-across-the-united-states-and-around-the-world">Students studying in the app from across the United States and around the world.</span></span>
       </div>
       <div class="ln-card ln-stat">
-        <b>Our team</b>
-        <span>About a dozen developers, tutors, and content creators building Korah from all around the country.</span>
+        <b><span data-i18n="landing.our-team">Our team</span></b>
+        <span><span data-i18n="landing.about-a-dozen-developers-tutors-and-content-creators-building-korah-from-all-around-the-country">About a dozen developers, tutors, and content creators building Korah from all around the country.</span></span>
       </div>
     </div>
   </div>
@@ -1582,15 +1583,15 @@ window.addEventListener('DOMContentLoaded', function () {
 
     <div class="ln-eyebrow">
       <!-- <span class="ln-eyebrow-chip"><img src="logo-images/newlogo12.png" class="ln-mascot" alt=""></span> -->
-      <span>Desmos tutor</span>
+      <span><span data-i18n="landing.desmos-tutor">Desmos tutor</span></span>
     </div>
 
     <div class="ln-feature-head">
-      <h2 class="ln-h2">Boost your math score</h2>
+      <h2 class="ln-h2"><span data-i18n="landing.boost-your-math-score">Boost your math score</span></h2>
       <p class="ln-lead">
-        Desmos can solve many SAT math problems faster than working them by hand. Korah teaches the method step by step, for free.
+        <span data-i18n="landing.desmos-can-solve-many-sat-math-problems-faster-than-working-them-by-hand-korah-teaches-the-method-step-by-step-for-free">Desmos can solve many SAT math problems faster than working them by hand. Korah teaches the method step by step, for free.</span>
       </p>
-      <a href="sat/math-chat.html" class="ln-btn ln-btn-primary">Open Desmos chat</a>
+      <a href="sat/math-chat.html" class="ln-btn ln-btn-primary"><span data-i18n="landing.open-desmos-chat">Open Desmos chat</span></a>
     </div>
 
     <!-- Replaced by the .kd-desmos bento below, the same demo math-chat.html's
@@ -1604,7 +1605,7 @@ window.addEventListener('DOMContentLoaded', function () {
             <div class="mock-dot" style="background:#28c840;"></div>
             <span class="text-[0.6875rem] tx3 ml-2 font-medium">SAT Math Chat · Desmos</span>
           </div>
-          <img class="feature-shot" src="logo-images/feature-desmos-2026.png" alt="Current Desmos Chat interface">
+          <img class="feature-shot" src="logo-images/feature-desmos-2026.png" alt="Current Desmos Chat interface" data-i18n-alt="landing.alt.desmosScreenshot">
         </div>
       </div>
       <div>
@@ -1682,8 +1683,8 @@ window.addEventListener('DOMContentLoaded', function () {
           <source src="videos/desmos-chat-v2.mp4" type="video/mp4">
         </video>
         <div class="ln-card-cap">
-          <h3>Solve anything with Desmos regressions</h3>
-          <p>Many SAT math problems take seconds in Desmos. Korah shows you how, at no cost.</p>
+          <h3><span data-i18n="landing.solve-anything-with-desmos-regressions">Solve anything with Desmos regressions</span></h3>
+          <p><span data-i18n="landing.many-sat-math-problems-take-seconds-in-desmos-korah-shows-you-how-at-no-cost">Many SAT math problems take seconds in Desmos. Korah shows you how, at no cost.</span></p>
         </div>
       </div>
 
@@ -1695,13 +1696,13 @@ window.addEventListener('DOMContentLoaded', function () {
               <span class="kd-card-no">1</span>
               <div>
                 <span class="kd-math">(5<i>x</i><sub>1</sub> &minus; 17)(4<i>x</i><sub>1</sub> &minus; <i>c</i>) ~ <i>ax</i><sub>1</sub><sup>2</sup> + <i>bx</i><sub>1</sub> + 119</span>
-                <span class="kd-caps">Regression parameters</span>
+                <span class="kd-caps"><span data-i18n="landing.regression-parameters">Regression parameters</span></span>
                 <div class="kd-params">
                   <span><i>c</i> = 7</span>
                   <span><i>a</i> = 20</span>
                   <span><i>b</i> = &minus;103</span>
                 </div>
-                <span class="kd-caps">Statistics</span>
+                <span class="kd-caps" data-i18n="landing.statistics">Statistics</span>
                 <span class="kd-stat"><i>RMSE</i> = 0</span>
               </div>
             </div>
@@ -1709,28 +1710,28 @@ window.addEventListener('DOMContentLoaded', function () {
               <span class="kd-card-no">2</span>
               <div>
                 <span class="kd-math"><i>x</i><sub>1</sub> = [ 2, 3, 4 ]</span>
-                <span class="kd-tag">3 element list</span>
+                <span class="kd-tag"><span data-i18n="landing.3-element-list">3 element list</span></span>
               </div>
             </div>
           </div>
           <div class="ln-card-cap">
-            <h3>Learn the shortcuts</h3>
-            <p>Students who score highest know the calculator shortcuts, which leaves more time for the problems Desmos can't solve. Everyone should get to learn them.</p>
+            <h3><span data-i18n="landing.learn-the-shortcuts">Learn the shortcuts</span></h3>
+            <p><span data-i18n="landing.students-who-score-highest-know-the-calculator-shortcuts-which-leaves-more-time-for-the-problems-desmos-can-t-solve-everyone-should-get-to-learn-them">Students who score highest know the calculator shortcuts, which leaves more time for the problems Desmos can't solve. Everyone should get to learn them.</span></p>
           </div>
         </div>
 
         <div class="ln-card" style="justify-content:center;padding:1.5rem;">
           <div class="ln-card-cap" style="padding:0;">
-            <h3>Boost your accuracy</h3>
-            <p style="margin-bottom:0.875rem;">Rather than losing time and accuracy solving Algebra by hand, we teach you Desmos. </p>
+            <h3><span data-i18n="landing.boost-your-accuracy">Boost your accuracy</span></h3>
+            <p style="margin-bottom:0.875rem;"><span data-i18n="landing.rather-than-losing-time-and-accuracy-solving-algebra-by-hand-we-teach-you-desmos">Rather than losing time and accuracy solving Algebra by hand, we teach you Desmos.</span> </p>
           </div>
           <div class="ln-chips">
-            <span class="ln-chip">Linear</span>
-            <span class="ln-chip">Quadratic</span>
-            <span class="ln-chip">Exponential</span>
-            <span class="ln-chip">Systems</span>
-            <span class="ln-chip">Circles</span>
-            <span class="ln-chip">Lists and tables</span>
+            <span class="ln-chip"><span data-i18n="landing.linear">Linear</span></span>
+            <span class="ln-chip"><span data-i18n="landing.quadratic">Quadratic</span></span>
+            <span class="ln-chip"><span data-i18n="landing.exponential">Exponential</span></span>
+            <span class="ln-chip"><span data-i18n="landing.systems">Systems</span></span>
+            <span class="ln-chip"><span data-i18n="landing.circles">Circles</span></span>
+            <span class="ln-chip"><span data-i18n="landing.lists-and-tables">Lists and tables</span></span>
           </div>
         </div>
 
@@ -1745,16 +1746,13 @@ window.addEventListener('DOMContentLoaded', function () {
 
     <div class="ln-eyebrow">
       <!-- <span class="ln-eyebrow-chip"><img src="logo-images/newlogo3.png" class="ln-mascot" alt=""></span> -->
-      <span>Question bank</span>
+      <span><span data-i18n="landing.question-bank">Question bank</span></span>
     </div>
 
     <div class="ln-feature-head">
-      <h2 class="ln-h2">3,500 problem questionbank, all tracked</h2>
-      <p class="ln-lead">
-        Over 3,500 SAT questions in Math and Reading &amp; Writing, free to use and
-        filterable by domain, skill and difficulty. You can check your progress on the home page.
-      </p>
-      <a href="sat/index.html" class="ln-btn ln-btn-primary">Open the question bank</a>
+      <h2 class="ln-h2"><span data-i18n="landing.3-500-problem-questionbank-all-tracked">3,500 problem questionbank, all tracked</span></h2>
+      <p class="ln-lead"><span data-i18n="landing.questionBankIntro">Over 3,500 SAT questions in Math and Reading &amp; Writing, free to use and filterable by domain, skill and difficulty. You can check your progress on the home page.</span></p>
+      <a href="sat/index.html" class="ln-btn ln-btn-primary"><span data-i18n="landing.open-the-question-bank">Open the question bank</span></a>
     </div>
 
     <!-- Replaced by the .kd-qb bento below.
@@ -1767,7 +1765,7 @@ window.addEventListener('DOMContentLoaded', function () {
             <div class="mock-dot" style="background:#28c840;"></div>
             <span class="text-[0.6875rem] tx3 ml-2 font-medium">SAT Question Bank</span>
           </div>
-          <img class="feature-shot" src="logo-images/feature-question-bank-2026.png" alt="Current SAT question bank interface">
+        <img class="feature-shot" src="logo-images/feature-question-bank-2026.png" alt="Current SAT question bank interface" data-i18n-alt="landing.alt.questionBankScreenshot">
         </div>
       </div>
       <div>
@@ -1826,8 +1824,8 @@ window.addEventListener('DOMContentLoaded', function () {
           <source src="videos/question-bank.mp4" type="video/mp4">
         </video>
         <div class="ln-card-cap">
-          <h3>Simulate the actual test</h3>
-          <p>Our questionbank gives you unlimited access to the questions most similar to those you'll see on test day.  </p>
+          <h3><span data-i18n="landing.simulate-the-actual-test">Simulate the actual test</span></h3>
+          <p><span data-i18n="landing.our-questionbank-gives-you-unlimited-access-to-the-questions-most-similar-to-those-you-ll-see-on-test-day">Our questionbank gives you unlimited access to the questions most similar to those you'll see on test day.</span>  </p>
         </div>
       </div>
 
@@ -1835,41 +1833,41 @@ window.addEventListener('DOMContentLoaded', function () {
 
         <div class="ln-card">
           <div class="kdemo kd-home" aria-hidden="true">
-            <span class="kd-home-label">My Stats</span>
+            <span class="kd-home-label"><span data-i18n="landing.my-stats">My Stats</span></span>
             <div class="kd-tiles">
-              <span class="kd-tile is-attempted"><i>Attempted</i><b>2058</b></span>
-              <span class="kd-tile is-accuracy"><i>Accuracy</i><b>90%</b></span>
-              <span class="kd-tile is-saved"><i>Saved</i><b>67</b></span>
-              <span class="kd-tile is-errors"><i>Errors</i><b>32</b></span>
+              <span class="kd-tile is-attempted"><i><span data-i18n="landing.attempted">Attempted</span></i><b>2058</b></span>
+              <span class="kd-tile is-accuracy"><i><span data-i18n="landing.accuracy">Accuracy</span></i><b>90%</b></span>
+              <span class="kd-tile is-saved"><i><span data-i18n="landing.saved">Saved</span></i><b>67</b></span>
+              <span class="kd-tile is-errors"><i><span data-i18n="landing.errors">Errors</span></i><b>32</b></span>
             </div>
             <div class="kd-journey">
-              <span class="kd-journey-title">Score Journey</span>
+              <span class="kd-journey-title"><span data-i18n="landing.score-journey">Score Journey</span></span>
               <div class="kd-bar is-rw">
-                <span class="kd-bar-top">Reading &amp; Writing <b>750 / 770</b></span>
+                <span class="kd-bar-top"><span data-i18n="landing.reading-writing">Reading &amp; Writing</span> <b>750 / 770</b></span>
                 <span class="kd-bar-track"><i style="--w:97%"></i></span>
               </div>
               <div class="kd-bar is-math">
-                <span class="kd-bar-top">Math <b>720 / 750</b></span>
+                <span class="kd-bar-top"><span data-i18n="landing.math">Math</span> <b>720 / 750</b></span>
                 <span class="kd-bar-track"><i style="--w:96%"></i></span>
               </div>
             </div>
           </div>
           <div class="ln-card-cap">
-            <h3>Track your progress</h3>
-            <p>Get unlimited access to your accuracy, timing, strengths, and weaknesses.</p>
+            <h3><span data-i18n="landing.track-your-progress">Track your progress</span></h3>
+            <p><span data-i18n="landing.get-unlimited-access-to-your-accuracy-timing-strengths-and-weaknesses">Get unlimited access to your accuracy, timing, strengths, and weaknesses.</span></p>
           </div>
         </div>
 
         <div class="ln-card" style="justify-content:center;padding:1.5rem;">
           <div class="ln-card-cap" style="padding:0;">
-            <h3>Study your way</h3>
-            <p style="margin-bottom:0.875rem;">We give you many different ways to practice every day.</p>
+            <h3><span data-i18n="landing.study-your-way">Study your way</span></h3>
+            <p style="margin-bottom:0.875rem;"><span data-i18n="landing.we-give-you-many-different-ways-to-practice-every-day">We give you many different ways to practice every day.</span></p>
           </div>
           <div class="ln-chips">
-            <span class="ln-chip">Free practice</span>
-            <span class="ln-chip">Question rush</span>
-            <span class="ln-chip">Tailored practice</span>
-            <span class="ln-chip">Mistake review</span>
+            <span class="ln-chip"><span data-i18n="landing.free-practice">Free practice</span></span>
+            <span class="ln-chip"><span data-i18n="landing.question-rush">Question rush</span></span>
+            <span class="ln-chip"><span data-i18n="landing.tailored-practice">Tailored practice</span></span>
+            <span class="ln-chip"><span data-i18n="landing.mistake-review">Mistake review</span></span>
           </div>
         </div>
 
@@ -1885,17 +1883,13 @@ window.addEventListener('DOMContentLoaded', function () {
 
     <div class="ln-eyebrow">
       <!-- <span class="ln-eyebrow-chip"><img src="logo-images/newlogo10.png" class="ln-mascot" alt=""></span> -->
-      <span>Essay editor</span>
+      <span><span data-i18n="landing.essay-editor">Essay editor</span></span>
     </div>
 
     <div class="ln-feature-head">
-      <h2 class="ln-h2">Write a stronger personal statement</h2>
-      <p class="ln-lead">
-        Draft in the editor and get feedback pinned to the exact passage it is
-        about, plus scores for voice, reflection and detail you can watch move
-        as you revise.
-      </p>
-      <a href="college-prep/index.html" class="ln-btn ln-btn-primary">Open the essay editor</a>
+      <h2 class="ln-h2"><span data-i18n="landing.write-a-stronger-personal-statement">Write a stronger personal statement</span></h2>
+      <p class="ln-lead"><span data-i18n="landing.essayEditorIntro">Draft in the editor and get feedback pinned to the exact passage it is about, plus scores for voice, reflection and detail you can watch move as you revise.</span></p>
+      <a href="college-prep/index.html" class="ln-btn ln-btn-primary"><span data-i18n="landing.open-the-essay-editor">Open the essay editor</span></a>
     </div>
 
     <!-- Replaced by the .lnd-essay demo bento below.
@@ -1908,7 +1902,7 @@ window.addEventListener('DOMContentLoaded', function () {
             <div class="mock-dot" style="background:#28c840;"></div>
             <span class="text-[0.6875rem] tx3 ml-2 font-medium">College Essay Editor</span>
           </div>
-          <img class="feature-shot" src="logo-images/feature-essay-editor-2026.png" alt="Current college essay editor interface">
+        <img class="feature-shot" src="logo-images/feature-essay-editor-2026.png" alt="Current college essay editor interface" data-i18n-alt="landing.alt.essayEditorScreenshot">
         </div>
       </div>
       <div>
@@ -1934,7 +1928,7 @@ window.addEventListener('DOMContentLoaded', function () {
           <div class="lnd-main">
             <div class="lnd-head">
               <span class="lnd-title">Untitled Essay</span>
-              <span class="lnd-btn">Change prompt</span>
+              <span class="lnd-btn"><span data-i18n="landing.change-prompt">Change prompt</span></span>
             </div>
             <div class="lnd-prompt">
               <b>Common App Prompt 3</b>
@@ -1959,24 +1953,24 @@ window.addEventListener('DOMContentLoaded', function () {
             <div class="lnd-words">507 words</div>
           </div>
           <div class="lnd-side">
-            <p class="lnd-h">Scores</p>
-            <div class="lnd-avg"><b>6.7</b>Average</div>
-            <div class="lnd-score">Writing<span class="lnd-bar"><i style="--v:70%;--c:#8b5cf6"></i></span>7</div>
-            <div class="lnd-score">Detail<span class="lnd-bar"><i style="--v:60%;--c:#3b82f6"></i></span>6</div>
-            <div class="lnd-score">Voice<span class="lnd-bar"><i style="--v:80%;--c:#e879f9"></i></span>8</div>
-            <div class="lnd-score">Reflection<span class="lnd-bar"><i style="--v:80%;--c:#f59e0b"></i></span>8</div>
-            <div class="lnd-score">Curiosity<span class="lnd-bar"><i style="--v:50%;--c:#22c55e"></i></span>5</div>
-            <div class="lnd-score">Contribution<span class="lnd-bar"><i style="--v:60%;--c:#ef4444"></i></span>6</div>
+            <p class="lnd-h"><span data-i18n="landing.scores">Scores</span></p>
+            <div class="lnd-avg"><b>6.7</b><span data-i18n="landing.average">Average</span></div>
+            <div class="lnd-score"><span data-i18n="landing.writing">Writing</span><span class="lnd-bar"><i style="--v:70%;--c:#8b5cf6"></i></span>7</div>
+            <div class="lnd-score"><span data-i18n="landing.detail">Detail</span><span class="lnd-bar"><i style="--v:60%;--c:#3b82f6"></i></span>6</div>
+            <div class="lnd-score"><span data-i18n="landing.voice">Voice</span><span class="lnd-bar"><i style="--v:80%;--c:#e879f9"></i></span>8</div>
+            <div class="lnd-score"><span data-i18n="landing.reflection">Reflection</span><span class="lnd-bar"><i style="--v:80%;--c:#f59e0b"></i></span>8</div>
+            <div class="lnd-score"><span data-i18n="landing.curiosity">Curiosity</span><span class="lnd-bar"><i style="--v:50%;--c:#22c55e"></i></span>5</div>
+            <div class="lnd-score"><span data-i18n="landing.contribution">Contribution</span><span class="lnd-bar"><i style="--v:60%;--c:#ef4444"></i></span>6</div>
             <div class="lnd-recs">
-              <p class="lnd-h">Recommendations</p>
-              <div class="lnd-rec" style="--c:#8b5cf6"><b>Writing</b><em>"The first time I rebuilt the carburetor I did it wrong, and the second time too."</em>Consider varying sentence length to improve flow.</div>
-              <div class="lnd-rec" style="--c:#f59e0b"><b>Reflection</b><em>"I learned a lot about persistence that summer."</em>Show the lesson instead of naming it.</div>
+              <p class="lnd-h"><span data-i18n="landing.recommendations">Recommendations</span></p>
+              <div class="lnd-rec" style="--c:#8b5cf6"><b><span data-i18n="landing.writing">Writing</span></b><em>"The first time I rebuilt the carburetor I did it wrong, and the second time too."</em><span data-i18n="landing.consider-varying-sentence-length-to-improve-flow">Consider varying sentence length to improve flow.</span></div>
+              <div class="lnd-rec" style="--c:#f59e0b"><b><span data-i18n="landing.reflection">Reflection</span></b><em>"I learned a lot about persistence that summer."</em><span data-i18n="landing.show-the-lesson-instead-of-naming-it">Show the lesson instead of naming it.</span></div>
             </div>
           </div>
         </div>
         <div class="ln-card-cap">
-          <h3>Google Docs styled feedback</h3>
-          <p>Get line-by-line comments and annotations on your essay, resolving or rejecting them as you go. </p>
+          <h3><span data-i18n="landing.google-docs-styled-feedback">Google Docs styled feedback</span></h3>
+          <p><span data-i18n="landing.get-line-by-line-comments-and-annotations-on-your-essay-resolving-or-rejecting-them-as-you-go">Get line-by-line comments and annotations on your essay, resolving or rejecting them as you go.</span> </p>
         </div>
       </div>
 
@@ -1984,23 +1978,23 @@ window.addEventListener('DOMContentLoaded', function () {
 
         <div class="ln-card" style="justify-content:center;padding:1.5rem;">
           <div class="ln-card-cap" style="padding:0;">
-            <h3>Six different scores</h3>
-            <p style="margin-bottom:0.875rem;">Get scored on six different attributes, seeing how you could improve your voice in each one</p>
+            <h3><span data-i18n="landing.six-different-scores">Six different scores</span></h3>
+            <p style="margin-bottom:0.875rem;"><span data-i18n="landing.get-scored-on-six-different-attributes-seeing-how-you-could-improve-your-voice-in-each-one">Get scored on six different attributes, seeing how you could improve your voice in each one</span></p>
           </div>
           <div class="ln-chips">
-            <span class="ln-chip">Voice</span>
-            <span class="ln-chip">Reflection</span>
-            <span class="ln-chip">Detail</span>
-            <span class="ln-chip">Structure</span>
-            <span class="ln-chip">Theme</span>
-            <span class="ln-chip">Ending</span>
+            <span class="ln-chip"><span data-i18n="landing.voice">Voice</span></span>
+            <span class="ln-chip"><span data-i18n="landing.reflection">Reflection</span></span>
+            <span class="ln-chip"><span data-i18n="landing.detail">Detail</span></span>
+            <span class="ln-chip"><span data-i18n="landing.structure">Structure</span></span>
+            <span class="ln-chip"><span data-i18n="landing.theme">Theme</span></span>
+            <span class="ln-chip"><span data-i18n="landing.ending">Ending</span></span>
           </div>
         </div>
 
         <div class="ln-card" style="justify-content:center;padding:1.5rem;">
           <div class="ln-card-cap" style="padding:0;">
-            <h3>Theme Analysis</h3>
-            <p>See how well you are doing with sharing themes and lessons about yourself; Korah writes a comprehensive analysis on what it percieves are the themes of your essay.  </p>
+            <h3><span data-i18n="landing.theme-analysis">Theme Analysis</span></h3>
+            <p><span data-i18n="landing.see-how-well-you-are-doing-with-sharing-themes-and-lessons-about-yourself-korah-writes-a-comprehensive-analysis-on-what-it-percieves-are-the-themes-of-your-essay">See how well you are doing with sharing themes and lessons about yourself; Korah writes a comprehensive analysis on what it percieves are the themes of your essay.</span>  </p>
           </div>
         </div>
 
@@ -2015,7 +2009,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
     <div class="ln-eyebrow">
       <!-- <span class="ln-eyebrow-chip"><img src="logo-images/newlogo11.png" class="ln-mascot" alt=""></span> -->
-      <span>Free tutoring</span>
+      <span><span data-i18n="landing.free-tutoring">Free tutoring</span></span>
     </div>
 
     <!-- Replaced by the .ln-tut split below.
@@ -2032,7 +2026,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
     <div class="ln-tut">
       <div>
-        <h2 class="ln-h2">One-on-one, with someone who scored 1500+</h2>
+        <h2 class="ln-h2"><span data-i18n="landing.one-on-one-with-someone-who-scored-1500">One-on-one, with someone who scored 1500+</span></h2>
         <p class="ln-lead" style="margin-top:1rem;">
           Private tutoring is expensive and out of reach for many families. Our
           student tutors work with students who want to improve and can't afford
@@ -2042,18 +2036,18 @@ window.addEventListener('DOMContentLoaded', function () {
         <ul class="ln-tut-list">
           <li>
             <!-- <img src="logo-images/newlogo11.png" class="ln-mascot" alt=""> -->
-            <span><b>Taught by 1500+ scorers</b><span class="t">We'll match you with a student tutor who got a 750+ on the section you're struggling with.</span></span>
+            <span><b><span data-i18n="landing.taught-by-1500-scorers">Taught by 1500+ scorers</span></b><span class="t"><span data-i18n="landing.we-ll-match-you-with-a-student-tutor-who-got-a-750-on-the-section-you-re-struggling-with">We'll match you with a student tutor who got a 750+ on the section you're struggling with.</span></span></span>
           </li>
           <li>
             <!-- <img src="logo-images/newlogo3.png" class="ln-mascot" alt=""> -->
-            <span><b>Weekly sessions</b><span class="t">Get one-on-one advice and practice once a week, getting the support you need to succeed </span></span>
+            <span><b><span data-i18n="landing.weekly-sessions">Weekly sessions</span></b><span class="t"><span data-i18n="landing.get-one-on-one-advice-and-practice-once-a-week-getting-the-support-you-need-to-succeed">Get one-on-one advice and practice once a week, getting the support you need to succeed</span> </span></span>
           </li>
           <li>
             <!-- <img src="logo-images/newlogo2.png" class="ln-mascot" alt=""> -->
-            <span><b>100% free</b><span class="t">There's no payment at any point. We ask a few questions about your goals and situation to match you with a tutor.</span></span>
+            <span><b><span data-i18n="landing.100-free">100% free</span></b><span class="t"><span data-i18n="landing.there-s-no-payment-at-any-point-we-ask-a-few-questions-about-your-goals-and-situation-to-match-you-with-a-tutor">There's no payment at any point. We ask a few questions about your goals and situation to match you with a tutor.</span></span></span>
           </li>
         </ul>
-        <a href="https://forms.gle/uaKH3mMsM48a1oVm9" target="_blank" rel="noopener" class="ln-btn ln-btn-primary">Book a session</a>
+        <a href="https://forms.gle/uaKH3mMsM48a1oVm9" target="_blank" rel="noopener" class="ln-btn ln-btn-primary"><span data-i18n="landing.book-a-session">Book a session</span></a>
       </div>
 
       <div>
@@ -2070,7 +2064,7 @@ window.addEventListener('DOMContentLoaded', function () {
             </video>
           </div>
         </div>
-        <p class="ln-tut-cap">A Korah tutor walking through a hard SAT problem.</p>
+        <p class="ln-tut-cap"><span data-i18n="landing.a-korah-tutor-walking-through-a-hard-sat-problem">A Korah tutor walking through a hard SAT problem.</span></p>
       </div>
     </div>
 
@@ -2084,7 +2078,7 @@ window.addEventListener('DOMContentLoaded', function () {
             <div class="mock-dot" style="background:#28c840;"></div>
             <span class="text-[0.6875rem] tx3 ml-2 font-medium">Free Online Tutoring</span>
           </div>
-          <img class="feature-shot" src="logo-images/feature-home-2026.png" alt="Current Korah student home interface">
+          <img class="feature-shot" src="logo-images/feature-home-2026.png" alt="Current Korah student home interface" data-i18n-alt="landing.alt.homeScreenshot">
         </div>
       </div>
       <div>
@@ -2131,15 +2125,15 @@ window.addEventListener('DOMContentLoaded', function () {
 
     <div class="ln-eyebrow">
       <!-- <span class="ln-eyebrow-chip"><img src="logo-images/newlogo5.png" class="ln-mascot" alt=""></span> -->
-      <span>AP exam prep</span>
+      <span><span data-i18n="landing.ap-exam-prep">AP exam prep</span></span>
     </div>
 
     <div class="ln-feature-head">
-      <h2 class="ln-h2">Free response questions, automatically graded</h2>
+      <h2 class="ln-h2"><span data-i18n="landing.free-response-questions-automatically-graded">Free response questions, automatically graded</span></h2>
       <p class="ln-lead">
-        Work on a timed FRQ then submit your answers (handwritten or typed) to an AI scorer. Then, once scored, compare your work to the rubric. 
+        <span data-i18n="landing.work-on-a-timed-frq-then-submit-your-answers-handwritten-or-typed-to-an-ai-scorer-then-once-scored-compare-your-work-to-the-rubric">Work on a timed FRQ then submit your answers (handwritten or typed) to an AI scorer. Then, once scored, compare your work to the rubric.</span>
       </p>
-      <a href="ap/index.html" class="ln-btn ln-btn-primary">Open AP practice</a>
+      <a href="ap/index.html" class="ln-btn ln-btn-primary"><span data-i18n="landing.open-ap-practice">Open AP practice</span></a>
     </div>
 
     <div class="ln-bento">
@@ -2149,8 +2143,8 @@ window.addEventListener('DOMContentLoaded', function () {
           <source src="videos/ap-question-bank.mp4" type="video/mp4">
         </video>
         <div class="ln-card-cap">
-          <h3>AP question bank</h3>
-          <p>Pick your units, start practicing, and check each answer against a full explanation.</p>
+          <h3><span data-i18n="landing.ap-question-bank">AP question bank</span></h3>
+          <p><span data-i18n="landing.pick-your-units-start-practicing-and-check-each-answer-against-a-full-explanation">Pick your units, start practicing, and check each answer against a full explanation.</span></p>
         </div>
       </div>
 
@@ -2158,24 +2152,24 @@ window.addEventListener('DOMContentLoaded', function () {
 
       <div class="ln-card" style="justify-content:center;padding:1.5rem;">
         <div class="ln-card-cap" style="padding:0;">
-          <h3>Free response</h3>
-          <p style="margin-bottom:0.875rem;">Do AP MCQs on any subject, see your estimated score after, and practice the problems you got wrong. </p>
+          <h3><span data-i18n="landing.free-response">Free response</span></h3>
+          <p style="margin-bottom:0.875rem;"><span data-i18n="landing.do-ap-mcqs-on-any-subject-see-your-estimated-score-after-and-practice-the-problems-you-got-wrong">Do AP MCQs on any subject, see your estimated score after, and practice the problems you got wrong.</span> </p>
         </div>
         <div class="ln-chips">
-          <span class="ln-chip">Timed FRQs</span>
-          <span class="ln-chip">Photo or typed answers</span>
-          <span class="ln-chip">Point-by-point feedback</span>
+          <span class="ln-chip"><span data-i18n="landing.timed-frqs">Timed FRQs</span></span>
+          <span class="ln-chip"><span data-i18n="landing.photo-or-typed-answers">Photo or typed answers</span></span>
+          <span class="ln-chip"><span data-i18n="landing.point-by-point-feedback">Point-by-point feedback</span></span>
         </div>
       </div>
 
       <div class="ln-card" style="justify-content:center;padding:1.5rem;">
         <div class="ln-card-cap" style="padding:0;">
-          <h3>Multiple choice</h3>
-          <p style="margin-bottom:0.875rem;">Sit a full mock exam in the real format, with the exam clock running and a review of every question once you submit.</p>
+          <h3><span data-i18n="landing.multiple-choice">Multiple choice</span></h3>
+          <p style="margin-bottom:0.875rem;"><span data-i18n="landing.sit-a-full-mock-exam-in-the-real-format-with-the-exam-clock-running-and-a-review-of-every-question-once-you-submit">Sit a full mock exam in the real format, with the exam clock running and a review of every question once you submit.</span></p>
         </div>
         <div class="ln-chips">
-          <span class="ln-chip">Full mock exams</span>
-          <span class="ln-chip">Timed sections</span>
+          <span class="ln-chip"><span data-i18n="landing.full-mock-exams">Full mock exams</span></span>
+          <span class="ln-chip"><span data-i18n="landing.timed-sections">Timed sections</span></span>
           <span class="ln-chip">AP Calculus AB</span>
           <span class="ln-chip">AP US History</span>
         </div>
@@ -2220,15 +2214,15 @@ window.addEventListener('DOMContentLoaded', function () {
     <div class="ln-stats">
       <div class="ln-card ln-stat">
         <b>3,500+</b>
-        <span>College Board-sourced questions across Math and Reading &amp; Writing.</span>
+        <span data-i18n="landing.statQuestions">College Board-sourced questions across Math and Reading &amp; Writing.</span>
       </div>
       <div class="ln-card ln-stat">
         <b>1,600</b>
-        <span>Points on the table. Korah tells you which ones you are leaving there.</span>
+        <span data-i18n="landing.statPoints">Points on the table. Korah tells you which ones you are leaving there.</span>
       </div>
       <div class="ln-card ln-stat">
         <b>$0</b>
-        <span>What every feature on this page costs, tutoring included.</span>
+        <span data-i18n="landing.statCost">What every feature on this page costs, tutoring included.</span>
       </div>
     </div>
   </div>
@@ -2239,16 +2233,16 @@ window.addEventListener('DOMContentLoaded', function () {
 <section class="ln-section">
   <div class="ln-wrap reveal">
     <div class="ln-cta">
-      <h2 class="ln-h2" style="max-width:28rem;margin:0 auto;">Start practicing today.</h2>
+      <h2 class="ln-h2" style="max-width:28rem;margin:0 auto;"><span data-i18n="landing.start-practicing-today">Start practicing today.</span></h2>
       <p class="ln-lead" style="max-width:32rem;margin:1rem auto 0;">
-        Make a free account and your first question is one tap away. Korah will always be free.
+        <span data-i18n="landing.make-a-free-account-and-your-first-question-is-one-tap-away-korah-will-always-be-free">Make a free account and your first question is one tap away. Korah will always be free.</span>
       </p>
       <div class="ln-actions" style="margin-top:2rem;">
         <a href="https://apps.apple.com/us/app/korah/id6757345573" target="_blank" rel="noopener" class="ln-btn ln-btn-primary ln-btn-lg">
-          Download on iOS
+          <span data-i18n="landing.download-on-ios">Download on iOS</span>
           <span class="material-icons-round" style="font-size:1rem;">arrow_forward</span>
         </a>
-        <a href="home.html" class="ln-btn ln-btn-glass ln-btn-lg">Use the web app</a>
+        <a href="home.html" class="ln-btn ln-btn-glass ln-btn-lg"><span data-i18n="landing.use-the-web-app">Use the web app</span></a>
       </div>
     </div>
   </div>
@@ -2261,38 +2255,35 @@ window.addEventListener('DOMContentLoaded', function () {
         <img src="logo-images/newlogo0.png" class="ln-logo" alt="">
         <span class="ln-brand">Korah</span>
       </div>
-      <p class="ln-body" style="max-width:19rem;margin-top:0.875rem;">
-        Korah is a nonprofit providing free SAT, AP, and college prep to
-        students who need it most.
-      </p>
+      <p class="ln-body" style="max-width:19rem;margin-top:0.875rem;"><span data-i18n="landing.footerMission">Korah is a nonprofit providing free SAT, AP, and college prep to students who need it most.</span></p>
     </div>
     <div>
-      <h4>Product</h4>
-      <a href="#sat">Desmos tutor</a>
-      <a href="#chat">Question bank</a>
-      <a href="#essays">College essays</a>
-      <a href="#tutoring">Tutoring</a>
+      <h4><span data-i18n="landing.product">Product</span></h4>
+      <a href="#sat"><span data-i18n="landing.desmos-tutor">Desmos tutor</span></a>
+      <a href="#chat"><span data-i18n="landing.question-bank">Question bank</span></a>
+      <a href="#essays"><span data-i18n="landing.college-essays">College essays</span></a>
+      <a href="#tutoring"><span data-i18n="landing.tutoring">Tutoring</span></a>
       <a href="code/code.html">Korah CODE</a>
-      <a href="code/interns.html">Intern work</a>
-      <a href="home.html">Web app</a>
+      <a href="code/interns.html"><span data-i18n="landing.intern-work">Intern work</span></a>
+      <a href="home.html"><span data-i18n="landing.web-app">Web app</span></a>
     </div>
     <div>
-      <h4>Support</h4>
-      <a href="support/index.html#contact">Contact us</a>
-      <a href="support/index.html#faq">FAQ</a>
+      <h4><span data-i18n="landing.support">Support</span></h4>
+      <a href="support/index.html#contact"><span data-i18n="landing.contact-us">Contact us</span></a>
+      <a href="support/index.html#faq"><span data-i18n="landing.faq">FAQ</span></a>
     </div>
     <div>
-      <h4>Company</h4>
-      <a href="#">About Korah</a>
-      <a href="https://www.instagram.com/korah.app/">Social media</a>
-      <a href="support/index.html#privacy">Privacy policy</a>
-      <a href="support/index.html#terms">Terms</a>
+      <h4><span data-i18n="landing.company">Company</span></h4>
+      <a href="#"><span data-i18n="landing.about-korah">About Korah</span></a>
+      <a href="https://www.instagram.com/korah.app/"><span data-i18n="landing.social-media">Social media</span></a>
+      <a href="support/index.html#privacy"><span data-i18n="landing.privacy-policy">Privacy policy</span></a>
+      <a href="support/index.html#terms"><span data-i18n="landing.terms">Terms</span></a>
     </div>
   </div>
   <div class="ln-footer-base">
-    <span>© 2025 Korah AI, a nonprofit.</span>
-    <span>Made for students, by students</span>
-    <span>Beta v0.9.1</span>
+    <span><span data-i18n="landing.2025-korah-ai-a-nonprofit">© 2025 Korah AI, a nonprofit.</span></span>
+    <span><span data-i18n="landing.made-for-students-by-students">Made for students, by students</span></span>
+    <span><span data-i18n="landing.beta-v0-9-1">Beta v0.9.1</span></span>
   </div>
 </footer>
 
@@ -2857,10 +2848,16 @@ window.addEventListener('load', function() {
   };
 
   /* ── Signup form: custom validation + Firestore write → success state ── */
-  function setFieldError(input, errorId, message) {
+  function setFieldError(input, errorId, key) {
     var errorEl = document.getElementById(errorId);
-    if (errorEl) errorEl.textContent = message || '';
-    if (input) input.classList.toggle('signup-input-error', !!message);
+    if (errorEl) {
+      if (key) window.KorahLocale.setText(errorEl, key);
+      else {
+        errorEl.removeAttribute('data-i18n');
+        errorEl.textContent = '';
+      }
+    }
+    if (input) input.classList.toggle('signup-input-error', !!key);
   }
 
   window.submitWaitlist = function (e) {
@@ -2874,11 +2871,11 @@ window.addEventListener('load', function() {
     var lastVal = lastInput.value.trim();
     var emailVal = emailInput.value.trim();
 
-    var firstError = firstVal ? '' : 'Please enter your first name.';
-    var lastError = lastVal ? '' : 'Please enter your last name.';
+    var firstError = firstVal ? null : 'landing.waitlist.firstNameRequired';
+    var lastError = lastVal ? null : 'landing.waitlist.lastNameRequired';
     var emailError = !emailVal
-      ? 'Please enter your email.'
-      : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? 'Please enter a valid email address.' : '');
+      ? 'landing.waitlist.emailRequired'
+      : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? 'landing.waitlist.emailInvalid' : null);
 
     setFieldError(firstInput, 'wl-first-error', firstError);
     setFieldError(lastInput, 'wl-last-error', lastError);
@@ -2887,9 +2884,11 @@ window.addEventListener('load', function() {
     if (firstError || lastError || emailError) return false;
 
     var submitBtn = document.getElementById('wl-submit-btn');
-    var originalText = submitBtn.innerHTML;
+    var submitLabel = submitBtn.querySelector('[data-i18n]') || submitBtn;
+    var originalKey = submitLabel.dataset.i18n || 'landing.join-waitlist';
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Joining…';
+    submitLabel.dataset.i18n = 'landing.waitlist.joining';
+    window.KorahLocale.apply(submitLabel);
 
     var wdb = window.__waitlistDB;
     wdb.addDoc(wdb.collection(wdb.db, 'waitlist'), {
@@ -2907,10 +2906,11 @@ window.addEventListener('load', function() {
       requestAnimationFrame(function () { success.style.opacity = '1'; });
     }).catch(function (err) {
       console.error('Waitlist signup failed:', err);
-      setFieldError(emailInput, 'wl-email-error', 'Something went wrong. Please try again.');
+      setFieldError(emailInput, 'wl-email-error', 'landing.waitlist.failed');
     }).finally(function () {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
+      submitLabel.dataset.i18n = originalKey;
+      window.KorahLocale.apply(submitLabel);
     });
 
     return false;
@@ -2959,7 +2959,7 @@ window.addEventListener('load', function() {
     <span class="k-toast__title qb-drop-header">Korah CODE fall cohort open</span>
     <span class="k-toast__desc qb-drop-text"><span class="k-toast__link qb-drop-link">Click here to apply now!</span></span>
   </span>
-  <button type="button" class="k-toast__close qb-drop-close" aria-label="Dismiss"><span class="material-icons-round">close</span></button>
+  <button type="button" class="k-toast__close qb-drop-close" aria-label="Dismiss" data-i18n-aria-label="landing.dismiss"><span class="material-icons-round">close</span></button>
 </a>
 -->
 <script>
@@ -2989,5 +2989,8 @@ window.addEventListener('load', function() {
   }, 1200);
 }());
 </script>
+<script src="app/i18n/en.js"></script>
+<script src="app/i18n/es.js"></script>
+<script src="app/i18n.js"></script>
 </body>
 </html>

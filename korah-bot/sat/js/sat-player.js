@@ -667,6 +667,8 @@
         .join("");
     }
 
+    translateVisibleQuestion(current, isMath);
+
     // Move (not re-create) the Check button so its click handler survives:
     // it sits inside the selected answer row until the answer is graded.
     if (checkAnswerBtn) {
@@ -722,6 +724,36 @@
     if (inlineReviewBtn) inlineReviewBtn.disabled = false;
 
     if (window.qNav) window.qNav.refresh();
+  }
+
+  document.addEventListener('korah:localechange', () => renderQuestion());
+
+  async function translateVisibleQuestion(current, isMath) {
+    const translator = window.KorahQuestionTranslation;
+    if (!translator || window.KorahLocale?.locale !== 'es') return;
+    const questionId = current.id;
+    const parts = {
+      passage: current.paragraph || '',
+      stem: current.stem || '',
+      options: (current.options || []).map((option) => ({ key: option.key, text: option.text || '' }))
+    };
+    try {
+      const translated = await translator.translate(questionId, parts);
+      if (!translated || window.KorahLocale?.locale !== 'es' || getCurrentQuestion()?.id !== questionId) return;
+      if (typeof translated.stem !== 'string' || !Array.isArray(translated.options) || translated.options.length !== parts.options.length) return;
+      if (translated.options.some((option, index) => option?.key !== parts.options[index]?.key || typeof option.text !== 'string')) return;
+      const passage = typeof translated.passage === 'string' ? translated.passage : parts.passage;
+      if (!isMath) setPassage(passage ? sanitizeHtml(passage, { passage: true }) : '');
+      questionStem.innerHTML = (isMath ? sanitizeHtml(passage, { passage: false }) : '') + sanitizeHtml(translated.stem);
+      answerChoices.querySelectorAll('.sat-answer-choice').forEach((button, index) => {
+        const key = button.querySelector('.sat-answer-key')?.outerHTML || '';
+        const option = translated.options[index];
+        if (option && typeof option.text === 'string') button.innerHTML = key + sanitizeHtml(option.text);
+      });
+      apply(document);
+    } catch (error) {
+      console.warn('[Korah question translation] Could not translate question', error);
+    }
   }
 
   // Flush the current question's elapsed time into the all-time practice
