@@ -125,9 +125,45 @@ function render() {
   nextQuestionBtn.innerHTML = state.index === questions.length - 1 ? 'Back to Bank' : 'Next<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 6px;"><polyline points="9 18 15 12 9 6"/></svg>';
   counterText.textContent = `Question ${state.index + 1} of ${questions.length}`;
   typeset(questionParagraph, questionStem, answerChoices, feedbackPanel);
+  translateVisibleQuestion(q);
   nav.refresh();
   if (q.id !== announcedId) { announcedId = q.id; window.dispatchEvent(new CustomEvent('korahAPQuestionChange')); }
 }
+document.addEventListener('korah:localechange', render);
+
+async function translateVisibleQuestion(q) {
+  const translator = window.KorahQuestionTranslation;
+  if (!translator || window.KorahLocale?.locale !== 'es') return;
+  const id = q.id;
+  const stimulus = q.stimulus || {};
+  const parts = {
+    title: stimulus.title || '',
+    text: stimulus.text || '',
+    attribution: stimulus.attribution || '',
+    stem: q.stem || '',
+    choices: (q.choices || []).map((text, index) => ({ key: String(index), text: text || '' }))
+  };
+  try {
+    const translated = await translator.translate(id, parts);
+    if (!translated || window.KorahLocale?.locale !== 'es' || questions[state.index]?.id !== id) return;
+    if (typeof translated.stem !== 'string' || !Array.isArray(translated.choices) || translated.choices.length !== parts.choices.length) return;
+    if (translated.choices.some((choice, index) => choice?.key !== parts.choices[index]?.key || typeof choice.text !== 'string')) return;
+    const title = typeof translated.title === 'string' ? translated.title : parts.title;
+    const text = typeof translated.text === 'string' ? translated.text : parts.text;
+    const attribution = typeof translated.attribution === 'string' ? translated.attribution : parts.attribution;
+    if (q.stimulus) {
+      setPassage(`<h3 class="ap-stimulus-title">${escape(title)}</h3>${text ? `<blockquote class="ap-stimulus-text">“${escape(text)}”</blockquote>` : figureHtml(stimulus.figure)}<p class="ap-stimulus-source">${text ? '— ' : 'Source: '}${escape(attribution)}</p>`);
+    }
+    questionStem.innerHTML = figureHtml(q.figure) + `<p>${escape(translated.stem)}</p>`;
+    answerChoices.querySelectorAll('.ap-choice-text').forEach((node, index) => {
+      if (typeof translated.choices[index]?.text === 'string') node.textContent = translated.choices[index].text;
+    });
+    typeset(questionParagraph, questionStem, answerChoices);
+  } catch (error) {
+    console.warn('[Korah question translation] Could not translate question', error);
+  }
+}
+
 // Read by mcq-ask-korah.js so Korah knows which question the student is on.
 let announcedId = null;
 window.KorahAPPlayer = { getCurrentQuestion: () => (loadState === 'ready' && questions[state.index] ? { course: getCourse(questions[state.index].course), unit: unitLabel(questions[state.index]), question: questions[state.index] } : null) };
